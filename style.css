@@ -258,3 +258,55 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--focus, #1763d8)
     .surprise-dialog.is-opening .bouquet-paper > path,
     .surprise-dialog.is-opening .bouquet-sparkles { opacity: 1; transform: none; }
 }
+
+/* ───────── Images: <picture> wrappers stay out of the layout ───────── */
+picture { display: contents; }
+
+/* ───────── Logo: rounder tile ───────── */
+.brand img { padding: 0; border-radius: 32%; }
+
+/* ───────── Glass header: sticky, translucent, readable ───────── */
+html { scroll-padding-top: 6.5rem; }
+.site-header { position: sticky; top: 0; z-index: 30; width: 100%; padding-inline: max(var(--gutter), calc((100% - 1280px) / 2)); background: rgb(247 249 253 / 72%); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); transition: background var(--ease), border-color var(--ease); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .site-header { background: var(--paper); } }
+.header-actions { justify-self: end; display: flex; align-items: center; gap: .6rem; }
+.header-actions .header-contact { justify-self: auto; }
+.theme-toggle { display: inline-grid; place-items: center; width: 42px; height: 42px; border: 1px solid #c7d6ee; border-radius: .65rem; background: transparent; color: var(--blue-dark); cursor: pointer; transition: background var(--ease), border-color var(--ease), color var(--ease); }
+.theme-toggle:hover { background: #e8effa; }
+.theme-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle .icon-sun, [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+@media (max-width: 720px) {
+    .header-actions { grid-column: 2; grid-row: 1; gap: .45rem; }
+    .theme-toggle { width: 38px; height: 38px; }
+}
+@media (max-width: 480px) { .site-header { width: 100%; padding-inline: 1rem; } }
+
+/* ───────── Dark theme ───────── */
+[data-theme="dark"] {
+    color-scheme: dark;
+    --blue: #6ea8ff;
+    --blue-dark: #9cc2ff;
+    --ink: #e7ecf5;
+    --muted: #a6b2c7;
+    --line: #26324a;
+    --paper: #0c1322;
+    --white: #131c30;
+    --lilac: #1a2240;
+}
+[data-theme="dark"] .site-header { background: rgb(12 19 34 / 72%); }
+[data-theme="dark"] .nav a, [data-theme="dark"] .header-contact { color: #c3cde0; }
+[data-theme="dark"] .nav a:hover, [data-theme="dark"] .header-contact:hover { color: var(--blue); }
+[data-theme="dark"] .header-contact, [data-theme="dark"] .theme-toggle, [data-theme="dark"] .download-link { border-color: #34425f; }
+[data-theme="dark"] .theme-toggle:hover, [data-theme="dark"] .secret-trigger:hover, [data-theme="dark"] .secret-trigger:focus-visible { background: #1b2740; }
+[data-theme="dark"] .button-primary { background: #2f6fe0; color: #fff; box-shadow: 0 7px 18px #00000055; }
+[data-theme="dark"] .button-primary:hover { background: #2559b8; }
+[data-theme="dark"] .download-link:hover { border-color: #2f6fe0; background: #2f6fe0; color: #fff; }
+[data-theme="dark"] .eyebrow-divider { color: #5d6b85; }
+[data-theme="dark"] .hero-art { border-color: var(--line); background-color: #111a2e; }
+[data-theme="dark"] .about-art { background: #111a2e; }
+[data-theme="dark"] .community { background: #16244a; border: 1px solid var(--line); }
+[data-theme="dark"] .community-art { background: #1d2c55; }
+[data-theme="dark"] .contact-links a img { border-color: #34425f; background: #eef2f9; }
+[data-theme="dark"] .site-footer { color: #93a0b6; }
+[data-theme="dark"] a:focus-visible, [data-theme="dark"] button:focus-visible { outline-color: #9cc2ff; }
