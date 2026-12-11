@@ -6,8 +6,10 @@
     const sync = () => {
         const dark = root.dataset.theme === 'dark';
         btn.setAttribute('aria-pressed', String(dark));
-        btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        // Pages with their own translations put the labels in data-to-light / data-to-dark.
+        btn.setAttribute('aria-label', dark ? (btn.dataset.toLight || 'Switch to light mode') : (btn.dataset.toDark || 'Switch to dark mode'));
     };
+    window.bleuupandaThemeSync = sync;
     btn.addEventListener('click', () => {
         root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
         try { localStorage.setItem('bleuupanda.theme', root.dataset.theme); } catch (e) { /* storage blocked: theme lasts for this visit */ }

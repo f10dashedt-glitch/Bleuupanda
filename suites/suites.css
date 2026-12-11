@@ -229,3 +229,32 @@ button.button { font-family: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
     .su-card-inner, .su-bar-track > span { transition: none; }
 }
+
+/* ───────── Dark theme (tokens come from ../style.css; these replace the fixed colours above) ───────── */
+[data-theme="dark"] .su-lang select, [data-theme="dark"] .su-letter, [data-theme="dark"] .su-textarea, [data-theme="dark"] .su-button-ghost { border-color: #34425f; }
+[data-theme="dark"] .su-tabs { background: rgb(12 19 34 / 88%); }
+[data-theme="dark"] .su-tabs a { color: #c3cde0; }
+[data-theme="dark"] .su-path-item > a:hover, [data-theme="dark"] .su-step > a:hover, [data-theme="dark"] .su-option:hover { border-color: #4a5f8a; }
+[data-theme="dark"] .su-path-num, [data-theme="dark"] .su-step-n, [data-theme="dark"] .su-status-viewed, [data-theme="dark"] .su-status-attempted, [data-theme="dark"] .su-points, [data-theme="dark"] .su-tag-new { background: #1c2a4a; }
+[data-theme="dark"] .is-locked .su-path-num, [data-theme="dark"] .is-prep .su-path-num, [data-theme="dark"] .su-step.is-locked .su-step-n { background: #1a2133; color: #7d89a0; }
+[data-theme="dark"] .su-step.is-locked > span { color: #7d89a0; }
+[data-theme="dark"] .su-mini-track, [data-theme="dark"] .su-bar-track, [data-theme="dark"] .su-dots i { background: #26324a; }
+[data-theme="dark"] .su-status, [data-theme="dark"] .su-tag { background: #1d2538; color: #b4bfd3; }
+[data-theme="dark"] .su-status-new { background: #131c30; }
+[data-theme="dark"] .su-status-passed { background: #15352a; color: #8fdcb0; }
+[data-theme="dark"] .su-note-lock, [data-theme="dark"] .su-fb-ko, [data-theme="dark"] .su-option.is-wrong { border-color: #6b5420; background: #2a2212; }
+[data-theme="dark"] .su-note-lock, [data-theme="dark"] .su-mis { color: #f1cf86; }
+[data-theme="dark"] .su-note-ok, [data-theme="dark"] .su-fb-ok, [data-theme="dark"] .su-option.is-correct { border-color: #2f6b4a; background: #12291f; }
+[data-theme="dark"] .su-note-ok { color: #8fdcb0; }
+[data-theme="dark"] .su-option.is-correct { border-color: #3fa36b; }
+[data-theme="dark"] .su-option.is-correct .su-letter { border-color: #3fa36b; background: #3fa36b; }
+[data-theme="dark"] .su-fb-sol { border-color: #34425f; background: #18223a; }
+[data-theme="dark"] .su-button-ghost:hover, [data-theme="dark"] .su-option:has(input:checked), [data-theme="dark"] .su-grade:hover { background: #1b2740; }
+[data-theme="dark"] .su-button-danger { border-color: #6b3434; color: #f3a6a6; }
+[data-theme="dark"] .su-button-danger:hover { border-color: #f3a6a6; background: #2e1616; }
+[data-theme="dark"] .su-fb-warn, [data-theme="dark"] .su-grade-again strong { color: #f3a6a6; }
+[data-theme="dark"] .su-grade-hard strong { color: #f1cf86; }
+[data-theme="dark"] .su-grade-good strong { color: #8fdcb0; }
+[data-theme="dark"] .su-card-back { border-color: #34425f; background: #162038; }
+[data-theme="dark"] .su-tag-weak, [data-theme="dark"] .su-tag-lapse { background: #3a2d10; color: #f1cf86; }
+[data-theme="dark"] .site-footer > p:nth-child(2) { color: #93a0b6; }

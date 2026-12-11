@@ -701,6 +701,8 @@
     const due = dueCards().length;
     const badgeEl = $('#cards-badge'); if (badgeEl) { badgeEl.textContent = due; badgeEl.hidden = !due; }
     $('#su-lang').value = lang();
+    const tb = $('#theme-toggle');
+    if (tb) { tb.dataset.toDark = t('themeDark'); tb.dataset.toLight = t('themeLight'); if (window.bleuupandaThemeSync) window.bleuupandaThemeSync(); }
     $('#storage-warning').hidden = storageOk;
     $('#math-warning').hidden = !!window.renderMathInElement;
   }
