@@ -1,0 +1,9 @@
+# Local tooling, not part of the site
+.claude/
+graphify-out/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

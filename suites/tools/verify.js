@@ -1,0 +1,253 @@
+/* Content checks for the Suites module. Run: node suites/tools/verify.js
+   1. Structure: ids, 4 options, one valid answer, 3 languages, misconception tags, LaTeX delimiters.
+   2. Math: every numerical answer is recomputed independently by brute-force iteration. */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const root = path.join(__dirname, '..');
+const ctx = { window: {} };
+vm.createContext(ctx);
+['content/core.js', 'content/concepts-a.js', 'content/concepts-b.js', 'content/concepts-c.js', 'content/concepts-d.js', 'content/concepts-e.js', 'content/review.js', 'content/review-2.js', 'i18n.js']
+  .forEach((f) => vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f }));
+const S = ctx.window.SUITES;
+const LANGS = ['fr', 'en', 'ar'];
+const ALL = S.part1.concat(S.part2);
+const errors = [];
+const err = (m) => errors.push(m);
+let checks = 0;
+
+function checkL(o, where) {
+  checks++;
+  if (!o || typeof o !== 'object') return err(`${where}: missing text object`);
+  LANGS.forEach((l) => {
+    const s = o[l];
+    if (typeof s !== 'string' || !s.trim()) return err(`${where}: missing ${l}`);
+    if (s.includes('${')) err(`${where} [${l}]: contains "\${"`);
+    const stripped = s.replace(/\\\$/g, '');
+    const dollars = (stripped.match(/\$/g) || []).length;
+    if (dollars % 2) err(`${where} [${l}]: odd number of $ delimiters`);
+    (stripped.match(/\$\$?[^$]+?\$\$?/g) || []).forEach((m) => { if (/<[A-Za-z]/.test(m)) err(`${where} [${l}]: "<" followed by a letter inside math is parsed as an HTML tag: ${m}`); });
+    if (/TODO|lorem|placeholder|XXX/i.test(s)) err(`${where} [${l}]: placeholder text`);
+    const opens = (s.match(/\\left\b/g) || []).length, closes = (s.match(/\\right\b/g) || []).length;
+    if (opens !== closes) err(`${where} [${l}]: \\left/\\right mismatch`);
+    let depth = 0;
+    for (const ch of stripped.replace(/\\[{}]/g, '')) { if (ch === '{') depth++; if (ch === '}') depth--; if (depth < 0) break; }
+    if (depth !== 0) err(`${where} [${l}]: unbalanced braces`);
+  });
+}
+
+const ids = new Set();
+function checkQ(q, where, concept) {
+  checks++;
+  if (!q.id) return err(`${where}: no id`);
+  if (ids.has(q.id)) err(`${q.id}: duplicate id`);
+  ids.add(q.id);
+  if (!concept || !S.outline.find((o) => o.id === concept)) err(`${q.id}: unknown concept ${concept}`);
+  if (![1, 2, 3].includes(q.difficulty)) err(`${q.id}: difficulty must be 1..3`);
+  checkL(q.skill, `${q.id}.skill`);
+  checkL(q.stem, `${q.id}.stem`);
+  checkL(q.explanation, `${q.id}.explanation`);
+  if (!Array.isArray(q.options) || q.options.length !== 4) return err(`${q.id}: needs exactly 4 options`);
+  if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) err(`${q.id}: answer index out of range`);
+  q.options.forEach((o, i) => {
+    checkL(o.t, `${q.id}.opt${i}`);
+    if (i === q.answer) { if (o.why || o.mis) err(`${q.id}: correct option ${i} carries a misconception`); }
+    else {
+      if (!o.why) err(`${q.id}: wrong option ${i} has no explanation`); else checkL(o.why, `${q.id}.opt${i}.why`);
+      if (!o.mis || !S.misconceptions[o.mis]) err(`${q.id}: wrong option ${i} has unknown misconception "${o.mis}"`);
+    }
+  });
+  LANGS.forEach((l) => {
+    const texts = q.options.map((o) => o.t[l].replace(/\s+/g, ''));
+    if (new Set(texts).size !== 4) err(`${q.id} [${l}]: options are not distinct`);
+  });
+  const correct = q.options.filter((o) => !o.why && !o.mis).length;
+  if (correct !== 1) err(`${q.id}: ${correct} options look correct (expected exactly 1)`);
+}
+
+// Course structure
+ALL.forEach((id) => {
+  const c = S.concepts[id];
+  if (!c) return err(`${id}: no content`);
+  checkL(c.sci, `${id}.sci`); checkL(c.child, `${id}.child`);
+  ['understand', 'apply', 'mastery'].forEach((s) => {
+    if (!c.stages[s] || !c.stages[s].length) err(`${id}.${s}: no questions`);
+    else c.stages[s].forEach((q, i) => checkQ(q, `${id}.${s}[${i}]`, id));
+  });
+});
+S.outline.forEach((o) => { checkL(o.title, `outline.${o.id}`); if (o.ready && !S.concepts[o.id]) err(`${o.id}: ready but no content`); });
+S.sourceNotes.forEach((n, i) => checkL(n, `sourceNotes[${i}]`));
+Object.keys(S.misconceptions).forEach((k) => checkL(S.misconceptions[k], `mis.${k}`));
+S.outline.forEach((o) => { if (o.ready !== ALL.includes(o.id)) err(`${o.id}: ready flag and part lists disagree`); });
+S.challenges.forEach((ch) => {
+  ch.requires.forEach((c) => { if (!ALL.includes(c)) err(`${ch.id}: requires unknown concept ${c}`); });
+  ch.questions.forEach((q) => { if (!ch.requires.includes(q.concept)) err(`${q.id}: concept ${q.concept} not among the challenge's concepts`); });
+  checkL(ch.title, `${ch.id}.title`); checkL(ch.intro, `${ch.id}.intro`);
+  ch.questions.forEach((q, i) => checkQ(q, `${ch.id}[${i}]`, q.concept));
+});
+const KINDS = ['definition', 'property', 'theorem', 'condition', 'mistake', 'pattern'];
+S.flashcards.forEach((c) => {
+  if (ids.has(c.id)) err(`${c.id}: duplicate id`); ids.add(c.id);
+  if (!ALL.includes(c.concept)) err(`${c.id}: unknown concept`);
+  if (!KINDS.includes(c.kind)) err(`${c.id}: unknown card kind ${c.kind}`);
+  checkL(c.front, `${c.id}.front`); checkL(c.back, `${c.id}.back`);
+});
+S.recall.forEach((r) => {
+  if (ids.has(r.id)) err(`${r.id}: duplicate id`); ids.add(r.id);
+  if (!ALL.includes(r.concept)) err(`${r.id}: unknown concept`);
+  checkL(r.q, `${r.id}.q`); checkL(r.a, `${r.id}.a`);
+});
+// Every card/recall kind needs a UI label
+const uiKeys = Object.keys(S.ui.fr);
+LANGS.forEach((l) => uiKeys.forEach((k) => { if (!S.ui[l][k]) err(`ui.${l}.${k} missing`); }));
+S.flashcards.concat(S.recall).forEach((c) => { if (!S.ui.fr['kind_' + c.kind]) err(`ui label kind_${c.kind} missing`); });
+ALL.forEach((id) => { if (S.flashcards.filter((c) => c.concept === id).length < 3) err(`${id}: fewer than 3 flashcards`); if (S.recall.filter((c) => c.concept === id).length < 3) err(`${id}: fewer than 3 recall items`); });
+
+/* ───────── Independent numeric recomputation ───────── */
+const near = (a, b) => Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(b));
+const iter = (u0, f, n) => { let u = u0; for (let k = 0; k < n; k++) u = f(u, k); return u; };
+const seq = (u0, f, n) => { const r = [u0]; for (let k = 0; k < n; k++) r.push(f(r[k], k)); return r; };
+const num = [];
+const expect = (id, got, want) => { num.push(id); if (!near(got, want)) err(`MATH ${id}: computed ${got}, content says ${want}`); };
+
+// c1
+expect('c1-u1 rank of 10th term from u0', 10 - 1, 9);
+expect('c1-u2 smallest n with n-3>=0', [0, 1, 2, 3, 4].find((n) => n - 3 >= 0), 3);
+{ const u = (n) => n * n - 3 * n; expect('c1-a1 u5-u2', u(5) - u(2), 12); }
+{ const u = (n) => (-1) ** n * (n + 1) / n; expect('c1-a2 u3+u4', u(3) + u(4), -1 / 12); }
+expect('c1-m1 terms u2..u20', 20 - 2 + 1, 19);
+{ const u = (n) => n / (n + 1); expect('c1-m2 v3=u6', u(6), 6 / 7); }
+// c2
+expect('c2-u1 u2', iter(2, (u) => u * u - 1, 2), 8);
+{ const s = seq(5, (u) => u + 3, 5); s.forEach((v, k) => expect(`c2-u3 3n+2 at n=${k + 1}`, v, 3 * (k + 1) + 2)); }
+expect('c2-a1 u4 = 31 (u0=1, 2u+1)', iter(1, (u) => 2 * u + 1, 4), 31);
+expect('c2-a2 u4 (u1=4, u/2+1)', iter(4, (u) => u / 2 + 1, 3), 9 / 4);
+{ const s = seq(3, (u, n) => u + 2 * n + 1, 8); s.forEach((v, n) => expect(`c2-m1 n^2+3 at n=${n}`, v, n * n + 3)); }
+expect('c2-m2 u0 from u2=18, q=3', 18 / 9, 2);
+// c3
+{ const u = (n) => n * n - 6 * n; for (let n = 3; n < 30; n++) if (!(u(n + 1) > u(n))) err(`MATH c3-a1 not increasing at ${n}`); if (!(u(3) < u(2))) err('MATH c3-a1 should decrease before rank 3'); num.push('c3-a1'); }
+{ const u = (n) => 2 ** n / n; if (u(2) !== u(1)) err('MATH c3-a2 u2 should equal u1'); for (let n = 2; n < 40; n++) if (!(u(n + 1) > u(n))) err(`MATH c3-a2 at ${n}`); num.push('c3-a2'); }
+{ const u = (n) => (3 * n - 1) / (n + 2); for (let n = 0; n < 30; n++) expect(`c3-m1 diff at ${n}`, u(n + 1) - u(n), 7 / ((n + 2) * (n + 3))); }
+{ const s = seq(0.5, (u) => u - u * u, 30); s.forEach((v, n) => { if (n && !(v < s[n - 1])) err(`MATH c3-m2 not decreasing at ${n}`); }); num.push('c3-m2'); }
+// c4
+{ const u = (n) => (2 * n + 3) / (n + 1); let ok = true; for (let n = 0; n < 500; n++) if (!(u(n) > 2 && u(n) <= 3)) ok = false; if (!ok || u(0) !== 3) err('MATH c4-a1 bound 2<u<=3'); num.push('c4-a1'); }
+{ // c4-a2: M works iff M/2+2 <= M
+  [4, 5, 10].forEach((M) => { if (!(M / 2 + 2 <= M)) err(`MATH c4-a2 M=${M} should work`); });
+  [2, 3, 3.9].forEach((M) => { if (M / 2 + 2 <= M) err(`MATH c4-a2 M=${M} should fail`); });
+  if (iter(1, (u) => u / 2 + 2, 60) > 4) err('MATH c4-a2 sequence exceeds 4'); num.push('c4-a2'); }
+{ const u = (n) => (-1) ** n * n / (n + 1); expect('c4-m1 u1', u(1), -1 / 2); expect('c4-m1 u2', u(2), 2 / 3); }
+{ const s = seq(3, (u) => (u * u + 4) / (2 * u), 10); s.forEach((v, k) => { if (v < 2) err(`MATH c4-m2 u${k} < 2`); }); expect('c4-m2 u1', s[1], 13 / 6);
+  [2.5, 3, 7].forEach((x) => expect(`c4-m2 identity at ${x}`, (x * x + 4) / (2 * x) - 2, (x - 2) ** 2 / (2 * x))); }
+{ const s = seq(0, (u) => Math.sqrt(u + 2), 30); s.forEach((v, k) => { if (v < 0 || v > 2) err(`MATH c4-u3 u${k} out of [0,2]`); }); num.push('c4 example'); }
+// c5
+{ const s = seq(1, (u) => -2 * u, 4); if (!(s[1] < s[0] && s[2] > s[1])) err('MATH c5-u1 not alternating'); num.push('c5-u1'); }
+{ const q = 0.7, n = 6; let S1 = 0; for (let k = 0; k <= n; k++) S1 += q ** k; expect('c5-u3 geometric sum', S1, (1 - q ** (n + 1)) / (1 - q)); }
+{ const r = (28 - 7) / 7; let s = 0; for (let k = 2; k <= 9; k++) s += 7 + (k - 2) * r; expect('c5-a1 sum u2..u9', s, 140); expect('c5-a1 distractor 122.5', 7 * 35 / 2, 122.5); expect('c5-a1 distractor 157.5', 9 * 35 / 2, 157.5); }
+{ let s = 0; for (let k = 1; k <= 6; k++) s += 3 * 2 ** (k - 1); expect('c5-a2 sum u1..u6', s, 189); }
+{ const u = (n) => 5 * 3 ** (n + 1) / 2 ** (2 * n); expect('c5-m1 u0', u(0), 15); for (let n = 0; n < 10; n++) expect(`c5-m1 ratio at ${n}`, u(n + 1) / u(n), 3 / 4); }
+{ const u = (n) => -2 * 1.5 ** n; for (let n = 0; n < 20; n++) if (!(u(n + 1) < u(n))) err('MATH c5-m2 not decreasing'); if (!(u(60) < -1e9)) err('MATH c5-m2 not -> -inf'); num.push('c5-m2'); }
+// c6
+{ const s = seq(1, (u) => u / 2 + 2, 10); s.forEach((v, n) => expect(`c6 example at ${n}`, v, 4 - 3 * 0.5 ** n)); }
+{ const s = seq(7, (u) => 3 * u - 4, 6); s.forEach((v, n) => { if (n) expect(`c6-u3 v ratio at ${n}`, (v - 2) / (s[n - 1] - 2), 3); }); }
+{ const s = seq(5, (u) => u / 2 + 1, 10); s.forEach((v, n) => expect(`c6-a1 at ${n}`, v, 2 + 3 * 0.5 ** n)); }
+{ const s = seq(0, (u) => -2 * u + 3, 6); expect('c6-a2 u5', s[5], 33); s.forEach((v, n) => expect(`c6-a2 closed form at ${n}`, v, 1 - (-2) ** n)); }
+{ const s = seq(2, (u) => 2 / 3 * u + 1, 12); let acc = 0; s.forEach((v, n) => { acc += v; expect(`c6-m1 S_${n}`, acc, 3 * n + 3 * (2 / 3) ** (n + 1));
+    if (near(acc, 3 * n + 2 * (2 / 3) ** (n + 1))) err(`MATH c6-m1 distractor C coincides at n=${n}`);
+    if (near(acc, 3 * (n + 1) - 3 * (2 / 3) ** (n + 1))) err(`MATH c6-m1 distractor A coincides at n=${n}`);
+    if (near(acc, 3 * (n + 1) - (2 / 3) ** (n + 1))) err(`MATH c6-m1 distractor D coincides at n=${n}`); }); }
+{ const s = seq(6, (u) => u / 2 + 3, 5); s.forEach((v) => expect('c6-m2 constant at 6', v, 6)); [3, 0, 1.5].forEach((x) => { if (near(x / 2 + 3, x)) err(`MATH c6-m2 ${x} is also fixed`); }); }
+// ch1
+{ const s = seq(0, (u) => 2 / 3 * u + 2, 40);
+  s.forEach((v, n) => { if (!(v >= 0 && v < 6)) err(`MATH ch1-q1 u${n} out of [0,6)`); expect(`ch1-q3 closed form at ${n}`, v, 6 - 6 * (2 / 3) ** n); if (n) { expect(`ch1-q2 diff at ${n - 1}`, v - s[n - 1], (6 - s[n - 1]) / 3); expect(`ch1-q6 w at ${n - 1}`, v - s[n - 1], 2 * (2 / 3) ** (n - 1)); } });
+  let acc = 0; s.forEach((v, n) => { acc += v; expect(`ch1-q4 S_${n}`, acc, 6 * n - 12 + 18 * (2 / 3) ** (n + 1)); });
+  const first = s.findIndex((v) => v > 5.9); expect('ch1-q5 smallest n with u_n > 5.9', first, 11); }
+// Flashcard/recall numeric claims
+{ const s = seq(1, (u) => 2 * u + 1, 6); s.forEach((v, n) => expect(`r-c2-3 at ${n}`, v, 2 ** (n + 1) - 1)); }
+{ const s = seq(1, (u) => 3 * u - 2, 6); s.forEach((v) => expect('r-c6-2 constant', v, 1)); }
+{ for (let n = 0; n < 20; n++) expect(`r-c3-2 at ${n}`, (n + 1) / (n + 2) - n / (n + 1), 1 / ((n + 1) * (n + 2))); }
+expect('r-c1-2 terms u5..u30', 30 - 5 + 1, 26);
+
+/* ───────── Part 2 ───────── */
+const big = 1e7;
+const limitNear = (id, f, want, tol) => { // value at a large n, and the trend between two large n
+  const a = f(big), b = f(big * 10); num.push(id);
+  if (!(Math.abs(b - want) <= Math.abs(a - want) + 1e-12 && Math.abs(b - want) < (tol || 1e-3))) err(`MATH ${id}: f(1e8)=${b}, content says limit ${want}`);
+};
+const firstN = (pred, from) => { for (let n = from || 0; n < 1e6; n++) if (pred(n)) return n; return -1; };
+// c7
+expect('c7-a1 smallest N with |u_n-3|<0.01', firstN((n) => 2 / (n + 1) < 0.01), 200);
+{ const N = 200; let ok = true; for (let n = N; n < N + 5000; n++) if (!(2 / (n + 1) < 0.01)) ok = false; if (!ok) err('MATH c7-a1 not all n>=200'); }
+expect('c7-a2 smallest n>=1 with 1/n^2<1e-4', firstN((n) => 1 / (n * n) < 1e-4, 1), 101);
+limitNear('c7-u1 1+1/n', (n) => 1 + 1 / n, 1);
+// c8
+limitNear('c8-a1', (n) => (3 * n * n - 5 * n + 1) / (2 * n * n + 7), 1.5);
+limitNear('c8-a2', (n) => 1 / (Math.sqrt(n + 1) + Math.sqrt(n)), 0); // conjugate form of sqrt(n+1)-sqrt(n)
+{ for (let n = 1; n < 50; n++) expect(`c8-a2 conjugate identity at ${n}`, Math.sqrt(n + 1) - Math.sqrt(n), 1 / (Math.sqrt(n + 1) + Math.sqrt(n))); }
+{ const f = (n) => ((2 / 3) ** n + 1) / (1 + 3 ** -n); num.push('c8-m1'); if (Math.abs(f(200) - 1) > 1e-12) err('MATH c8-m1'); for (let n = 1; n < 30; n++) expect(`c8-m1 rewrite at ${n}`, (2 ** n + 3 ** n) / (3 ** n + 1), f(n)); }
+limitNear('c8-m2', (n) => 1 / (Math.sqrt(1 + 1 / n) + 1), 0.5);
+{ for (let n = 1; n < 50; n++) expect(`c8-m2 rewrite at ${n}`, n * (Math.sqrt(1 + 1 / n) - 1), 1 / (Math.sqrt(1 + 1 / n) + 1)); }
+{ num.push('c8-u2'); if (!(200 ** 3 / 2 ** 200 < 1e-50)) err('MATH c8-u2'); }
+// c9
+limitNear('c9-a1', (n) => (n + Math.sin(n)) / n, 1);
+limitNear('c9-a2', (n) => (2 * n + Math.cos(n)) / (n + 1), 2);
+{ const T = (n) => { let a = 0; for (let k = 1; k <= n; k++) a += n / (n * n + k); return a; };
+  [10, 100, 1000, 10000].forEach((n) => { num.push(`c9-m1 bounds at ${n}`); const v = T(n); if (!(v >= n * n / (n * n + n) - 1e-12 && v <= n * n / (n * n + 1) + 1e-12)) err(`MATH c9-m1 bounds at ${n}`); });
+  num.push('c9-m1 limit'); if (Math.abs(T(100000) - 1) > 1e-4) err('MATH c9-m1 limit'); }
+// c10
+{ let u = 0; for (let n = 1; n <= 2000; n++) { u += 1 / (n * n); if (u > 2 - 1 / n + 1e-12) err(`MATH c10-a1 bound fails at ${n}`); } num.push('c10-a1 bound');
+  expect('c10-a1 u2 > 1', 1 + 1 / 4, 1.25); num.push('c10-a1 1+1/n false'); if (!(1 + 1 / 4 + 1 / 9 > 1 + 1 / 3)) err('MATH c10-a1 distractor D not refuted'); }
+{ const s = seq(0, (u) => Math.sqrt(u + 2), 80); s.forEach((v, n) => { if (!(v >= 0 && v <= 2)) err(`MATH c10-a2 bound ${n}`); if (n && v < s[n - 1]) err(`MATH c10-a2 not increasing ${n}`); }); expect('c10-a2 limit', Math.round(s[80] * 1e9) / 1e9, 2); }
+{ const s = seq(3, (u) => (u + 4 / u) / 2, 30); s.forEach((v, n) => { if (v < 2 - 1e-12) err(`MATH c10-m2 below 2 at ${n}`); if (n && v > s[n - 1] + 1e-15) err(`MATH c10-m2 not decreasing ${n}`); }); expect('c10-m2 limit', s[30], 2); }
+// c11
+{ const u = (n) => { let a = 0; for (let k = 1; k <= n; k++) a += 1 / (k * k); return a; }, v = (n) => u(n) + 1 / n;
+  expect('c11-a1 u3', u(3), 49 / 36); expect('c11-a1 v3', v(3), 61 / 36);
+  for (let n = 1; n < 60; n++) { expect(`c11-a2 v diff at ${n}`, v(n + 1) - v(n), -1 / (n * (n + 1) ** 2));
+    if (near(v(n + 1) - v(n), -1 / (n * (n + 1)))) err(`MATH c11-a2 distractor C coincides at ${n}`); }
+  num.push('c11-a1 bracket'); const pi2 = Math.PI ** 2 / 6; if (!(u(3) <= pi2 && pi2 <= v(3))) err('MATH c11-a1 limit outside bracket'); }
+{ const fact = (n) => (n <= 1 ? 1 : n * fact(n - 1));
+  const u = (n) => { let a = 0; for (let k = 0; k <= n; k++) a += 1 / fact(k); return a; }, v = (n) => u(n) + 1 / (n * fact(n));
+  const rel = (x, y) => Math.abs(x - y) <= 1e-6 * Math.abs(y); // values get tiny: compare relatively
+  for (let n = 1; n < 10; n++) { const d = v(n + 1) - v(n); num.push(`c11-m1 v diff at ${n}`);
+    if (!rel(d, -1 / (n * (n + 1) * fact(n + 1)))) err(`MATH c11-m1 v diff at ${n}: ${d}`);
+    if (n > 1 && rel(d, -1 / ((n + 1) * fact(n + 1)))) err(`MATH c11-m1 distractor C coincides at ${n}`);
+    num.push(`c11-m1 e bracket ${n}`); if (!(u(n) <= Math.E + 1e-15 && Math.E <= v(n) + 1e-15)) err(`MATH c11-m1 e outside [u,v] at ${n}`); }
+  expect('c11-m2 smallest n', firstN((n) => 1 / (n * fact(n)) < 1e-3, 1), 6); }
+// c12
+{ const s = seq(1, (u) => Math.sqrt(2 * u + 3), 80); s.forEach((v, n) => { if (!(v >= 1 && v <= 3)) err(`MATH c12-a1 bound ${n}`); if (n && v < s[n - 1]) err(`MATH c12-a1 monotone ${n}`); }); expect('c12-a1 limit', Math.round(s[80] * 1e9) / 1e9, 3); expect('c12-a1 u1', s[1], Math.sqrt(5)); }
+expect('c12-a2', Math.sqrt(2 * 2 + 5), 3);
+{ const s = seq(0.5, (u) => u * (2 - u), 12); s.forEach((v, n) => { if (!(v >= 0 && v <= 1)) err(`MATH c12-m1 bound ${n}`); if (n && v < s[n - 1]) err(`MATH c12-m1 monotone ${n}`); }); expect('c12-m1 limit', s[12], 1); expect('c12-m1 f(1/2)', s[1], 0.75); }
+// c13
+expect('c13-u1 fixed point of 5u-8', -8 / (1 - 5), 2);
+expect('c13-a1 u10', iter(-3, (u) => u + 4, 10), 37);
+limitNear('c13-a2', (n) => n * n / 3 ** n + (2 / 3) ** n, 0); { num.push('c13-a2 at 100'); if (!((100 ** 2 + 2 ** 100) / 3 ** 100 < 1e-15)) err('MATH c13-a2'); }
+{ const s = seq(4, (u) => Math.sqrt(u + 6), 60); s.forEach((v, n) => { if (v < 3) err(`MATH c13-m2 below 3 at ${n}`); if (n && v > s[n - 1]) err(`MATH c13-m2 not decreasing ${n}`); }); expect('c13-m2 limit', Math.round(s[60] * 1e9) / 1e9, 3); expect('c13-m2 u1', s[1], Math.sqrt(10)); }
+// ch2: u0 = 2, u_{n+1} = 4 - 3/u_n
+{ const f = (u) => 4 - 3 / u, s = seq(2, f, 40);
+  expect('ch2-q1 f(2)', f(2), 2.5); expect('ch2-q1 f(3)', f(3), 3); expect('ch2 u2', s[2], 14 / 5);
+  for (let x = 2; x < 3; x += 0.01) { if (f(x + 0.01) < f(x)) err('MATH ch2-q1 f not increasing'); }
+  s.forEach((v, n) => {
+    if (!(v >= 2 && v <= 3)) err(`MATH ch2-q1 u${n} outside [2,3]`);
+    if (n < 39) { expect(`ch2-q2 diff at ${n}`, s[n + 1] - v, -(v - 1) * (v - 3) / v); if (s[n + 1] < v) err(`MATH ch2-q2 not increasing at ${n}`); }
+    const t = (1 / 3) ** n;
+    expect(`ch2-q4 v_n at ${n}`, (v - 3) / (v - 1), -t);
+    expect(`ch2-q5 closed form at ${n}`, v, (3 + t) / (1 + t));
+    num.push(`ch2-q5 bound at ${n}`); if (!(3 - v >= -1e-15 && 3 - v <= 2 * t + 1e-15)) err(`MATH ch2-q5 bound at ${n}`);
+    expect(`ch2-q6 gap at ${n}`, 3 - v, 2 / (3 ** n + 1));
+  });
+  expect('ch2-q5 n=1 refutes (1/3)^n', 3 - s[1], 0.5);
+  expect('ch2-q6 smallest n', s.findIndex((v) => 3 - v < 1e-3), 7);
+  expect('ch2-q3 limit', Math.round(s[40] * 1e9) / 1e9, 3);
+  [1, 3].forEach((l) => expect(`ch2 fixed point ${l}`, f(l), l)); }
+// Part 2 flashcards / recall numeric claims
+expect('r-c7-3 smallest n with 1/n<1e-3', firstN((n) => 1 / n < 1e-3, 1), 1001);
+limitNear('r-c8-3', (n) => 1 / (Math.sqrt(1 + 1 / n) + 1), 0.5);
+{ for (let n = 1; n < 40; n++) expect(`r-c8-3 rewrite at ${n}`, Math.sqrt(n * n + n) - n, 1 / (Math.sqrt(1 + 1 / n) + 1)); }
+expect('r-c12-3', 2 * 2 + 3 * 2, 10);
+{ const s = seq(4, (u) => 2 * u - 3, 10); num.push('r-c12-2 diverges'); if (!(s[10] > 1000)) err('MATH r-c12-2'); expect('r-c12-2 fixed point', 2 * 3 - 3, 3); }
+
+const qCount = ALL.reduce((a, id) => a + ['understand', 'apply', 'mastery'].reduce((b, s) => b + S.concepts[id].stages[s].length, 0), 0) + S.challenges.reduce((a, c) => a + c.questions.length, 0);
+console.log(`Questions: ${qCount} · flashcards: ${S.flashcards.length} · recall: ${S.recall.length} · text checks: ${checks} · numeric checks: ${num.length}`);
+if (errors.length) { console.log(`\n${errors.length} problem(s):`); errors.forEach((e) => console.log(' - ' + e)); process.exit(1); }
+console.log('All checks passed.');
