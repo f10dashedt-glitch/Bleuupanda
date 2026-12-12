@@ -363,10 +363,18 @@
         </fieldset>
         <div class="su-feedback" aria-live="polite"></div>
         <div class="su-actions su-qactions"><button class="button button-primary" type="submit">${t('submit')}</button></div>
-      </form>`;
+      </form>
+      <div class="su-tutor-slot"></div>`;
     typeset(host);
     quiz.resolved = false;
     $('form.su-q', host).addEventListener('submit', onSubmit);
+    // Optional "Je ne comprends pas" help (tutor.js). It sits outside the form and never touches scoring;
+    // its open/level/step state is kept on the quiz so a language switch does not lose it.
+    const help = S.tutor && S.tutor[q.id], qi = quiz.i, run = quiz;
+    quiz.tutorUi = quiz.tutorUi || {};
+    quiz.tutorApi = help && window.BleuTutor ? window.BleuTutor.mount($('.su-tutor-slot', host), help, {
+      L, t, typeset, ui: quiz.tutorUi[qi] || (quiz.tutorUi[qi] = {}), canSolve: () => run.results[qi] !== undefined,
+    }) : null;
   }
   function onSubmit(e) {
     e.preventDefault();
@@ -398,6 +406,7 @@
       actions.querySelector('[data-act="solution"]').addEventListener('click', () => showSolution(form));
     }
     typeset(fb);
+    if (first && quiz.tutorApi) quiz.tutorApi.refresh();
   }
   function lockOptions(form) { form.querySelectorAll('input[name="opt"]').forEach((i) => { i.disabled = true; }); }
   function showSolution(form) {

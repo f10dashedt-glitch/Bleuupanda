@@ -14,7 +14,7 @@ const ctx = { window: {} };
 vm.createContext(ctx);
 const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1].split('?')[0])
-  .filter((f) => !/^https?:/.test(f) && !/(app|theme)\.js$/.test(f));
+  .filter((f) => !/^https?:/.test(f) && !/^(\.\.\/)*(suites\/)?(app|theme|tutor)\.js$/.test(f));
 if (!scripts.length) { console.log('No content scripts found in ' + COURSE + '/index.html'); process.exit(1); }
 scripts.forEach((f) => vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f }));
 const S = ctx.window.SUITES;
@@ -112,6 +112,23 @@ LANGS.forEach((l) => uiKeys.forEach((k) => { if (!S.ui[l][k]) err(`ui.${l}.${k} 
 if (S.courseUi) Object.keys(S.courseUi.fr).forEach((k) => LANGS.forEach((l) => { if (!S.courseUi[l] || !S.courseUi[l][k]) err(`courseUi.${l}.${k} missing`); }));
 if (S.parts) S.parts.forEach((p, i) => { checkL(p.title, `parts[${i}].title`); if (p.note) checkL(p.note, `parts[${i}].note`); });
 (S.sourceNotes || []).forEach((n, i) => checkL(n, `sourceNotes[${i}]`));
+// Tutor help ("Je ne comprends pas"): every entry targets a real question, is complete in every language,
+// and no hint or guided step quotes the text of the correct option (that belongs to the full correction only).
+const qById = {};
+ALL.forEach((id) => ['understand', 'apply', 'mastery'].forEach((s) => S.concepts[id].stages[s].forEach((q) => { qById[q.id] = q; })));
+S.challenges.forEach((c) => c.questions.forEach((q) => { qById[q.id] = q; }));
+Object.entries(S.tutor || {}).forEach(([qid, h]) => {
+  const q = qById[qid]; if (!q) { err(`tutor.${qid}: no such question`); return; }
+  if (!(h.hints || []).length || !(h.guidedSteps || []).length || !h.completeSolution) err(`tutor.${qid}: needs hints, guidedSteps and completeSolution`);
+  const early = [];
+  (h.hints || []).forEach((x, i) => { checkL(x, `tutor.${qid}.hints[${i}]`); early.push(x); });
+  (h.guidedSteps || []).forEach((s, i) => { checkL(s.text, `tutor.${qid}.step${i}`); early.push(s.text);
+    if (s.goal) checkL(s.goal, `tutor.${qid}.step${i}.goal`);
+    if (s.check) { checkL(s.check.q, `tutor.${qid}.step${i}.q`); checkL(s.check.a, `tutor.${qid}.step${i}.a`); early.push(s.check.q, s.check.a); } });
+  (h.commonMistakes || []).forEach((x, i) => checkL(x, `tutor.${qid}.mistakes[${i}]`));
+  checkL(h.completeSolution, `tutor.${qid}.solution`);
+  LANGS.forEach((l) => { const ans = q.options[q.answer].t[l].trim(); early.forEach((x) => { if (x[l].includes(ans)) err(`tutor.${qid} [${l}]: a hint or guided step reveals the answer ${ans}`); }); });
+});
 S.outline.forEach((o) => (o.requires || []).forEach((r) => { if (S.outline.findIndex((x) => x.id === r) >= S.outline.findIndex((x) => x.id === o.id)) err(`${o.id}: prerequisite ${r} must come earlier`); }));
 S.flashcards.concat(S.recall).forEach((c) => { if (!S.ui.fr['kind_' + c.kind]) err(`ui label kind_${c.kind} missing`); });
 ALL.forEach((id) => { if (S.flashcards.filter((c) => c.concept === id).length < 3) err(`${id}: fewer than 3 flashcards`); if (S.recall.filter((c) => c.concept === id).length < 3) err(`${id}: fewer than 3 recall items`); });
@@ -261,8 +278,18 @@ limitNear('r-c8-3', (n) => 1 / (Math.sqrt(1 + 1 / n) + 1), 0.5);
 { for (let n = 1; n < 40; n++) expect(`r-c8-3 rewrite at ${n}`, Math.sqrt(n * n + n) - n, 1 / (Math.sqrt(1 + 1 / n) + 1)); }
 expect('r-c12-3', 2 * 2 + 3 * 2, 10);
 { const s = seq(4, (u) => 2 * u - 3, 10); num.push('r-c12-2 diverges'); if (!(s[10] > 1000)) err('MATH r-c12-2'); expect('r-c12-2 fixed point', 2 * 3 - 3, 3); }
+  // Tutor help: intermediate values quoted in hints, guided steps and corrections
+  { const u = seq(7, (v) => v + 3, 7); expect('tutor c5-a1 terms', u.length, 8); expect('tutor c5-a1 sum', u.reduce((x, y) => x + y, 0), 140); expect('tutor c5-a1 u3+u8', u[1] + u[6], 35); expect('tutor c5-a1 half', 35 / 2, 17.5); }
+  { const u = (n) => 5 * 3 ** (n + 1) / 2 ** (2 * n); for (let n = 0; n < 12; n++) expect(`tutor c5-m1 form ${n}`, u(n), 15 * 0.75 ** n); expect('tutor c5-m1 u1', u(1), 45 / 4); expect('tutor c5-m1 2^6', 2 ** 6, 4 ** 3); }
+  { const u = seq(3, (v, k) => v + 2 * k + 1, 12); [4, 7, 12, 19].forEach((v, i) => expect(`tutor c2-m1 u${i + 1}`, u[i + 1], v)); for (let n = 1; n < 12; n++) { expect(`tutor c2-m1 odd sum ${n}`, (n - 1) * n + n, n * n); expect(`tutor c2-m1 u${n}`, u[n], n * n + 3); } expect('tutor c2-m1 trap', (1 + 1) ** 2 + 2, 6); }
+  { const u = seq(5, (v) => v / 2 + 1, 15); u.forEach((v, n) => expect(`tutor c6-a1 u${n}`, v, 2 + 3 * 0.5 ** n)); expect('tutor c6-a1 u1', u[1], 3.5); }
+  { const u = (n) => (3 * n - 1) / (n + 2); for (let n = 0; n < 20; n++) { expect(`tutor c3-m1 diff ${n}`, u(n + 1) - u(n), 7 / ((n + 2) * (n + 3))); expect(`tutor c3-m1 expand ${n}`, (3 * n + 2) * (n + 2) - (3 * n - 1) * (n + 3), 7); } expect('tutor c3-m1 u1', u(1), 2 / 3); }
+  { let x = 3; for (let n = 0; n < 15; n++) { const y = (x * x + 4) / (2 * x); expect(`tutor c4-m2 identity ${n}`, y - 2, (x - 2) ** 2 / (2 * x)); num.push('c4-m2 >=2'); if (y < 2 - 1e-12) err('MATH tutor c4-m2 bound'); x = y; } }
+  { const s = seq(0, (v) => Math.sqrt(v + 2), 60); expect('tutor c10-a2 limit', Math.round(s[60] * 1e9) / 1e9, 2); [2, -1].forEach((l) => expect(`tutor c10-a2 root ${l}`, l * l - l - 2, 0)); }
+  { const f = (x) => 4 - 3 / x; expect('tutor ch2-q1 f(2)', f(2), 2.5); expect('tutor ch2-q1 f(3)', f(3), 3); let x = 2; for (let n = 0; n < 30; n++) { x = f(x); num.push('ch2 stable'); if (x < 2 || x > 3) err('MATH tutor ch2-q1 stable'); } }
 }
 
+if (S.tutor) console.log(`Tutor help: ${Object.keys(S.tutor).length} exercises`);
 const qCount = ALL.reduce((a, id) => a + ['understand', 'apply', 'mastery'].reduce((b, s) => b + S.concepts[id].stages[s].length, 0), 0) + S.challenges.reduce((a, c) => a + c.questions.length, 0);
 console.log(`Questions: ${qCount} · flashcards: ${S.flashcards.length} · recall: ${S.recall.length} · text checks: ${checks} · numeric checks: ${num.length}`);
 if (errors.length) { console.log(`\n${errors.length} problem(s):`); errors.forEach((e) => console.log(' - ' + e)); process.exit(1); }
