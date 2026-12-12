@@ -6,14 +6,21 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const root = path.join(__dirname, '..');
+// Usage: node suites/tools/verify.js [course]   (course = suites | continuite, default suites)
+// The content files are read from the course page itself, so the check always matches what the page loads.
+const COURSE = process.argv[2] || 'suites';
+const root = path.join(__dirname, '..', '..', COURSE);
 const ctx = { window: {} };
 vm.createContext(ctx);
-['content/core.js', 'content/concepts-a.js', 'content/concepts-b.js', 'content/concepts-c.js', 'content/concepts-d.js', 'content/concepts-e.js', 'content/review.js', 'content/review-2.js', 'i18n.js']
-  .forEach((f) => vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f }));
+const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1].split('?')[0])
+  .filter((f) => !/^https?:/.test(f) && !/(app|theme)\.js$/.test(f));
+if (!scripts.length) { console.log('No content scripts found in ' + COURSE + '/index.html'); process.exit(1); }
+scripts.forEach((f) => vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f }));
 const S = ctx.window.SUITES;
 const LANGS = ['fr', 'en', 'ar'];
-const ALL = S.part1.concat(S.part2);
+const ALL = S.parts ? [].concat(...S.parts.map((p) => p.ids)) : S.part1.concat(S.part2);
+console.log(`Course: ${COURSE} (${scripts.length} files)`);
 const errors = [];
 const err = (m) => errors.push(m);
 let checks = 0;
@@ -102,6 +109,10 @@ S.recall.forEach((r) => {
 // Every card/recall kind needs a UI label
 const uiKeys = Object.keys(S.ui.fr);
 LANGS.forEach((l) => uiKeys.forEach((k) => { if (!S.ui[l][k]) err(`ui.${l}.${k} missing`); }));
+if (S.courseUi) Object.keys(S.courseUi.fr).forEach((k) => LANGS.forEach((l) => { if (!S.courseUi[l] || !S.courseUi[l][k]) err(`courseUi.${l}.${k} missing`); }));
+if (S.parts) S.parts.forEach((p, i) => { checkL(p.title, `parts[${i}].title`); if (p.note) checkL(p.note, `parts[${i}].note`); });
+(S.sourceNotes || []).forEach((n, i) => checkL(n, `sourceNotes[${i}]`));
+S.outline.forEach((o) => (o.requires || []).forEach((r) => { if (S.outline.findIndex((x) => x.id === r) >= S.outline.findIndex((x) => x.id === o.id)) err(`${o.id}: prerequisite ${r} must come earlier`); }));
 S.flashcards.concat(S.recall).forEach((c) => { if (!S.ui.fr['kind_' + c.kind]) err(`ui label kind_${c.kind} missing`); });
 ALL.forEach((id) => { if (S.flashcards.filter((c) => c.concept === id).length < 3) err(`${id}: fewer than 3 flashcards`); if (S.recall.filter((c) => c.concept === id).length < 3) err(`${id}: fewer than 3 recall items`); });
 
@@ -111,6 +122,10 @@ const iter = (u0, f, n) => { let u = u0; for (let k = 0; k < n; k++) u = f(u, k)
 const seq = (u0, f, n) => { const r = [u0]; for (let k = 0; k < n; k++) r.push(f(r[k], k)); return r; };
 const num = [];
 const expect = (id, got, want) => { num.push(id); if (!near(got, want)) err(`MATH ${id}: computed ${got}, content says ${want}`); };
+if (COURSE !== 'suites') {
+  // Each other course keeps its own independent recomputation next to its content.
+  require(path.join(root, 'tools', 'math.js'))({ expect, num, err, near });
+} else {
 
 // c1
 expect('c1-u1 rank of 10th term from u0', 10 - 1, 9);
@@ -246,6 +261,7 @@ limitNear('r-c8-3', (n) => 1 / (Math.sqrt(1 + 1 / n) + 1), 0.5);
 { for (let n = 1; n < 40; n++) expect(`r-c8-3 rewrite at ${n}`, Math.sqrt(n * n + n) - n, 1 / (Math.sqrt(1 + 1 / n) + 1)); }
 expect('r-c12-3', 2 * 2 + 3 * 2, 10);
 { const s = seq(4, (u) => 2 * u - 3, 10); num.push('r-c12-2 diverges'); if (!(s[10] > 1000)) err('MATH r-c12-2'); expect('r-c12-2 fixed point', 2 * 3 - 3, 3); }
+}
 
 const qCount = ALL.reduce((a, id) => a + ['understand', 'apply', 'mastery'].reduce((b, s) => b + S.concepts[id].stages[s].length, 0), 0) + S.challenges.reduce((a, c) => a + c.questions.length, 0);
 console.log(`Questions: ${qCount} · flashcards: ${S.flashcards.length} · recall: ${S.recall.length} · text checks: ${checks} · numeric checks: ${num.length}`);

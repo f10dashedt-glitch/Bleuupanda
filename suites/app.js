@@ -1,5 +1,7 @@
-/* Suites module engine: progress state, lock rules, quiz runner, spaced repetition, dashboard.
-   No build step, no dependencies besides KaTeX for math. State is kept in localStorage. */
+/* bleuupanda course engine: progress state, lock rules, quiz runner, spaced repetition, dashboard,
+   backup export/import. Shared by every course page; the page loads its own content into window.SUITES
+   (config, outline, concepts, challenges, flashcards, recall, optional parts/courseUi).
+   No build step, no dependencies besides KaTeX for math. State is kept in localStorage, one key per course. */
 (function () {
   'use strict';
   const S = window.SUITES;
@@ -12,18 +14,65 @@
 
   /* ───────── State ───────── */
   let storageOk = true;
+  let stateNote = '';
+  // Schema version of one course's saved state. Bump it together with a MIGRATIONS entry; never reset data instead.
+  const SCHEMA = 2;
+  const COURSE = C.courseId || 'suites';
   const blank = () => ({
-    v: 1, lang: 'fr', points: 0,
+    v: SCHEMA, course: COURSE, lang: 'fr', points: 0,
     concepts: {}, questions: {}, misconceptions: {}, cards: {}, recall: {}, challenges: {},
     stats: { first: 0, firstCorrect: 0 }, activity: [], days: [], newCards: { day: '', n: 0 }
   });
+  // MIGRATIONS[n] turns a version-n state into version n+1.
+  const MIGRATIONS = {
+    // v1 (the first Suites release) had no course id.
+    1: (s) => Object.assign({}, s, { v: 2, course: s.course || 'suites' })
+  };
+  const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+  const isNum = (x) => typeof x === 'number' && isFinite(x) && x >= 0;
+  function migrate(s) {
+    let x = s;
+    while (x.v < SCHEMA) { if (!MIGRATIONS[x.v]) throw new Error('no migration from v' + x.v); x = MIGRATIONS[x.v](x); }
+    return x;
+  }
+  // Structural check of a course state (after migration). Returns a list of problems; empty means usable.
+  function validateState(s) {
+    const bad = [];
+    if (!isObj(s)) return ['not an object'];
+    if (!Number.isInteger(s.v)) bad.push('v');
+    if (!isNum(s.points)) bad.push('points');
+    ['concepts', 'questions', 'misconceptions', 'cards', 'recall', 'challenges', 'stats', 'newCards'].forEach((k) => { if (s[k] !== undefined && !isObj(s[k])) bad.push(k); });
+    ['activity', 'days'].forEach((k) => { if (s[k] !== undefined && !Array.isArray(s[k])) bad.push(k); });
+    Object.values(s.questions || {}).forEach((r) => { if (!isObj(r) || !isNum(r.attempts) || !isNum(r.firstCorrect)) bad.push('questions'); });
+    Object.values(s.concepts || {}).forEach((c) => { if (!isObj(c) || !isObj(c.viewed) || !isObj(c.stages)) bad.push('concepts'); });
+    Object.values(s.misconceptions || {}).forEach((n) => { if (!isNum(n)) bad.push('misconceptions'); });
+    [s.cards, s.recall].forEach((m) => Object.values(m || {}).forEach((r) => { if (!isObj(r) || !isNum(r.due) || !isNum(r.ease)) bad.push('schedules'); }));
+    return [...new Set(bad)];
+  }
+  // Reads, migrates and checks a raw stored string. Throws when the data can't be used.
+  function parseState(raw) {
+    const s = JSON.parse(raw);
+    if (!isObj(s) || !Number.isInteger(s.v)) throw new Error('unknown format');
+    if (s.v > SCHEMA) throw new Error('made by a newer version');
+    const m = migrate(s);
+    const bad = validateState(m);
+    if (bad.length) throw new Error('invalid: ' + bad.join(', '));
+    return Object.assign(blank(), m, { course: m.course || COURSE });
+  }
   function load() {
+    let raw;
+    try { raw = localStorage.getItem(C.storageKey); } catch (e) { storageOk = false; return blank(); }
+    if (!raw) return blank();
     try {
-      const raw = localStorage.getItem(C.storageKey);
-      if (!raw) return blank();
-      const s = JSON.parse(raw);
-      return Object.assign(blank(), s && s.v === 1 ? s : {});
-    } catch (e) { storageOk = false; return blank(); }
+      const s = parseState(raw);
+      if (JSON.parse(raw).v !== SCHEMA) { try { localStorage.setItem(C.storageKey, JSON.stringify(s)); } catch (e) { /* saved on next change */ } }
+      return s;
+    } catch (e) {
+      // Never overwrite data we can't read: keep a copy aside before starting fresh.
+      try { localStorage.setItem(C.storageKey + '.unreadable-' + Date.now(), raw); } catch (e2) { /* storage full */ }
+      stateNote = 'stateKept';
+      return blank();
+    }
   }
   let state = load();
   function save() {
@@ -40,16 +89,21 @@
 
   /* ───────── i18n ───────── */
   const lang = () => state.lang;
+  // Course pages can override any UI string in S.courseUi (title, footer…); the rest is shared.
   function t(key, vars) {
-    let s = (S.ui[lang()] && S.ui[lang()][key]) || S.ui.fr[key] || key;
+    const cu = S.courseUi || {};
+    let s = (cu[lang()] && cu[lang()][key]) || (S.ui[lang()] && S.ui[lang()][key]) || (cu.fr && cu.fr[key]) || S.ui.fr[key] || key;
     if (vars) Object.keys(vars).forEach((k) => { s = s.split('{' + k + '}').join(vars[k]); });
     return s;
   }
   const L = (o) => (o ? (o[lang()] || o.fr) : '');
   const pct = (x) => Math.round(x * 100);
   const outline = (id) => S.outline.find((o) => o.id === id);
-  // The learning path: every concept whose content is written, in course order (Part 1 then Part 2).
+  // The learning path: every concept whose content is written, in course order.
   const PATH = S.outline.filter((o) => o.ready && S.concepts[o.id]).map((o) => o.id);
+  // Parts of the course shown on the overview. Courses declare S.parts; the Suites course keeps its two i18n labels.
+  const PARTS = () => (S.parts ? S.parts.map((p) => ({ ids: p.ids, title: L(p.title), note: p.note ? L(p.note) : '' }))
+    : [{ ids: S.part1, title: t('part1'), note: '' }, { ids: S.part2, title: t('part2'), note: t('part2Note') }]);
   const ctitle = (id) => L(outline(id).title);
   const cnum = (id) => S.outline.findIndex((o) => o.id === id) + 1;
 
@@ -64,6 +118,8 @@
   function isUnlocked(id) {
     const o = outline(id);
     if (!o || !o.ready) return false;
+    // A concept may list its prerequisites; otherwise it needs the previous concept of the path.
+    if (Array.isArray(o.requires)) return o.requires.every(isMastered);
     const i = PATH.indexOf(id);
     return i === 0 || (i > 0 && isMastered(PATH[i - 1]));
   }
@@ -211,11 +267,8 @@
       </section>
       <section class="su-block" aria-labelledby="path-h">
         <h2 id="path-h" class="su-h2">${t('pathTitle')}</h2>
-        <h3 class="su-h3">${t('part1')}</h3>
-        <ol class="su-path" aria-label="${t('pathLabel')} · ${t('part1')}">${S.part1.map(outline).map(row).join('')}</ol>
-        <h3 class="su-h3">${t('part2')}</h3>
-        <p class="su-muted">${t('part2Note')}</p>
-        <ol class="su-path" start="7" aria-label="${t('pathLabel')} · ${t('part2')}">${S.part2.map(outline).map(row).join('')}</ol>
+        ${PARTS().map((p) => `<h3 class="su-h3">${p.title}</h3>${p.note ? `<p class="su-muted">${p.note}</p>` : ''}
+        <ol class="su-path" start="${cnum(p.ids[0])}" aria-label="${t('pathLabel')} · ${p.title}">${p.ids.map(outline).map(row).join('')}</ol>`).join('')}
       </section>
       <section class="su-block" aria-labelledby="ch-h">
         <h2 id="ch-h" class="su-h2">${t('chTitle')}</h2>
@@ -403,8 +456,8 @@
   }
   function renderStageResult(pass, c, n, score, gained) {
     const id = quiz.cid, stage = quiz.stage;
-    const i = PATH.indexOf(id);
-    const nextC = PATH[i + 1];
+    // With prerequisites the next open concept isn't always the next one in the list.
+    const nextC = currentConcept();
     // Mastering the last concept of a part opens that part's challenge.
     const chHere = S.challenges.find((ch) => ch.requires[ch.requires.length - 1] === id && challengeOpen(ch));
     let cta;
@@ -671,10 +724,122 @@
         </div>
         <h2 class="su-h2">${t('recent')}</h2>
         ${state.activity.length ? `<ul class="su-activity">${state.activity.slice(0, 10).map((a) => `<li><span>${actText(a)}</span><time datetime="${new Date(a.at).toISOString()}">${fmtTime(a.at)}</time></li>`).join('')}</ul>` : `<p class="su-muted">${t('recentNone')}</p>`}
+        <h2 class="su-h2" id="backup-h">${t('bkTitle')}</h2>
+        <div class="su-panel su-backup" aria-labelledby="backup-h">
+          <p class="su-muted">${t('bkIntro')}</p>
+          <div class="su-actions su-wrap">
+            <button class="button button-primary" type="button" data-act="export">${t('bkExport')}</button>
+            <label class="button su-button-ghost su-file"><input type="file" accept="application/json,.json" data-act="import" class="su-sr">${t('bkImport')}</label>
+            ${hasUndo() ? `<button class="button su-button-ghost" type="button" data-act="undo-import">${t('bkUndo')}</button>` : ''}
+          </div>
+          <div id="bk-panel" aria-live="polite"></div>
+        </div>
         <div class="su-actions su-reset"><button class="button su-button-danger" type="button" data-act="reset">${t('reset')}</button></div>
       </section>`;
   }
+  /* ───────── Backup: export / import every course on this site ───────── */
+  // A backup holds every course key found in localStorage (bleuupanda.<course>.v1), so it covers all courses,
+  // not only the one on screen. Importing replaces the courses it contains (after confirmation) and leaves the others alone.
+  const BK_FORMAT = 'bleuupanda-progress', BK_SCHEMA = 1, UNDO_KEY = 'bleuupanda.import-undo';
+  const COURSE_KEY = /^bleuupanda\.([a-z0-9-]+)\.v1$/;
+  function courseKeys() {
+    const out = [];
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (COURSE_KEY.test(k)) out.push(k); } } catch (e) { /* storage blocked */ }
+    return out.sort();
+  }
+  function summary(s) {
+    const mastered = Object.values(s.concepts || {}).filter((c) => c.stages && c.stages.mastery && c.stages.mastery.passed).length;
+    return t('bkSummary', { p: s.points || 0, m: mastered, q: Object.keys(s.questions || {}).length, c: Object.keys(s.cards || {}).length });
+  }
+  function exportBackup() {
+    save();
+    const courses = {};
+    courseKeys().forEach((k) => {
+      try { const d = parseState(localStorage.getItem(k)); courses[k.match(COURSE_KEY)[1]] = { storageKey: k, schema: d.v, data: d }; }
+      catch (e) { /* an unreadable course is left out rather than exported broken */ }
+    });
+    let theme = null; try { theme = localStorage.getItem('bleuupanda.theme'); } catch (e) { /* ignore */ }
+    const backup = { format: BK_FORMAT, schema: BK_SCHEMA, exportedAt: new Date().toISOString(), courses, preferences: { theme } };
+    const blob = new Blob([JSON.stringify(backup, null, 1)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `bleuupanda-progress-${today()}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    flash(t('bkExported', { n: Object.keys(courses).length }));
+  }
+  // Returns { courses: [{ id, key, data }], theme } or throws an Error whose message is an i18n key.
+  function readBackup(text) {
+    let b;
+    try { b = JSON.parse(text); } catch (e) { throw new Error('bkErrJson'); }
+    if (!isObj(b) || b.format !== BK_FORMAT) throw new Error('bkErrFormat');
+    if (!Number.isInteger(b.schema) || b.schema > BK_SCHEMA) throw new Error('bkErrNewer');
+    if (!isObj(b.courses) || !Object.keys(b.courses).length) throw new Error('bkErrEmpty');
+    const courses = Object.keys(b.courses).map((id) => {
+      const entry = b.courses[id];
+      const key = `bleuupanda.${id}.v1`;
+      if (!/^[a-z0-9-]+$/.test(id) || !isObj(entry) || !isObj(entry.data)) throw new Error('bkErrCourse');
+      let data;
+      try { data = parseState(JSON.stringify(Object.assign({}, entry.data, { course: id }))); }
+      catch (e) { throw new Error(/newer/.test(e.message) ? 'bkErrNewer' : 'bkErrCourse'); }
+      return { id, key, data };
+    });
+    return { courses, theme: b.preferences && ['light', 'dark'].includes(b.preferences.theme) ? b.preferences.theme : null };
+  }
+  function showImportPlan(plan) {
+    const panel = $('#bk-panel');
+    const rows = plan.courses.map((c) => {
+      let cur = null; try { const raw = localStorage.getItem(c.key); if (raw) cur = parseState(raw); } catch (e) { cur = null; }
+      return `<li><strong>${c.id}</strong> · ${t('bkFromFile')} : ${summary(c.data)}<br><span class="su-muted">${cur ? `${t('bkNow')} : ${summary(cur)} — ${t('bkReplaced')}` : t('bkNew')}</span></li>`;
+    }).join('');
+    panel.innerHTML = `<div class="su-note su-note-lock"><p><strong>${t('bkConfirmTitle')}</strong></p><ul class="su-list">${rows}</ul><p>${t('bkConfirmText')}</p>
+      <div class="su-actions su-wrap"><button class="button button-primary" type="button" data-act="bk-apply">${t('bkApply')}</button><button class="button su-button-ghost" type="button" data-act="bk-cancel">${t('bkCancel')}</button></div></div>`;
+    typeset(panel);
+    panel.querySelector('[data-act="bk-apply"]').addEventListener('click', () => applyImport(plan));
+    panel.querySelector('[data-act="bk-cancel"]').addEventListener('click', () => { panel.innerHTML = `<p class="su-muted">${t('bkCancelled')}</p>`; });
+    panel.querySelector('[data-act="bk-apply"]').focus();
+  }
+  function applyImport(plan) {
+    const undo = { at: Date.now(), keys: {} };
+    try {
+      plan.courses.forEach((c) => { undo.keys[c.key] = localStorage.getItem(c.key); });
+      localStorage.setItem(UNDO_KEY, JSON.stringify(undo));
+      plan.courses.forEach((c) => {
+        // The backup replaces the course's progress, so points and activity can't be counted twice.
+        // The language chosen on this device wins over the one stored in the file.
+        let keepLang = null; try { const raw = localStorage.getItem(c.key); if (raw) keepLang = JSON.parse(raw).lang; } catch (e) { /* ignore */ }
+        const d = Object.assign({}, c.data, { lang: keepLang || c.data.lang || 'fr' });
+        localStorage.setItem(c.key, JSON.stringify(d));
+      });
+      if (plan.theme && !localStorage.getItem('bleuupanda.theme')) localStorage.setItem('bleuupanda.theme', plan.theme);
+    } catch (e) { $('#bk-panel').innerHTML = `<p class="su-note su-note-lock">${t('bkErrWrite')}</p>`; return; }
+    state = load();
+    render();
+    flash(t('bkDone', { n: plan.courses.length }));
+  }
+  function hasUndo() { try { return !!localStorage.getItem(UNDO_KEY); } catch (e) { return false; } }
+  function undoImport() {
+    try {
+      const u = JSON.parse(localStorage.getItem(UNDO_KEY));
+      Object.keys(u.keys).forEach((k) => { if (u.keys[k] === null) localStorage.removeItem(k); else localStorage.setItem(k, u.keys[k]); });
+      localStorage.removeItem(UNDO_KEY);
+    } catch (e) { flash(t('bkErrWrite')); return; }
+    state = load(); render(); flash(t('bkUndone'));
+  }
   function bindDashboard() {
+    const ex = $('[data-act="export"]'); if (ex) ex.addEventListener('click', exportBackup);
+    const im = $('[data-act="import"]');
+    if (im) im.addEventListener('change', () => {
+      const f = im.files && im.files[0]; im.value = '';
+      if (!f) return;
+      const panel = $('#bk-panel');
+      if (f.size > 5e6) { panel.innerHTML = `<p class="su-note su-note-lock">${t('bkErrBig')}</p>`; return; }
+      f.text().then((txt) => {
+        try { showImportPlan(readBackup(txt)); } catch (e) { panel.innerHTML = `<p class="su-note su-note-lock">${t(e.message)} ${t('bkUntouched')}</p>`; }
+      }, () => { panel.innerHTML = `<p class="su-note su-note-lock">${t('bkErrJson')} ${t('bkUntouched')}</p>`; });
+    });
+    const un = $('[data-act="undo-import"]');
+    if (un) un.addEventListener('click', () => { if (window.confirm(t('bkUndoConfirm'))) undoImport(); });
     const b = $('[data-act="reset"]');
     if (b) b.addEventListener('click', () => {
       if (!window.confirm(t('resetConfirm'))) return;
@@ -745,7 +910,8 @@
   window.addEventListener('storage', (e) => { if (e.key === C.storageKey) { state = load(); render(true); } });
   if (!state.lang || !S.ui[state.lang]) state.lang = 'fr';
   render(true);
+  if (stateNote) flash(t(stateNote));
 
   // Small test hook for automated checks (read-only helpers).
-  window.SUITES_DEBUG = { get state() { return state; }, schedule, dueCards, recallQueue, status, isUnlocked, challengeStatus, path: PATH };
+  window.SUITES_DEBUG = { get state() { return state; }, schedule, dueCards, recallQueue, status, isUnlocked, challengeStatus, path: PATH, readBackup, parseState, migrate, SCHEMA };
 })();

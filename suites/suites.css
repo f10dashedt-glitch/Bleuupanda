@@ -258,3 +258,8 @@ button.button { font-family: inherit; cursor: pointer; }
 [data-theme="dark"] .su-card-back { border-color: #34425f; background: #162038; }
 [data-theme="dark"] .su-tag-weak, [data-theme="dark"] .su-tag-lapse { background: #3a2d10; color: #f1cf86; }
 [data-theme="dark"] .site-footer > p:nth-child(2) { color: #93a0b6; }
+
+/* Backup panel: the file input is visually hidden inside its label, so the label carries the focus ring. */
+.su-file { cursor: pointer; }
+.su-file:focus-within { outline: 3px solid var(--focus, #1763d8); outline-offset: 3px; }
+.su-backup .su-list li { margin-block: .35rem; }
