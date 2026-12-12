@@ -301,7 +301,7 @@ $$\forall\varepsilon>0,\ \exists N\in\mathbb{N},\ \forall n\ge N,\ |u_n-\ell|< \
         },
         {
           id: 'c8-m2', difficulty: 3,
-          skill: L('Lever une forme $0\times\infty$', 'Resolving a $0\times\infty$ form', 'رفع شكل $0\times\infty$'),
+          skill: L(String.raw`Lever une forme $0\times\infty$`, String.raw`Resolving a $0\times\infty$ form`, String.raw`رفع شكل $0\times\infty$`),
           stem: L(R`Calculer $\lim\limits_{n\to+\infty} n\left(\sqrt{1+\frac{1}{n}}-1\right)$.`, R`Compute $\lim\limits_{n\to+\infty} n\left(\sqrt{1+\frac{1}{n}}-1\right)$.`, R`احسب $\lim\limits_{n\to+\infty} n\left(\sqrt{1+\frac{1}{n}}-1\right)$.`),
           options: [
             ok(same(R`$\dfrac{1}{2}$`)),
@@ -365,7 +365,7 @@ $$\forall\varepsilon>0,\ \exists N\in\mathbb{N},\ \forall n\ge N,\ |u_n-\ell|< \
       understand: [
         {
           id: 'c9-u1', difficulty: 1,
-          skill: L('Comparaison vers $+\infty$', 'Comparison towards $+\infty$', 'المقارنة نحو $+\infty$'),
+          skill: L(String.raw`Comparaison vers $+\infty$`, String.raw`Comparison towards $+\infty$`, String.raw`المقارنة نحو $+\infty$`),
           stem: L(R`À partir d’un certain rang, $u_n\le v_n$, et $u_n\to+\infty$. Que peut-on conclure ?`, R`From some rank on, $u_n\le v_n$, and $u_n\to+\infty$. What can you conclude?`, R`ابتداء من رتبة معينة، $u_n\le v_n$ و$u_n\to+\infty$. ماذا نستنتج؟`),
           options: [
             ok(same(R`$v_n\to+\infty$`)),

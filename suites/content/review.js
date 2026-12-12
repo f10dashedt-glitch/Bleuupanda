@@ -187,7 +187,7 @@ window.SUITES = window.SUITES || {};
       L(R`En soustrayant : $u_{n+1}-\ell=a(u_n-\ell)$, donc $v_{n+1}=av_n$. Le $b$ disparaît.`, R`Subtracting: $u_{n+1}-\ell=a(u_n-\ell)$, so $v_{n+1}=av_n$. The $b$ disappears.`, R`بالطرح: $u_{n+1}-\ell=a(u_n-\ell)$، إذن $v_{n+1}=av_n$. ويختفي $b$.`)),
     rc('r-c6-2', 'c6', 'reasoning', L(R`$u_0=1$ et $u_{n+1}=3u_n-2$. Donne $u_n$ sans calculer de termes.`, R`$u_0=1$ and $u_{n+1}=3u_n-2$. Give $u_n$ without computing any terms.`, R`$u_0=1$ و$u_{n+1}=3u_n-2$. أعط $u_n$ دون حساب أي حد.`),
       L(R`$\ell=\frac{-2}{1-3}=1=u_0$, donc $v_0=0$ et $u_n=1$ pour tout $n$ : la suite est constante.`, R`$\ell=\frac{-2}{1-3}=1=u_0$, so $v_0=0$ and $u_n=1$ for every $n$: the sequence is constant.`, R`$\ell=\frac{-2}{1-3}=1=u_0$، إذن $v_0=0$ و$u_n=1$ لكل $n$: المتتالية ثابتة.`)),
-    rc('r-c6-3', 'c6', 'condition', L('Le point fixe $\ell$ prouve-t-il la convergence ? Et que faire si $a=1$ ?', 'Does the fixed point $\ell$ prove convergence? And what if $a=1$?', 'هل النقطة الصامدة $\ell$ تبرهن على التقارب؟ وماذا نفعل إذا كان $a=1$؟'),
+    rc('r-c6-3', 'c6', 'condition', L(String.raw`Le point fixe $\ell$ prouve-t-il la convergence ? Et que faire si $a=1$ ?`, String.raw`Does the fixed point $\ell$ prove convergence? And what if $a=1$?`, String.raw`هل النقطة الصامدة $\ell$ تبرهن على التقارب؟ وماذا نفعل إذا كان $a=1$؟`),
       L(R`Non : la convergence dépend de $a^n$ (elle a lieu si $|a|<1$). Si $a=1$, la suite est arithmétique de raison $b$.`, R`No: convergence depends on $a^n$ (it happens if $|a|<1$). If $a=1$, the sequence is arithmetic with common difference $b$.`, R`لا: التقارب يتعلق بـ $a^n$ (يحدث إذا كان $|a|<1$). وإذا كان $a=1$ فالمتتالية حسابية أساسها $b$.`))
   ];
 })(window.SUITES);

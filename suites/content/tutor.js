@@ -7,7 +7,12 @@ window.SUITES = window.SUITES || {};
   const L = (fr, en, ar) => ({ fr, en, ar });
   const step = (goal, text, q, a) => ({ goal, text, check: q ? { q, a } : undefined });
 
-  S.tutor = {
+  // Recall questions (state a definition or theorem, or name the right method) have no working to guide:
+  // their per-option feedback already explains each choice. They are listed so the checker can prove full coverage.
+  S.tutorExcluded = ['c1-u3', 'c3-u1', 'c3-u3', 'c4-u2', 'c5-u2', 'c5-u3', 'c6-u1', 'c7-u2', 'c7-u3', 'c8-u1', 'c9-u1', 'c9-u2', 'c9-u3',
+    'c10-u1', 'c10-u2', 'c10-u3', 'c11-u1', 'c11-u3', 'c12-u1', 'c12-u2', 'c12-u3', 'c13-u1', 'c13-u2', 'c13-u3'];
+
+  S.tutor = Object.assign(S.tutor || {}, {
     /* ───────── c5-a1 · sum of an arithmetic sequence ───────── */
     'c5-a1': {
       hints: [
@@ -268,9 +273,9 @@ window.SUITES = window.SUITES || {};
         L(R`Vérifier quelques termes et conclure « pour tout $n$ » sans hérédité.`, R`Checking a few terms and concluding “for every $n$” without an inductive step.`, R`التحقق من بعض الحدود والاستنتاج «لكل $n$» دون وراثة.`)
       ],
       completeSolution: L(
-        R`<p>Soit $P(n)$ : « $u_n\ge2$ ».</p><p><strong>Initialisation.</strong> $u_0=3\ge2$.</p><p><strong>Hérédité.</strong> Supposons $u_n\ge2$. Alors $u_n>0$ et</p><p>$$u_{n+1}-2=\frac{u_n^2+4-4u_n}{2u_n}=\frac{(u_n-2)^2}{2u_n}\ge0,$$</p><p>car le numérateur est un carré et le dénominateur est strictement positif. Donc $u_{n+1}\ge2$.</p><p><strong>Conclusion.</strong> Par récurrence, $u_n\ge2$ pour tout $n\in\mathbb{N}$.</p>`,
-        R`<p>Let $P(n)$: “$u_n\ge2$”.</p><p><strong>Base case.</strong> $u_0=3\ge2$.</p><p><strong>Inductive step.</strong> Assume $u_n\ge2$. Then $u_n>0$ and</p><p>$$u_{n+1}-2=\frac{u_n^2+4-4u_n}{2u_n}=\frac{(u_n-2)^2}{2u_n}\ge0,$$</p><p>since the numerator is a square and the denominator is strictly positive. So $u_{n+1}\ge2$.</p><p><strong>Conclusion.</strong> By induction, $u_n\ge2$ for every $n\in\mathbb{N}$.</p>`,
-        R`<p>لتكن $P(n)$: «$u_n\ge2$».</p><p><strong>التحقق.</strong> $u_0=3\ge2$.</p><p><strong>الوراثة.</strong> نفترض $u_n\ge2$. إذن $u_n>0$ و</p><p>$$u_{n+1}-2=\frac{u_n^2+4-4u_n}{2u_n}=\frac{(u_n-2)^2}{2u_n}\ge0,$$</p><p>لأن البسط مربع والمقام موجب قطعا. إذن $u_{n+1}\ge2$.</p><p><strong>الخلاصة.</strong> حسب مبدأ الترجع، $u_n\ge2$ لكل $n\in\mathbb{N}$.</p>`)
+        R`<p>Soit $P(n)$ : « $u_n\ge2$ ».</p><p><strong>Initialisation.</strong> $u_0=3\ge2$.</p><p><strong>Hérédité.</strong> Supposons $u_n\ge2$. Alors $u_n\ge 2>0$ et</p><p>$$u_{n+1}-2=\frac{u_n^2+4-4u_n}{2u_n}=\frac{(u_n-2)^2}{2u_n}\ge0,$$</p><p>car le numérateur est un carré et le dénominateur est strictement positif. Donc $u_{n+1}\ge2$.</p><p><strong>Conclusion.</strong> Par récurrence, $u_n\ge2$ pour tout $n\in\mathbb{N}$.</p>`,
+        R`<p>Let $P(n)$: “$u_n\ge2$”.</p><p><strong>Base case.</strong> $u_0=3\ge2$.</p><p><strong>Inductive step.</strong> Assume $u_n\ge2$. Then $u_n\ge 2>0$ and</p><p>$$u_{n+1}-2=\frac{u_n^2+4-4u_n}{2u_n}=\frac{(u_n-2)^2}{2u_n}\ge0,$$</p><p>since the numerator is a square and the denominator is strictly positive. So $u_{n+1}\ge2$.</p><p><strong>Conclusion.</strong> By induction, $u_n\ge2$ for every $n\in\mathbb{N}$.</p>`,
+        R`<p>لتكن $P(n)$: «$u_n\ge2$».</p><p><strong>التحقق.</strong> $u_0=3\ge2$.</p><p><strong>الوراثة.</strong> نفترض $u_n\ge2$. إذن $u_n\ge 2>0$ و</p><p>$$u_{n+1}-2=\frac{u_n^2+4-4u_n}{2u_n}=\frac{(u_n-2)^2}{2u_n}\ge0,$$</p><p>لأن البسط مربع والمقام موجب قطعا. إذن $u_{n+1}\ge2$.</p><p><strong>الخلاصة.</strong> حسب مبدأ الترجع، $u_n\ge2$ لكل $n\in\mathbb{N}$.</p>`)
     },
 
     /* ───────── c10-a2 · monotone convergence and the fixed-point equation ───────── */
@@ -358,5 +363,5 @@ window.SUITES = window.SUITES || {};
         R`<p>Let $P(n)$: “$2\le u_n\le3$”.</p><p><strong>Base case.</strong> $u_0=2\in[2,3]$.</p><p><strong>Inductive step.</strong> $f'(x)=\dfrac{3}{x^2}>0$, so $f$ is increasing on $[2,3]$. If $2\le u_n\le3$, then $f(2)\le f(u_n)\le f(3)$, i.e. $\dfrac52\le u_{n+1}\le3$, hence $2\le u_{n+1}\le3$.</p><p><strong>Conclusion.</strong> By induction, $2\le u_n\le3$ for every $n\in\mathbb{N}$: the interval $[2,3]$ is stable under $f$.</p>`,
         R`<p>لتكن $P(n)$: «$2\le u_n\le3$».</p><p><strong>التحقق.</strong> $u_0=2\in[2,3]$.</p><p><strong>الوراثة.</strong> $f'(x)=\dfrac{3}{x^2}>0$، إذن $f$ تزايدية على $[2,3]$. إذا كان $2\le u_n\le3$ فإن $f(2)\le f(u_n)\le f(3)$، أي $\dfrac52\le u_{n+1}\le3$، ومنه $2\le u_{n+1}\le3$.</p><p><strong>الخلاصة.</strong> حسب مبدأ الترجع، $2\le u_n\le3$ لكل $n\in\mathbb{N}$: المجال $[2,3]$ مستقر بالدالة $f$.</p>`)
     }
-  };
+  });
 })(window.SUITES);

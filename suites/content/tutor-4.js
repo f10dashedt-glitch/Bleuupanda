@@ -1,0 +1,177 @@
+/* Les suites · tutor help, concepts c7–c8 (limit of a sequence, usual limits and operations). */
+window.SUITES = window.SUITES || {};
+(function (S) {
+  const R = String.raw;
+  const L = (fr, en, ar) => ({ fr, en, ar });
+  S.tutor = S.tutor || {};
+  const add = (id, hints, steps, mistakes, solution) => {
+    S.tutor[id] = { hints, guidedSteps: steps.map(([goal, text, q, a]) => ({ goal, text, check: q ? { q, a } : undefined })), commonMistakes: mistakes, completeSolution: solution };
+  };
+
+  /* ───── c7 · limit of a sequence ───── */
+  add('c7-u1',
+    [L(R`« Convergente » signifie : admet une limite finie (un réel). Tendre vers $+\infty$ n’est pas converger.`,
+       R`“Convergent” means: has a finite limit (a real number). Tending to $+\infty$ is not converging.`,
+       R`«متقاربة» تعني: لها نهاية منتهية (عدد حقيقي). الأيلولة إلى $+\infty$ ليست تقاربا.`),
+     L(R`Pour chaque suite, demande-toi : les termes s’accumulent-ils autour d’un seul réel ?`, R`For each sequence ask: do the terms pile up around a single real number?`, R`لكل متتالية اسأل: هل تتجمع الحدود حول عدد حقيقي واحد؟`)],
+    [[L('éliminer', 'rule out', 'الاستبعاد'),
+      L(R`$n^2\to+\infty$ (divergente). $(-1)^n$ alterne entre $-1$ et $1$ (pas de limite). $(-1)^n n$ : $|u_n|=n$ grandit et le signe alterne (aucune limite, ni finie ni infinie).`,
+        R`$n^2\to+\infty$ (divergent). $(-1)^n$ alternates between $-1$ and $1$ (no limit). $(-1)^n n$: $|u_n|=n$ grows and the sign alternates (no limit, finite or infinite).`,
+        R`$n^2\to+\infty$ (متباعدة). $(-1)^n$ تتناوب بين $-1$ و$1$ (لا نهاية). $(-1)^n n$: $|u_n|=n$ يكبر والإشارة تتناوب (لا نهاية منتهية ولا لانهائية).`),
+      L(R`Une suite bornée est-elle forcément convergente ?`, R`Must a bounded sequence converge?`, R`هل كل متتالية محدودة متقاربة بالضرورة؟`),
+      L(R`Non : $(-1)^n$ est bornée et diverge.`, R`No: $(-1)^n$ is bounded and diverges.`, R`لا: $(-1)^n$ محدودة ومتباعدة.`)],
+     [L('la suite restante', 'the remaining sequence', 'المتتالية المتبقية'),
+      L(R`Pour la dernière, utilise $\dfrac1n\to0$ et la somme de limites.`, R`For the last one, use $\dfrac1n\to0$ and the sum of limits.`, R`بالنسبة للأخيرة، استعمل $\dfrac1n\to0$ ونهاية المجموع.`)]],
+    [L(R`Appeler « convergente » une suite qui tend vers $+\infty$.`, R`Calling a sequence that tends to $+\infty$ “convergent”.`, R`تسمية متتالية تؤول إلى $+\infty$ «متقاربة».`)],
+    L(R`<p>$\dfrac1n\to0$, donc $u_n=1+\dfrac{1}{n}\to1$ : limite réelle, la suite converge.</p><p>Les autres divergent : $(-1)^n$ n’a pas de limite, $n^2\to+\infty$, et $(-1)^n n$ n’a ni limite finie ni limite infinie.</p>`,
+      R`<p>$\dfrac1n\to0$, so $u_n=1+\dfrac{1}{n}\to1$: a real limit, the sequence converges.</p><p>The others diverge: $(-1)^n$ has no limit, $n^2\to+\infty$, and $(-1)^n n$ has neither a finite nor an infinite limit.</p>`,
+      R`<p>$\dfrac1n\to0$، إذن $u_n=1+\dfrac{1}{n}\to1$: نهاية حقيقية، المتتالية متقاربة.</p><p>والأخرى متباعدة: $(-1)^n$ بدون نهاية، $n^2\to+\infty$، و$(-1)^n n$ ليست لها نهاية منتهية ولا لانهائية.</p>`));
+
+  add('c7-a1',
+    [L(R`Simplifie d’abord $|u_n-3|$ : il ne reste qu’une fraction positive.`, R`First simplify $|u_n-3|$: only a positive fraction remains.`, R`بسّط أولا $|u_n-3|$: يبقى كسر موجب فقط.`),
+     L(R`Résous l’inégalité stricte, puis vérifie qu’elle reste vraie pour tous les rangs suivants.`, R`Solve the strict inequality, then check it stays true for all later ranks.`, R`حل المتفاوتة القطعية ثم تحقق أنها تبقى صحيحة لكل الرتب الموالية.`)],
+    [[L('simplifier', 'simplify', 'التبسيط'),
+      L(R`$|u_n-3|=\left|-\dfrac{2}{n+1}\right|=\dfrac{2}{n+1}$.`, R`$|u_n-3|=\left|-\dfrac{2}{n+1}\right|=\dfrac{2}{n+1}$.`, R`$|u_n-3|=\left|-\dfrac{2}{n+1}\right|=\dfrac{2}{n+1}$.`),
+      L(R`Résous $\dfrac{2}{n+1}<0{,}01$.`, R`Solve $\dfrac{2}{n+1}<0.01$.`, R`حل $\dfrac{2}{n+1}<0{,}01$.`),
+      L(R`$\iff n+1>200\iff n>199$.`, R`$\iff n+1>200\iff n>199$.`, R`$\iff n+1>200\iff n>199$.`)],
+     [L('le plus petit entier', 'the smallest integer', 'أصغر عدد صحيح'),
+      L(R`L’inégalité est stricte : au rang $199$, $\frac{2}{200}$ vaut exactement $0{,}01$. Il reste à donner le premier rang qui convient, sachant que $\frac{2}{n+1}$ décroît.`,
+        R`The inequality is strict: at rank $199$, $\frac{2}{200}$ is exactly $0.01$. Give the first rank that works, knowing $\frac{2}{n+1}$ decreases.`,
+        R`المتفاوتة قطعية: عند الرتبة $199$ يساوي $\frac{2}{200}$ بالضبط $0{,}01$. يبقى إعطاء أول رتبة مناسبة، علما أن $\frac{2}{n+1}$ تناقصية.`)]],
+    [L(R`Oublier que l’inégalité est stricte.`, R`Forgetting the inequality is strict.`, R`نسيان أن المتفاوتة قطعية.`)],
+    L(R`<p>$|u_n-3|=\dfrac{2}{n+1}<0{,}01\iff n+1>200\iff n\ge200$.</p><p>Comme $\dfrac{2}{n+1}$ décroît, l’inégalité reste vraie pour tout $n\ge200$, et elle est fausse au rang $199$. Donc $N=200$.</p>`,
+      R`<p>$|u_n-3|=\dfrac{2}{n+1}<0.01\iff n+1>200\iff n\ge200$.</p><p>Since $\dfrac{2}{n+1}$ decreases, the inequality holds for every $n\ge200$, and fails at rank $199$. So $N=200$.</p>`,
+      R`<p>$|u_n-3|=\dfrac{2}{n+1}<0{,}01\iff n+1>200\iff n\ge200$.</p><p>بما أن $\dfrac{2}{n+1}$ تناقصية فالمتفاوتة صحيحة لكل $n\ge200$، وخاطئة عند الرتبة $199$. إذن $N=200$.</p>`));
+
+  add('c7-a2',
+    [L(R`Inverse l’inégalité : $\dfrac{1}{n^2}<10^{-4}$ équivaut à une condition sur $n^2$ (les deux membres sont positifs).`, R`Invert the inequality: $\dfrac{1}{n^2}<10^{-4}$ is equivalent to a condition on $n^2$ (both sides are positive).`, R`اقلب المتفاوتة: $\dfrac{1}{n^2}<10^{-4}$ تكافئ شرطا على $n^2$ (الطرفان موجبان).`),
+     L(R`Passe ensuite de $n^2$ à $n$ avec la racine carrée, et attention au cas d’égalité.`, R`Then go from $n^2$ to $n$ with the square root, and watch the equality case.`, R`ثم انتقل من $n^2$ إلى $n$ بالجذر المربع، وانتبه إلى حالة المساواة.`)],
+    [[L('inverser', 'invert', 'القلب'),
+      L(R`$\dfrac{1}{n^2}<10^{-4}\iff n^2>10^4$.`, R`$\dfrac{1}{n^2}<10^{-4}\iff n^2>10^4$.`, R`$\dfrac{1}{n^2}<10^{-4}\iff n^2>10^4$.`),
+      L(R`Pour $n>0$, à quoi équivaut $n^2>10^4$ ?`, R`For $n>0$, what is $n^2>10^4$ equivalent to?`, R`من أجل $n>0$، بماذا تكافئ $n^2>10^4$؟`),
+      L(R`$n>100$.`, R`$n>100$.`, R`$n>100$.`)],
+     [L('le rang', 'the rank', 'الرتبة'),
+      L(R`$u_{100}=10^{-4}$ exactement, donc l’inégalité stricte n’y est pas vraie. Il reste à donner le premier entier qui convient ; la suite étant décroissante, il conviendra ensuite toujours.`,
+        R`$u_{100}=10^{-4}$ exactly, so the strict inequality fails there. Give the first integer that works; as the sequence decreases, every later one works too.`,
+        R`$u_{100}=10^{-4}$ بالضبط، فالمتفاوتة القطعية لا تتحقق هناك. يبقى إعطاء أول عدد صحيح مناسب؛ وبما أن المتتالية تناقصية فكل ما بعده مناسب.`)]],
+    [L(R`Donner la condition sur $n^2$ ($10\,000$) au lieu de la condition sur $n$.`, R`Giving the condition on $n^2$ ($10\,000$) instead of on $n$.`, R`إعطاء الشرط على $n^2$ ($10\,000$) بدل الشرط على $n$.`)],
+    L(R`<p>$\dfrac{1}{n^2}<10^{-4}\iff n^2>10^4\iff n>100$ (car $n>0$).</p><p>Au rang $100$ il y a égalité ; la suite étant décroissante, l’inégalité est vraie à partir du rang $101$.</p>`,
+      R`<p>$\dfrac{1}{n^2}<10^{-4}\iff n^2>10^4\iff n>100$ (since $n>0$).</p><p>At rank $100$ there is equality; since the sequence decreases, the inequality holds from rank $101$ on.</p>`,
+      R`<p>$\dfrac{1}{n^2}<10^{-4}\iff n^2>10^4\iff n>100$ (لأن $n>0$).</p><p>عند الرتبة $100$ توجد مساواة؛ وبما أن المتتالية تناقصية فالمتفاوتة صحيحة ابتداء من الرتبة $101$.</p>`));
+
+  add('c7-m1',
+    [L(R`La définition de la limite : tout intervalle ouvert contenant $2$ contient tous les termes à partir d’un certain rang. Choisis un intervalle utile.`, R`The definition of the limit: every open interval containing $2$ contains all terms from some rank on. Pick a useful interval.`, R`تعريف النهاية: كل مجال مفتوح يحتوي على $2$ يحتوي على كل الحدود ابتداء من رتبة معينة. اختر مجالا مفيدا.`),
+     L(R`Une limite ne dit rien des premiers termes, ni du côté par lequel on s’approche.`, R`A limit says nothing about the first terms, nor about the side from which they approach.`, R`النهاية لا تقول شيئا عن الحدود الأولى ولا عن الجهة التي تقترب منها.`)],
+    [[L('choisir un intervalle', 'choose an interval', 'اختيار مجال'),
+      L(R`L’intervalle $]1,3[$ est ouvert et contient $2$ : il contient tous les $u_n$ à partir d’un certain rang.`, R`The interval $]1,3[$ is open and contains $2$: it contains every $u_n$ from some rank on.`, R`المجال $]1,3[$ مفتوح ويحتوي على $2$: فهو يحتوي على كل $u_n$ ابتداء من رتبة معينة.`),
+      L(R`Pourquoi « pour tout $n$ » serait-il trop fort ?`, R`Why would “for every $n$” be too strong?`, R`لماذا تكون «لكل $n$» أقوى من اللازم؟`),
+      L(R`Les premiers termes sont libres : $u_0=-100$ ne change pas la limite.`, R`The first terms are free: $u_0=-100$ doesn’t change the limit.`, R`الحدود الأولى حرة: $u_0=-100$ لا يغير النهاية.`)],
+     [L('tester les autres affirmations', 'test the other statements', 'اختبار العبارات الأخرى'),
+      L(R`Pense à $u_n=2+\frac1n$ : elle tend vers $2$. Reste-t-elle sous $2$ ? Atteint-elle $2$ ? Conclus.`, R`Think of $u_n=2+\frac1n$: it tends to $2$. Does it stay below $2$? Does it reach $2$? Conclude.`, R`فكّر في $u_n=2+\frac1n$: تؤول إلى $2$. هل تبقى تحت $2$؟ هل تبلغ $2$؟ استنتج.`)]],
+    [L(R`Croire qu’une limite contrôle tous les termes, ou impose de l’atteindre.`, R`Believing a limit controls every term, or must be reached.`, R`الاعتقاد أن النهاية تتحكم في كل الحدود أو أنها تُبلغ بالضرورة.`)],
+    L(R`<p>$]1,3[$ est un intervalle ouvert contenant $2$, donc il contient tous les termes à partir d’un certain rang : $u_n>1$ à partir d’un certain rang.</p><p>Les autres affirmations sont fausses : les premiers termes sont arbitraires ; $2+\frac1n\to2$ reste au-dessus de $2$ et ne vaut jamais $2$.</p>`,
+      R`<p>$]1,3[$ is an open interval containing $2$, so it contains all terms from some rank on: $u_n>1$ from some rank on.</p><p>The other statements are false: the first terms are arbitrary; $2+\frac1n\to2$ stays above $2$ and never equals $2$.</p>`,
+      R`<p>$]1,3[$ مجال مفتوح يحتوي على $2$، إذن يحتوي على كل الحدود ابتداء من رتبة معينة: $u_n>1$ ابتداء من رتبة معينة.</p><p>العبارات الأخرى خاطئة: الحدود الأولى اعتباطية؛ و$2+\frac1n\to2$ تبقى فوق $2$ ولا تساويه أبدا.</p>`));
+
+  add('c7-m2',
+    [L(R`Sépare les rangs pairs et impairs : vers quoi s’approchent $u_{2k}$ et $u_{2k+1}$ ?`, R`Separate even and odd ranks: what do $u_{2k}$ and $u_{2k+1}$ approach?`, R`افصل الرتب الزوجية والفردية: إلى ماذا تقترب $u_{2k}$ و$u_{2k+1}$؟`),
+     L(R`Le terme $\frac1n$ disparaît, mais pas $(-1)^n$.`, R`The term $\frac1n$ vanishes, but $(-1)^n$ does not.`, R`الحد $\frac1n$ يختفي لكن $(-1)^n$ لا يختفي.`)],
+    [[L('deux comportements', 'two behaviours', 'سلوكان'),
+      L(R`$u_{2k}=1+\frac{1}{2k}\to1$ et $u_{2k+1}=-1+\frac{1}{2k+1}\to-1$.`, R`$u_{2k}=1+\frac{1}{2k}\to1$ and $u_{2k+1}=-1+\frac{1}{2k+1}\to-1$.`, R`$u_{2k}=1+\frac{1}{2k}\to1$ و$u_{2k+1}=-1+\frac{1}{2k+1}\to-1$.`),
+      L(R`Un intervalle ouvert de longueur $1$ peut-il contenir des réels proches de $1$ et d’autres proches de $-1$ ?`, R`Can an open interval of length $1$ contain reals near $1$ and others near $-1$?`, R`هل يمكن لمجال مفتوح طوله $1$ أن يحتوي على أعداد قريبة من $1$ وأخرى قريبة من $-1$؟`),
+      L(R`Non : ils sont à distance presque $2$.`, R`No: they are almost $2$ apart.`, R`لا: المسافة بينها تقارب $2$.`)],
+     [L('borner', 'bound', 'التأطير'),
+      L(R`$|u_n|\le|(-1)^n|+\frac1n\le2$ : la suite ne peut pas tendre vers l’infini. Rassemble les deux conclusions.`, R`$|u_n|\le|(-1)^n|+\frac1n\le2$: the sequence cannot tend to infinity. Combine both conclusions.`, R`$|u_n|\le|(-1)^n|+\frac1n\le2$: المتتالية لا يمكن أن تؤول إلى اللانهاية. اجمع الاستنتاجين.`)]],
+    [L(R`Ne garder que $\frac1n\to0$ et oublier $(-1)^n$.`, R`Keeping only $\frac1n\to0$ and forgetting $(-1)^n$.`, R`الاحتفاظ بـ $\frac1n\to0$ فقط ونسيان $(-1)^n$.`)],
+    L(R`<p>$u_{2k}\to1$ et $u_{2k+1}\to-1$. Si $u_n\to\ell$, l’intervalle $\left]\ell-\frac12,\ell+\frac12\right[$ contiendrait à partir d’un rang des termes proches de $1$ et de $-1$ : impossible. La suite n’a pas de limite finie.</p><p>$|u_n|\le2$ : elle est bornée, donc ne tend pas vers $\pm\infty$.</p><p>Divergente : bornée mais sans limite.</p>`,
+      R`<p>$u_{2k}\to1$ and $u_{2k+1}\to-1$. If $u_n\to\ell$, the interval $\left]\ell-\frac12,\ell+\frac12\right[$ would contain, from some rank on, terms near $1$ and near $-1$: impossible. The sequence has no finite limit.</p><p>$|u_n|\le2$: it is bounded, so it does not tend to $\pm\infty$.</p><p>Divergent: bounded but with no limit.</p>`,
+      R`<p>$u_{2k}\to1$ و$u_{2k+1}\to-1$. لو كان $u_n\to\ell$ لاحتوى المجال $\left]\ell-\frac12,\ell+\frac12\right[$ ابتداء من رتبة على حدود قريبة من $1$ ومن $-1$: مستحيل. ليست للمتتالية نهاية منتهية.</p><p>$|u_n|\le2$: محدودة، إذن لا تؤول إلى $\pm\infty$.</p><p>متباعدة: محدودة لكن بدون نهاية.</p>`));
+
+  /* ───── c8 · usual limits and operations ───── */
+  add('c8-u2',
+    [L(R`Numérateur et dénominateur tendent vers $+\infty$ : c’est une forme indéterminée $\frac{\infty}{\infty}$, à lever, pas à conclure.`, R`Numerator and denominator both tend to $+\infty$: an indeterminate form $\frac{\infty}{\infty}$, to be resolved, not concluded.`, R`البسط والمقام يؤولان إلى $+\infty$: شكل غير محدد $\frac{\infty}{\infty}$ يجب رفعه لا الاستنتاج منه.`),
+     L(R`Quel résultat du cours compare une puissance $n^p$ et une exponentielle $a^n$ avec $a>1$ ?`, R`Which result of the course compares a power $n^p$ with an exponential $a^n$, $a>1$?`, R`أي نتيجة في الدرس تقارن قوة $n^p$ بأسية $a^n$ مع $a>1$؟`)],
+    [[L('identifier la forme', 'identify the form', 'تحديد الشكل'),
+      L(R`$n^3\to+\infty$ et $2^n\to+\infty$ : forme $\frac{\infty}{\infty}$.`, R`$n^3\to+\infty$ and $2^n\to+\infty$: form $\frac{\infty}{\infty}$.`, R`$n^3\to+\infty$ و$2^n\to+\infty$: الشكل $\frac{\infty}{\infty}$.`),
+      L(R`Une forme indéterminée signifie-t-elle « pas de limite » ?`, R`Does an indeterminate form mean “no limit”?`, R`هل الشكل غير المحدد يعني «لا نهاية»؟`),
+      L(R`Non : elle signifie qu’il faut un autre outil pour conclure.`, R`No: it means another tool is needed to conclude.`, R`لا: يعني أننا نحتاج أداة أخرى للاستنتاج.`)],
+     [L('croissances comparées', 'compared growth', 'التزايدات المقارنة'),
+      L(R`Le cours donne $\dfrac{n^p}{a^n}\to$ une limite précise pour $a>1$ : l’exponentielle l’emporte. Applique-le avec $p=3$, $a=2$.`, R`The course gives $\dfrac{n^p}{a^n}\to$ a definite limit for $a>1$: the exponential wins. Apply it with $p=3$, $a=2$.`, R`الدرس يعطي لـ $\dfrac{n^p}{a^n}$ نهاية محددة عندما $a>1$: الأسية هي الغالبة. طبّق ذلك مع $p=3$ و$a=2$.`)]],
+    [L(R`Conclure $1$ ou « pas de limite » devant $\frac{\infty}{\infty}$.`, R`Concluding $1$ or “no limit” from $\frac{\infty}{\infty}$.`, R`استنتاج $1$ أو «لا نهاية» أمام $\frac{\infty}{\infty}$.`)],
+    L(R`<p>Forme $\frac{\infty}{\infty}$, levée par les croissances comparées : pour $a>1$, $\dfrac{n^p}{a^n}\to0$. Avec $p=3$ et $a=2$ :</p><p>$$\lim_{n\to+\infty}\frac{n^3}{2^n}=0.$$</p>`,
+      R`<p>Form $\frac{\infty}{\infty}$, resolved by compared growth: for $a>1$, $\dfrac{n^p}{a^n}\to0$. With $p=3$ and $a=2$:</p><p>$$\lim_{n\to+\infty}\frac{n^3}{2^n}=0.$$</p>`,
+      R`<p>الشكل $\frac{\infty}{\infty}$ يُرفع بالتزايدات المقارنة: من أجل $a>1$، $\dfrac{n^p}{a^n}\to0$. مع $p=3$ و$a=2$:</p><p>$$\lim_{n\to+\infty}\frac{n^3}{2^n}=0.$$</p>`));
+
+  add('c8-u3',
+    [L(R`La règle « limite d’un produit » ne s’applique pas : $(v_n)$ n’a pas de limite. Mais $(v_n)$ est bornée.`, R`The “limit of a product” rule doesn’t apply: $(v_n)$ has no limit. But $(v_n)$ is bounded.`, R`قاعدة «نهاية جداء» لا تطبق: $(v_n)$ ليست لها نهاية. لكن $(v_n)$ محدودة.`),
+     L(R`Regarde $|u_nv_n|$ et pense à un encadrement.`, R`Look at $|u_nv_n|$ and think of a squeeze.`, R`انظر إلى $|u_nv_n|$ وفكّر في التأطير.`)],
+    [[L('valeur absolue', 'absolute value', 'القيمة المطلقة'),
+      L(R`$|u_nv_n|=|u_n|\times|(-1)^n|=|u_n|$.`, R`$|u_nv_n|=|u_n|\times|(-1)^n|=|u_n|$.`, R`$|u_nv_n|=|u_n|\times|(-1)^n|=|u_n|$.`),
+      L(R`Est-ce une forme « $0\times\infty$ » ?`, R`Is this a “$0\times\infty$” form?`, R`هل هذا شكل «$0\times\infty$»؟`),
+      L(R`Non : $|v_n|=1$, $(v_n)$ ne tend pas vers l’infini.`, R`No: $|v_n|=1$, $(v_n)$ does not tend to infinity.`, R`لا: $|v_n|=1$، و$(v_n)$ لا تؤول إلى اللانهاية.`)],
+     [L('encadrer', 'squeeze', 'التأطير'),
+      L(R`$-|u_n|\le u_nv_n\le|u_n|$ et $|u_n|\to$ ? Applique le théorème des gendarmes.`, R`$-|u_n|\le u_nv_n\le|u_n|$ and $|u_n|\to$ ? Apply the squeeze theorem.`, R`$-|u_n|\le u_nv_n\le|u_n|$ و$|u_n|\to$ ؟ طبّق مبرهنة الدرك.`)]],
+    [L(R`Croire que le produit n’a pas de limite parce qu’un facteur n’en a pas.`, R`Believing the product has no limit because one factor has none.`, R`الاعتقاد أن الجداء بدون نهاية لأن أحد عامليه بدون نهاية.`)],
+    L(R`<p>$|u_nv_n|=|u_n|$, d’où $-|u_n|\le u_nv_n\le|u_n|$.</p><p>Comme $u_n\to0$, $|u_n|\to0$ et $-|u_n|\to0$ : par encadrement, $u_nv_n\to 0$.</p><p>(Borné $\times$ suite de limite nulle donne une limite nulle.)</p>`,
+      R`<p>$|u_nv_n|=|u_n|$, hence $-|u_n|\le u_nv_n\le|u_n|$.</p><p>Since $u_n\to0$, $|u_n|\to0$ and $-|u_n|\to0$: by squeezing, $u_nv_n\to 0$.</p><p>(Bounded $\times$ a sequence tending to zero tends to zero.)</p>`,
+      R`<p>$|u_nv_n|=|u_n|$، ومنه $-|u_n|\le u_nv_n\le|u_n|$.</p><p>بما أن $u_n\to0$ فإن $|u_n|\to0$ و$-|u_n|\to0$: بالتأطير $u_nv_n\to 0$.</p><p>(محدودة $\times$ متتالية نهايتها منعدمة تعطي نهاية منعدمة.)</p>`));
+
+  add('c8-a1',
+    [L(R`Forme $\frac{\infty}{\infty}$ pour une fraction de polynômes : factorise numérateur et dénominateur par leur terme de plus haut degré.`, R`Form $\frac{\infty}{\infty}$ for a ratio of polynomials: factor numerator and denominator by their highest-degree term.`, R`شكل $\frac{\infty}{\infty}$ لخارج حدوديتين: عمّل البسط والمقام بالحد ذي أعلى درجة.`),
+     L(R`Ici les deux degrés sont égaux : seuls les coefficients dominants comptent à la fin.`, R`Here both degrees are equal: only the leading coefficients matter in the end.`, R`هنا الدرجتان متساويتان: المعاملان الرئيسيان وحدهما يهمان في النهاية.`)],
+    [[L('factoriser', 'factor', 'التعميل'),
+      L(R`$\dfrac{3n^2-5n+1}{2n^2+7}=\dfrac{n^2\left(3-\frac5n+\frac{1}{n^2}\right)}{n^2\left(2+\frac{7}{n^2}\right)}=\dfrac{3-\frac5n+\frac{1}{n^2}}{2+\frac{7}{n^2}}$.`, R`$\dfrac{3n^2-5n+1}{2n^2+7}=\dfrac{n^2\left(3-\frac5n+\frac{1}{n^2}\right)}{n^2\left(2+\frac{7}{n^2}\right)}=\dfrac{3-\frac5n+\frac{1}{n^2}}{2+\frac{7}{n^2}}$.`, R`$\dfrac{3n^2-5n+1}{2n^2+7}=\dfrac{n^2\left(3-\frac5n+\frac{1}{n^2}\right)}{n^2\left(2+\frac{7}{n^2}\right)}=\dfrac{3-\frac5n+\frac{1}{n^2}}{2+\frac{7}{n^2}}$.`),
+      L(R`Vers quoi tendent $\frac5n$, $\frac1{n^2}$ et $\frac7{n^2}$ ?`, R`What do $\frac5n$, $\frac1{n^2}$ and $\frac7{n^2}$ tend to?`, R`إلى ماذا تؤول $\frac5n$ و$\frac1{n^2}$ و$\frac7{n^2}$؟`),
+      L(R`Tous vers $0$.`, R`All to $0$.`, R`كلها إلى $0$.`)],
+     [L('conclure', 'conclude', 'الاستنتاج'),
+      L(R`Il reste la limite du quotient des termes constants restants.`, R`What remains is the limit of the quotient of the remaining constants.`, R`يبقى حساب نهاية خارج الثابتين المتبقيين.`)]],
+    [L(R`Remplacer $n$ par $0$ (on obtient $\frac17$).`, R`Substituting $n=0$ (giving $\frac17$).`, R`تعويض $n$ بـ $0$ (نحصل على $\frac17$).`),
+     L(R`Écrire $\frac{\infty}{\infty}=1$.`, R`Writing $\frac{\infty}{\infty}=1$.`, R`كتابة $\frac{\infty}{\infty}=1$.`)],
+    L(R`<p>$$\frac{3n^2-5n+1}{2n^2+7}=\frac{3-\frac5n+\frac{1}{n^2}}{2+\frac{7}{n^2}}\xrightarrow[n\to+\infty]{}\frac{3-0+0}{2+0}=\dfrac{3}{2}.$$</p>`,
+      R`<p>$$\frac{3n^2-5n+1}{2n^2+7}=\frac{3-\frac5n+\frac{1}{n^2}}{2+\frac{7}{n^2}}\xrightarrow[n\to+\infty]{}\frac{3-0+0}{2+0}=\dfrac{3}{2}.$$</p>`,
+      R`<p>$$\frac{3n^2-5n+1}{2n^2+7}=\frac{3-\frac5n+\frac{1}{n^2}}{2+\frac{7}{n^2}}\xrightarrow[n\to+\infty]{}\frac{3-0+0}{2+0}=\dfrac{3}{2}.$$</p>`));
+
+  add('c8-a2',
+    [L(R`Forme $\infty-\infty$ avec des racines : multiplie et divise par la quantité conjuguée $\sqrt{n+1}+\sqrt n$.`, R`Form $\infty-\infty$ with roots: multiply and divide by the conjugate $\sqrt{n+1}+\sqrt n$.`, R`شكل $\infty-\infty$ مع جذور: اضرب واقسم على المرافق $\sqrt{n+1}+\sqrt n$.`),
+     L(R`La racine ne se distribue pas sur une différence : $\sqrt{n+1}-\sqrt n\neq\sqrt1$.`, R`The root does not distribute over a difference: $\sqrt{n+1}-\sqrt n\neq\sqrt1$.`, R`الجذر لا يتوزع على الفرق: $\sqrt{n+1}-\sqrt n\neq\sqrt1$.`)],
+    [[L('conjugué', 'conjugate', 'المرافق'),
+      L(R`$(\sqrt{n+1}-\sqrt n)(\sqrt{n+1}+\sqrt n)=(n+1)-n$.`, R`$(\sqrt{n+1}-\sqrt n)(\sqrt{n+1}+\sqrt n)=(n+1)-n$.`, R`$(\sqrt{n+1}-\sqrt n)(\sqrt{n+1}+\sqrt n)=(n+1)-n$.`),
+      L(R`Quelle identité remarquable est utilisée ?`, R`Which special product is used?`, R`أي متطابقة هامة مستعملة؟`),
+      L(R`$(a-b)(a+b)=a^2-b^2$.`, R`$(a-b)(a+b)=a^2-b^2$.`, R`$(a-b)(a+b)=a^2-b^2$.`)],
+     [L('conclure', 'conclude', 'الاستنتاج'),
+      L(R`On obtient $\dfrac{1}{\sqrt{n+1}+\sqrt n}$. Vers quoi tend le dénominateur ? Conclus.`, R`You get $\dfrac{1}{\sqrt{n+1}+\sqrt n}$. What does the denominator tend to? Conclude.`, R`نحصل على $\dfrac{1}{\sqrt{n+1}+\sqrt n}$. إلى ماذا يؤول المقام؟ استنتج.`)]],
+    [L(R`Conclure « pas de limite » devant $\infty-\infty$.`, R`Concluding “no limit” from $\infty-\infty$.`, R`استنتاج «لا نهاية» أمام $\infty-\infty$.`)],
+    L(R`<p>$$\sqrt{n+1}-\sqrt n=\frac{(n+1)-n}{\sqrt{n+1}+\sqrt n}=\frac{1}{\sqrt{n+1}+\sqrt n}.$$</p><p>Le dénominateur tend vers $+\infty$, donc la limite vaut $0$.</p>`,
+      R`<p>$$\sqrt{n+1}-\sqrt n=\frac{(n+1)-n}{\sqrt{n+1}+\sqrt n}=\frac{1}{\sqrt{n+1}+\sqrt n}.$$</p><p>The denominator tends to $+\infty$, so the limit is $0$.</p>`,
+      R`<p>$$\sqrt{n+1}-\sqrt n=\frac{(n+1)-n}{\sqrt{n+1}+\sqrt n}=\frac{1}{\sqrt{n+1}+\sqrt n}.$$</p><p>المقام يؤول إلى $+\infty$، إذن النهاية تساوي $0$.</p>`));
+
+  add('c8-m1',
+    [L(R`Plusieurs exponentielles : factorise numérateur et dénominateur par celle qui grandit le plus vite.`, R`Several exponentials: factor numerator and denominator by the fastest-growing one.`, R`عدة أسيات: عمّل البسط والمقام بالأسرع نموا.`),
+     L(R`Rappel : pour $|q|<1$, $q^n\to0$.`, R`Reminder: for $|q|<1$, $q^n\to0$.`, R`تذكير: من أجل $|q|<1$، $q^n\to0$.`)],
+    [[L('factoriser par $3^n$', 'factor out $3^n$', 'التعميل بـ $3^n$'),
+      L(R`$\dfrac{2^n+3^n}{3^n+1}=\dfrac{3^n\left(\left(\frac23\right)^n+1\right)}{3^n\left(1+\left(\frac13\right)^n\right)}$.`, R`$\dfrac{2^n+3^n}{3^n+1}=\dfrac{3^n\left(\left(\frac23\right)^n+1\right)}{3^n\left(1+\left(\frac13\right)^n\right)}$.`, R`$\dfrac{2^n+3^n}{3^n+1}=\dfrac{3^n\left(\left(\frac23\right)^n+1\right)}{3^n\left(1+\left(\frac13\right)^n\right)}$.`),
+      L(R`Vers quoi tendent $\left(\frac23\right)^n$ et $\left(\frac13\right)^n$ ?`, R`What do $\left(\frac23\right)^n$ and $\left(\frac13\right)^n$ tend to?`, R`إلى ماذا تؤول $\left(\frac23\right)^n$ و$\left(\frac13\right)^n$؟`),
+      L(R`Vers $0$, car leurs raisons sont dans $]-1,1[$.`, R`To $0$, since their ratios lie in $]-1,1[$.`, R`إلى $0$، لأن أساسيهما في $]-1,1[$.`)],
+     [L('conclure', 'conclude', 'الاستنتاج'),
+      L(R`Après simplification par $3^n$, il reste un quotient dont tu connais la limite du numérateur et du dénominateur.`, R`After cancelling $3^n$, a quotient remains whose numerator and denominator limits you know.`, R`بعد الاختزال بـ $3^n$ يبقى خارج تعرف نهاية بسطه ومقامه.`)]],
+    [L(R`Écrire $2^n+3^n=5^n$.`, R`Writing $2^n+3^n=5^n$.`, R`كتابة $2^n+3^n=5^n$.`),
+     L(R`Oublier le terme $\frac{3^n}{3^n}$ qui reste.`, R`Forgetting the remaining $\frac{3^n}{3^n}$ term.`, R`نسيان الحد $\frac{3^n}{3^n}$ المتبقي.`)],
+    L(R`<p>$$\frac{2^n+3^n}{3^n+1}=\frac{\left(\frac23\right)^n+1}{1+\left(\frac13\right)^n}\xrightarrow[n\to+\infty]{}\frac{0+1}{1+0}=1,$$</p><p>car $\left|\frac23\right|<1$ et $\left|\frac13\right|<1$. La limite vaut $1$.</p>`,
+      R`<p>$$\frac{2^n+3^n}{3^n+1}=\frac{\left(\frac23\right)^n+1}{1+\left(\frac13\right)^n}\xrightarrow[n\to+\infty]{}\frac{0+1}{1+0}=1,$$</p><p>since $\left|\frac23\right|<1$ and $\left|\frac13\right|<1$. The limit is $1$.</p>`,
+      R`<p>$$\frac{2^n+3^n}{3^n+1}=\frac{\left(\frac23\right)^n+1}{1+\left(\frac13\right)^n}\xrightarrow[n\to+\infty]{}\frac{0+1}{1+0}=1,$$</p><p>لأن $\left|\frac23\right|<1$ و$\left|\frac13\right|<1$. النهاية تساوي $1$.</p>`));
+
+  add('c8-m2',
+    [L(R`Forme $\infty\times0$ : $n\to+\infty$ et la parenthèse tend vers $0$. Ce n’est pas automatiquement $0$.`, R`Form $\infty\times0$: $n\to+\infty$ and the bracket tends to $0$. That isn’t automatically $0$.`, R`شكل $\infty\times0$: $n\to+\infty$ وما بين القوسين يؤول إلى $0$. هذا ليس $0$ تلقائيا.`),
+     L(R`Utilise le conjugué $\sqrt{1+\frac1n}+1$ sur la parenthèse.`, R`Use the conjugate $\sqrt{1+\frac1n}+1$ on the bracket.`, R`استعمل المرافق $\sqrt{1+\frac1n}+1$ على ما بين القوسين.`)],
+    [[L('conjugué', 'conjugate', 'المرافق'),
+      L(R`$\sqrt{1+\frac1n}-1=\dfrac{\left(1+\frac1n\right)-1}{\sqrt{1+\frac1n}+1}=\dfrac{\frac1n}{\sqrt{1+\frac1n}+1}$.`, R`$\sqrt{1+\frac1n}-1=\dfrac{\left(1+\frac1n\right)-1}{\sqrt{1+\frac1n}+1}=\dfrac{\frac1n}{\sqrt{1+\frac1n}+1}$.`, R`$\sqrt{1+\frac1n}-1=\dfrac{\left(1+\frac1n\right)-1}{\sqrt{1+\frac1n}+1}=\dfrac{\frac1n}{\sqrt{1+\frac1n}+1}$.`),
+      L(R`Que devient le produit par $n$ ?`, R`What does multiplying by $n$ give?`, R`ماذا يعطي الضرب في $n$؟`),
+      L(R`$n\cdot\dfrac{\frac1n}{\sqrt{1+\frac1n}+1}=\dfrac{1}{\sqrt{1+\frac1n}+1}$.`, R`$n\cdot\dfrac{\frac1n}{\sqrt{1+\frac1n}+1}=\dfrac{1}{\sqrt{1+\frac1n}+1}$.`, R`$n\cdot\dfrac{\frac1n}{\sqrt{1+\frac1n}+1}=\dfrac{1}{\sqrt{1+\frac1n}+1}$.`)],
+     [L('conclure', 'conclude', 'الاستنتاج'),
+      L(R`Vers quoi tend $\sqrt{1+\frac1n}+1$ ? Il reste à conclure.`, R`What does $\sqrt{1+\frac1n}+1$ tend to? Now conclude.`, R`إلى ماذا يؤول $\sqrt{1+\frac1n}+1$؟ يبقى الاستنتاج.`)]],
+    [L(R`Conclure $0$ en voyant « $\infty\times0$ ».`, R`Concluding $0$ on seeing “$\infty\times0$”.`, R`استنتاج $0$ عند رؤية «$\infty\times0$».`),
+     L(R`Oublier le $+1$ du dénominateur, qui donne $2$ et non $1$.`, R`Forgetting the $+1$ in the denominator, which gives $2$ not $1$.`, R`نسيان $+1$ في المقام، الذي يعطي $2$ وليس $1$.`)],
+    L(R`<p>$$n\left(\sqrt{1+\tfrac1n}-1\right)=n\cdot\frac{\frac1n}{\sqrt{1+\frac1n}+1}=\frac{1}{\sqrt{1+\frac1n}+1}\xrightarrow[n\to+\infty]{}\frac{1}{1+1}=\dfrac{1}{2}.$$</p>`,
+      R`<p>$$n\left(\sqrt{1+\tfrac1n}-1\right)=n\cdot\frac{\frac1n}{\sqrt{1+\frac1n}+1}=\frac{1}{\sqrt{1+\frac1n}+1}\xrightarrow[n\to+\infty]{}\frac{1}{1+1}=\dfrac{1}{2}.$$</p>`,
+      R`<p>$$n\left(\sqrt{1+\tfrac1n}-1\right)=n\cdot\frac{\frac1n}{\sqrt{1+\frac1n}+1}=\frac{1}{\sqrt{1+\frac1n}+1}\xrightarrow[n\to+\infty]{}\frac{1}{1+1}=\dfrac{1}{2}.$$</p>`));
+})(window.SUITES);

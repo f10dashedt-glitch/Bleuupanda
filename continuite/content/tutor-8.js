@@ -1,0 +1,201 @@
+/* La continuité · tutor help, part 8: challenge ch2 (f(x) = x³ + x − 1, bisection) and challenge ch3
+   (f(x) = ∛(1−x) + x − 1 for x < 0, f(x) = arctan(∛x + tan x) on [0; π/2[, restriction g). */
+window.SUITES = window.SUITES || {};
+(function (S) {
+  const R = String.raw;
+  const L = (fr, en, ar) => ({ fr, en, ar });
+  S.tutor = S.tutor || {};
+  const add = (id, hints, steps, mistakes, solution) => {
+    S.tutor[id] = { hints, guidedSteps: steps.map(([goal, text, q, a]) => ({ goal, text, check: q ? { q, a } : undefined })), commonMistakes: mistakes, completeSolution: solution };
+  };
+
+  /* ───── ch2 · f(x) = x³ + x − 1 ───── */
+  add('ch2-q1',
+    [L(R`Pour une fonction continue strictement croissante sur un intervalle ouvert, l’image est l’intervalle ouvert entre les limites aux bornes.`, R`For a continuous strictly increasing function on an open interval, the image is the open interval between the limits at the ends.`, R`لدالة متصلة تزايدية قطعا على مجال مفتوح، الصورة هي المجال المفتوح بين النهايتين عند الطرفين.`),
+     L(R`Calcule $\lim\limits_{x\to-\infty}(x^3+x-1)$ et $\lim\limits_{x\to+\infty}(x^3+x-1)$ (terme dominant $x^3$).`, R`Compute $\lim\limits_{x\to-\infty}(x^3+x-1)$ and $\lim\limits_{x\to+\infty}(x^3+x-1)$ (leading term $x^3$).`, R`احسب $\lim\limits_{x\to-\infty}(x^3+x-1)$ و$\lim\limits_{x\to+\infty}(x^3+x-1)$ (الحد الرئيسي $x^3$).`)],
+    [[L('les limites', 'the limits', 'النهايتان'),
+      L(R`Un polynôme a la limite de son terme de plus haut degré.`, R`A polynomial has the limit of its highest-degree term.`, R`نهاية الحدودية هي نهاية حدها الأعلى درجة.`),
+      L(R`Que valent $\lim\limits_{-\infty}x^3$ et $\lim\limits_{+\infty}x^3$ ?`, R`What are $\lim\limits_{-\infty}x^3$ and $\lim\limits_{+\infty}x^3$?`, R`ما قيمتا $\lim\limits_{-\infty}x^3$ و$\lim\limits_{+\infty}x^3$؟`),
+      L(R`$-\infty$ et $+\infty$.`, R`$-\infty$ and $+\infty$.`, R`$-\infty$ و$+\infty$.`)],
+     [L('conclure', 'conclude', 'الاستنتاج'),
+      L(R`$f(0)=-1$ n’est pas un minimum : la fonction descend sans fin vers la gauche. Écris l’intervalle image, puis nomme-le.`, R`$f(0)=-1$ isn’t a minimum: the function goes down forever to the left. Write the image interval, then name it.`, R`$f(0)=-1$ ليست قيمة دنيا: الدالة تنزل بلا حد نحو اليسار. اكتب مجال الصورة ثم سمّه.`)]],
+    [L(R`Prendre $f(0)$ comme borne inférieure.`, R`Taking $f(0)$ as the lower bound.`, R`اعتبار $f(0)$ حدا أدنى.`)],
+    L(R`<p>$f$ est continue et strictement croissante sur $\mathbb{R}$, avec $\lim\limits_{-\infty}f=-\infty$ et $\lim\limits_{+\infty}f=+\infty$.</p><p>$f(\mathbb{R})=\left]\lim\limits_{-\infty}f;\lim\limits_{+\infty}f\right[=]-\infty;+\infty[=\mathbb{R}$.</p>`,
+      R`<p>$f$ is continuous and strictly increasing on $\mathbb{R}$, with $\lim\limits_{-\infty}f=-\infty$ and $\lim\limits_{+\infty}f=+\infty$.</p><p>$f(\mathbb{R})=\left]\lim\limits_{-\infty}f;\lim\limits_{+\infty}f\right[=]-\infty;+\infty[=\mathbb{R}$.</p>`,
+      R`<p>$f$ متصلة وتزايدية قطعا على $\mathbb{R}$، مع $\lim\limits_{-\infty}f=-\infty$ و$\lim\limits_{+\infty}f=+\infty$.</p><p>$f(\mathbb{R})=\left]\lim\limits_{-\infty}f;\lim\limits_{+\infty}f\right[=]-\infty;+\infty[=\mathbb{R}$.</p>`));
+
+  add('ch2-q2',
+    [L(R`Existence : $0$ appartient-il à l’image $f(\mathbb{R})$ ? Unicité : $f$ est strictement croissante.`, R`Existence: does $0$ belong to the image $f(\mathbb{R})$? Uniqueness: $f$ is strictly increasing.`, R`الوجود: هل $0$ ينتمي إلى الصورة $f(\mathbb{R})$؟ الوحدانية: $f$ تزايدية قطعا.`),
+     L(R`Pour localiser la solution, calcule $f(0)$ et $f(1)$.`, R`To locate the solution, compute $f(0)$ and $f(1)$.`, R`لتحديد موقع الحل احسب $f(0)$ و$f(1)$.`)],
+    [[L('signes', 'signs', 'الإشارات'),
+      L(R`$f(0)=-1$ et $f(1)=1+1-1$.`, R`$f(0)=-1$ and $f(1)=1+1-1$.`, R`$f(0)=-1$ و$f(1)=1+1-1$.`),
+      L(R`Quels sont les signes de $f(0)$ et $f(1)$ ?`, R`What are the signs of $f(0)$ and $f(1)$?`, R`ما إشارتا $f(0)$ و$f(1)$؟`),
+      L(R`$f(0)<0$ et $f(1)>0$.`, R`$f(0)<0$ and $f(1)>0$.`, R`$f(0)<0$ و$f(1)>0$.`)],
+     [L('unicité', 'uniqueness', 'الوحدانية'),
+      L(R`Le TVI donne une solution entre $0$ et $1$. Une fonction strictement croissante sur $\mathbb{R}$ peut-elle s’annuler une seconde fois, ailleurs ?`, R`The IVT gives a solution between $0$ and $1$. Can a function strictly increasing on $\mathbb{R}$ vanish a second time elsewhere?`, R`مبرهنة القيم الوسيطية تعطي حلا بين $0$ و$1$. هل يمكن لدالة تزايدية قطعا على $\mathbb{R}$ أن تنعدم مرة ثانية في مكان آخر؟`)]],
+    [L(R`S’arrêter à « au moins une solution ».`, R`Stopping at “at least one solution”.`, R`التوقف عند «حل واحد على الأقل».`)],
+    L(R`<p>$f$ est continue et strictement croissante sur $\mathbb{R}$, $f(0)=-1<0$ et $f(1)=1>0$.</p><p>Elle a une unique solution $\alpha$, et $\alpha\in\,]0;1[$.</p>`,
+      R`<p>$f$ is continuous and strictly increasing on $\mathbb{R}$, $f(0)=-1<0$ and $f(1)=1>0$.</p><p>It has a unique solution $\alpha$, and $\alpha\in\,]0;1[$.</p>`,
+      R`<p>$f$ متصلة وتزايدية قطعا على $\mathbb{R}$، $f(0)=-1<0$ و$f(1)=1>0$.</p><p>للمعادلة حل وحيد $\alpha$، و$\alpha\in\,]0;1[$.</p>`));
+
+  add('ch2-q3',
+    [L(R`Une étape : calcule $f$ au milieu de $[0;1]$ et compare son signe à $f(0)<0$ et $f(1)>0$.`, R`One step: compute $f$ at the midpoint of $[0;1]$ and compare its sign with $f(0)<0$ and $f(1)>0$.`, R`خطوة واحدة: احسب $f$ في منتصف $[0;1]$ وقارن إشارتها بـ $f(0)<0$ و$f(1)>0$.`),
+     L(R`$\alpha$ est dans la moitié où le signe change.`, R`$\alpha$ is in the half where the sign changes.`, R`$\alpha$ في النصف الذي تتغير فيه الإشارة.`)],
+    [[L('le milieu', 'the midpoint', 'المنتصف'),
+      L(R`$f(0{,}5)=0{,}5^3+0{,}5-1=0{,}125+0{,}5-1$.`, R`$f(0.5)=0.5^3+0.5-1=0.125+0.5-1$.`, R`$f(0{,}5)=0{,}5^3+0{,}5-1=0{,}125+0{,}5-1$.`),
+      L(R`Quel est le signe de $f(0{,}5)$ ?`, R`What is the sign of $f(0.5)$?`, R`ما إشارة $f(0{,}5)$؟`),
+      L(R`Négatif : $-0{,}375$.`, R`Negative: $-0.375$.`, R`سالبة: $-0{,}375$.`)],
+     [L('choisir la moitié', 'pick the half', 'اختيار النصف'),
+      L(R`$f(0{,}5)$ a le signe de $f(0)$ : pas de changement de signe à gauche. Garde l’autre moitié (une seule étape).`, R`$f(0.5)$ has the sign of $f(0)$: no sign change on the left. Keep the other half (one step only).`, R`$f(0{,}5)$ لها إشارة $f(0)$: لا تغير في الإشارة على اليسار. احتفظ بالنصف الآخر (خطوة واحدة فقط).`)]],
+    [L(R`Garder la moitié sans changement de signe.`, R`Keeping the half with no sign change.`, R`الاحتفاظ بالنصف الذي لا تتغير فيه الإشارة.`)],
+    L(R`<p>$f(0{,}5)=0{,}125+0{,}5-1=-0{,}375<0$ et $f(1)>0$.</p><p>Donc $\alpha\in\,]0{,}5;1[$.</p>`,
+      R`<p>$f(0.5)=0.125+0.5-1=-0.375<0$ and $f(1)>0$.</p><p>So $\alpha\in\,]0{,}5;1[$.</p>`,
+      R`<p>$f(0{,}5)=0{,}125+0{,}5-1=-0{,}375<0$ و$f(1)>0$.</p><p>إذن $\alpha\in\,]0{,}5;1[$.</p>`));
+
+  add('ch2-q4',
+    [L(R`On repart de l’intervalle obtenu à l’étape 1 : calcule $f$ en son milieu.`, R`Start again from the interval found in step 1: compute $f$ at its midpoint.`, R`انطلق من المجال المحصل عليه في الخطوة 1: احسب $f$ في منتصفه.`),
+     L(R`Le milieu de $0{,}5$ et $1$ est $0{,}75$ ; $0{,}75^3=0{,}421875$.`, R`The midpoint of $0.5$ and $1$ is $0.75$; $0.75^3=0.421875$.`, R`منتصف $0{,}5$ و$1$ هو $0{,}75$؛ $0{,}75^3=0{,}421875$.`)],
+    [[L('le milieu', 'the midpoint', 'المنتصف'),
+      L(R`$f(0{,}75)=0{,}421875+0{,}75-1$.`, R`$f(0.75)=0.421875+0.75-1$.`, R`$f(0{,}75)=0{,}421875+0{,}75-1$.`),
+      L(R`Quel est son signe ?`, R`What is its sign?`, R`ما إشارتها؟`),
+      L(R`Positif : $0{,}171875$.`, R`Positive: $0.171875$.`, R`موجبة: $0{,}171875$.`)],
+     [L('choisir la moitié', 'pick the half', 'اختيار النصف'),
+      L(R`$f(0{,}5)<0$ et $f(0{,}75)>0$ : où le signe change-t-il ? L’amplitude doit être $\frac14$.`, R`$f(0.5)<0$ and $f(0.75)>0$: where does the sign change? The width must be $\frac14$.`, R`$f(0{,}5)<0$ و$f(0{,}75)>0$: أين تتغير الإشارة؟ يجب أن تكون السعة $\frac14$.`)]],
+    [L(R`Faire une étape de trop.`, R`Doing one step too many.`, R`إنجاز خطوة زائدة.`),
+     L(R`Repartir de $[0;1]$ au lieu de l’intervalle de l’étape 1.`, R`Restarting from $[0;1]$ instead of the step-1 interval.`, R`الانطلاق من $[0;1]$ بدل مجال الخطوة 1.`)],
+    L(R`<p>$f(0{,}75)=0{,}421875+0{,}75-1=0{,}171875>0$ et $f(0{,}5)<0$.</p><p>Donc $\alpha\in\,]0{,}5;0{,}75[$.</p>`,
+      R`<p>$f(0.75)=0.421875+0.75-1=0.171875>0$ and $f(0.5)<0$.</p><p>So $\alpha\in\,]0{,}5;0{,}75[$.</p>`,
+      R`<p>$f(0{,}75)=0{,}421875+0{,}75-1=0{,}171875>0$ و$f(0{,}5)<0$.</p><p>إذن $\alpha\in\,]0{,}5;0{,}75[$.</p>`));
+
+  add('ch2-q5',
+    [L(R`$f$ est continue strictement croissante : $f(]-\infty;0[)=\left]\lim\limits_{-\infty}f;\lim\limits_{0^-}f\right[$.`, R`$f$ is continuous strictly increasing: $f(]-\infty;0[)=\left]\lim\limits_{-\infty}f;\lim\limits_{0^-}f\right[$.`, R`$f$ متصلة تزايدية قطعا: $f(]-\infty;0[)=\left]\lim\limits_{-\infty}f;\lim\limits_{0^-}f\right[$.`),
+     L(R`Par continuité, $\lim\limits_{0^-}f=f(0)$. Mais $0$ est exclu de l’intervalle de départ.`, R`By continuity, $\lim\limits_{0^-}f=f(0)$. But $0$ is excluded from the starting interval.`, R`بالاتصال $\lim\limits_{0^-}f=f(0)$. لكن $0$ مستبعد من المجال الأصلي.`)],
+    [[L('les bornes', 'the bounds', 'الحدان'),
+      L(R`$\lim\limits_{-\infty}f=-\infty$ et $f(0)=0+0-1$.`, R`$\lim\limits_{-\infty}f=-\infty$ and $f(0)=0+0-1$.`, R`$\lim\limits_{-\infty}f=-\infty$ و$f(0)=0+0-1$.`),
+      L(R`$f(0)$ est-il atteint sur $]-\infty;0[$ ?`, R`Is $f(0)$ reached on $]-\infty;0[$?`, R`هل $f(0)$ مبلوغة على $]-\infty;0[$؟`),
+      L(R`Non : $0$ n’est pas dans l’intervalle et $f$ est strictement croissante.`, R`No: $0$ isn’t in the interval and $f$ is strictly increasing.`, R`لا: $0$ ليس في المجال و$f$ تزايدية قطعا.`)],
+     [L('conclure', 'conclude', 'الاستنتاج'),
+      L(R`Écris l’intervalle avec un crochet ouvert à droite. Au passage : $f<0$ sur les négatifs, ce qui confirme $\alpha>0$.`, R`Write the interval with an open bracket on the right. Note: $f<0$ on the negatives, confirming $\alpha>0$.`, R`اكتب المجال بقوس مفتوح على اليمين. ملاحظة: $f<0$ على الأعداد السالبة، مما يؤكد $\alpha>0$.`)]],
+    [L(R`Fermer le crochet en $f(0)$.`, R`Closing the bracket at $f(0)$.`, R`إغلاق القوس عند $f(0)$.`),
+     L(R`Recopier l’intervalle de départ comme image.`, R`Copying the starting interval as the image.`, R`نقل المجال الأصلي كصورة.`)],
+    L(R`<p>$f$ croissante : $f(]-\infty;0[)=\left]\lim\limits_{-\infty}f;\lim\limits_{0^-}f\right[=]-\infty;-1[$.</p><p>En particulier $f<0$ sur $]-\infty;0[$, ce qui confirme $\alpha>0$.</p>`,
+      R`<p>$f$ increasing: $f(]-\infty;0[)=\left]\lim\limits_{-\infty}f;\lim\limits_{0^-}f\right[=]-\infty;-1[$.</p><p>In particular $f<0$ on $]-\infty;0[$, which confirms $\alpha>0$.</p>`,
+      R`<p>$f$ تزايدية: $f(]-\infty;0[)=\left]\lim\limits_{-\infty}f;\lim\limits_{0^-}f\right[=]-\infty;-1[$.</p><p>وبالخصوص $f<0$ على $]-\infty;0[$، مما يؤكد $\alpha>0$.</p>`));
+
+  add('ch2-q6',
+    [L(R`Commence par $f([0;1])$ : $f$ est continue et croissante, avec $f(0)=-1$ et $f(1)=1$.`, R`Start with $f([0;1])$: $f$ is continuous and increasing, with $f(0)=-1$ and $f(1)=1$.`, R`ابدأ بـ $f([0;1])$: $f$ متصلة وتزايدية مع $f(0)=-1$ و$f(1)=1$.`),
+     L(R`$g=f^2$ n’est pas monotone : $f$ change de signe en $\alpha$. Quelles valeurs prend $y^2$ quand $y$ parcourt $[-1;1]$ ?`, R`$g=f^2$ isn’t monotone: $f$ changes sign at $\alpha$. What values does $y^2$ take as $y$ ranges over $[-1;1]$?`, R`$g=f^2$ ليست رتيبة: $f$ تغير إشارتها عند $\alpha$. ما القيم التي يأخذها $y^2$ عندما يمسح $y$ المجال $[-1;1]$؟`)],
+    [[L('image de $f$', 'image of $f$', 'صورة $f$'),
+      L(R`$f([0;1])=[f(0);f(1)]=[-1;1]$.`, R`$f([0;1])=[f(0);f(1)]=[-1;1]$.`, R`$f([0;1])=[f(0);f(1)]=[-1;1]$.`),
+      L(R`Quelle est la plus petite valeur de $y^2$ pour $y\in[-1;1]$, et où $g$ l’atteint-elle ?`, R`What is the smallest value of $y^2$ for $y\in[-1;1]$, and where does $g$ reach it?`, R`ما أصغر قيمة لـ $y^2$ من أجل $y\in[-1;1]$، وأين تبلغها $g$؟`),
+      L(R`$y=0$ donne zéro, atteint par $g$ en $\alpha$.`, R`$y=0$ gives zero, reached by $g$ at $\alpha$.`, R`$y=0$ يعطي الصفر، تبلغه $g$ عند $\alpha$.`)],
+     [L('la plus grande valeur', 'the largest value', 'أكبر قيمة'),
+      L(R`La plus grande valeur de $y^2$ est obtenue pour $y=\pm1$, c’est-à-dire en $x=0$ et $x=1$. Écris l’image, bornes atteintes.`, R`The largest value of $y^2$ occurs for $y=\pm1$, i.e. at $x=0$ and $x=1$. Write the image, endpoints reached.`, R`أكبر قيمة لـ $y^2$ تتحقق عند $y=\pm1$، أي عند $x=0$ و$x=1$. اكتب الصورة مع الحدين المبلوغين.`)]],
+    [L(R`Calculer seulement $g(0)$ et $g(1)$, comme si $g$ était monotone.`, R`Computing only $g(0)$ and $g(1)$, as if $g$ were monotone.`, R`حساب $g(0)$ و$g(1)$ فقط كما لو كانت $g$ رتيبة.`),
+     L(R`Oublier qu’un carré est positif.`, R`Forgetting that a square is non-negative.`, R`نسيان أن المربع موجب.`)],
+    L(R`<p>$f([0;1])=[-1;1]$. En élevant au carré, les valeurs vont de $0$ (atteint en $\alpha\in[0;1]$) à $1$ (atteint en $0$ et en $1$).</p><p>$g([0;1])=[0;1]$.</p>`,
+      R`<p>$f([0;1])=[-1;1]$. Squaring, the values range from $0$ (reached at $\alpha\in[0;1]$) to $1$ (reached at $0$ and at $1$).</p><p>$g([0;1])=[0;1]$.</p>`,
+      R`<p>$f([0;1])=[-1;1]$. بالتربيع تمتد القيم من $0$ (مبلوغة عند $\alpha\in[0;1]$) إلى $1$ (مبلوغة عند $0$ و$1$).</p><p>$g([0;1])=[0;1]$.</p>`));
+
+  /* ───── ch3 · f(x) = ∛(1−x) + x − 1 (x < 0), f(x) = arctan(∛x + tan x) (0 ≤ x < π/2) ───── */
+  add('ch3-q1',
+    [L(R`Trois choses à comparer : $f(0)$ (formule de droite), la limite à gauche, la limite à droite.`, R`Three things to compare: $f(0)$ (right-hand formula), the left limit, the right limit.`, R`ثلاثة أشياء للمقارنة: $f(0)$ (صيغة اليمين)، النهاية على اليسار، النهاية على اليمين.`),
+     L(R`À gauche, n’oublie pas le terme $x-1$ à côté de $\sqrt[3]{1-x}$.`, R`On the left, don’t forget the term $x-1$ next to $\sqrt[3]{1-x}$.`, R`على اليسار لا تنس الحد $x-1$ بجانب $\sqrt[3]{1-x}$.`)],
+    [[L('valeur en $0$', 'value at $0$', 'القيمة في $0$'),
+      L(R`$f(0)=\arctan\left(\sqrt[3]{0}+\tan0\right)=\arctan(0)$.`, R`$f(0)=\arctan\left(\sqrt[3]{0}+\tan0\right)=\arctan(0)$.`, R`$f(0)=\arctan\left(\sqrt[3]{0}+\tan0\right)=\arctan(0)$.`),
+      L(R`Vers quoi tend $\sqrt[3]{1-x}+x-1$ quand $x\to0^-$ ?`, R`What does $\sqrt[3]{1-x}+x-1$ tend to as $x\to0^-$?`, R`إلى ماذا يؤول $\sqrt[3]{1-x}+x-1$ عندما $x\to0^-$؟`),
+      L(R`$1+0-1$.`, R`$1+0-1$.`, R`$1+0-1$.`)],
+     [L('à droite', 'on the right', 'على اليمين'),
+      L(R`$\sqrt[3]{x}+\tan x\to0$ et $\arctan$ est continue en $0$. Compare les trois valeurs et conclus.`, R`$\sqrt[3]{x}+\tan x\to0$ and $\arctan$ is continuous at $0$. Compare the three values and conclude.`, R`$\sqrt[3]{x}+\tan x\to0$ و$\arctan$ متصلة في $0$. قارن القيم الثلاث واستنتج.`)]],
+    [L(R`Oublier le $-1$ dans la formule de gauche.`, R`Forgetting the $-1$ in the left formula.`, R`نسيان $-1$ في صيغة اليسار.`)],
+    L(R`<p>$f(0)=\arctan(0+0)=0$. À gauche : $\sqrt[3]{1-x}+x-1\to1+0-1=0$. À droite : $\arctan(\sqrt[3]{x}+\tan x)\to\arctan0=0$ (continuité d’$\arctan$).</p><p>Oui : $f(0)=0$ et les deux limites latérales valent $0$, donc $f$ est continue en $0$.</p>`,
+      R`<p>$f(0)=\arctan(0+0)=0$. Left: $\sqrt[3]{1-x}+x-1\to1+0-1=0$. Right: $\arctan(\sqrt[3]{x}+\tan x)\to\arctan0=0$ (continuity of $\arctan$).</p><p>Yes: $f(0)=0$ and both one-sided limits are $0$, so $f$ is continuous at $0$.</p>`,
+      R`<p>$f(0)=\arctan(0+0)=0$. على اليسار: $\sqrt[3]{1-x}+x-1\to1+0-1=0$. على اليمين: $\arctan(\sqrt[3]{x}+\tan x)\to\arctan0=0$ (اتصال $\arctan$).</p><p>نعم: $f(0)=0$ والنهايتان الجانبيتان تساويان $0$، إذن $f$ متصلة في $0$.</p>`));
+
+  add('ch3-q2',
+    [L(R`Pour $x<0$ : $\frac{f(x)}{x}=\frac{\sqrt[3]{1-x}-1}{x}+\frac{x}{x}$.`, R`For $x<0$: $\frac{f(x)}{x}=\frac{\sqrt[3]{1-x}-1}{x}+\frac{x}{x}$.`, R`من أجل $x<0$: $\frac{f(x)}{x}=\frac{\sqrt[3]{1-x}-1}{x}+\frac{x}{x}$.`),
+     L(R`Avec $A=\sqrt[3]{1-x}$, utilise $A-1=\frac{A^3-1}{A^2+A+1}$.`, R`With $A=\sqrt[3]{1-x}$, use $A-1=\frac{A^3-1}{A^2+A+1}$.`, R`مع $A=\sqrt[3]{1-x}$ استعمل $A-1=\frac{A^3-1}{A^2+A+1}$.`)],
+    [[L('le premier quotient', 'the first quotient', 'الخارج الأول'),
+      L(R`$\dfrac{A-1}{x}=\dfrac{(1-x)-1}{x(A^2+A+1)}=\dfrac{-1}{A^2+A+1}$.`, R`$\dfrac{A-1}{x}=\dfrac{(1-x)-1}{x(A^2+A+1)}=\dfrac{-1}{A^2+A+1}$.`, R`$\dfrac{A-1}{x}=\dfrac{(1-x)-1}{x(A^2+A+1)}=\dfrac{-1}{A^2+A+1}$.`),
+      L(R`Vers quoi tend-il quand $x\to0^-$ (donc $A\to1$) ?`, R`What does it tend to as $x\to0^-$ (so $A\to1$)?`, R`إلى ماذا يؤول عندما $x\to0^-$ (أي $A\to1$)؟`),
+      L(R`$-\frac13$.`, R`$-\frac13$.`, R`$-\frac13$.`)],
+     [L('ajouter', 'add', 'الجمع'),
+      L(R`N’oublie pas le terme $\frac{x}{x}$ : ajoute-le à la limite trouvée.`, R`Don’t forget the term $\frac{x}{x}$: add it to the limit found.`, R`لا تنس الحد $\frac{x}{x}$: أضفه إلى النهاية المحصل عليها.`)]],
+    [L(R`S’arrêter à la limite du premier quotient.`, R`Stopping at the limit of the first quotient.`, R`التوقف عند نهاية الخارج الأول.`),
+     L(R`Une erreur de signe : $(1-x)-1=-x$.`, R`A sign error: $(1-x)-1=-x$.`, R`خطأ في الإشارة: $(1-x)-1=-x$.`)],
+    L(R`<p>Avec $A=\sqrt[3]{1-x}$ : $\dfrac{A-1}{x}=\dfrac{(1-x)-1}{x(A^2+A+1)}=\dfrac{-1}{A^2+A+1}\to-\frac13$.</p><p>Donc $\dfrac{f(x)}{x}=\dfrac{A-1}{x}+1\to-\frac13+1=\frac23$.</p>`,
+      R`<p>With $A=\sqrt[3]{1-x}$: $\dfrac{A-1}{x}=\dfrac{(1-x)-1}{x(A^2+A+1)}=\dfrac{-1}{A^2+A+1}\to-\frac13$.</p><p>So $\dfrac{f(x)}{x}=\dfrac{A-1}{x}+1\to-\frac13+1=\frac23$.</p>`,
+      R`<p>مع $A=\sqrt[3]{1-x}$: $\dfrac{A-1}{x}=\dfrac{(1-x)-1}{x(A^2+A+1)}=\dfrac{-1}{A^2+A+1}\to-\frac13$.</p><p>إذن $\dfrac{f(x)}{x}=\dfrac{A-1}{x}+1\to-\frac13+1=\frac23$.</p>`));
+
+  add('ch3-q3',
+    [L(R`Pose $u=\sqrt[3]{x}+\tan x$, qui tend vers $0^+$. Écris $\frac{f(x)}{x}=\frac{\arctan u}{u}\cdot\frac{u}{x}$.`, R`Set $u=\sqrt[3]{x}+\tan x$, which tends to $0^+$. Write $\frac{f(x)}{x}=\frac{\arctan u}{u}\cdot\frac{u}{x}$.`, R`ضع $u=\sqrt[3]{x}+\tan x$ الذي يؤول إلى $0^+$. اكتب $\frac{f(x)}{x}=\frac{\arctan u}{u}\cdot\frac{u}{x}$.`),
+     L(R`Le premier facteur a une limite de référence. Pour $\frac{u}{x}$, sépare les deux termes.`, R`The first factor has a reference limit. For $\frac{u}{x}$, split the two terms.`, R`للعامل الأول نهاية مرجعية. بالنسبة لـ $\frac{u}{x}$ افصل الحدين.`)],
+    [[L('séparer', 'split', 'الفصل'),
+      L(R`$\dfrac{u}{x}=\dfrac{\sqrt[3]{x}}{x}+\dfrac{\tan x}{x}=\dfrac{1}{\sqrt[3]{x^2}}+\dfrac{\tan x}{x}$.`, R`$\dfrac{u}{x}=\dfrac{\sqrt[3]{x}}{x}+\dfrac{\tan x}{x}=\dfrac{1}{\sqrt[3]{x^2}}+\dfrac{\tan x}{x}$.`, R`$\dfrac{u}{x}=\dfrac{\sqrt[3]{x}}{x}+\dfrac{\tan x}{x}=\dfrac{1}{\sqrt[3]{x^2}}+\dfrac{\tan x}{x}$.`),
+      L(R`Comment se comporte $\dfrac{1}{\sqrt[3]{x^2}}$ quand $x\to0^+$ ?`, R`How does $\dfrac{1}{\sqrt[3]{x^2}}$ behave as $x\to0^+$?`, R`كيف يتصرف $\dfrac{1}{\sqrt[3]{x^2}}$ عندما $x\to0^+$؟`),
+      L(R`Il devient arbitrairement grand (son dénominateur tend vers zéro par valeurs positives).`, R`It grows without bound (its denominator tends to zero through positive values).`, R`يكبر بلا حد (مقامه يؤول إلى الصفر بقيم موجبة).`)],
+     [L('conclure', 'conclude', 'الاستنتاج'),
+      L(R`$\frac{\tan x}{x}\to1$ et $\frac{\arctan u}{u}\to1$. Que donne le produit d’un facteur tendant vers $1$ par un facteur non borné positif ?`, R`$\frac{\tan x}{x}\to1$ and $\frac{\arctan u}{u}\to1$. What does a factor tending to $1$ times an unbounded positive factor give?`, R`$\frac{\tan x}{x}\to1$ و$\frac{\arctan u}{u}\to1$. ماذا يعطي جداء عامل يؤول إلى $1$ في عامل موجب غير محدود؟`)]],
+    [L(R`Croire que $\frac{\sqrt[3]{x}}{x}\to1$.`, R`Believing $\frac{\sqrt[3]{x}}{x}\to1$.`, R`الاعتقاد أن $\frac{\sqrt[3]{x}}{x}\to1$.`)],
+    L(R`<p>Avec $u=\sqrt[3]{x}+\tan x\to0^+$ : $\dfrac{f(x)}{x}=\dfrac{\arctan u}{u}\cdot\left(\dfrac{1}{\sqrt[3]{x^2}}+\dfrac{\tan x}{x}\right)$.</p><p>Le premier facteur tend vers $1$, le second vers $+\infty$ : $\lim\limits_{x\to0^+}\frac{f(x)}{x}=+\infty$.</p>`,
+      R`<p>With $u=\sqrt[3]{x}+\tan x\to0^+$: $\dfrac{f(x)}{x}=\dfrac{\arctan u}{u}\cdot\left(\dfrac{1}{\sqrt[3]{x^2}}+\dfrac{\tan x}{x}\right)$.</p><p>The first factor tends to $1$, the second to $+\infty$: $\lim\limits_{x\to0^+}\frac{f(x)}{x}=+\infty$.</p>`,
+      R`<p>مع $u=\sqrt[3]{x}+\tan x\to0^+$: $\dfrac{f(x)}{x}=\dfrac{\arctan u}{u}\cdot\left(\dfrac{1}{\sqrt[3]{x^2}}+\dfrac{\tan x}{x}\right)$.</p><p>العامل الأول يؤول إلى $1$ والثاني إلى $+\infty$: $\lim\limits_{x\to0^+}\frac{f(x)}{x}=+\infty$.</p>`));
+
+  add('ch3-q4',
+    [L(R`Pour $x<0$ : $\frac{f(x)}{x}=\frac{\sqrt[3]{1-x}}{x}+\frac{x-1}{x}$. Traite les deux termes séparément.`, R`For $x<0$: $\frac{f(x)}{x}=\frac{\sqrt[3]{1-x}}{x}+\frac{x-1}{x}$. Handle the two terms separately.`, R`من أجل $x<0$: $\frac{f(x)}{x}=\frac{\sqrt[3]{1-x}}{x}+\frac{x-1}{x}$. عالج الحدين على حدة.`),
+     L(R`Une racine cubique croît beaucoup moins vite que $x$ : pose $t=1-x\to+\infty$ et regarde $\frac{\sqrt[3]{t}}{t}$.`, R`A cube root grows much more slowly than $x$: set $t=1-x\to+\infty$ and look at $\frac{\sqrt[3]{t}}{t}$.`, R`الجذر المكعب ينمو أبطأ بكثير من $x$: ضع $t=1-x\to+\infty$ وانظر إلى $\frac{\sqrt[3]{t}}{t}$.`)],
+    [[L('le terme racine', 'the root term', 'حد الجذر'),
+      L(R`$\dfrac{\sqrt[3]{1-x}}{x}=-\dfrac{\sqrt[3]{t}}{t}\cdot\dfrac{1-x}{-x}$ avec $\dfrac{\sqrt[3]{t}}{t}=\dfrac{1}{\sqrt[3]{t^2}}$.`, R`$\dfrac{\sqrt[3]{1-x}}{x}=-\dfrac{\sqrt[3]{t}}{t}\cdot\dfrac{1-x}{-x}$ with $\dfrac{\sqrt[3]{t}}{t}=\dfrac{1}{\sqrt[3]{t^2}}$.`, R`$\dfrac{\sqrt[3]{1-x}}{x}=-\dfrac{\sqrt[3]{t}}{t}\cdot\dfrac{1-x}{-x}$ مع $\dfrac{\sqrt[3]{t}}{t}=\dfrac{1}{\sqrt[3]{t^2}}$.`),
+      L(R`Vers quoi tend ce terme ?`, R`What does this term tend to?`, R`إلى ماذا يؤول هذا الحد؟`),
+      L(R`Vers zéro : $\frac{1}{\sqrt[3]{t^2}}\to0$ et $\frac{1-x}{-x}\to1$.`, R`To zero: $\frac{1}{\sqrt[3]{t^2}}\to0$ and $\frac{1-x}{-x}\to1$.`, R`إلى الصفر: $\frac{1}{\sqrt[3]{t^2}}\to0$ و$\frac{1-x}{-x}\to1$.`)],
+     [L('le terme affine', 'the linear term', 'الحد التآلفي'),
+      L(R`$\frac{x-1}{x}=1-\frac1x$. Additionne les deux limites. (Ne confonds pas avec la limite de $f(x)$ elle-même.)`, R`$\frac{x-1}{x}=1-\frac1x$. Add the two limits. (Don’t confuse with the limit of $f(x)$ itself.)`, R`$\frac{x-1}{x}=1-\frac1x$. اجمع النهايتين. (لا تخلط مع نهاية $f(x)$ نفسها.)`)]],
+    [L(R`Donner la limite de $f(x)$ au lieu de $\frac{f(x)}{x}$.`, R`Giving the limit of $f(x)$ instead of $\frac{f(x)}{x}$.`, R`إعطاء نهاية $f(x)$ بدل $\frac{f(x)}{x}$.`)],
+    L(R`<p>$\dfrac{\sqrt[3]{1-x}}{x}=-\dfrac{\sqrt[3]{1-x}}{1-x}\cdot\dfrac{1-x}{-x}$, et $\dfrac{\sqrt[3]{t}}{t}=\dfrac{1}{\sqrt[3]{t^2}}\to0$ quand $t=1-x\to+\infty$.</p><p>Donc $\dfrac{f(x)}{x}=\dfrac{\sqrt[3]{1-x}}{x}+1-\dfrac1x\to0+1=1$.</p>`,
+      R`<p>$\dfrac{\sqrt[3]{1-x}}{x}=-\dfrac{\sqrt[3]{1-x}}{1-x}\cdot\dfrac{1-x}{-x}$, and $\dfrac{\sqrt[3]{t}}{t}=\dfrac{1}{\sqrt[3]{t^2}}\to0$ as $t=1-x\to+\infty$.</p><p>So $\dfrac{f(x)}{x}=\dfrac{\sqrt[3]{1-x}}{x}+1-\dfrac1x\to0+1=1$.</p>`,
+      R`<p>$\dfrac{\sqrt[3]{1-x}}{x}=-\dfrac{\sqrt[3]{1-x}}{1-x}\cdot\dfrac{1-x}{-x}$، و$\dfrac{\sqrt[3]{t}}{t}=\dfrac{1}{\sqrt[3]{t^2}}\to0$ عندما $t=1-x\to+\infty$.</p><p>إذن $\dfrac{f(x)}{x}=\dfrac{\sqrt[3]{1-x}}{x}+1-\dfrac1x\to0+1=1$.</p>`));
+
+  add('ch3-q5',
+    [L(R`Sur $I$, $u=\sqrt[3]{x}+\tan x$ est continue et strictement croissante (somme de deux telles fonctions). Et $\arctan$ ?`, R`On $I$, $u=\sqrt[3]{x}+\tan x$ is continuous and strictly increasing (sum of two such functions). And $\arctan$?`, R`على $I$ تكون $u=\sqrt[3]{x}+\tan x$ متصلة وتزايدية قطعا (مجموع دالتين كذلك). و$\arctan$؟`),
+     L(R`Trouve $g(0)$ et la limite de $g$ en $\frac{\pi}{2}^-$ ; une limite d’$\arctan$ n’est jamais atteinte.`, R`Find $g(0)$ and the limit of $g$ at $\frac{\pi}{2}^-$; a limit of $\arctan$ is never reached.`, R`أوجد $g(0)$ ونهاية $g$ عند $\frac{\pi}{2}^-$؛ نهاية $\arctan$ لا تُبلغ أبدا.`)],
+    [[L('monotonie', 'monotonicity', 'الرتابة'),
+      L(R`$g=\arctan\circ u$ : composée de deux fonctions continues strictement croissantes.`, R`$g=\arctan\circ u$: composition of two continuous strictly increasing functions.`, R`$g=\arctan\circ u$: مركب دالتين متصلتين تزايديتين قطعا.`),
+      L(R`Que valent $g(0)$ et $\lim\limits_{x\to\frac{\pi}{2}^-}u(x)$ ?`, R`What are $g(0)$ and $\lim\limits_{x\to\frac{\pi}{2}^-}u(x)$?`, R`ما قيمتا $g(0)$ و$\lim\limits_{x\to\frac{\pi}{2}^-}u(x)$؟`),
+      L(R`$g(0)=\arctan0=0$, et $u\to+\infty$ (à cause de $\tan$).`, R`$g(0)=\arctan0=0$, and $u\to+\infty$ (because of $\tan$).`, R`$g(0)=\arctan0=0$، و$u\to+\infty$ (بسبب $\tan$).`)],
+     [L('l’image', 'the image', 'الصورة'),
+      L(R`Donc $g\to\frac{\pi}{2}$, sans l’atteindre. Écris $g(I)$ et compare-le à $I=\left[0;\frac{\pi}{2}\right[$.`, R`So $g\to\frac{\pi}{2}$ without reaching it. Write $g(I)$ and compare it with $I=\left[0;\frac{\pi}{2}\right[$.`, R`إذن $g\to\frac{\pi}{2}$ دون أن تبلغها. اكتب $g(I)$ وقارنها بـ $I=\left[0;\frac{\pi}{2}\right[$.`)]],
+    [L(R`Inclure $\frac{\pi}{2}$ dans l’image.`, R`Including $\frac{\pi}{2}$ in the image.`, R`إدراج $\frac{\pi}{2}$ في الصورة.`),
+     L(R`Croire que $\tan$ pose problème en $\frac{\pi}{2}$, qui n’est pas dans $I$.`, R`Thinking $\tan$ causes trouble at $\frac{\pi}{2}$, which isn’t in $I$.`, R`الاعتقاد أن $\tan$ تطرح مشكلا عند $\frac{\pi}{2}$ وهي ليست في $I$.`)],
+    L(R`<p>$u=\sqrt[3]{x}+\tan x$ est continue et strictement croissante sur $I$, de $0$ à $+\infty$ ; $\arctan$ aussi. Donc $g$ est continue, strictement croissante, $g(0)=0$ et $\lim\limits_{\frac{\pi}{2}^-}g=\frac{\pi}{2}$.</p><p>$g(I)=\left[0;\frac{\pi}{2}\right[=I$ : $g$ est une bijection de $I$ sur $I$.</p>`,
+      R`<p>$u=\sqrt[3]{x}+\tan x$ is continuous and strictly increasing on $I$, from $0$ to $+\infty$; so is $\arctan$. Hence $g$ is continuous, strictly increasing, $g(0)=0$ and $\lim\limits_{\frac{\pi}{2}^-}g=\frac{\pi}{2}$.</p><p>$g(I)=\left[0;\frac{\pi}{2}\right[=I$: $g$ is a bijection from $I$ onto $I$.</p>`,
+      R`<p>$u=\sqrt[3]{x}+\tan x$ متصلة وتزايدية قطعا على $I$ من $0$ إلى $+\infty$؛ و$\arctan$ كذلك. إذن $g$ متصلة وتزايدية قطعا، $g(0)=0$ و$\lim\limits_{\frac{\pi}{2}^-}g=\frac{\pi}{2}$.</p><p>$g(I)=\left[0;\frac{\pi}{2}\right[=I$: $g$ تقابل من $I$ نحو $I$.</p>`));
+
+  add('ch3-q6',
+    [L(R`Pour $x\in I$ : $g^{-1}(x)=x\iff g(x)=x$ (applique $g$ aux deux membres).`, R`For $x\in I$: $g^{-1}(x)=x\iff g(x)=x$ (apply $g$ to both sides).`, R`من أجل $x\in I$: $g^{-1}(x)=x\iff g(x)=x$ (طبّق $g$ على الطرفين).`),
+     L(R`$\arctan(v)=x$ avec $x\in\left]-\frac{\pi}{2};\frac{\pi}{2}\right[$ équivaut à $v=\tan x$.`, R`$\arctan(v)=x$ with $x\in\left]-\frac{\pi}{2};\frac{\pi}{2}\right[$ is equivalent to $v=\tan x$.`, R`$\arctan(v)=x$ مع $x\in\left]-\frac{\pi}{2};\frac{\pi}{2}\right[$ تكافئ $v=\tan x$.`)],
+    [[L(R`se ramener à $\tan$`, R`reduce to $\tan$`, R`الرجوع إلى $\tan$`),
+      L(R`$g(x)=x\iff\arctan\left(\sqrt[3]{x}+\tan x\right)=x\iff\sqrt[3]{x}+\tan x=\tan x$.`, R`$g(x)=x\iff\arctan\left(\sqrt[3]{x}+\tan x\right)=x\iff\sqrt[3]{x}+\tan x=\tan x$.`, R`$g(x)=x\iff\arctan\left(\sqrt[3]{x}+\tan x\right)=x\iff\sqrt[3]{x}+\tan x=\tan x$.`),
+      L(R`À quoi se réduit cette égalité ?`, R`What does this equality reduce to?`, R`إلامَ تؤول هذه المساواة؟`),
+      L(R`$\sqrt[3]{x}=0$.`, R`$\sqrt[3]{x}=0$.`, R`$\sqrt[3]{x}=0$.`)],
+     [L('conclure', 'conclude', 'الاستنتاج'),
+      L(R`Résous $\sqrt[3]{x}=0$ dans $I$ et écris l’ensemble des solutions.`, R`Solve $\sqrt[3]{x}=0$ in $I$ and write the solution set.`, R`حل $\sqrt[3]{x}=0$ في $I$ واكتب مجموعة الحلول.`)]],
+    [L(R`Croire que tout $x$ convient en oubliant le terme $\sqrt[3]{x}$.`, R`Thinking every $x$ works by forgetting the term $\sqrt[3]{x}$.`, R`الاعتقاد أن كل $x$ يصلح بنسيان الحد $\sqrt[3]{x}$.`)],
+    L(R`<p>Pour $x\in I$ : $g^{-1}(x)=x\iff g(x)=x\iff\sqrt[3]{x}+\tan x=\tan x$ (car $x\in\left]-\frac{\pi}{2};\frac{\pi}{2}\right[$) $\iff\sqrt[3]{x}=0\iff x=0$.</p><p>L’ensemble des solutions est $\{0\}$.</p>`,
+      R`<p>For $x\in I$: $g^{-1}(x)=x\iff g(x)=x\iff\sqrt[3]{x}+\tan x=\tan x$ (since $x\in\left]-\frac{\pi}{2};\frac{\pi}{2}\right[$) $\iff\sqrt[3]{x}=0\iff x=0$.</p><p>The solution set is $\{0\}$.</p>`,
+      R`<p>من أجل $x\in I$: $g^{-1}(x)=x\iff g(x)=x\iff\sqrt[3]{x}+\tan x=\tan x$ (لأن $x\in\left]-\frac{\pi}{2};\frac{\pi}{2}\right[$) $\iff\sqrt[3]{x}=0\iff x=0$.</p><p>مجموعة الحلول هي $\{0\}$.</p>`));
+
+  add('ch3-q7',
+    [L(R`Compare d’abord $g(t)$ et $t$ pour $t\in I$ : $\sqrt[3]{t}\ge0$, donc $\sqrt[3]{t}+\tan t\ge\tan t$.`, R`First compare $g(t)$ and $t$ for $t\in I$: $\sqrt[3]{t}\ge0$, so $\sqrt[3]{t}+\tan t\ge\tan t$.`, R`قارن أولا $g(t)$ و$t$ من أجل $t\in I$: $\sqrt[3]{t}\ge0$، إذن $\sqrt[3]{t}+\tan t\ge\tan t$.`),
+     L(R`Pour faire apparaître $g^{-1}(x)$, choisis bien le point où appliquer cette inégalité.`, R`To make $g^{-1}(x)$ appear, choose carefully where to apply that inequality.`, R`لإظهار $g^{-1}(x)$ اختر جيدا النقطة التي تطبق فيها هذه المتفاوتة.`)],
+    [[L('l’inégalité sur $g$', 'the inequality on $g$', 'المتفاوتة على $g$'),
+      L(R`$\arctan$ est croissante : $\arctan\left(\sqrt[3]{t}+\tan t\right)\ge\arctan(\tan t)$, et $\arctan(\tan t)=t$ car $t\in I$.`, R`$\arctan$ is increasing: $\arctan\left(\sqrt[3]{t}+\tan t\right)\ge\arctan(\tan t)$, and $\arctan(\tan t)=t$ since $t\in I$.`, R`$\arctan$ تزايدية: $\arctan\left(\sqrt[3]{t}+\tan t\right)\ge\arctan(\tan t)$، و$\arctan(\tan t)=t$ لأن $t\in I$.`),
+      L(R`Dans quel sens est l’inégalité entre $g(t)$ et $t$ ?`, R`Which way does the inequality between $g(t)$ and $t$ go?`, R`في أي اتجاه المتفاوتة بين $g(t)$ و$t$؟`),
+      L(R`$g(t)$ est plus grand que (ou égal à) $t$.`, R`$g(t)$ is greater than (or equal to) $t$.`, R`$g(t)$ أكبر من (أو تساوي) $t$.`)],
+     [L('le bon point', 'the right point', 'النقطة المناسبة'),
+      L(R`Prends pour $t$ l’antécédent de $x$ par $g$ (il est dans $I$). Que devient alors $g(t)$ ? Conclus. ($g^{-1}$ est croissante, et un dessin ne prouve rien.)`, R`Take as $t$ the preimage of $x$ under $g$ (it lies in $I$). What does $g(t)$ become? Conclude. ($g^{-1}$ is increasing, and a drawing proves nothing.)`, R`خذ $t$ سابق $x$ بالدالة $g$ (وهو في $I$). ماذا تصبح $g(t)$؟ استنتج. ($g^{-1}$ تزايدية، والرسم لا يبرهن شيئا.)`)]],
+    [L(R`Inverser le sens de l’inégalité.`, R`Reversing the inequality.`, R`قلب اتجاه المتفاوتة.`),
+     L(R`Croire que $g^{-1}$ est décroissante.`, R`Thinking $g^{-1}$ is decreasing.`, R`الاعتقاد أن $g^{-1}$ تناقصية.`)],
+    L(R`<p>Pour $t\in I$ : $\sqrt[3]{t}+\tan t\ge\tan t$ et $\arctan$ est croissante, donc $g(t)\ge\arctan(\tan t)=t$. Ainsi $g(t)\ge t$ pour tout $t\in I$.</p><p>On l’applique à $t=g^{-1}(x)\in I$ : $x=g(t)\ge t=g^{-1}(x)$.</p>`,
+      R`<p>For $t\in I$: $\sqrt[3]{t}+\tan t\ge\tan t$ and $\arctan$ is increasing, so $g(t)\ge\arctan(\tan t)=t$. Thus $g(t)\ge t$ for all $t\in I$.</p><p>Apply it to $t=g^{-1}(x)\in I$: $x=g(t)\ge t=g^{-1}(x)$.</p>`,
+      R`<p>من أجل $t\in I$: $\sqrt[3]{t}+\tan t\ge\tan t$ و$\arctan$ تزايدية، إذن $g(t)\ge\arctan(\tan t)=t$. وهكذا $g(t)\ge t$ لكل $t\in I$.</p><p>نطبقها على $t=g^{-1}(x)\in I$: $x=g(t)\ge t=g^{-1}(x)$.</p>`));
+})(window.SUITES);

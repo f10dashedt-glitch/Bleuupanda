@@ -1,0 +1,201 @@
+/* La continuité · tutor help, part 7: k13 (n-th roots, rational exponents) and challenge ch1
+   (f(x) = (1 − cos 2x)/x² for x < 0, f(x) = a√(x+4) for x ≥ 0). */
+window.SUITES = window.SUITES || {};
+(function (S) {
+  const R = String.raw;
+  const L = (fr, en, ar) => ({ fr, en, ar });
+  S.tutor = S.tutor || {};
+  const add = (id, hints, steps, mistakes, solution) => {
+    S.tutor[id] = { hints, guidedSteps: steps.map(([goal, text, q, a]) => ({ goal, text, check: q ? { q, a } : undefined })), commonMistakes: mistakes, completeSolution: solution };
+  };
+
+  /* ───── k13 · n-th roots ───── */
+  add('k13-u1',
+    [L(R`$x^n=a$ avec $a>0$ : si $n$ est pair, il y a deux solutions opposées ; si $n$ est impair, une seule.`, R`$x^n=a$ with $a>0$: if $n$ is even, there are two opposite solutions; if $n$ is odd, only one.`, R`$x^n=a$ مع $a>0$: إذا كان $n$ زوجيا يوجد حلان متقابلان؛ وإذا كان فرديا حل واحد.`),
+     L(R`Calcule $\sqrt[4]{16}$ : quel nombre positif, élevé à la puissance $4$, donne $16$ ?`, R`Compute $\sqrt[4]{16}$: which positive number raised to the power $4$ gives $16$?`, R`احسب $\sqrt[4]{16}$: أي عدد موجب مرفوع إلى القوة $4$ يعطي $16$؟`)],
+    [[L('la racine quatrième', 'the fourth root', 'الجذر الرابع'),
+      L(R`$2^4=16$, donc $\sqrt[4]{16}=2$.`, R`$2^4=16$, so $\sqrt[4]{16}=2$.`, R`$2^4=16$، إذن $\sqrt[4]{16}=2$.`),
+      L(R`Que vaut $(-2)^4$ ?`, R`What is $(-2)^4$?`, R`ما قيمة $(-2)^4$؟`),
+      L(R`$16$ aussi : l’exposant pair efface le signe.`, R`$16$ too: the even exponent erases the sign.`, R`$16$ أيضا: الأس الزوجي يمحو الإشارة.`)],
+     [L('conclure', 'conclude', 'الاستنتاج'),
+      L(R`$n=4$ est pair et $16>0$ : écris l’ensemble des deux solutions. (Ne confonds pas avec $x^2=16$.)`, R`$n=4$ is even and $16>0$: write the set of both solutions. (Don’t confuse with $x^2=16$.)`, R`$n=4$ زوجي و$16>0$: اكتب مجموعة الحلين. (لا تخلط مع $x^2=16$.)`)]],
+    [L(R`Oublier la solution négative quand $n$ est pair.`, R`Forgetting the negative solution when $n$ is even.`, R`نسيان الحل السالب عندما يكون $n$ زوجيا.`)],
+    L(R`<p>$a=16>0$ et $n=4$ pair : $x=\pm\sqrt[4]{16}=\pm2$.</p><p>L’ensemble des solutions est $\{-2\,;\,2\}$.</p>`,
+      R`<p>$a=16>0$ and $n=4$ even: $x=\pm\sqrt[4]{16}=\pm2$.</p><p>The solution set is $\{-2\,;\,2\}$.</p>`,
+      R`<p>$a=16>0$ و$n=4$ زوجي: $x=\pm\sqrt[4]{16}=\pm2$.</p><p>مجموعة الحلول هي $\{-2\,;\,2\}$.</p>`));
+
+  add('k13-u2',
+    [L(R`Un cube garde le signe : $x^3<0\iff x<0$. Avec $n$ impair, l’équation a une seule solution.`, R`A cube keeps the sign: $x^3<0\iff x<0$. With $n$ odd, the equation has a single solution.`, R`المكعب يحفظ الإشارة: $x^3<0\iff x<0$. مع $n$ فردي للمعادلة حل واحد.`),
+     L(R`Dans ce cours, $\sqrt[n]{\ }$ ne s’applique qu’aux réels positifs : passe par $\sqrt[3]{8}$.`, R`In this course, $\sqrt[n]{\ }$ only applies to non-negative reals: go through $\sqrt[3]{8}$.`, R`في هذا الدرس $\sqrt[n]{\ }$ تطبق فقط على الأعداد الموجبة: مرّ عبر $\sqrt[3]{8}$.`)],
+    [[L('la racine cubique', 'the cube root', 'الجذر المكعب'),
+      L(R`$2^3=8$, donc $\sqrt[3]{8}=2$.`, R`$2^3=8$, so $\sqrt[3]{8}=2$.`, R`$2^3=8$، إذن $\sqrt[3]{8}=2$.`),
+      L(R`$2$ est-il solution de $x^3=-8$ ?`, R`Is $2$ a solution of $x^3=-8$?`, R`هل $2$ حل للمعادلة $x^3=-8$؟`),
+      L(R`Non : $2^3=8\neq-8$.`, R`No: $2^3=8\neq-8$.`, R`لا: $2^3=8\neq-8$.`)],
+     [L('conclure', 'conclude', 'الاستنتاج'),
+      L(R`La solution doit être négative, et sa valeur absolue est $\sqrt[3]{8}$. Écris l’ensemble des solutions.`, R`The solution must be negative, with absolute value $\sqrt[3]{8}$. Write the solution set.`, R`يجب أن يكون الحل سالبا وقيمته المطلقة $\sqrt[3]{8}$. اكتب مجموعة الحلول.`)]],
+    [L(R`Croire qu’il n’y a pas de solution parce que $-8<0$.`, R`Believing there is no solution because $-8<0$.`, R`الاعتقاد أنه لا يوجد حل لأن $-8<0$.`),
+     L(R`Ajouter une solution positive comme pour $n$ pair.`, R`Adding a positive solution as for even $n$.`, R`إضافة حل موجب كما في حالة $n$ زوجي.`)],
+    L(R`<p>$n=3$ impair et $a=-8<0$ : $x=-\sqrt[3]{8}=-2$. L’ensemble des solutions est $\{-2\}$.</p><p>(Le symbole $\sqrt[3]{-8}$ n’est pas défini dans ce cours.)</p>`,
+      R`<p>$n=3$ odd and $a=-8<0$: $x=-\sqrt[3]{8}=-2$. The solution set is $\{-2\}$.</p><p>(The symbol $\sqrt[3]{-8}$ is not defined in this course.)</p>`,
+      R`<p>$n=3$ فردي و$a=-8<0$: $x=-\sqrt[3]{8}=-2$. مجموعة الحلول هي $\{-2\}$.</p><p>(الرمز $\sqrt[3]{-8}$ غير معرف في هذا الدرس.)</p>`));
+
+  add('k13-u3',
+    [L(R`Écris $9$ comme une puissance de $3$, et $4$ comme $2\times2$.`, R`Write $9$ as a power of $3$, and $4$ as $2\times2$.`, R`اكتب $9$ كقوة لـ $3$، و$4$ على شكل $2\times2$.`),
+     L(R`Utilise la règle $\sqrt[np]{a^p}=\sqrt[n]{a}$ pour simplifier l’indice.`, R`Use the rule $\sqrt[np]{a^p}=\sqrt[n]{a}$ to simplify the index.`, R`استعمل القاعدة $\sqrt[np]{a^p}=\sqrt[n]{a}$ لتبسيط الدليل.`)],
+    [[L('réécrire', 'rewrite', 'إعادة الكتابة'),
+      L(R`$\sqrt[4]{9}=\sqrt[2\cdot2]{3^2}$.`, R`$\sqrt[4]{9}=\sqrt[2\cdot2]{3^2}$.`, R`$\sqrt[4]{9}=\sqrt[2\cdot2]{3^2}$.`),
+      L(R`Pourquoi $3$ ne convient-il pas ?`, R`Why doesn’t $3$ work?`, R`لماذا لا يصلح $3$؟`),
+      L(R`$3^4=81\neq9$.`, R`$3^4=81\neq9$.`, R`$3^4=81\neq9$.`)],
+     [L('simplifier', 'simplify', 'التبسيط'),
+      L(R`Avec $n=2$ et $p=2$, la règle simplifie l’indice et l’exposant par $2$. Que reste-t-il ? Vérifie en élevant à la puissance $4$.`, R`With $n=2$ and $p=2$, the rule cancels $2$ from index and exponent. What remains? Check by raising to the power $4$.`, R`مع $n=2$ و$p=2$ تختزل القاعدة $2$ من الدليل والأس. ماذا يبقى؟ تحقق بالرفع إلى القوة $4$.`)]],
+    [L(R`Croire que $\sqrt[4]{9}=3$.`, R`Believing $\sqrt[4]{9}=3$.`, R`الاعتقاد أن $\sqrt[4]{9}=3$.`)],
+    L(R`<p>$\sqrt[4]{9}=\sqrt[2\cdot2]{3^2}=\sqrt{3}$ (règle $\sqrt[np]{a^p}=\sqrt[n]{a}$), soit $\sqrt3$.</p><p>Contrôle : $(\sqrt3)^4=3^2=9$.</p>`,
+      R`<p>$\sqrt[4]{9}=\sqrt[2\cdot2]{3^2}=\sqrt{3}$ (rule $\sqrt[np]{a^p}=\sqrt[n]{a}$), i.e. $\sqrt3$.</p><p>Check: $(\sqrt3)^4=3^2=9$.</p>`,
+      R`<p>$\sqrt[4]{9}=\sqrt[2\cdot2]{3^2}=\sqrt{3}$ (القاعدة $\sqrt[np]{a^p}=\sqrt[n]{a}$)، أي $\sqrt3$.</p><p>تحقق: $(\sqrt3)^4=3^2=9$.</p>`));
+
+  add('k13-a1',
+    [L(R`$a^{\frac pq}=\left(\sqrt[q]{a}\right)^p$ : le dénominateur de l’exposant est l’indice de la racine.`, R`$a^{\frac pq}=\left(\sqrt[q]{a}\right)^p$: the exponent’s denominator is the root’s index.`, R`$a^{\frac pq}=\left(\sqrt[q]{a}\right)^p$: مقام الأس هو دليل الجذر.`),
+     L(R`Commence par $\sqrt[3]{8}$, puis élève au carré.`, R`Start with $\sqrt[3]{8}$, then square it.`, R`ابدأ بـ $\sqrt[3]{8}$ ثم ربّع.`)],
+    [[L('la racine cubique', 'the cube root', 'الجذر المكعب'),
+      L(R`$8^{\frac23}=\left(\sqrt[3]{8}\right)^2$.`, R`$8^{\frac23}=\left(\sqrt[3]{8}\right)^2$.`, R`$8^{\frac23}=\left(\sqrt[3]{8}\right)^2$.`),
+      L(R`Que vaut $\sqrt[3]{8}$ ?`, R`What is $\sqrt[3]{8}$?`, R`ما قيمة $\sqrt[3]{8}$؟`),
+      L(R`$2$, car $2^3=8$.`, R`$2$, since $2^3=8$.`, R`$2$ لأن $2^3=8$.`)],
+     [L('élever au carré', 'square it', 'التربيع'),
+      L(R`Il reste à élever ce résultat au carré.`, R`Now square that result.`, R`يبقى تربيع هذه النتيجة.`)]],
+    [L(R`S’arrêter à $8^{\frac13}$.`, R`Stopping at $8^{\frac13}$.`, R`التوقف عند $8^{\frac13}$.`),
+     L(R`Multiplier la base par l’exposant.`, R`Multiplying the base by the exponent.`, R`ضرب الأساس في الأس.`)],
+    L(R`<p>$8^{\frac23}=\left(\sqrt[3]{8}\right)^2=2^2=4$.</p>`,
+      R`<p>$8^{\frac23}=\left(\sqrt[3]{8}\right)^2=2^2=4$.</p>`,
+      R`<p>$8^{\frac23}=\left(\sqrt[3]{8}\right)^2=2^2=4$.</p>`));
+
+  add('k13-a2',
+    [L(R`Forme $\frac00$. Pose $t=\sqrt[3]{x}$ : alors $x=t^3$, et $t\to1$ quand $x\to1$.`, R`Form $\frac00$. Set $t=\sqrt[3]{x}$: then $x=t^3$, and $t\to1$ as $x\to1$.`, R`شكل $\frac00$. ضع $t=\sqrt[3]{x}$: إذن $x=t^3$ و$t\to1$ عندما $x\to1$.`),
+     L(R`Factorise $t^3-1$ avec l’identité $a^3-b^3=(a-b)(a^2+ab+b^2)$.`, R`Factor $t^3-1$ with $a^3-b^3=(a-b)(a^2+ab+b^2)$.`, R`عمّل $t^3-1$ بالمتطابقة $a^3-b^3=(a-b)(a^2+ab+b^2)$.`)],
+    [[L('changement de variable', 'change of variable', 'تغيير المتغير'),
+      L(R`$\dfrac{\sqrt[3]{x}-1}{x-1}=\dfrac{t-1}{t^3-1}$.`, R`$\dfrac{\sqrt[3]{x}-1}{x-1}=\dfrac{t-1}{t^3-1}$.`, R`$\dfrac{\sqrt[3]{x}-1}{x-1}=\dfrac{t-1}{t^3-1}$.`),
+      L(R`Factorise $t^3-1$.`, R`Factor $t^3-1$.`, R`عمّل $t^3-1$.`),
+      L(R`$(t-1)(t^2+t+1)$.`, R`$(t-1)(t^2+t+1)$.`, R`$(t-1)(t^2+t+1)$.`)],
+     [L('conclure', 'conclude', 'الاستنتاج'),
+      L(R`Simplifie par $t-1$, puis fais tendre $t$ vers $1$ dans $\frac{1}{t^2+t+1}$.`, R`Cancel $t-1$, then let $t\to1$ in $\frac{1}{t^2+t+1}$.`, R`اختزل $t-1$ ثم اجعل $t$ يؤول إلى $1$ في $\frac{1}{t^2+t+1}$.`)]],
+    [L(R`Confondre avec la racine carrée (qui donnerait $\frac12$).`, R`Confusing with the square root (which would give $\frac12$).`, R`الخلط مع الجذر المربع (الذي يعطي $\frac12$).`),
+     L(R`Inverser le résultat.`, R`Inverting the result.`, R`قلب النتيجة.`)],
+    L(R`<p>Avec $t=\sqrt[3]{x}$ : $x-1=t^3-1=(t-1)(t^2+t+1)$, donc $\dfrac{\sqrt[3]{x}-1}{x-1}=\dfrac{1}{t^2+t+1}$.</p><p>Quand $x\to1$, $t\to1$ et la limite vaut $\frac{1}{1+1+1}=\frac13$.</p>`,
+      R`<p>With $t=\sqrt[3]{x}$: $x-1=t^3-1=(t-1)(t^2+t+1)$, so $\dfrac{\sqrt[3]{x}-1}{x-1}=\dfrac{1}{t^2+t+1}$.</p><p>As $x\to1$, $t\to1$ and the limit is $\frac{1}{1+1+1}=\frac13$.</p>`,
+      R`<p>مع $t=\sqrt[3]{x}$: $x-1=t^3-1=(t-1)(t^2+t+1)$، إذن $\dfrac{\sqrt[3]{x}-1}{x-1}=\dfrac{1}{t^2+t+1}$.</p><p>عندما $x\to1$ يؤول $t$ إلى $1$ والنهاية تساوي $\frac{1}{1+1+1}=\frac13$.</p>`));
+
+  add('k13-m1',
+    [L(R`Forme $\infty-\infty$. Avec $A=\sqrt[3]{x^3+x^2}$, utilise $A-x=\dfrac{A^3-x^3}{A^2+Ax+x^2}$ (conjugué « cubique »).`, R`Form $\infty-\infty$. With $A=\sqrt[3]{x^3+x^2}$, use $A-x=\dfrac{A^3-x^3}{A^2+Ax+x^2}$ (a “cubic” conjugate).`, R`شكل $\infty-\infty$. مع $A=\sqrt[3]{x^3+x^2}$ استعمل $A-x=\dfrac{A^3-x^3}{A^2+Ax+x^2}$ (مرافق «مكعب»).`),
+     L(R`Divise ensuite numérateur et dénominateur par $x^2$ et étudie $\frac Ax$.`, R`Then divide top and bottom by $x^2$ and study $\frac Ax$.`, R`ثم اقسم البسط والمقام على $x^2$ وادرس $\frac Ax$.`)],
+    [[L('le numérateur', 'the numerator', 'البسط'),
+      L(R`$A^3-x^3=(x^3+x^2)-x^3=x^2$.`, R`$A^3-x^3=(x^3+x^2)-x^3=x^2$.`, R`$A^3-x^3=(x^3+x^2)-x^3=x^2$.`),
+      L(R`Vers quoi tend $\frac Ax=\sqrt[3]{1+\frac1x}$ ?`, R`What does $\frac Ax=\sqrt[3]{1+\frac1x}$ tend to?`, R`إلى ماذا يؤول $\frac Ax=\sqrt[3]{1+\frac1x}$؟`),
+      L(R`Vers $1$.`, R`To $1$.`, R`إلى $1$.`)],
+     [L('le dénominateur', 'the denominator', 'المقام'),
+      L(R`$\dfrac{x^2}{A^2+Ax+x^2}=\dfrac{1}{\left(\frac Ax\right)^2+\frac Ax+1}$. Calcule la limite (il y a trois termes au dénominateur, pas un).`, R`$\dfrac{x^2}{A^2+Ax+x^2}=\dfrac{1}{\left(\frac Ax\right)^2+\frac Ax+1}$. Find the limit (there are three terms below, not one).`, R`$\dfrac{x^2}{A^2+Ax+x^2}=\dfrac{1}{\left(\frac Ax\right)^2+\frac Ax+1}$. احسب النهاية (في المقام ثلاثة حدود وليس حدا واحدا).`)]],
+    [L(R`Conclure zéro devant « $\infty-\infty$ ».`, R`Concluding zero from “$\infty-\infty$”.`, R`استنتاج الصفر أمام «$\infty-\infty$».`),
+     L(R`Prendre le dénominateur équivalent à $x^2$ au lieu de $3x^2$.`, R`Taking the denominator as equivalent to $x^2$ instead of $3x^2$.`, R`اعتبار المقام مكافئا لـ $x^2$ بدل $3x^2$.`)],
+    L(R`<p>Avec $A=\sqrt[3]{x^3+x^2}$ : $A-x=\dfrac{A^3-x^3}{A^2+Ax+x^2}=\dfrac{x^2}{A^2+Ax+x^2}=\dfrac{1}{\left(\frac Ax\right)^2+\frac Ax+1}$.</p><p>Or $\frac Ax=\sqrt[3]{1+\frac1x}\to1$, d’où la limite $\frac{1}{1+1+1}=\frac13$.</p>`,
+      R`<p>With $A=\sqrt[3]{x^3+x^2}$: $A-x=\dfrac{A^3-x^3}{A^2+Ax+x^2}=\dfrac{x^2}{A^2+Ax+x^2}=\dfrac{1}{\left(\frac Ax\right)^2+\frac Ax+1}$.</p><p>Since $\frac Ax=\sqrt[3]{1+\frac1x}\to1$, the limit is $\frac{1}{1+1+1}=\frac13$.</p>`,
+      R`<p>مع $A=\sqrt[3]{x^3+x^2}$: $A-x=\dfrac{A^3-x^3}{A^2+Ax+x^2}=\dfrac{x^2}{A^2+Ax+x^2}=\dfrac{1}{\left(\frac Ax\right)^2+\frac Ax+1}$.</p><p>وبما أن $\frac Ax=\sqrt[3]{1+\frac1x}\to1$ فالنهاية تساوي $\frac{1}{1+1+1}=\frac13$.</p>`));
+
+  add('k13-m2',
+    [L(R`Les indices $4$, $6$, $3$, $2$ ont pour PPCM $12$ : pose $t=\sqrt[12]{2-x}$, qui tend vers $+\infty$ quand $x\to-\infty$.`, R`The indices $4$, $6$, $3$, $2$ have LCM $12$: set $t=\sqrt[12]{2-x}$, which tends to $+\infty$ as $x\to-\infty$.`, R`الدلائل $4$ و$6$ و$3$ و$2$ مضاعفها المشترك الأصغر $12$: ضع $t=\sqrt[12]{2-x}$ الذي يؤول إلى $+\infty$ عندما $x\to-\infty$.`),
+     L(R`Exprime chaque racine comme une puissance de $t$, puis compare les termes dominants.`, R`Express each root as a power of $t$, then compare the leading terms.`, R`عبّر عن كل جذر كقوة لـ $t$ ثم قارن الحدود الرئيسية.`)],
+    [[L('puissances de $t$', 'powers of $t$', 'قوى $t$'),
+      L(R`$\sqrt[4]{2-x}=t^3$, $\sqrt[6]{2-x}=t^2$, $\sqrt[3]{2-x}=t^4$, $\sqrt{2-x}=t^6$.`, R`$\sqrt[4]{2-x}=t^3$, $\sqrt[6]{2-x}=t^2$, $\sqrt[3]{2-x}=t^4$, $\sqrt{2-x}=t^6$.`, R`$\sqrt[4]{2-x}=t^3$، $\sqrt[6]{2-x}=t^2$، $\sqrt[3]{2-x}=t^4$، $\sqrt{2-x}=t^6$.`),
+      L(R`Quel est le quotient en fonction de $t$ ?`, R`What is the quotient in terms of $t$?`, R`ما الخارج بدلالة $t$؟`),
+      L(R`$\dfrac{t^3-t^2}{t^4-t^6}$.`, R`$\dfrac{t^3-t^2}{t^4-t^6}$.`, R`$\dfrac{t^3-t^2}{t^4-t^6}$.`)],
+     [L('factoriser', 'factor', 'التعميل'),
+      L(R`$t^3-t^2=t^2(t-1)$ et $t^4-t^6=-t^4(t-1)(t+1)$. Simplifie et fais tendre $t$ vers $+\infty$.`, R`$t^3-t^2=t^2(t-1)$ and $t^4-t^6=-t^4(t-1)(t+1)$. Simplify and let $t\to+\infty$.`, R`$t^3-t^2=t^2(t-1)$ و$t^4-t^6=-t^4(t-1)(t+1)$. بسّط واجعل $t$ يؤول إلى $+\infty$.`)]],
+    [L(R`Croire que les termes dominants se compensent : $t^3$ en haut, $-t^6$ en bas.`, R`Believing the leading terms cancel: $t^3$ on top, $-t^6$ below.`, R`الاعتقاد أن الحدود الرئيسية تتعادل: $t^3$ في الأعلى و$-t^6$ في الأسفل.`)],
+    L(R`<p>Avec $t=\sqrt[12]{2-x}\to+\infty$ :</p><p>$$\frac{t^3-t^2}{t^4-t^6}=\frac{t^2(t-1)}{-t^4(t-1)(t+1)}=-\frac{1}{t^2(t+1)}\to0.$$</p><p>La limite vaut $0$.</p>`,
+      R`<p>With $t=\sqrt[12]{2-x}\to+\infty$:</p><p>$$\frac{t^3-t^2}{t^4-t^6}=\frac{t^2(t-1)}{-t^4(t-1)(t+1)}=-\frac{1}{t^2(t+1)}\to0.$$</p><p>The limit is $0$.</p>`,
+      R`<p>مع $t=\sqrt[12]{2-x}\to+\infty$:</p><p>$$\frac{t^3-t^2}{t^4-t^6}=\frac{t^2(t-1)}{-t^4(t-1)(t+1)}=-\frac{1}{t^2(t+1)}\to0.$$</p><p>النهاية تساوي $0$.</p>`));
+
+  /* ───── ch1 · f(x) = (1 − cos 2x)/x² (x < 0), f(x) = a√(x+4) (x ≥ 0) ───── */
+  add('ch1-q1',
+    [L(R`Pour $x<0$, $f(x)=\frac{1-\cos 2x}{x^2}$. La référence est $\lim\limits_{u\to0}\frac{1-\cos u}{u^2}=\frac12$ avec $u=2x$.`, R`For $x<0$, $f(x)=\frac{1-\cos 2x}{x^2}$. The reference is $\lim\limits_{u\to0}\frac{1-\cos u}{u^2}=\frac12$ with $u=2x$.`, R`من أجل $x<0$: $f(x)=\frac{1-\cos 2x}{x^2}$. المرجع هو $\lim\limits_{u\to0}\frac{1-\cos u}{u^2}=\frac12$ مع $u=2x$.`),
+     L(R`Il faut $(2x)^2=4x^2$ au dénominateur : compense par un facteur.`, R`You need $(2x)^2=4x^2$ below: compensate with a factor.`, R`يلزم $(2x)^2=4x^2$ في المقام: عوّض بعامل.`)],
+    [[L('ajuster', 'adjust', 'التعديل'),
+      L(R`$\dfrac{1-\cos 2x}{x^2}=4\cdot\dfrac{1-\cos 2x}{(2x)^2}$.`, R`$\dfrac{1-\cos 2x}{x^2}=4\cdot\dfrac{1-\cos 2x}{(2x)^2}$.`, R`$\dfrac{1-\cos 2x}{x^2}=4\cdot\dfrac{1-\cos 2x}{(2x)^2}$.`),
+      L(R`Vers quoi tend $\dfrac{1-\cos 2x}{(2x)^2}$ ?`, R`What does $\dfrac{1-\cos 2x}{(2x)^2}$ tend to?`, R`إلى ماذا يؤول $\dfrac{1-\cos 2x}{(2x)^2}$؟`),
+      L(R`$\frac12$.`, R`$\frac12$.`, R`$\frac12$.`)],
+     [L('conclure', 'conclude', 'الاستنتاج'),
+      L(R`Multiplie : $4\times\frac12$.`, R`Multiply: $4\times\frac12$.`, R`اضرب: $4\times\frac12$.`)]],
+    [L(R`Oublier le facteur $4$ ou le $\frac12$.`, R`Forgetting the factor $4$ or the $\frac12$.`, R`نسيان العامل $4$ أو $\frac12$.`)],
+    L(R`<p>$$\lim_{x\to0^-}f(x)=\lim_{x\to0^-}4\cdot\frac{1-\cos 2x}{(2x)^2}=4\cdot\frac12=2.$$</p>`,
+      R`<p>$$\lim_{x\to0^-}f(x)=\lim_{x\to0^-}4\cdot\frac{1-\cos 2x}{(2x)^2}=4\cdot\frac12=2.$$</p>`,
+      R`<p>$$\lim_{x\to0^-}f(x)=\lim_{x\to0^-}4\cdot\frac{1-\cos 2x}{(2x)^2}=4\cdot\frac12=2.$$</p>`));
+
+  add('ch1-q2',
+    [L(R`À droite, $f(x)=a\sqrt{x+4}$ est continue et donne $f(0)$. Calcule $f(0)$ en fonction de $a$.`, R`On the right, $f(x)=a\sqrt{x+4}$ is continuous and gives $f(0)$. Compute $f(0)$ in terms of $a$.`, R`على اليمين $f(x)=a\sqrt{x+4}$ متصلة وتعطي $f(0)$. احسب $f(0)$ بدلالة $a$.`),
+     L(R`La continuité en $0$ exige que la limite à gauche (question précédente) soit égale à $f(0)$.`, R`Continuity at $0$ requires the left limit (previous question) to equal $f(0)$.`, R`الاتصال في $0$ يتطلب أن تساوي النهاية على اليسار (السؤال السابق) $f(0)$.`)],
+    [[L('valeur en $0$', 'value at $0$', 'القيمة في $0$'),
+      L(R`$f(0)=a\sqrt{0+4}=2a$.`, R`$f(0)=a\sqrt{0+4}=2a$.`, R`$f(0)=a\sqrt{0+4}=2a$.`),
+      L(R`Quelle équation traduit la continuité en $0$ ?`, R`Which equation expresses continuity at $0$?`, R`ما المعادلة التي تترجم الاتصال في $0$؟`),
+      L(R`$2a=\lim\limits_{x\to0^-}f(x)$.`, R`$2a=\lim\limits_{x\to0^-}f(x)$.`, R`$2a=\lim\limits_{x\to0^-}f(x)$.`)],
+     [L('résoudre', 'solve', 'الحل'),
+      L(R`Remplace la limite à gauche par sa valeur et résous en $a$.`, R`Substitute the left limit and solve for $a$.`, R`عوّض النهاية على اليسار بقيمتها وحل بالنسبة لـ $a$.`)]],
+    [L(R`Oublier le $\sqrt4$ dans $f(0)$.`, R`Forgetting the $\sqrt4$ in $f(0)$.`, R`نسيان $\sqrt4$ في $f(0)$.`),
+     L(R`Croire que tout $a$ convient car $f$ est continue à droite.`, R`Believing any $a$ works since $f$ is right-continuous.`, R`الاعتقاد أن كل $a$ يصلح لأن $f$ متصلة على اليمين.`)],
+    L(R`<p>À droite, $f$ est continue et $f(0)=a\sqrt4=2a$ ; à gauche, la limite vaut $2$.</p><p>Continuité en $0$ $\iff2a=2\iff a=1$.</p>`,
+      R`<p>On the right, $f$ is continuous and $f(0)=a\sqrt4=2a$; on the left, the limit is $2$.</p><p>Continuity at $0$ $\iff2a=2\iff a=1$.</p>`,
+      R`<p>على اليمين $f$ متصلة و$f(0)=a\sqrt4=2a$؛ على اليسار النهاية تساوي $2$.</p><p>الاتصال في $0$ يكافئ $2a=2$، أي $a=1$.</p>`));
+
+  add('ch1-q3',
+    [L(R`Étudie la continuité séparément sur $]-\infty;0[$, sur $]0;+\infty[$, puis au point $0$.`, R`Study continuity separately on $]-\infty;0[$, on $]0;+\infty[$, then at the point $0$.`, R`ادرس الاتصال على حدة على $]-\infty;0[$ وعلى $]0;+\infty[$ ثم في النقطة $0$.`),
+     L(R`La formule $\sqrt{x+4}$ n’est utilisée que pour $x\ge0$ : la contrainte $x\ge-4$ ne joue aucun rôle.`, R`The formula $\sqrt{x+4}$ is only used for $x\ge0$: the constraint $x\ge-4$ plays no role.`, R`الصيغة $\sqrt{x+4}$ تستعمل فقط من أجل $x\ge0$: القيد $x\ge-4$ لا دور له.`)],
+    [[L('les deux morceaux', 'the two pieces', 'الجزآن'),
+      L(R`Sur $]-\infty;0[$ : quotient de fonctions continues, avec $x^2\neq0$. Sur $]0;+\infty[$ : $\sqrt{x+4}$ est continue.`, R`On $]-\infty;0[$: quotient of continuous functions, with $x^2\neq0$. On $]0;+\infty[$: $\sqrt{x+4}$ is continuous.`, R`على $]-\infty;0[$: خارج دالتين متصلتين مع $x^2\neq0$. على $]0;+\infty[$: $\sqrt{x+4}$ متصلة.`),
+      L(R`Et au point $0$, avec $a=1$ ?`, R`And at the point $0$, with $a=1$?`, R`وفي النقطة $0$ مع $a=1$؟`),
+      L(R`$f$ y est continue (question précédente).`, R`$f$ is continuous there (previous question).`, R`$f$ متصلة فيها (السؤال السابق).`)],
+     [L('conclure', 'conclude', 'الاستنتاج'),
+      L(R`Rassemble les trois résultats : quel est le plus grand ensemble où $f$ est continue ?`, R`Combine the three results: what is the largest set where $f$ is continuous?`, R`اجمع النتائج الثلاث: ما أكبر مجموعة تكون فيها $f$ متصلة؟`)]],
+    [L(R`Exclure $0$, alors que le choix de $a$ vient de le régler.`, R`Excluding $0$, although the choice of $a$ just settled it.`, R`استبعاد $0$ رغم أن اختيار $a$ قد حسمه.`),
+     L(R`Imposer $x\ge-4$ sur tout le domaine.`, R`Imposing $x\ge-4$ on the whole domain.`, R`فرض $x\ge-4$ على كل المجال.`)],
+    L(R`<p>Sur $]-\infty;0[$ : quotient de fonctions continues, $x^2\neq0$. Sur $]0;+\infty[$ : $\sqrt{x+4}$ continue. En $0$ : continue pour $a=1$.</p><p>Donc $f$ est continue sur $\mathbb{R}$.</p>`,
+      R`<p>On $]-\infty;0[$: quotient of continuous functions, $x^2\neq0$. On $]0;+\infty[$: $\sqrt{x+4}$ continuous. At $0$: continuous for $a=1$.</p><p>So $f$ is continuous on $\mathbb{R}$.</p>`,
+      R`<p>على $]-\infty;0[$: خارج دالتين متصلتين، $x^2\neq0$. على $]0;+\infty[$: $\sqrt{x+4}$ متصلة. في $0$: متصلة من أجل $a=1$.</p><p>إذن $f$ متصلة على $\mathbb{R}$.</p>`));
+
+  add('ch1-q4',
+    [L(R`Pour $x>0$, $h(x)=\frac{\sqrt{x+4}-2}{x}$ : forme $\frac00$ en $0$. Multiplie par la quantité conjuguée.`, R`For $x>0$, $h(x)=\frac{\sqrt{x+4}-2}{x}$: form $\frac00$ at $0$. Multiply by the conjugate.`, R`من أجل $x>0$: $h(x)=\frac{\sqrt{x+4}-2}{x}$: شكل $\frac00$ في $0$. اضرب في المرافق.`),
+     L(R`$h(0)$ doit être égal à la limite à droite de $h$ en $0$.`, R`$h(0)$ must equal the right limit of $h$ at $0$.`, R`يجب أن تساوي $h(0)$ النهاية على اليمين لـ $h$ في $0$.`)],
+    [[L('conjugué', 'conjugate', 'المرافق'),
+      L(R`$\dfrac{\sqrt{x+4}-2}{x}=\dfrac{(x+4)-4}{x(\sqrt{x+4}+2)}$.`, R`$\dfrac{\sqrt{x+4}-2}{x}=\dfrac{(x+4)-4}{x(\sqrt{x+4}+2)}$.`, R`$\dfrac{\sqrt{x+4}-2}{x}=\dfrac{(x+4)-4}{x(\sqrt{x+4}+2)}$.`),
+      L(R`Simplifie par $x$.`, R`Cancel $x$.`, R`اختزل $x$.`),
+      L(R`$\dfrac{1}{\sqrt{x+4}+2}$.`, R`$\dfrac{1}{\sqrt{x+4}+2}$.`, R`$\dfrac{1}{\sqrt{x+4}+2}$.`)],
+     [L('la valeur', 'the value', 'القيمة'),
+      L(R`Fais tendre $x$ vers $0^+$ : le dénominateur tend vers $\sqrt4+2$. Conclus.`, R`Let $x\to0^+$: the denominator tends to $\sqrt4+2$. Conclude.`, R`اجعل $x$ يؤول إلى $0^+$: المقام يؤول إلى $\sqrt4+2$. استنتج.`)]],
+    [L(R`Oublier le $+2$ du dénominateur.`, R`Forgetting the $+2$ in the denominator.`, R`نسيان $+2$ في المقام.`)],
+    L(R`<p>$h(x)=\dfrac{\sqrt{x+4}-2}{x}=\dfrac{1}{\sqrt{x+4}+2}\xrightarrow[x\to0^+]{}\dfrac{1}{2+2}=\frac14$.</p><p>On pose $h(0)=\frac14$.</p>`,
+      R`<p>$h(x)=\dfrac{\sqrt{x+4}-2}{x}=\dfrac{1}{\sqrt{x+4}+2}\xrightarrow[x\to0^+]{}\dfrac{1}{2+2}=\frac14$.</p><p>Set $h(0)=\frac14$.</p>`,
+      R`<p>$h(x)=\dfrac{\sqrt{x+4}-2}{x}=\dfrac{1}{\sqrt{x+4}+2}\xrightarrow[x\to0^+]{}\dfrac{1}{2+2}=\frac14$.</p><p>نضع $h(0)=\frac14$.</p>`));
+
+  add('ch1-q5',
+    [L(R`Pour $x>0$, $f(x)=\sqrt{x+4}$. Calcule d’abord la limite de $\frac{\sqrt{x+4}-2}{\sqrt x}$ en $+\infty$.`, R`For $x>0$, $f(x)=\sqrt{x+4}$. First find the limit of $\frac{\sqrt{x+4}-2}{\sqrt x}$ at $+\infty$.`, R`من أجل $x>0$: $f(x)=\sqrt{x+4}$. احسب أولا نهاية $\frac{\sqrt{x+4}-2}{\sqrt x}$ في $+\infty$.`),
+     L(R`Divise chaque terme par $\sqrt x$ : $\frac{\sqrt{x+4}}{\sqrt x}=\sqrt{1+\frac4x}$.`, R`Divide each term by $\sqrt x$: $\frac{\sqrt{x+4}}{\sqrt x}=\sqrt{1+\frac4x}$.`, R`اقسم كل حد على $\sqrt x$: $\frac{\sqrt{x+4}}{\sqrt x}=\sqrt{1+\frac4x}$.`)],
+    [[L('limite intérieure', 'inner limit', 'النهاية الداخلية'),
+      L(R`$\dfrac{\sqrt{x+4}-2}{\sqrt x}=\sqrt{1+\frac4x}-\dfrac{2}{\sqrt x}$.`, R`$\dfrac{\sqrt{x+4}-2}{\sqrt x}=\sqrt{1+\frac4x}-\dfrac{2}{\sqrt x}$.`, R`$\dfrac{\sqrt{x+4}-2}{\sqrt x}=\sqrt{1+\frac4x}-\dfrac{2}{\sqrt x}$.`),
+      L(R`Vers quoi tend cette expression ?`, R`What does this expression tend to?`, R`إلى ماذا تؤول هذه العبارة؟`),
+      L(R`Vers $\sqrt1-0$, c’est-à-dire $1$.`, R`To $\sqrt1-0$, i.e. $1$.`, R`إلى $\sqrt1-0$، أي $1$.`)],
+     [L('composer', 'compose', 'التركيب'),
+      L(R`L’argument du cosinus tend donc vers $\pi$, et $\cos$ est continue en $\pi$. Rappelle la valeur de $\cos\pi$.`, R`So the cosine’s argument tends to $\pi$, and $\cos$ is continuous at $\pi$. Recall the value of $\cos\pi$.`, R`إذن متغير جيب التمام يؤول إلى $\pi$ و$\cos$ متصلة في $\pi$. تذكر قيمة $\cos\pi$.`)]],
+    [L(R`Croire que $\cos$ oscille : son argument ne part pas à l’infini.`, R`Believing $\cos$ oscillates: its argument doesn’t go to infinity.`, R`الاعتقاد أن $\cos$ تتذبذب: متغيرها لا يؤول إلى اللانهاية.`)],
+    L(R`<p>$\dfrac{\sqrt{x+4}-2}{\sqrt x}=\sqrt{1+\frac4x}-\dfrac{2}{\sqrt x}\to1$, donc l’argument tend vers $\pi$.</p><p>$\cos$ étant continue en $\pi$, la limite vaut $\cos\pi=-1$.</p>`,
+      R`<p>$\dfrac{\sqrt{x+4}-2}{\sqrt x}=\sqrt{1+\frac4x}-\dfrac{2}{\sqrt x}\to1$, so the argument tends to $\pi$.</p><p>As $\cos$ is continuous at $\pi$, the limit is $\cos\pi=-1$.</p>`,
+      R`<p>$\dfrac{\sqrt{x+4}-2}{\sqrt x}=\sqrt{1+\frac4x}-\dfrac{2}{\sqrt x}\to1$، إذن المتغير يؤول إلى $\pi$.</p><p>بما أن $\cos$ متصلة في $\pi$ فالنهاية تساوي $\cos\pi=-1$.</p>`));
+
+  add('ch1-q6',
+    [L(R`$E$ n’est pas continue en $f(0)=2$ : le théorème de composition ne s’applique pas. Il faut regarder de quel côté $f(x)$ s’approche de $2$.`, R`$E$ isn’t continuous at $f(0)=2$: the composition theorem doesn’t apply. Look at which side $f(x)$ approaches $2$ from.`, R`$E$ غير متصلة في $f(0)=2$: مبرهنة التركيب لا تطبق. انظر من أي جهة يقترب $f(x)$ من $2$.`),
+     L(R`À gauche, utilise $1-\cos 2x=2\sin^2x$ et $|\sin x|<|x|$ pour $x\neq0$.`, R`On the left, use $1-\cos 2x=2\sin^2x$ and $|\sin x|<|x|$ for $x\neq0$.`, R`على اليسار استعمل $1-\cos 2x=2\sin^2x$ و$|\sin x|<|x|$ من أجل $x\neq0$.`)],
+    [[L('à droite', 'on the right', 'على اليمين'),
+      L(R`Pour $x\ge0$ proche de $0$ : $f(x)=\sqrt{x+4}\in[2;3[$, donc $E(f(x))=2=g(0)$.`, R`For $x\ge0$ near $0$: $f(x)=\sqrt{x+4}\in[2;3[$, so $E(f(x))=2=g(0)$.`, R`من أجل $x\ge0$ قريب من $0$: $f(x)=\sqrt{x+4}\in[2;3[$، إذن $E(f(x))=2=g(0)$.`),
+      L(R`Pour $x<0$, $f(x)=\frac{2\sin^2x}{x^2}$ est-il au-dessus ou en dessous de $2$ ?`, R`For $x<0$, is $f(x)=\frac{2\sin^2x}{x^2}$ above or below $2$?`, R`من أجل $x<0$، هل $f(x)=\frac{2\sin^2x}{x^2}$ فوق $2$ أم تحتها؟`),
+      L(R`En dessous : $\sin^2x< x^2$, donc $f(x)<2$ (tout en tendant vers $2$).`, R`Below: $\sin^2x< x^2$, so $f(x)<2$ (while tending to $2$).`, R`تحتها: $\sin^2x< x^2$، إذن $f(x)<2$ (مع أيلولتها إلى $2$).`)],
+     [L('à gauche', 'on the left', 'على اليسار'),
+      L(R`Près de $0^-$, $f(x)$ est entre $1$ et $2$ (strictement sous $2$) : que vaut $E(f(x))$ ? Compare à $g(0)$ et conclus côté par côté.`, R`Near $0^-$, $f(x)$ lies between $1$ and $2$ (strictly below $2$): what is $E(f(x))$? Compare with $g(0)$ and conclude side by side.`, R`قرب $0^-$ يكون $f(x)$ بين $1$ و$2$ (تحت $2$ قطعا): ما قيمة $E(f(x))$؟ قارن بـ $g(0)$ واستنتج جهة بجهة.`)]],
+    [L(R`Appliquer la composition alors que $E$ n’est pas continue en $2$.`, R`Applying composition although $E$ isn’t continuous at $2$.`, R`تطبيق التركيب رغم أن $E$ غير متصلة في $2$.`)],
+    L(R`<p>Pour $x<0$ proche de $0$ : $1-\cos 2x=2\sin^2x$ et $\sin^2x< x^2$, donc $1< f(x)<2$ et $E(f(x))=1$. Pour $x\ge0$ proche de $0$ : $2\le f(x)<3$, donc $E(f(x))=2=g(0)$.</p><p>Limite à gauche $1\neq2$ : $g$ est continue à droite en $0$ mais pas à gauche.</p>`,
+      R`<p>For $x<0$ near $0$: $1-\cos 2x=2\sin^2x$ and $\sin^2x< x^2$, so $1< f(x)<2$ and $E(f(x))=1$. For $x\ge0$ near $0$: $2\le f(x)<3$, so $E(f(x))=2=g(0)$.</p><p>Left limit $1\neq2$: $g$ is right-continuous at $0$ but not left-continuous.</p>`,
+      R`<p>من أجل $x<0$ قريب من $0$: $1-\cos 2x=2\sin^2x$ و$\sin^2x< x^2$، إذن $1< f(x)<2$ و$E(f(x))=1$. من أجل $x\ge0$ قريب من $0$: $2\le f(x)<3$، إذن $E(f(x))=2=g(0)$.</p><p>النهاية على اليسار $1\neq2$: $g$ متصلة على اليمين في $0$ وليس على اليسار.</p>`));
+})(window.SUITES);

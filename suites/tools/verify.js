@@ -114,6 +114,10 @@ if (S.parts) S.parts.forEach((p, i) => { checkL(p.title, `parts[${i}].title`); i
 (S.sourceNotes || []).forEach((n, i) => checkL(n, `sourceNotes[${i}]`));
 // Tutor help ("Je ne comprends pas"): every entry targets a real question, is complete in every language,
 // and no hint or guided step quotes the text of the correct option (that belongs to the full correction only).
+function norm(s) {
+  return s.replace(/\\(dfrac|tfrac)/g, '\\frac').replace(/\\displaystyle|\\left|\\right|\\,|\\;|\\ |\\!|\s+/g, '')
+    .replace(/\\frac\{(\w)\}\{(\w)\}/g, '\\frac$1$2').replace(/\{,\}/g, ',').replace(/\\limits/g, '');
+}
 const qById = {};
 ALL.forEach((id) => ['understand', 'apply', 'mastery'].forEach((s) => S.concepts[id].stages[s].forEach((q) => { qById[q.id] = q; })));
 S.challenges.forEach((c) => c.questions.forEach((q) => { qById[q.id] = q; }));
@@ -127,6 +131,10 @@ Object.entries(S.tutor || {}).forEach(([qid, h]) => {
     if (s.check) { checkL(s.check.q, `tutor.${qid}.step${i}.q`); checkL(s.check.a, `tutor.${qid}.step${i}.a`); early.push(s.check.q, s.check.a); } });
   (h.commonMistakes || []).forEach((x, i) => checkL(x, `tutor.${qid}.mistakes[${i}]`));
   checkL(h.completeSolution, `tutor.${qid}.solution`);
+  // The correction must state the answer key: every formula of the correct option appears in it (notation normalised).
+  LANGS.forEach((l) => { const sol = norm(h.completeSolution[l]); (q.options[q.answer].t[l].match(/\$[^$]+\$/g) || []).forEach((m) => {
+    const f = m.slice(1, -1), key = norm(f.includes('=') ? f.slice(f.indexOf('=') + 1) : f);
+    if (!sol.includes(key)) err(`tutor.${qid} [${l}]: the correction never states ${m}`); }); });
   LANGS.forEach((l) => { const ans = q.options[q.answer].t[l].trim(); early.forEach((x) => { if (x[l].includes(ans)) err(`tutor.${qid} [${l}]: a hint or guided step reveals the answer ${ans}`); }); });
 });
 S.outline.forEach((o) => (o.requires || []).forEach((r) => { if (S.outline.findIndex((x) => x.id === r) >= S.outline.findIndex((x) => x.id === o.id)) err(`${o.id}: prerequisite ${r} must come earlier`); }));
@@ -287,9 +295,31 @@ expect('r-c12-3', 2 * 2 + 3 * 2, 10);
   { let x = 3; for (let n = 0; n < 15; n++) { const y = (x * x + 4) / (2 * x); expect(`tutor c4-m2 identity ${n}`, y - 2, (x - 2) ** 2 / (2 * x)); num.push('c4-m2 >=2'); if (y < 2 - 1e-12) err('MATH tutor c4-m2 bound'); x = y; } }
   { const s = seq(0, (v) => Math.sqrt(v + 2), 60); expect('tutor c10-a2 limit', Math.round(s[60] * 1e9) / 1e9, 2); [2, -1].forEach((l) => expect(`tutor c10-a2 root ${l}`, l * l - l - 2, 0)); }
   { const f = (x) => 4 - 3 / x; expect('tutor ch2-q1 f(2)', f(2), 2.5); expect('tutor ch2-q1 f(3)', f(3), 3); let x = 2; for (let n = 0; n < 30; n++) { x = f(x); num.push('ch2 stable'); if (x < 2 || x > 3) err('MATH tutor ch2-q1 stable'); } }
+  // rollout files tutor-2 … tutor-7: intermediate values quoted in hints, steps and corrections
+  { const u = (n) => n * n - 6 * n; for (let n = 0; n < 12; n++) expect(`tutor c3-a1 diff ${n}`, u(n + 1) - u(n), 2 * n - 5); }
+  { const u = (n) => 2 ** n / n; expect('tutor c3-a2 u1=u2', u(1), u(2)); for (let n = 1; n < 15; n++) expect(`tutor c3-a2 ratio ${n}`, u(n + 1) / u(n), 2 * n / (n + 1)); }
+  { const u = (n) => (2 * n + 3) / (n + 1); for (let n = 0; n < 15; n++) expect(`tutor c4-a1 form ${n}`, u(n), 2 + 1 / (n + 1)); expect('tutor c4-a1 u0', u(0), 3); expect('tutor c4-a2 M=2 trap', 0.5 * 2 + 2, 3); }
+  { const u = (n) => (-1) ** n * n / (n + 1); expect('tutor c4-m1 u1', u(1), -0.5); expect('tutor c4-m1 u2', u(2), 2 / 3); }
+  { expect('tutor c5-a2 sum', [3, 6, 12, 24, 48, 96].reduce((a, b) => a + b), 189); expect('tutor c5-a2 formula', 3 * (1 - 64) / (1 - 2), 189); }
+  { const u = seq(0, (v) => -2 * v + 3, 5); [0, 3, -3, 9, -15, 33].forEach((v, i) => expect(`tutor c6-a2 u${i}`, u[i], v)); for (let n = 0; n <= 5; n++) expect(`tutor c6-a2 form ${n}`, u[n], 1 - (-2) ** n); }
+  { const u = seq(2, (v) => 2 / 3 * v + 1, 12); let S = 0; for (let n = 0; n <= 12; n++) { S += u[n]; expect(`tutor c6-m1 u${n}`, u[n], 3 - (2 / 3) ** n); expect(`tutor c6-m1 S${n}`, S, 3 * n + 3 * (2 / 3) ** (n + 1)); } expect('tutor c6-m1 S1', 2 + 7 / 3, 13 / 3); expect('tutor c6-m2 u1', 0.5 * 6 + 3, 6); expect('tutor c6-m2 u0=3', 1.5 + 3, 4.5); }
+  { expect('tutor c7-a1 n=199', 2 / 200, 0.01); if (!(2 / 201 < 0.01)) err('MATH tutor c7-a1'); expect('tutor c7-a2 n=100', 1 / 100 ** 2, 1e-4); }
+  { const g = (n) => n * (Math.sqrt(1 + 1 / n) - 1); expect('tutor c8-m2 limit', Math.round(g(1e7) * 1e5) / 1e5, 0.5); expect('tutor c8-a2 conj', Math.sqrt(101) - 10, 1 / (Math.sqrt(101) + 10)); }
+  { for (let n = 1; n < 30; n++) { let T = 0; for (let k = 1; k <= n; k++) T += n / (n * n + k); num.push('c9-m1'); if (T < n * n / (n * n + n) - 1e-12 || T > n * n / (n * n + 1) + 1e-12) err(`MATH tutor c9-m1 bounds ${n}`); } }
+  { let u = 0; for (let n = 1; n < 40; n++) { u += 1 / (n * n); num.push('c10-a1'); if (u > 2 - 1 / n + 1e-12) err(`MATH tutor c10-a1 bound ${n}`); } expect('tutor c10-a1 u3', 1 + 1 / 4 + 1 / 9, 49 / 36); expect('tutor c10-m2 u1', 0.5 * (3 + 4 / 3), 13 / 6); }
+  { const v = (n) => { let s = 0; for (let k = 1; k <= n; k++) s += 1 / (k * k); return s + 1 / n; }; for (let n = 1; n < 20; n++) expect(`tutor c11-a2 diff ${n}`, v(n + 1) - v(n), -1 / (n * (n + 1) ** 2)); expect('tutor c11-a1 v3', 49 / 36 + 1 / 3, 61 / 36); }
+  { const fact = (n) => (n < 2 ? 1 : n * fact(n - 1)); const v = (n) => { let s = 0; for (let k = 0; k <= n; k++) s += 1 / fact(k); return s + 1 / (n * fact(n)); }; for (let n = 1; n < 12; n++) expect(`tutor c11-m1 diff ${n}`, v(n + 1) - v(n), -1 / (n * (n + 1) * fact(n + 1))); expect('tutor c11-m1 n=2', 1 / 6 + 1 / 18 - 1 / 4, -1 / 36); expect('tutor c11-m2 5', 5 * fact(5), 600); expect('tutor c11-m2 6', 6 * fact(6), 4320); }
+  { expect('tutor c12-m1 f(1/2)', 0.5 * (2 - 0.5), 0.75); expect('tutor c12-a2', Math.sqrt(2 * 2 + 5), 3); const s = seq(4, (v) => Math.sqrt(v + 6), 60); expect('tutor c13-m2 limit', Math.round(s[60] * 1e9) / 1e9, 3); expect('tutor c13-m2 u1', s[1], Math.sqrt(10)); expect('tutor c13-a1', -3 + 10 * 4, 37); }
+  { const u = (n) => 6 - 6 * (2 / 3) ** n, r = seq(0, (v) => 2 / 3 * v + 2, 14); let S = 0; for (let n = 0; n <= 14; n++) { S += r[n]; expect(`tutor ch1-q3 u${n}`, r[n], u(n)); expect(`tutor ch1-q4 S${n}`, S, 6 * n - 12 + 18 * (2 / 3) ** (n + 1)); expect(`tutor ch1-q6 w${n}`, u(n + 1) - u(n), 2 * (2 / 3) ** n); } expect('tutor ch1-q5 (2/3)^10', Math.round((2 / 3) ** 10 * 1e4) / 1e4, 0.0173); expect('tutor ch1-q5 (2/3)^11', Math.round((2 / 3) ** 11 * 1e4) / 1e4, 0.0116); if (!(u(10) <= 5.9 && u(11) > 5.9)) err('MATH tutor ch1-q5'); expect('tutor ch1-q5 u10', Math.round(u(10) * 1e3) / 1e3, 5.896); expect('tutor ch1-q5 u11', Math.round(u(11) * 1e3) / 1e3, 5.931); }
+  { const f = (x) => 4 - 3 / x, r = seq(2, f, 14); for (let n = 0; n <= 14; n++) { const t = 3 ** -n; expect(`tutor ch2-q5 u${n}`, r[n], (3 + t) / (1 + t)); expect(`tutor ch2-q6 gap${n}`, 3 - r[n], 2 / (3 ** n + 1)); expect(`tutor ch2-q4 v${n}`, (r[n] - 3) / (r[n] - 1), -t); } expect('tutor ch2-q3 f(5/2)', f(2.5), 14 / 5); if (!(2 / (3 ** 6 + 1) >= 1e-3 && 2 / (3 ** 7 + 1) < 1e-3)) err('MATH tutor ch2-q6'); }
 }
 
-if (S.tutor) console.log(`Tutor help: ${Object.keys(S.tutor).length} exercises`);
+if (S.tutor) {
+  const ex = S.tutorExcluded || [], ids = Object.keys(qById), missing = ids.filter((id) => !S.tutor[id] && !ex.includes(id));
+  ex.forEach((id) => { if (!qById[id]) err(`tutorExcluded: no such question ${id}`); if (S.tutor[id]) err(`${id}: both excluded and tutored`); });
+  console.log(`Tutor help: ${Object.keys(S.tutor).length} of ${ids.length - ex.length} eligible exercises (${ex.length} recall questions excluded)`);
+  if (missing.length) (process.env.TUTOR_PARTIAL ? console.log : err)(`tutor coverage: ${missing.length} eligible exercises have no help: ${missing.join(' ')}`);
+}
 const qCount = ALL.reduce((a, id) => a + ['understand', 'apply', 'mastery'].reduce((b, s) => b + S.concepts[id].stages[s].length, 0), 0) + S.challenges.reduce((a, c) => a + c.questions.length, 0);
 console.log(`Questions: ${qCount} · flashcards: ${S.flashcards.length} · recall: ${S.recall.length} · text checks: ${checks} · numeric checks: ${num.length}`);
 if (errors.length) { console.log(`\n${errors.length} problem(s):`); errors.forEach((e) => console.log(' - ' + e)); process.exit(1); }
