@@ -244,8 +244,15 @@
   function stepHref(id, step) { return `#/learn/${id}/${step}`; }
 
   /* ───────── Views ───────── */
+  // The concept the student worked on last (from the activity log), if it is not mastered yet.
+  function lastStudied() {
+    const e = state.activity.find((a) => a.c && PATH.includes(a.c));
+    return e && !isMastered(e.c) ? e.c : null;
+  }
+  // Parts the student opened or closed on the overview during this visit.
+  const partOpen = {};
   function viewOverview() {
-    const cur = currentConcept();
+    const cur = lastStudied() || currentConcept();
     const done = !cur;
     const cont = done ? '#/challenge' : stepHref(cur, nextStep(cur));
     // A challenge that is open but never attempted gets a one-line pointer on the overview.
@@ -270,17 +277,29 @@
       </section>
       <section class="su-block" aria-labelledby="path-h">
         <h2 id="path-h" class="su-h2">${t('pathTitle')}</h2>
-        ${PARTS().map((p) => `<h3 class="su-h3">${p.title}</h3>${p.note ? `<p class="su-muted">${p.note}</p>` : ''}
-        <ol class="su-path" start="${cnum(p.ids[0])}" aria-label="${t('pathLabel')} · ${p.title}">${p.ids.map(outline).map(row).join('')}</ol>`).join('')}
+        ${PARTS().map((p, i) => {
+          // One collapsible group per part: the part holding the concept to continue is open, the rest show a summary line.
+          const ids = p.ids.filter((id) => PATH.includes(id));
+          const m = ids.filter(isMastered).length;
+          const avg = ids.length ? ids.reduce((a, id) => a + conceptProgress(id), 0) / ids.length : 0;
+          const open = partOpen[i] !== undefined ? partOpen[i] : (cur ? p.ids.includes(cur) : i === 0);
+          return `<details class="su-part" data-part="${i}"${open ? ' open' : ''}>
+            <summary><span class="su-part-title">${p.title}</span><span class="su-part-meta"><span class="su-mini-track" aria-hidden="true"><span style="width:${pct(avg)}%"></span></span>${t('partMastered', { m, n: ids.length })}</span><span class="su-part-chev" aria-hidden="true"></span></summary>
+            ${p.note ? `<p class="su-muted">${p.note}</p>` : ''}
+            <ol class="su-path" start="${cnum(p.ids[0])}" aria-label="${t('pathLabel')} · ${p.title}">${p.ids.map(outline).map(row).join('')}</ol>
+          </details>`;
+        }).join('')}
       </section>
       <section class="su-block" aria-labelledby="ch-h">
         <h2 id="ch-h" class="su-h2">${t('chTitle')}</h2>
         ${challengeList()}
       </section>
-      <section class="su-block" aria-labelledby="src-h">
-        <h2 id="src-h" class="su-h2">${t('sourceTitle')}</h2>
-        <p class="su-muted">${t('sourceIntro')}</p>
-        <ul class="su-source">${S.sourceNotes.map((n) => `<li>${L(n)}</li>`).join('')}</ul>
+      <section class="su-block">
+        <details class="su-part su-src">
+          <summary><span class="su-part-title" id="src-h">${t('sourceTitle')}</span><span class="su-part-meta">${S.sourceNotes.length}</span><span class="su-part-chev" aria-hidden="true"></span></summary>
+          <p class="su-muted">${t('sourceIntro')}</p>
+          <ul class="su-source">${S.sourceNotes.map((n) => `<li>${L(n)}</li>`).join('')}</ul>
+        </details>
       </section>`;
   }
 
@@ -881,6 +900,7 @@
     const due = dueCards().length;
     const badgeEl = $('#cards-badge'); if (badgeEl) { badgeEl.textContent = due; badgeEl.hidden = !due; }
     $('#su-lang').value = lang();
+    if (window.BleuHub) window.BleuHub.mountSwitcher($('.site-header .nav'), { base: C.siteBase || '../', lang: lang(), current: COURSE });
     const tb = $('#theme-toggle');
     if (tb) { tb.dataset.toDark = t('themeDark'); tb.dataset.toLight = t('themeLight'); if (window.bleuupandaThemeSync) window.bleuupandaThemeSync(); }
     $('#storage-warning').hidden = storageOk;
@@ -922,6 +942,7 @@
     e.target.focus();
   });
   window.addEventListener('hashchange', () => render());
+  view().addEventListener('toggle', (e) => { const d = e.target; if (d.dataset && d.dataset.part !== undefined) partOpen[d.dataset.part] = d.open; }, true);
   window.addEventListener('storage', (e) => { if (e.key === C.storageKey) { state = load(); render(true); } });
   if (!state.lang || !S.ui[state.lang]) state.lang = 'fr';
   render(true);

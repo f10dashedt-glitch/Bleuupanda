@@ -1,0 +1,72 @@
+/* bleuupanda lesson registry: the one list of subjects and lessons.
+   Adding a lesson = add its folder (content + index.html, like derivabilite/) and one entry below.
+   The home page hub and the lesson switcher of every course page are built from this list;
+   no navigation markup has to be written by hand.
+
+   Entry fields
+     id          unique id (for an interactive course: its config.courseId)
+     subject     one of the subject ids
+     kind        'course' (interactive engine course) | 'pdf' | 'page'
+     href        path from the site root
+     storageKey  courses only: the localStorage key of the course (read-only here, for progress)
+     concepts    courses only: number of concepts in the course path (checked by lessons/check.js)
+     title, desc { fr, en, ar }
+     extras      optional companion resources: [{ kind: 'pdf' | 'page', href, label: { fr, en, ar } }] */
+(function () {
+  'use strict';
+  const T = (fr, en, ar) => ({ fr, en, ar });
+  window.BLEU_LESSONS = {
+    subjects: [
+      { id: 'maths', title: T('Mathématiques', 'Mathematics', 'الرياضيات') },
+      { id: 'physique', title: T('Physique-chimie', 'Physics and chemistry', 'الفيزياء والكيمياء') },
+      { id: 'methode', title: T('Méthodes de travail', 'Study methods', 'طرق التعلم') }
+    ],
+    lessons: [
+      {
+        id: 'suites', subject: 'maths', kind: 'course', href: 'suites/index.html', storageKey: 'bleuupanda.suites.v1', concepts: 13,
+        title: T('Les suites numériques', 'Sequences', 'المتتاليات العددية'),
+        desc: T('2ᵉ Bac Sciences Maths : récurrence, monotonie, suites arithmétiques et géométriques, limites, suites adjacentes.',
+          '2nd year Sciences Maths: induction, monotonicity, arithmetic and geometric sequences, limits, adjacent sequences.',
+          'الثانية باك علوم رياضية: الترجع، الرتابة، المتتاليات الحسابية والهندسية، النهايات، المتتاليات المتحاذية.'),
+        extras: [{ kind: 'pdf', href: 'need_image/Suites_numeriques_Cours_bleupanda.pdf', label: T('Cours PDF', 'Course PDF', 'الدرس PDF') }]
+      },
+      {
+        id: 'continuite', subject: 'maths', kind: 'course', href: 'continuite/index.html', storageKey: 'bleuupanda.continuite.v1', concepts: 13,
+        title: T('La continuité', 'Continuity', 'الاتصال'),
+        desc: T('2ᵉ Bac Sciences Maths : limites, continuité, TVI, bijection, Arctan et racines n-ièmes.',
+          '2nd year Sciences Maths: limits, continuity, IVT, bijections, arctan and n-th roots.',
+          'الثانية باك علوم رياضية: النهايات، الاتصال، مبرهنة القيم الوسيطية، التقابل، Arctan والجذور من الرتبة n.')
+      },
+      {
+        id: 'derivabilite', subject: 'maths', kind: 'course', href: 'derivabilite/index.html', storageKey: 'bleuupanda.derivabilite.v1', concepts: 14,
+        title: T('La dérivabilité', 'Differentiability', 'قابلية الاشتقاق'),
+        desc: T('2ᵉ Bac Sciences Maths : nombre dérivé, tangente, Rolle, accroissements finis, variations, convexité et primitives.',
+          '2nd year Sciences Maths: derivative, tangent, Rolle, mean value theorem, monotonicity, convexity and antiderivatives.',
+          'الثانية باك علوم رياضية: العدد المشتق، المماس، رول، التزايدات المنتهية، الرتابة، التقعر والدوال الأصلية.')
+      },
+      {
+        id: 'limites-pdf', subject: 'maths', kind: 'pdf', href: 'need_image/Les_Limites_SM_B.pdf',
+        title: T('Asymptotes verticales', 'Vertical asymptotes', 'المقاربات العمودية'),
+        desc: T('1ʳᵉ et 2ᵉ année du bac : la notion de 1/0.', '1st and 2nd year of the bac: the idea of 1/0.', 'الأولى والثانية باك: مفهوم 1/0.')
+      },
+      {
+        id: 'etude-pdf', subject: 'maths', kind: 'pdf', href: 'need_image/bleuupand1.pdf',
+        title: T('Étude de fonction', 'Function study', 'دراسة دالة'),
+        desc: T('Exercices de 1ʳᵉ et 2ᵉ année du bac.', 'Exercises for the 1st and 2nd year of the bac.', 'تمارين للسنة الأولى والثانية باك.')
+      },
+      {
+        id: 'dipole-rc', subject: 'physique', kind: 'course', href: 'dipole-rc/index.html', storageKey: 'bleuupanda.dipole-rc.v1', concepts: 14,
+        title: T('Le dipôle RC', 'The RC circuit', 'ثنائي القطب RC'),
+        desc: T('2ᵉ Bac : condensateur, capacité, associations, charge et décharge, constante de temps, énergie.',
+          '2nd year of the bac: capacitor, capacitance, combinations, charging and discharging, time constant, energy.',
+          'الثانية باك: المكثف، السعة، التجميع، الشحن والتفريغ، ثابتة الزمن، الطاقة.'),
+        extras: [{ kind: 'page', href: 'need_image/dipole-rc.html', label: T('Livre 3D', '3D book', 'الكتاب ثلاثي الأبعاد') }]
+      },
+      {
+        id: 'recall-pdf', subject: 'methode', kind: 'pdf', href: 'need_image/actvR_bleupanda.pdf',
+        title: T('Active recall', 'Active recall', 'الاسترجاع النشط'),
+        desc: T('Comment utiliser le rappel actif pour apprendre plus efficacement.', 'How to use active recall to learn more effectively.', 'كيف تستعمل الاسترجاع النشط لتتعلم بفعالية أكبر.')
+      }
+    ]
+  };
+})();

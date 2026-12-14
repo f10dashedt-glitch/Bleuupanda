@@ -12,6 +12,7 @@
         <meta name="color-scheme" content="light dark">
         <script>try{var t=localStorage.getItem('bleuupanda.theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
         <link rel="stylesheet" href="style.css?v=2">
+        <link rel="stylesheet" href="lessons/hub.css?v=1">
     </head>
     <body>
         <a class="skip-link" href="#main">Skip to content</a>
@@ -89,8 +90,10 @@
             <section class="notes section page-width" id="Notes" aria-labelledby="notes-title">
                 <div class="section-heading">
                     <h2 class="section-title" id="notes-title">Study notes<span>.</span></h2>
-                    <p class="section-aside">Free, for the 1ʳᵉ and 2ᵉ année du bac. Four PDFs and three interactive pages, mostly in French.</p>
+                    <p class="section-aside">Free, for the 1ʳᵉ and 2ᵉ année du bac, grouped by subject. Interactive courses show your progress.</p>
                 </div>
+                <div class="hub" id="lesson-hub">
+                    <noscript>
                 <div class="notes-list">
                     <article class="note-row">
                         <span class="note-tag">Maths</span>
@@ -132,6 +135,8 @@
                         <div class="note-copy"><h3>La dérivabilité</h3><p>Cours interactif de 2ᵉ année Sciences Maths : nombre dérivé, tangente, Rolle, accroissements finis, variations, convexité et primitives, en français, anglais et arabe</p></div>
                         <a class="download-link" href="derivabilite/index.html" aria-label="Open the interactive dérivabilité course">Open <span aria-hidden="true">→</span></a>
                     </article>
+                </div>
+                    </noscript>
                 </div>
             </section>
 
@@ -233,6 +238,9 @@
                 </div>
             </div>
         </dialog>
+        <script src="lessons/registry.js?v=1"></script>
+        <script src="lessons/hub.js?v=1"></script>
+        <script>if (window.BleuHub) { const hub = document.getElementById('lesson-hub'); const draw = () => window.BleuHub.renderHome(hub, { base: '', lang: 'fr', ui: 'en' }); draw(); window.addEventListener('storage', draw); window.addEventListener('pageshow', (e) => { if (e.persisted) draw(); }); }</script>
         <script src="secret.js" defer></script>
         <script src="theme.js" defer></script>
     </body>

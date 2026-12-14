@@ -280,3 +280,23 @@ button.button { font-family: inherit; cursor: pointer; }
 .su-tutor-end { margin-top: .8rem; }
 
 [dir="rtl"] .su-tutor .katex { white-space: nowrap; } /* a formula split over two lines is hard to read in RTL text */
+
+/* Collapsible parts on the overview (one group per course part) */
+.su-part { margin-top: .9rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.su-part > summary { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; padding: 1rem 1.15rem; cursor: pointer; list-style: none; }
+.su-part > summary::-webkit-details-marker { display: none; }
+.su-part > summary:hover .su-part-title { color: var(--blue); }
+.su-part-title { font-weight: 800; }
+.su-part-meta { display: inline-flex; align-items: center; gap: .6rem; margin-inline-start: auto; color: var(--muted); font-size: .85rem; font-weight: 600; }
+.su-part-meta .su-mini-track { width: 90px; }
+.su-part-chev { width: .55rem; height: .55rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .2s ease; }
+.su-part[open] > summary .su-part-chev { transform: rotate(225deg); }
+.su-part > .su-muted, .su-part > .su-path, .su-part > .su-source { margin: 0 1rem 1rem; }
+.su-part > .su-path { padding: 0; }
+@media (max-width: 720px) {
+    .su-part > summary { padding: .9rem; }
+    .su-part-meta { margin-inline-start: 0; width: 100%; }
+    .su-part-chev { position: absolute; inset-inline-end: 1.1rem; }
+    .su-part > summary { position: relative; padding-inline-end: 2.5rem; }
+    .su-part > .su-muted, .su-part > .su-path, .su-part > .su-source { margin: 0 .6rem .8rem; }
+}
