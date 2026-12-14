@@ -107,7 +107,10 @@
   const ctitle = (id) => L(outline(id).title);
   const cnum = (id) => S.outline.findIndex((o) => o.id === id) + 1;
 
-  /* ───────── Concept progress & locks ───────── */
+  /* ───────── Concept progress ─────────
+     Open learning: every ready concept, step, challenge, flashcard and recall prompt is reachable
+     from the start. Progress is measured and shown, never used to block access; the suggested
+     order only appears as tips and as the "continue" pointer. */
   function cs(id) {
     if (!state.concepts[id]) state.concepts[id] = { viewed: { sci: false, child: false }, stages: {} };
     const c = state.concepts[id];
@@ -115,22 +118,21 @@
     return c;
   }
   const isMastered = (id) => cs(id).stages.mastery.passed;
+  // Only concepts whose content is not written yet (ready: false) are unavailable.
   function isUnlocked(id) {
     const o = outline(id);
-    if (!o || !o.ready) return false;
-    // A concept may list its prerequisites; otherwise it needs the previous concept of the path.
-    if (Array.isArray(o.requires)) return o.requires.every(isMastered);
-    const i = PATH.indexOf(id);
-    return i === 0 || (i > 0 && isMastered(PATH[i - 1]));
+    return !!(o && o.ready);
   }
-  function stepAllowed(id, step) {
-    if (!isUnlocked(id)) return { ok: false, why: t('lockedConcept') };
+  function stepAllowed(id) {
+    return isUnlocked(id) ? { ok: true } : { ok: false, why: t('lockedConcept') };
+  }
+  // Suggested order inside a concept: a tip shown above a step, never a barrier.
+  function stepTip(id, step) {
     const c = cs(id);
-    if (step === 'sci' || step === 'child') return { ok: true };
-    if (step === 'understand') return c.viewed.sci && c.viewed.child ? { ok: true } : { ok: false, why: t('needViewed') };
-    if (step === 'apply') return c.stages.understand.passed ? { ok: true } : { ok: false, why: t('needUnderstand') };
-    if (step === 'mastery') return c.stages.apply.passed ? { ok: true } : { ok: false, why: t('needApply') };
-    return { ok: false, why: '' };
+    if (step === 'understand' && !(c.viewed.sci && c.viewed.child)) return t('needViewed');
+    if (step === 'apply' && !c.stages.understand.passed) return t('needUnderstand');
+    if (step === 'mastery' && !c.stages.apply.passed) return t('needApply');
+    return '';
   }
   function stepDone(id, step) {
     const c = cs(id);
@@ -152,7 +154,8 @@
   const overallProgress = () => PATH.reduce((a, id) => a + conceptProgress(id), 0) / PATH.length;
   const nextStep = (id) => STEPS.find((s) => !stepDone(id, s)) || 'mastery';
   function currentConcept() { return PATH.find((id) => isUnlocked(id) && !isMastered(id)) || null; }
-  const contentViewed = (id) => isUnlocked(id) && cs(id).viewed.sci;
+  // Flashcards and recall prompts of every ready concept are available from the start.
+  const contentViewed = (id) => isUnlocked(id);
 
   function allQuestions() {
     const out = [];
@@ -246,7 +249,7 @@
     const done = !cur;
     const cont = done ? '#/challenge' : stepHref(cur, nextStep(cur));
     // A challenge that is open but never attempted gets a one-line pointer on the overview.
-    const fresh = S.challenges.filter((ch) => challengeOpen(ch) && !state.challenges[ch.id]);
+    const fresh = S.challenges.filter((ch) => challengeReady(ch) && !state.challenges[ch.id]);
     const started = Object.keys(state.concepts).length > 0;
     const contLabel = done ? t('chStart') : `${started ? t('continue') : t('start')} : ${t('conceptN', { n: cnum(cur) })} · ${t('step_' + nextStep(cur))}`;
     const row = (o) => {
@@ -295,9 +298,10 @@
       return `<li class="${cls}">${a ? `<a href="${stepHref(id, s)}"${cur ? ' aria-current="step"' : ''}>${label}</a>` : `<span aria-disabled="true">${label}</span>`}</li>`;
     }).join('');
     let body;
+    const tip = allowed.ok ? stepTip(id, step) : '';
     if (!allowed.ok) body = `<p class="su-note su-note-lock">${t('lockedStep')} ${allowed.why}</p><a class="button button-primary" href="${stepHref(id, nextStep(id))}">${t('step_' + nextStep(id))} <span aria-hidden="true">→</span></a>`;
     else if (step === 'sci' || step === 'child') body = explanation(id, step);
-    else body = `<div id="quiz"></div>`;
+    else body = `${tip ? `<p class="su-muted su-tip">${t('tipLabel')} ${tip} <a class="text-link" href="${stepHref(id, nextStep(id))}">${t('step_' + nextStep(id))}</a></p>` : ''}<div id="quiz"></div>`;
     return `
       <section class="su-block su-concept">
         <p class="su-crumb"><a href="#/overview">${t('tabPath')}</a> <span aria-hidden="true">/</span> ${t('conceptN', { n: cnum(id) })}</p>
@@ -468,7 +472,7 @@
     // With prerequisites the next open concept isn't always the next one in the list.
     const nextC = currentConcept();
     // Mastering the last concept of a part opens that part's challenge.
-    const chHere = S.challenges.find((ch) => ch.requires[ch.requires.length - 1] === id && challengeOpen(ch));
+    const chHere = S.challenges.find((ch) => ch.requires[ch.requires.length - 1] === id && challengeReady(ch));
     let cta;
     if (!pass) cta = `<button class="button button-primary" type="button" data-act="retake">${t('retake')}</button><a class="text-link" href="${stepHref(id, 'sci')}">${t('step_sci')}</a>`;
     else if (stage !== 'mastery') cta = `<a class="button button-primary" href="${stepHref(id, STAGES[STAGES.indexOf(stage) + 1])}">${t('nextStep')} <span aria-hidden="true">→</span></a><button class="button su-button-ghost" type="button" data-act="retake">${t('retake')}</button>`;
@@ -496,9 +500,10 @@
   function startStage(id, stage) { startQuiz({ kind: 'stage', cid: id, stage, qs: S.concepts[id].stages[stage].map((q) => Object.assign({ concept: id }, q)) }); }
 
   /* ───────── Challenge ───────── */
-  const challengeOpen = (ch) => ch.requires.every(isMastered);
+  // Challenges are always open; "ready" (all its concepts mastered) only drives the suggestions.
+  const challengeReady = (ch) => ch.requires.every(isMastered);
+  const challengeOpen = () => true;
   function challengeStatus(ch) {
-    if (!challengeOpen(ch)) return 'locked';
     const rec = state.challenges[ch.id];
     if (!rec) return 'new';
     return rec.best >= C.thresholds.challenge ? 'passed' : 'attempted';
@@ -532,7 +537,8 @@
         <div class="su-panel" id="ch-panel">
           ${open ? `<div class="su-statement">${L(ch.intro)}</div><p class="su-muted">${t('stageIntro', { n: ch.questions.length, p: pct(C.thresholds.challenge) })}</p>
             <div class="su-actions"><button class="button button-primary" type="button" data-act="start-ch">${rec ? t('chRetake') : t('chStart')} <span aria-hidden="true">→</span></button></div>
-            ${rec && rec.last ? `<div id="last-report"></div>` : ''}`
+            ${rec && rec.last ? `<div id="last-report"></div>` : ''}
+            ${challengeReady(ch) ? '' : `<p class="su-muted su-tip">${t('chLocked')}</p><ul class="su-list">${ch.requires.map((c) => `<li><a class="text-link" href="${stepHref(c, nextStep(c))}">${t('conceptN', { n: cnum(c) })} · ${ctitle(c)}</a> ${badge(status(c))}</li>`).join('')}</ul>`}`
           : `<p class="su-note su-note-lock">${t('chLocked')}</p><ul class="su-list">${ch.requires.map((c) => `<li>${t('conceptN', { n: cnum(c) })} · ${ctitle(c)} ${badge(status(c))}</li>`).join('')}</ul>`}
         </div>
       </section>`;
