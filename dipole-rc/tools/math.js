@@ -68,6 +68,18 @@ module.exports = function ({ num, err }) {
     const resid = (A, tau) => Math.max(...[0.1, 0.5, 1, 2, 4].map((x) => Math.abs(uC(A, tau)(x * RC) + RC * d(uC(A, tau), x * RC) - E)));
     truthy('r9-m3 distractor tau=1/RC fails the ODE', resid(E, 1 / RC) > 0.1);
     truthy('r9-m3 distractor A=-E fails the ODE', resid(-E, RC) > 0.1); }
+  // r12-m3 · Détermination de B et τ (décharge)
+  { const E = 6, RC = 2 * k * 5 * u, uC = (B, tau) => (t) => B * exp(-t / tau), d = (f, t) => (f(t + 1e-9) - f(t - 1e-9)) / 2e-9;
+    for (let i = 1; i <= 20; i++) { const t = RC * i / 4, B = 3.7, tau = 0.013;
+      approx(`r12-m3 step 1 derivative at t=${i}/4 RC`, d(uC(B, tau), t), -(B / tau) * exp(-t / tau), 1e-5);
+      approx(`r12-m3 step 3 factoring at t=${i}/4 RC`, B * exp(-t / tau) - RC * (B / tau) * exp(-t / tau), B * exp(-t / tau) * (1 - RC / tau), 1e-9);
+      truthy(`r12-m3 B=E, tau=RC satisfies the ODE at t=${i}/4 RC`, Math.abs(uC(E, RC)(t) + RC * d(uC(E, RC), t)) < 1e-6); }
+    const resid = (B, tau) => Math.max(...[0.1, 0.5, 1, 2].map((x) => Math.abs(uC(B, tau)(x * RC) + RC * d(uC(B, tau), x * RC))));
+    truthy('r12-m3 B=E, tau=RC: residual ~ 0', resid(E, RC) < 1e-5);
+    truthy('r12-m3 any B with tau=RC satisfies the ODE (B is not fixed by it)', resid(2.5, RC) < 1e-5 && resid(-E, RC) < 1e-5);
+    truthy('r12-m3 initial condition u_C(0)=B', uC(E, RC)(0) === E);
+    truthy('r12-m3 distractor tau=1/RC fails the ODE', resid(E, 1 / RC) > 0.1);
+    truthy('r12-m3 distractor B=0 gives no discharge', uC(0, RC)(0) === 0 && E !== 0); }
   // r10 · time constant
   approx('r10-u1 1-e^-1', 1 - exp(-1), 0.63, 5e-3);
   approx('r10-u3 1-e^-5', 1 - exp(-5), 0.993, 1e-3);
