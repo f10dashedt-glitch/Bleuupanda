@@ -45,11 +45,12 @@
           'الثانية باك علوم رياضية: العدد المشتق، المماس، رول، التزايدات المنتهية، الرتابة، التقعر والدوال الأصلية.')
       },
       {
-        id: 'primitives-pdf', subject: 'maths', kind: 'pdf', href: 'need_image/Primitives_poster_bleupanda.pdf',
-        title: T('Les primitives, poster maître', 'Antiderivatives, master poster', 'الدوال الأصلية، الملصق الشامل'),
-        desc: T('2ᵉ Bac Sciences Maths : définition, existence, propriétés, primitives usuelles et composées, méthodes, exemples résolus et pièges fréquents, sur une seule page.',
-          '2nd year Sciences Maths: definition, existence, properties, standard and composite antiderivatives, methods, worked examples and common traps, on a single page.',
-          'الثانية باك علوم رياضية: التعريف، الوجود، الخاصيات، الدوال الأصلية الاعتيادية والمركبة، الطرق، أمثلة محلولة وأخطاء شائعة، في صفحة واحدة.')
+        id: 'primitives', subject: 'maths', kind: 'course', href: 'primitives/index.html', storageKey: 'bleuupanda.primitives.v1', concepts: 13,
+        title: T('Les primitives', 'Antiderivatives', 'الدوال الأصلية'),
+        desc: T('2ᵉ Bac Sciences Maths : définition, existence, primitives usuelles et composées, ajuster, décomposer, linéariser, et pièges fréquents.',
+          '2nd year Sciences Maths: definition, existence, standard and composite antiderivatives, adjusting, decomposing, linearising, and common traps.',
+          'الثانية باك علوم رياضية: التعريف، الوجود، الدوال الأصلية الاعتيادية والمركبة، التعديل والتفكيك والإخطاط، والأخطاء الشائعة.'),
+        extras: [{ kind: 'pdf', href: 'need_image/Primitives_poster_bleupanda.pdf', label: T('Poster PDF', 'Poster PDF', 'الملصق PDF') }]
       },
       {
         id: 'limites-pdf', subject: 'maths', kind: 'pdf', href: 'need_image/Les_Limites_SM_B.pdf',
