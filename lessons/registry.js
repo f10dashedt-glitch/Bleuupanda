@@ -19,6 +19,7 @@
     subjects: [
       { id: 'maths', title: T('Mathématiques', 'Mathematics', 'الرياضيات') },
       { id: 'physique', title: T('Physique-chimie', 'Physics and chemistry', 'الفيزياء والكيمياء') },
+      { id: 'si', title: T('Sciences de l’ingénieur', 'Engineering science', 'علوم المهندس') },
       { id: 'methode', title: T('Méthodes de travail', 'Study methods', 'طرق التعلم') }
     ],
     lessons: [
@@ -77,6 +78,14 @@
           '2nd year of the bac: coil and inductance, differential equations in i and u_L, current build-up and break, time constant, energy.',
           'الثانية باك: الوشيعة ومعامل التحريض، المعادلات التفاضلية بدلالة i و u_L، إقامة التيار وانقطاعه، ثابتة الزمن، الطاقة.'),
         extras: [{ kind: 'page', href: 'need_image/dipole-rl.html', label: T('Livre 3D', '3D book', 'الكتاب ثلاثي الأبعاد') }]
+      },
+      {
+        id: 'transmission', subject: 'si', kind: 'course', href: 'transmission/index.html', storageKey: 'bleuupanda.transmission.v1', concepts: 13,
+        title: T('Transmission de puissance', 'Power transmission', 'نقل القدرة'),
+        desc: T('2ᵉ Bac SI : chaîne de puissance, vitesses, couple, rendement, rapport, trains d’engrenages, dimensions, transformation de mouvement et liaisons.',
+          '2nd year Engineering science: power chain, speeds, torque, efficiency, ratio, gear trains, gear dimensions, motion conversion and joints.',
+          'الثانية باك علوم المهندس: سلسلة القدرة، السرعات، العزم، المردود، النسبة، قطارات المسننات، الأبعاد، تحويل الحركة والروابط.'),
+        extras: [{ kind: 'pdf', href: 'need_image/Transmission_poster_bleupanda.pdf', label: T('Poster PDF', 'Poster PDF', 'الملصق PDF') }]
       },
       {
         id: 'recall-pdf', subject: 'methode', kind: 'pdf', href: 'need_image/actvR_bleupanda.pdf',
