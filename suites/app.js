@@ -246,7 +246,28 @@
        <details class="su-think"><summary>question</summary>answer</details>    think before reading on
        <div class="su-board"><div class="su-board-step" data-role="hyp|step|result|concl">…</div></div>   blackboard */
   const FOCUS = ['obs', 'cond', 'mistake', 'exam'], BOARD = ['hyp', 'step', 'result', 'concl'];
+  // Paragraphs the courses already open with a teacher's warning are shown as the matching note.
+  // [lead text, note kind, drop the lead because the note's own label says the same]
+  const LEADS = [
+    [/^(Erreurs? fréquentes?|Common mistakes?|أخطاء شائعة|خطأ شائع|Piège|Trap|فخ)[\s.:]*$/, 'mistake', true],
+    [/^(Attention aux conditions|Mind the conditions|انتبه للشروط)[\s.:]*$/, 'cond', true],
+    [/^(Attention|Careful|Watch|انتبه|انتباه)/, 'mistake', false],
+    [/^(À retenir|Keep in mind|Remember|تذكر|للحفظ)[\s.:]*$/, 'key', true],
+  ];
+  function promoteLeads(root) {
+    root.querySelectorAll('.su-prose > p').forEach((p) => {
+      const s = p.firstElementChild;
+      if (!s || s.tagName !== 'STRONG' || (p.firstChild !== s && (p.firstChild.nodeType !== 3 || p.firstChild.textContent.trim()))) return;
+      const lead = s.textContent.trim(), rule = LEADS.find(([re]) => re.test(lead));
+      if (!rule) return;
+      const box = document.createElement(rule[1] === 'key' ? 'div' : 'aside');
+      if (rule[1] === 'key') box.className = 'su-key'; else { box.className = 'su-focus'; box.dataset.kind = rule[1]; }
+      p.replaceWith(box); box.appendChild(p);
+      if (rule[2]) { s.remove(); if (p.firstChild && p.firstChild.nodeType === 3) p.firstChild.textContent = p.firstChild.textContent.replace(/^\s+/, ''); }
+    });
+  }
   function decorate(root) {
+    promoteLeads(root);
     // <div class="su-def">…</div> formal definition · <div class="su-key">$$…$$</div> result to remember
     root.querySelectorAll('.su-def, .su-key').forEach((el) => {
       if (el.querySelector(':scope > .su-box-label')) return;

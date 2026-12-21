@@ -3,9 +3,8 @@
       different approach (analogy, mental picture, step by step, proof, example) than both the
       scientific page and the simple version. Written in advance, not generated: the page says so.
       Numerical examples are invented for the explanation; none solves a course exercise.
-   2. The "common mistake" paragraphs already written in the fr / en / ar pages are shown as the
-      teacher's "common mistake" note (same words, new presentation), and l4 gets a think-first
-      prediction before its observations. The original strings are left as they are on disk. */
+   2. l4 gets a think-first prediction before its observations. (The "common mistake" paragraphs
+      of the fr / en / ar pages are shown as mistake notes by the engine, see promoteLeads.) */
 (function () {
   'use strict';
   const C = window.SUITES.concepts, R = String.raw;
@@ -192,13 +191,6 @@
       R`<p>على منحنى $u_R$ حدد ثلاثة أشياء، وبها يُقرأ التمرين كله:</p><ul><li><strong>خط الوصول</strong> في الأعلى: يعطي $I_P$ ثم المقاومات؛</li><li><strong>النقطة عند 63 %</strong> من هذا الخط: تعطي $\tau$؛</li><li><strong>مماس الانطلاق</strong>: يقطع خط الوصول عند $\tau$، طريق ثانية للتحقق.</li></ul>`,
       R`<p>فالمنحنى ديال $u_R$، حدد ثلاثة د الحوايج، وبيهم كيتقرا التمرين كامل:</p><ul><li><strong>خط الوصول</strong> الفوق: كيعطيك $I_P$، ومن بعد les résistances؛</li><li><strong>النقطة فـ 63 %</strong> ديال هاد الخط: كتعطيك $\tau$؛</li><li><strong>المماس ديال البداية</strong>: كيقطع خط الوصول فـ $\tau$، طريق ثانية باش تتأكد.</li></ul>`),
   ];
-
-  // The existing "common mistake(s)" paragraphs become the teacher's mistake note (same words).
-  const MISTAKE = /<p><strong>(Erreurs? fréquentes?|Common mistakes?|أخطاء شائعة|خطأ شائع)\s*[.:]?\s*<\/strong>\s*([\s\S]*?)<\/p>/;
-  Object.keys(C).forEach((id) => ['fr', 'en', 'ar'].forEach((l) => {
-    const s = C[id].sci && C[id].sci[l];
-    if (typeof s === 'string' && MISTAKE.test(s)) C[id].sci[l] = s.replace(MISTAKE, '<aside class="su-focus" data-kind="mistake"><p>$2</p></aside>');
-  }));
 
   // l4: predict before reading the observations.
   const predict = {
