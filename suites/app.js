@@ -89,14 +89,27 @@
 
   /* ───────── i18n ───────── */
   const lang = () => state.lang;
+  // Moroccan Darija ("ary") is an explanation language: any text not yet written in Darija
+  // falls back to Arabic, then French. Other languages fall back to French directly.
+  const CHAIN = { ary: ['ary', 'ar'] };
+  const chain = () => CHAIN[lang()] || [lang()];
+  const isRtl = () => lang() === 'ar' || lang() === 'ary';
   // Course pages can override any UI string in S.courseUi (title, footer…); the rest is shared.
   function t(key, vars) {
     const cu = S.courseUi || {};
-    let s = (cu[lang()] && cu[lang()][key]) || (S.ui[lang()] && S.ui[lang()][key]) || (cu.fr && cu.fr[key]) || S.ui.fr[key] || key;
+    let s = null;
+    for (const l of chain()) { s = (cu[l] && cu[l][key]) || (S.ui[l] && S.ui[l][key]); if (s) break; }
+    s = s || (cu.fr && cu.fr[key]) || S.ui.fr[key] || key;
     if (vars) Object.keys(vars).forEach((k) => { s = s.split('{' + k + '}').join(vars[k]); });
     return s;
   }
-  const L = (o) => (o ? (o[lang()] || o.fr) : '');
+  function L(o) {
+    if (!o) return '';
+    for (const l of chain()) if (o[l]) return o[l];
+    return o.fr;
+  }
+  // True when the reader asked for Darija and this text exists only in another language.
+  const missingDarija = (o) => lang() === 'ary' && !!o && !o.ary;
   const pct = (x) => Math.round(x * 100);
   const outline = (id) => S.outline.find((o) => o.id === id);
   // The learning path: every concept whose content is written, in course order.
@@ -227,7 +240,38 @@
 
   /* ───────── Rendering helpers ───────── */
   const view = () => $('#view');
+  /* Teaching components a lesson can write in its HTML; the engine adds their labels in the
+     reader's language, so content never repeats them:
+       <aside class="su-focus" data-kind="obs|cond|mistake|exam">…</aside>        the teacher stops: "focus here"
+       <details class="su-think"><summary>question</summary>answer</details>    think before reading on
+       <div class="su-board"><div class="su-board-step" data-role="hyp|step|result|concl">…</div></div>   blackboard */
+  const FOCUS = ['obs', 'cond', 'mistake', 'exam'], BOARD = ['hyp', 'step', 'result', 'concl'];
+  function decorate(root) {
+    // <div class="su-def">…</div> formal definition · <div class="su-key">$$…$$</div> result to remember
+    root.querySelectorAll('.su-def, .su-key').forEach((el) => {
+      if (el.querySelector(':scope > .su-box-label')) return;
+      el.insertAdjacentHTML('afterbegin', `<p class="su-box-label">${t(el.classList.contains('su-def') ? 'def_label' : 'key_label')}</p>`);
+    });
+    root.querySelectorAll('.su-focus[data-kind]').forEach((el) => {
+      if (el.querySelector(':scope > .su-focus-label')) return;
+      const k = FOCUS.includes(el.dataset.kind) ? el.dataset.kind : 'obs';
+      el.classList.add('su-focus-' + k); el.setAttribute('role', 'note');
+      el.insertAdjacentHTML('afterbegin', `<p class="su-focus-label"><span class="su-focus-icon" aria-hidden="true"></span>${t('focus_' + k)}</p>`);
+    });
+    root.querySelectorAll('details.su-think > summary').forEach((s) => {
+      if (s.querySelector('.su-think-label')) return;
+      s.insertAdjacentHTML('afterbegin', `<span class="su-think-label">${t('think_label')}</span>`);
+      s.insertAdjacentHTML('beforeend', `<span class="su-think-cta" aria-hidden="true">${t('think_show')}</span>`);
+    });
+    root.querySelectorAll('.su-board-step[data-role]').forEach((el) => {
+      if (el.querySelector(':scope > .su-board-label')) return;
+      const r = BOARD.includes(el.dataset.role) ? el.dataset.role : 'step';
+      el.classList.add('su-board-' + r);
+      el.insertAdjacentHTML('afterbegin', `<span class="su-board-label">${t('board_' + r)}</span>`);
+    });
+  }
   function typeset(root) {
+    decorate(root);
     if (window.renderMathInElement) {
       window.renderMathInElement(root, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false, ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option'] });
     }
@@ -239,7 +283,7 @@
   const badge = (st) => `<span class="su-status su-status-${st}">${t('st_' + st)}</span>`;
   function shuffle(a) { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
   function flash(msg) { const el = $('#su-toast'); el.textContent = msg; el.hidden = false; clearTimeout(flash.tm); flash.tm = setTimeout(() => { el.hidden = true; }, 3200); }
-  function fmtTime(ts) { try { return new Intl.DateTimeFormat(lang() === 'ar' ? 'ar-MA' : lang(), { dateStyle: 'medium', timeStyle: 'short' }).format(ts); } catch (e) { return new Date(ts).toLocaleString(); } }
+  function fmtTime(ts) { try { return new Intl.DateTimeFormat(isRtl() ? 'ar-MA' : lang(), { dateStyle: 'medium', timeStyle: 'short' }).format(ts); } catch (e) { return new Date(ts).toLocaleString(); } }
   function setFocus() { const h = $('#view h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } window.scrollTo(0, 0); }
   function stepHref(id, step) { return `#/learn/${id}/${step}`; }
 
@@ -336,16 +380,54 @@
     if (!c.viewed[step]) {
       c.viewed[step] = true; markDay(); log('view', { c: id, s: step }); save();
     }
-    const html = L(S.concepts[id][step]);
+    if (!alt || alt.id !== id || alt.step !== step) alt = { id, step, i: 0 };
+    const p = altParts(id, step);
     const other = step === 'sci' ? 'child' : 'sci';
     const next = step === 'sci' ? 'child' : 'understand';
     return `
       <h2 class="su-h2">${t('step_' + step)}</h2>
-      <div class="su-prose">${html}</div>
+      <p class="su-note su-dari-note" id="su-dari-note"${p.dar ? '' : ' hidden'}>${t('dariMissing')}</p>
+      <div class="su-prose" id="su-explain" tabindex="-1">${p.body}</div>
+      <div class="su-alt" id="su-alt">${p.bar}</div>
       <div class="su-actions">
         <a class="button button-primary" href="${stepHref(id, next)}">${t('readNext')} <span aria-hidden="true">→</span></a>
         <a class="text-link" href="${stepHref(id, other)}">${t(other === 'child' ? 'childToggle' : 'sciToggle')}</a>
       </div>`;
+  }
+
+  /* "Explain it differently": each concept may carry prepared alternative explanations,
+       alt: [{ kind: 'analogy'|'visual'|'steps'|'proof'|'example', text: { fr, en, ar, ary? } }]
+     Each one changes the teaching approach (an analogy, a mental picture, smaller steps, a proof,
+     another example). They are written in advance, and the page says so. */
+  const ALT_KINDS = ['analogy', 'visual', 'steps', 'proof', 'example'];
+  let alt = null;
+  const altList = (id) => (S.concepts[id].alt || []).filter((a) => a && a.text && ALT_KINDS.includes(a.kind));
+  function altParts(id, step) {
+    const con = S.concepts[id], alts = altList(id), i = alt && alt.id === id ? alt.i : 0;
+    const more = (label) => `<button class="button su-button-ghost su-alt-btn" type="button" data-alt="next"><span class="su-alt-icon" aria-hidden="true"></span>${label}</button>`;
+    if (!i || !alts[i - 1]) {
+      return { body: L(con[step]), dar: missingDarija(con[step]), bar: alts.length ? more(t('altBtn')) : '' };
+    }
+    const a = alts[i - 1];
+    return {
+      body: `<p class="su-alt-head"><span class="su-alt-kind">${t('alt_' + a.kind)}</span><span class="su-muted">${t('altOf', { i, n: alts.length })}</span></p>${L(a.text)}`,
+      dar: missingDarija(a.text),
+      bar: `${i < alts.length ? more(t('altMore')) : ''}<button class="text-link su-alt-back" type="button" data-alt="back">${t('altBack')}</button><p class="su-muted su-alt-note">${t('altNote')}</p>`,
+    };
+  }
+  function onAltClick(e) {
+    const b = e.target.closest('[data-alt]');
+    if (!b) return;
+    const r = route();
+    if (r.name !== 'learn' || !S.concepts[r.a]) return;
+    const n = altList(r.a).length;
+    alt = { id: r.a, step: r.b, i: b.dataset.alt === 'back' ? 0 : Math.min((alt && alt.id === r.a ? alt.i : 0) + 1, n) };
+    const p = altParts(r.a, r.b), box = $('#su-explain');
+    box.innerHTML = p.body; $('#su-alt').innerHTML = p.bar; $('#su-dari-note').hidden = !p.dar;
+    typeset(box);
+    box.classList.remove('su-swap'); void box.offsetWidth; box.classList.add('su-swap');
+    box.focus({ preventScroll: true });
+    if (box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
 
   /* ───────── Quiz runner ───────── */
@@ -888,7 +970,7 @@
   }
   function refreshChrome() {
     document.documentElement.lang = lang();
-    document.documentElement.dir = lang() === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dir = isRtl() ? 'rtl' : 'ltr';
     document.title = `${t('pageTitle')} | bleuupanda`;
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll('[data-i18n-label]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nLabel)); });
@@ -934,6 +1016,7 @@
     if (!keepFocus) setFocus();
   }
 
+  view().addEventListener('click', onAltClick);
   $('#su-lang').addEventListener('change', (e) => {
     state.lang = e.target.value; save();
     // Re-render the current screen in the new language. A quiz in progress keeps its place and

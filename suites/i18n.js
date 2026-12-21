@@ -209,3 +209,60 @@ window.SUITES.ui = {
     footer: 'الدرس الأصلي: Suites_numeriques_Cours_bleupanda.pdf'
   }
 };
+
+/* Teaching-experience strings: teacher's emphasis, think-first moments, blackboard steps,
+   "explain it differently", and the Darija fallback note. */
+Object.assign(window.SUITES.ui.fr, {
+  def_label: 'Définition', key_label: 'À retenir', focus_obs: 'Remarque importante', focus_cond: 'Condition d’application', focus_mistake: 'Erreur fréquente', focus_exam: 'Conseil pour l’examen',
+  think_label: 'Réfléchis avant de lire la suite', think_show: 'Voir la réponse',
+  board_hyp: 'On sait', board_step: 'On transforme', board_result: 'Résultat intermédiaire', board_concl: 'Conclusion',
+  altBtn: 'Explique-le autrement', altMore: 'Encore une autre façon', altBack: 'Revenir à l’explication d’origine',
+  altOf: 'autre approche {i} sur {n}', altNote: 'Ces explications alternatives ont été rédigées à l’avance pour ce concept : elles ne sont pas générées en direct.',
+  alt_analogy: 'Analogie', alt_visual: 'Image mentale', alt_steps: 'Pas à pas', alt_proof: 'Démonstration', alt_example: 'Autre exemple',
+  dariMissing: 'Cette partie n’est pas encore écrite en darija : elle s’affiche en arabe.'
+});
+Object.assign(window.SUITES.ui.en, {
+  def_label: 'Definition', key_label: 'Remember', focus_obs: 'Key point', focus_cond: 'When it applies', focus_mistake: 'Common mistake', focus_exam: 'Exam tip',
+  think_label: 'Think before you read on', think_show: 'Show the answer',
+  board_hyp: 'We know', board_step: 'We transform', board_result: 'Intermediate result', board_concl: 'Conclusion',
+  altBtn: 'Explain it differently', altMore: 'Another way again', altBack: 'Back to the original explanation',
+  altOf: 'other approach {i} of {n}', altNote: 'These alternative explanations were written in advance for this concept; they are not generated live.',
+  alt_analogy: 'Analogy', alt_visual: 'Mental picture', alt_steps: 'Step by step', alt_proof: 'Proof', alt_example: 'Another example',
+  dariMissing: 'This part is not written in Darija yet, so it is shown in Arabic.'
+});
+Object.assign(window.SUITES.ui.ar, {
+  def_label: 'تعريف', key_label: 'للحفظ', focus_obs: 'ملاحظة مهمة', focus_cond: 'شرط التطبيق', focus_mistake: 'خطأ شائع', focus_exam: 'نصيحة للامتحان',
+  think_label: 'فكّر قبل أن تكمل القراءة', think_show: 'اعرض الجواب',
+  board_hyp: 'المعطيات', board_step: 'نحوّل', board_result: 'نتيجة وسيطة', board_concl: 'الخلاصة',
+  altBtn: 'اشرح لي بطريقة أخرى', altMore: 'طريقة أخرى أيضا', altBack: 'الرجوع إلى الشرح الأصلي',
+  altOf: 'مقاربة أخرى {i} من {n}', altNote: 'هذه الشروح البديلة محضرة مسبقا لهذا المفهوم، وليست مولدة آنيا.',
+  alt_analogy: 'تشبيه', alt_visual: 'تصور ذهني', alt_steps: 'خطوة بخطوة', alt_proof: 'برهان', alt_example: 'مثال آخر',
+  dariMissing: 'هذا الجزء لم يكتب بعد بالدارجة، لذلك يظهر بالعربية.'
+});
+/* Moroccan Darija (ary): the voice of a Moroccan teacher, French scientific terms kept.
+   Only strings that read differently in Darija are here; the rest falls back to Arabic.
+   Course-specific keys (title, intro, footer…) are deliberately absent so each course keeps
+   its own Arabic title. */
+window.SUITES.ui.ary = {
+  langLabel: 'اللغة', backToNotes: 'الدروس', continue: 'كمّل', start: 'بدا',
+  tutorOpen: 'ما فهمتش', tutorClose: 'سد المساعدة', tutorIntro: 'ختار شحال بغيتي من المساعدة. الجواب ديالك والتقدم ديالك ما كيتبدلوش.',
+  tutorL1: 'تلميح صغير', tutorL2: 'شرح خطوة بخطوة', tutorL3: 'التصحيح كامل', tutorNextHint: 'التلميح اللي من بعد', tutorNextStep: 'الخطوة اللي من بعد',
+  tutorThink: 'فكر بوحدك شوية', tutorCheck: 'شوف واش جاوبت مزيان', tutorMistakes: 'أخطاء كيطيحو فيها بزاف',
+  tutorLocked: 'التصحيح الكامل كيتحل غير من بعد الجواب الأول ديالك، باش ما يأثرش على النقطة.', tutorLast: 'دابا عندك كلشي: رجع للسؤال وختار الجواب ديالك.',
+  step_child: 'الشرح بالساهل', step_understand: 'واش فهمتي؟', step_mastery: 'واش تمكنتي منو؟',
+  readNext: 'فهمت، نكملو', childToggle: 'شرح بالساهل', sciToggle: 'الشرح العلمي',
+  needViewed: 'الشرحين كيوجدوك مزيان لهاد المرحلة.', tipLabel: 'نصيحة:',
+  submit: 'شوف الجواب ديالي', retry: 'عاود جرب', showSolution: 'وريني الحل', next: 'السؤال اللي من بعد', finish: 'شوف الحصيلة',
+  chooseFirst: 'ختار شي جواب عاد.', correct: 'صحيح، مزيان!', correctRetry: 'صحيح فالمحاولة الثانية، ولكن ما كتتحسبش فالنتيجة.',
+  wrong: 'لا، ماشي هادا هو الجواب.', misLabel: 'فكرة غالطة', why: 'علاش؟',
+  passed: 'برافو، دزتي هاد المرحلة.', failed: 'مازال ما وصلتيش للعتبة (خاص {p}%). قرا علاش كل جواب غالط، ومن بعد عاود: الأجوبة كيتبدل الترتيب ديالها.',
+  fcIntro: 'التكرار المتباعد: البطاقة اللي عارفها كترجع من بعد، واللي نسيتيها كترجع دغيا.',
+  rcIntro: 'جاوب من الراس ديالك، فالورقة ولا هنا لتحت، قبل ما تشوف الجواب.',
+  def_label: 'التعريف', key_label: 'حفظ هادي مزيان', focus_obs: 'ركز معايا هنا', focus_cond: 'رد البال للشروط', focus_mistake: 'خطأ شائع!', focus_exam: 'نصيحة ديال الامتحان',
+  think_label: 'فكر شوية قبل ما تكمل', think_show: 'وريني الجواب',
+  board_hyp: 'شنو عندنا', board_step: 'كنحولو', board_result: 'نتيجة فالطريق', board_concl: 'دابا شنو استنتجنا؟',
+  altBtn: 'شرح ليا بطريقة أخرى', altMore: 'جرب طريقة أخرى', altBack: 'رجع للشرح الأول',
+  altOf: 'طريقة أخرى {i} من {n}', altNote: 'هاد الشروح الأخرى مكتوبين من قبل لهاد المفهوم، ماشي كيتولدو دابا.',
+  alt_analogy: 'تشبيه من الحياة', alt_visual: 'تخيل معايا', alt_steps: 'خطوة بخطوة', alt_proof: 'بالحساب', alt_example: 'مثال آخر',
+  dariMissing: 'هاد الجزء مازال ما تكتبش بالدارجة، داكشي علاش باين بالعربية.'
+};

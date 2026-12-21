@@ -18,9 +18,11 @@
       lastSeen: 'آخر حصة: {d}', switcherLabel: 'تغيير الدرس', close: 'إغلاق' }
   };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const pick = (o, lang) => (o ? (o[lang] || o.fr || '') : '');
+  // Moroccan Darija (ary) reads the Arabic text wherever no Darija version exists.
+  const base = (lang) => (lang === 'ary' ? 'ar' : lang);
+  const pick = (o, lang) => (o ? (o[lang] || o[base(lang)] || o.fr || '') : '');
   function tr(lang, key, vars) {
-    let s = (UI[lang] || UI.fr)[key] || UI.fr[key] || key;
+    let s = (UI[lang] || UI[base(lang)] || UI.fr)[key] || UI.fr[key] || key;
     if (vars) Object.keys(vars).forEach((k) => { s = s.split('{' + k + '}').join(vars[k]); });
     return s;
   }
@@ -52,7 +54,7 @@
     return best;
   }
   function fmtDate(ts, lang) {
-    try { return new Intl.DateTimeFormat(lang === 'ar' ? 'ar-MA' : lang, { dateStyle: 'medium' }).format(ts); } catch (e) { return new Date(ts).toLocaleDateString(); }
+    try { return new Intl.DateTimeFormat(base(lang) === 'ar' ? 'ar-MA' : lang, { dateStyle: 'medium' }).format(ts); } catch (e) { return new Date(ts).toLocaleDateString(); }
   }
   function track(p) { return `<span class="hub-track" aria-hidden="true"><span style="width:${p}%"></span></span>`; }
   function progressLine(l, p, ui) {

@@ -14,7 +14,7 @@ const ctx = { window: {} };
 vm.createContext(ctx);
 const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1].split('?')[0])
-  .filter((f) => !/^https?:/.test(f) && !/^(\.\.\/)*(suites\/)?(app|theme|tutor)\.js$/.test(f));
+  .filter((f) => !/^https?:/.test(f) && !/^(\.\.\/)*(suites\/)?(app|theme|tutor|magnifier)\.js$/.test(f));
 if (!scripts.length) { console.log('No content scripts found in ' + COURSE + '/index.html'); process.exit(1); }
 scripts.forEach((f) => vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f }));
 const S = ctx.window.SUITES;
@@ -25,12 +25,25 @@ const errors = [];
 const err = (m) => errors.push(m);
 let checks = 0;
 
+// Teaching components the engine labels (see decorate() in suites/app.js)
+const FOCUS = ['obs', 'cond', 'mistake', 'exam'], BOARD = ['hyp', 'step', 'result', 'concl'];
+function checkMarkup(s, where) {
+  (s.match(/class="su-focus"[^>]*>/g) || []).forEach((m) => { const k = (m.match(/data-kind="([^"]*)"/) || [])[1]; if (!FOCUS.includes(k)) err(`${where}: su-focus needs data-kind = ${FOCUS.join('|')}`); });
+  (s.match(/class="su-board-step"[^>]*>/g) || []).forEach((m) => { const r = (m.match(/data-role="([^"]*)"/) || [])[1]; if (!BOARD.includes(r)) err(`${where}: su-board-step needs data-role = ${BOARD.join('|')}`); });
+  (s.match(/<details class="su-think">([\s\S]*?)<\/details>/g) || []).forEach((m) => { if (!/^<details class="su-think"><summary>[\s\S]+?<\/summary>[\s\S]+<\/details>$/.test(m)) err(`${where}: su-think must start with <summary>question</summary> followed by the answer`); });
+  ['aside', 'details', 'summary', 'div', 'p', 'ul', 'ol', 'li', 'table', 'strong', 'em'].forEach((tag) => {
+    const o = (s.match(new RegExp(`<${tag}[\\s>]`, 'g')) || []).length, c = (s.match(new RegExp(`</${tag}>`, 'g')) || []).length;
+    if (o !== c) err(`${where}: <${tag}> opened ${o} times, closed ${c} times`);
+  });
+}
 function checkL(o, where) {
   checks++;
   if (!o || typeof o !== 'object') return err(`${where}: missing text object`);
-  LANGS.forEach((l) => {
+  // fr, en, ar are required; Moroccan Darija (ary) is optional and checked the same way when present.
+  LANGS.concat(typeof o.ary === 'string' ? ['ary'] : []).forEach((l) => {
     const s = o[l];
     if (typeof s !== 'string' || !s.trim()) return err(`${where}: missing ${l}`);
+    checkMarkup(s, `${where} [${l}]`);
     if (s.includes('${')) err(`${where} [${l}]: contains "\${"`);
     const stripped = s.replace(/\\\$/g, '');
     const dollars = (stripped.match(/\$/g) || []).length;
@@ -79,6 +92,14 @@ ALL.forEach((id) => {
   const c = S.concepts[id];
   if (!c) return err(`${id}: no content`);
   checkL(c.sci, `${id}.sci`); checkL(c.child, `${id}.child`);
+  // "Explain it differently": each alternative changes the approach and never repeats the original page.
+  const ALT = ['analogy', 'visual', 'steps', 'proof', 'example'];
+  (c.alt || []).forEach((a, i) => {
+    if (!ALT.includes(a.kind)) err(`${id}.alt[${i}]: kind must be ${ALT.join('|')}`);
+    checkL(a.text, `${id}.alt[${i}]`);
+    if (a.text && [c.sci, c.child].some((x) => x && x.fr === a.text.fr)) err(`${id}.alt[${i}]: repeats an original explanation`);
+  });
+  if (new Set((c.alt || []).map((a) => a.kind)).size !== (c.alt || []).length) err(`${id}.alt: two alternatives use the same approach`);
   ['understand', 'apply', 'mastery'].forEach((s) => {
     if (!c.stages[s] || !c.stages[s].length) err(`${id}.${s}: no questions`);
     else c.stages[s].forEach((q, i) => checkQ(q, `${id}.${s}[${i}]`, id));
@@ -109,6 +130,7 @@ S.recall.forEach((r) => {
 // Every card/recall kind needs a UI label
 const uiKeys = Object.keys(S.ui.fr);
 LANGS.forEach((l) => uiKeys.forEach((k) => { if (!S.ui[l][k]) err(`ui.${l}.${k} missing`); }));
+if (S.ui.ary) Object.keys(S.ui.ary).forEach((k) => { if (!S.ui.fr[k]) err(`ui.ary.${k} has no French key`); });
 if (S.courseUi) Object.keys(S.courseUi.fr).forEach((k) => LANGS.forEach((l) => { if (!S.courseUi[l] || !S.courseUi[l][k]) err(`courseUi.${l}.${k} missing`); }));
 if (S.parts) S.parts.forEach((p, i) => { checkL(p.title, `parts[${i}].title`); if (p.note) checkL(p.note, `parts[${i}].note`); });
 (S.sourceNotes || []).forEach((n, i) => checkL(n, `sourceNotes[${i}]`));
@@ -319,6 +341,11 @@ if (S.tutor) {
   ex.forEach((id) => { if (!qById[id]) err(`tutorExcluded: no such question ${id}`); if (S.tutor[id]) err(`${id}: both excluded and tutored`); });
   console.log(`Tutor help: ${Object.keys(S.tutor).length} of ${ids.length - ex.length} eligible exercises (${ex.length} recall questions excluded)`);
   if (missing.length) (process.env.TUTOR_PARTIAL ? console.log : err)(`tutor coverage: ${missing.length} eligible exercises have no help: ${missing.join(' ')}`);
+}
+{
+  const pages = ALL.length * 2, dar = ALL.reduce((n, id) => n + ['sci', 'child'].filter((s) => S.concepts[id][s].ary).length, 0);
+  const alts = ALL.reduce((n, id) => n + (S.concepts[id].alt || []).length, 0), withAlt = ALL.filter((id) => (S.concepts[id].alt || []).length).length;
+  console.log(`Teaching: Darija on ${dar} of ${pages} explanation pages · ${alts} alternative explanations on ${withAlt} of ${ALL.length} concepts`);
 }
 const qCount = ALL.reduce((a, id) => a + ['understand', 'apply', 'mastery'].reduce((b, s) => b + S.concepts[id].stages[s].length, 0), 0) + S.challenges.reduce((a, c) => a + c.questions.length, 0);
 console.log(`Questions: ${qCount} · flashcards: ${S.flashcards.length} · recall: ${S.recall.length} · text checks: ${checks} · numeric checks: ${num.length}`);
