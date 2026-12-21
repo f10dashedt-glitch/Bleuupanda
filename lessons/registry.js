@@ -71,6 +71,13 @@
         extras: [{ kind: 'page', href: 'need_image/dipole-rc.html', label: T('Livre 3D', '3D book', 'الكتاب ثلاثي الأبعاد') }]
       },
       {
+        id: 'dipole-rl', subject: 'physique', kind: 'course', href: 'dipole-rl/index.html', storageKey: 'bleuupanda.dipole-rl.v1', concepts: 14,
+        title: T('Le dipôle RL', 'The RL circuit', 'ثنائي القطب RL'),
+        desc: T('2ᵉ Bac : bobine et inductance, équations différentielles en i et en u_L, établissement et rupture du courant, constante de temps, énergie.',
+          '2nd year of the bac: coil and inductance, differential equations in i and u_L, current build-up and break, time constant, energy.',
+          'الثانية باك: الوشيعة ومعامل التحريض، المعادلات التفاضلية بدلالة i و u_L، إقامة التيار وانقطاعه، ثابتة الزمن، الطاقة.')
+      },
+      {
         id: 'recall-pdf', subject: 'methode', kind: 'pdf', href: 'need_image/actvR_bleupanda.pdf',
         title: T('Active recall', 'Active recall', 'الاسترجاع النشط'),
         desc: T('Comment utiliser le rappel actif pour apprendre plus efficacement.', 'How to use active recall to learn more effectively.', 'كيف تستعمل الاسترجاع النشط لتتعلم بفعالية أكبر.')
