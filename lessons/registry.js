@@ -75,7 +75,8 @@
         title: T('Le dipôle RL', 'The RL circuit', 'ثنائي القطب RL'),
         desc: T('2ᵉ Bac : bobine et inductance, équations différentielles en i et en u_L, établissement et rupture du courant, constante de temps, énergie.',
           '2nd year of the bac: coil and inductance, differential equations in i and u_L, current build-up and break, time constant, energy.',
-          'الثانية باك: الوشيعة ومعامل التحريض، المعادلات التفاضلية بدلالة i و u_L، إقامة التيار وانقطاعه، ثابتة الزمن، الطاقة.')
+          'الثانية باك: الوشيعة ومعامل التحريض، المعادلات التفاضلية بدلالة i و u_L، إقامة التيار وانقطاعه، ثابتة الزمن، الطاقة.'),
+        extras: [{ kind: 'page', href: 'need_image/dipole-rl.html', label: T('Livre 3D', '3D book', 'الكتاب ثلاثي الأبعاد') }]
       },
       {
         id: 'recall-pdf', subject: 'methode', kind: 'pdf', href: 'need_image/actvR_bleupanda.pdf',
