@@ -17,7 +17,7 @@ R`<p><strong>Quand aucune ligne du tableau ne colle directement</strong>, on tra
 <li><strong>Ajuster la constante.</strong> La forme est là, à un facteur constant près. On écrit ce facteur et on le compense. Exemple : $\frac{x}{x^2+1}=\frac12\cdot\frac{2x}{x^2+1}$, donc une primitive est $\frac12\ln(x^2+1)$.</li>
 <li><strong>Décomposer.</strong> Une fraction dont le numérateur a un degré au moins égal à celui du dénominateur se décompose. Exemple : $\frac{x+2}{x+1}=\frac{(x+1)+1}{x+1}=1+\frac{1}{x+1}$, donc une primitive sur $]-1,+\infty[$ est $x+\ln(x+1)$.</li>
 <li><strong>Linéariser.</strong> Une puissance de $\cos$ ou de $\sin$ se transforme en somme grâce aux formules de duplication :
-$$\cos^2x=\frac{1+\cos2x}{2},\qquad \sin^2x=\frac{1-\cos2x}{2}.$$
+$$\begin{gathered}\cos^2x=\frac{1+\cos2x}{2},\\ \sin^2x=\frac{1-\cos2x}{2}.\end{gathered}$$
 Exemple : une primitive de $\cos^2x$ est $\frac x2+\frac14\sin2x$.</li>
 </ol>
 <p><strong>Ce qu’on ne peut pas ajuster.</strong> Un facteur constant se compense ; un facteur qui dépend de $x$, non. Pour $\frac{1}{x^2+1}$, il n’y a pas de $2x$ au numérateur et on ne peut pas « l’inventer » : c’est $\arctan x$, une autre ligne du tableau.</p>`,
@@ -26,7 +26,7 @@ R`<p><strong>When no line of the table fits directly</strong>, transform $f$ bef
 <li><strong>Adjust the constant.</strong> The form is there, up to a constant factor. Write that factor and compensate for it. Example: $\frac{x}{x^2+1}=\frac12\cdot\frac{2x}{x^2+1}$, so an antiderivative is $\frac12\ln(x^2+1)$.</li>
 <li><strong>Decompose.</strong> A fraction whose numerator has degree at least that of the denominator can be decomposed. Example: $\frac{x+2}{x+1}=\frac{(x+1)+1}{x+1}=1+\frac{1}{x+1}$, so an antiderivative on $]-1,+\infty[$ is $x+\ln(x+1)$.</li>
 <li><strong>Linearise.</strong> A power of $\cos$ or $\sin$ becomes a sum through the double-angle formulas:
-$$\cos^2x=\frac{1+\cos2x}{2},\qquad \sin^2x=\frac{1-\cos2x}{2}.$$
+$$\begin{gathered}\cos^2x=\frac{1+\cos2x}{2},\\ \sin^2x=\frac{1-\cos2x}{2}.\end{gathered}$$
 Example: an antiderivative of $\cos^2x$ is $\frac x2+\frac14\sin2x$.</li>
 </ol>
 <p><strong>What cannot be adjusted.</strong> A constant factor can be compensated; a factor that depends on $x$ cannot. For $\frac{1}{x^2+1}$ there is no $2x$ in the numerator and you cannot “invent” it: it is $\arctan x$, another line of the table.</p>`,
@@ -35,7 +35,7 @@ R`<p><strong>عندما لا يناسب أي سطر من الجدول مباشر
 <li><strong>تعديل الثابتة.</strong> الشكل موجود بتقريب معامل ثابت. نكتب هذا المعامل ونعوضه. مثال: $\frac{x}{x^2+1}=\frac12\cdot\frac{2x}{x^2+1}$ إذن دالة أصلية هي $\frac12\ln(x^2+1)$.</li>
 <li><strong>التفكيك.</strong> كسر درجة بسطه أكبر من أو تساوي درجة مقامه يفكك. مثال: $\frac{x+2}{x+1}=\frac{(x+1)+1}{x+1}=1+\frac{1}{x+1}$ إذن دالة أصلية على $]-1,+\infty[$ هي $x+\ln(x+1)$.</li>
 <li><strong>الإخطاط.</strong> قوة لـ $\cos$ أو $\sin$ تتحول إلى مجموع بصيغ ضعف الزاوية:
-$$\cos^2x=\frac{1+\cos2x}{2},\qquad \sin^2x=\frac{1-\cos2x}{2}.$$
+$$\begin{gathered}\cos^2x=\frac{1+\cos2x}{2},\\ \sin^2x=\frac{1-\cos2x}{2}.\end{gathered}$$
 مثال: دالة أصلية لـ $\cos^2x$ هي $\frac x2+\frac14\sin2x$.</li>
 </ol>
 <p><strong>ما لا يمكن تعديله.</strong> المعامل الثابت يعوض؛ أما المعامل المتعلق بـ $x$ فلا. بالنسبة لـ $\frac{1}{x^2+1}$ لا يوجد $2x$ في البسط ولا يمكن «اختراعه»: إنها $\arctan x$، سطر آخر من الجدول.</p>`),
