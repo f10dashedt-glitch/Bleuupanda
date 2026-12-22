@@ -121,8 +121,8 @@
   /* A different exercise on the same difficulty: same misconception first, then same concept. */
   function sibling(ex, used) {
     const no = new Set(used || []); no.add(ex.id);
-    if (ex.verb) return ['m', 'g', 'r', 'c', 't'].map((k) => `pv:${ex.verb}:${k}`).find((i) => !no.has(i)) || null;
-    if (ex.vids) return `pv:${ex.miss || ex.vids[0]}:g`;
+    const vid = ex.verb || (ex.vids && (ex.miss || ex.vids[0]));
+    if (vid) return (ex.vids ? ['g', 'r', 't', 'c', 'm'] : ['m', 'g', 'r', 'c', 't']).map((k) => `pv:${vid}:${k}`).find((i) => !no.has(i)) || null;
     if (isPv(ex.c)) return null;
     const tag = ex.miss || ex.tag, same = S.ex.filter((e) => e.c === ex.c && !e.read && !no.has(e.id) && (e.t !== 'listen'));
     const hit = same.filter((e) => e.tag === tag || (e.o || []).some((o) => o[1] === tag));
