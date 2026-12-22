@@ -1,15 +1,19 @@
-/* English · pages and player. Routes: #/ journey, #/c/<id> stage, #/exam, #/sheet, #/mistakes, #/verbs, #/me, #/write/<id>.
+/* English · pages and player. Routes: #/ the lab, #/c/<id> stage, #/exam, #/sheet, #/mistakes, #/verbs, #/me, #/write/<id>.
    Sessions run in a full-screen player; every answer is saved at once, so leaving never loses progress. */
 (function () {
   'use strict';
-  const S = window.SUITES, EN = window.EN, EX = window.EN_EX, SND = window.EN_SOUND, ART = window.EN_ART, VERBS = window.EN_VERBS;
+  const S = window.SUITES, EN = window.EN, EX = window.EN_EX, SND = window.EN_SOUND, ART = window.EN_ART, DIA = window.EN_DIA, VERBS = window.EN_VERBS;
   const { esc, md, h, plain } = EX, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const view = $('#view'), stage = $('#player'), page = $('#page');
   const now = () => Date.now(), st = () => EN.state, calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const info = (id) => S.outline.find((o) => o.id === id), discOf = (id) => S.disc[id] || S.disc.pv;
+  /* Colour means the kind of knowledge: 1 grammar, 2 ideas, 3 conversation, 4 phrasal verbs. */
+  const FAMILY = { passive: 1, usedto: 1, gifts: 2, youth: 2, women: 2, complaints: 3, apologies: 3, pv1: 4, pv2: 4, pv3: 4 };
+  S.outline.forEach((o) => { o.hue = FAMILY[o.id]; });
   const chip = (s) => `<span class="chip chip-${s.k}">${EN.LABEL[s.k]}</span>`;
-  const bar = (p, label) => `<span class="bar" role="img" aria-label="${label || p + ' %'}"><i style="width:${p}%"></i></span>`;
   const help = (x) => { const l = EX.helpLang(); return `<p class="help" lang="${l}" dir="auto">${esc(x[l])}</p>`; };
+
+  const GRAMMAR = ['passive', 'usedto', 'youth'];   // diagrams small enough to appear during a session
 
   /* ───── Header counters ───── */
   function head(pop) {
@@ -17,33 +21,35 @@
     const n = EN.mistakes().filter((m) => !m.done).length, b = $('#mk-count'); b.hidden = !n; b.textContent = n;
     const snd = $('#sound'); snd.innerHTML = ART.icon(s.set.sound ? 'sound' : 'mute'); snd.setAttribute('aria-pressed', String(s.set.sound)); snd.setAttribute('aria-label', s.set.sound ? 'Mute sounds' : 'Turn sounds on');
     $('#storage-warning').hidden = !EN.blocked;
-    if (pop) { const c = $('#xp').parentNode; c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }
+    if (pop) { const c = $('.log'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }
   }
-  function confetti() {
+  function sparkle() {
     if (calm()) return;
-    const box = h('<div class="confetti" aria-hidden="true"></div>');
-    for (let i = 0; i < 28; i++) box.append(h(`<i style="left:${(i * 37) % 100}%;--d:${(i % 7) * 0.09}s;--r:${(i * 53) % 360}deg;--x:${((i * 29) % 80) - 40}px" class="c${i % 4}"></i>`));
-    document.body.append(box); setTimeout(() => box.remove(), 2600);
+    const box = h('<div class="sparkles" aria-hidden="true"></div>');
+    for (let i = 0; i < 16; i++) box.append(h(`<i style="left:${(i * 37 + 8) % 100}%;top:${(i * 23 + 6) % 80}%;--d:${(i % 8) * 0.11}s;--z:${14 + (i % 4) * 10}px">${ART.spark}</i>`));
+    document.body.append(box); setTimeout(() => box.remove(), 2400);
   }
+
+  /* ───── Mastery map: one pixel per question, lit when it has been answered correctly ───── */
+  function pixels(id) {
+    const c = EN.concept(id), open = new Set(EN.mistakes().filter((m) => !m.done && m.c === id).map((m) => m.key));
+    if (EN.isPv(id)) return VERBS.filter((v) => v.g === id).map((v) => ({ on: st().verbs[v.id] || 0, bad: open.has('pv:' + v.id) }));
+    return S.ex.filter((e) => e.c === id).map((e) => ({ on: c.right[e.id] ? 3 : 0, bad: open.has(e.id) }));
+  }
+  const lit = () => S.outline.reduce((n, o) => n + pixels(o.id).filter((x) => x.on).length, 0);
+  const strip = (id) => { const l = pixels(id), n = l.filter((x) => x.on).length, b = l.filter((x) => x.bad).length; return `<span class="px" role="img" aria-label="${n} of ${l.length} answered correctly${b ? `, ${b} to repair` : ''}">${l.map((x) => `<i class="v${x.on}${x.bad ? ' bad' : ''}"></i>`).join('')}</span>`; };
+  const mapRows = (ids) => `<ul class="map">${ids.map((id) => { const o = info(id); return `<li class="hue-${o.hue}"><a href="#/c/${id}"><span>${esc(o.title)}</span>${strip(id)}</a></li>`; }).join('')}</ul>`;
 
   /* ───── Rule card, used on stage pages, in the player and on the revision sheet ───── */
   const ruleTable = (d) => `<table class="rule">${d.table.map((r) => `<tr><th scope="row">${md(r[0])}</th><td>${md(r[1])}</td><td class="tagc">${esc(r[2])}</td></tr>`).join('')}</table>`;
   const listsOf = (id) => (S.lists[id] || []).map(([t, l]) => `<section class="phr"><h3>${esc(t)}</h3><ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`).join('');
-  const TENSES = [['Present', 'eat', 'is', 'Animals', 'grass'], ['Past', 'ate', 'was', 'Animals', 'grass'], ['Present perfect', 'have eaten', 'has been', 'Animals', 'grass'], ['Present continuous', 'are eating', 'is being', 'Animals', 'grass']];
-  function demo() {
-    const el = h(`<div class="demo"><p class="demo-t">Turn the clock: change the tense and watch BE.</p><div class="seg" role="radiogroup" aria-label="Tense">${TENSES.map((t, i) => `<button type="button" role="radio" aria-checked="${!i}" data-i="${i}">${t[0]}</button>`).join('')}</div><p class="act"></p><button type="button" class="btn ghost flip">Turn the camera</button><p class="pas" aria-live="polite"></p></div>`);
-    let i = 0, on = false;
-    const draw = () => { const t = TENSES[i]; $('.act', el).innerHTML = `<b class="doer">${t[3]}</b> <b class="vb">${t[1]}</b> <b class="obj">${t[4]}</b>`; $('.pas', el).innerHTML = on ? `<b class="obj">Grass</b> <b class="be">${t[2]}</b> <b class="pp">eaten</b> <b class="doer">by animals</b><small><span class="be">be</span> shows the tense · <span class="pp">eaten</span> never changes</small>` : ''; $('.pas', el).classList.toggle('in', on); $('.flip', el).hidden = on; };
-    el.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { i = Number(b.dataset.i); $$('[data-i]', el).forEach((x) => x.setAttribute('aria-checked', String(x === b))); SND.play('tap'); draw(); } else if (e.target.closest('.flip')) { on = true; SND.play('xp'); draw(); } });
-    draw(); return el;
-  }
 
   /* ───── Player ───── */
   let P = null, back = null;
   function start(kind, title, queue, opt) {
     if (!queue.length) return;
     back = document.activeElement;
-    P = Object.assign({ kind, title, queue, i: 0, right: 0, total: 0, xp: 0, retries: 0, used: new Set(), hearts: 3, hearted: false, scored: true, miss: {}, by: {} }, opt);
+    P = Object.assign({ kind, title, queue, i: 0, right: 0, total: 0, xp: 0, retries: 0, used: new Set(), hearts: 3, hearted: false, scored: true, miss: {}, by: {}, marks: {}, run: 0, lit0: lit() }, opt);
     P.hearted = !!P.hearts3 && st().set.hearts;
     page.hidden = true; stage.hidden = false; document.body.classList.add('playing');
     history.pushState({ play: 1 }, '');
@@ -57,14 +63,16 @@
   }
   window.addEventListener('popstate', () => { if (P) quit(); });
 
+  /* The worksheet: a title line with one small square per step, the question, a note that opens under it. */
   function frame(html, foot) {
-    const pct = Math.round((P.i / P.queue.length) * 100);
-    stage.innerHTML = `<div class="top"><button type="button" class="icon" data-x aria-label="Leave the session (your answers are saved)">${ART.icon('x')}</button><span class="track" role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></span>${P.hearted ? `<span class="hearts" aria-label="${P.hearts} hearts left">${[0, 1, 2].map((k) => `<b class="${k < P.hearts ? '' : 'lost'}">${ART.icon('heart')}</b>`).join('')}</span>` : ''}</div><div class="scene hue-${P.hue || 1}"><div class="card-in">${html}</div></div><div class="foot">${foot || ''}</div>`;
+    const n = P.queue.length;
+    stage.innerHTML = `<div class="top"><p><b>${esc(P.title)}</b> <span>${P.i < n ? `${P.i + 1} of ${n}` : ''}</span></p>${P.hearted ? `<span class="hearts" role="img" aria-label="${P.hearts} sparks left">${[0, 1, 2].map((k) => `<b class="${k < P.hearts ? '' : 'lost'}">${ART.spark}</b>`).join('')}</span>` : ''}<button type="button" class="link" data-x>Save and leave</button><span class="steps" role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${P.i}">${P.queue.map((q, k) => `<i class="${k === P.i ? 'now' : P.marks[k] || ''}"></i>`).join('')}</span></div><div class="scene hue-${P.hue || 1}"><div class="card-in">${html}</div><div class="note" role="status"></div><div class="foot">${foot || ''}</div></div>`;
     $('[data-x]', stage).addEventListener('click', () => quit());
     window.scrollTo(0, 0);
   }
+  const mark = (v) => { P.marks[P.i] = v; const i = $$('.steps i', stage)[P.i]; if (i) i.classList.add(v); };
   const foot = (label, cls) => `<div class="foot-in"><button type="button" class="btn main ${cls || ''}" data-go>${label}</button></div>`;
-  function next() { P.i += 1; step(); }
+  function next() { if (!P.marks[P.i]) P.marks[P.i] = 'seen'; P.i += 1; step(); }
   function step() {
     const it = P.queue[P.i];
     if (!it) return done();
@@ -89,7 +97,7 @@
     function confirm() {
       const xp = EN.discovered(it.c, clean, now()); P.xp += xp; if (xp) { SND.play('xp'); head(true); }
       frame(`<p class="kick">Your rule, confirmed${xp ? ` · +${xp} XP` : ''}</p><div class="pic">${ART.get((info(it.c) || {}).art)}</div><div class="rulebox"><p>${esc(d.say.en)}</p>${help(d.say)}${ruleTable(d)}</div><div class="demo-slot"></div>`, foot('Try it in a new context'));
-      if (d.demo) $('.demo-slot', stage).append(demo());
+      if (GRAMMAR.includes(it.c)) $('.demo-slot', stage).append(DIA.get(it.c));
       const g = $('[data-go]', stage); g.addEventListener('click', next); g.focus({ preventScroll: true });
     }
   }
@@ -104,7 +112,7 @@
   const passage = (r) => `<article class="text"><h3>${esc(r.title)}</h3>${r.text.map((p) => `<p>${esc(p)}</p>`).join('')}</article>`;
   function stepText(it) {
     const r = S.readings.find((x) => x.id === it.r);
-    frame(`<p class="kick">Reading</p><div class="pic">${ART.get(r.art)}</div>${passage(r)}<p class="tip">Read once for the story. You can open the text again under each question.</p>`, foot('Answer the questions'));
+    frame(`<div class="mag"><div class="pic">${ART.get(r.art)}</div>${passage(r)}</div><p class="tip">Read once for the story. You can open the text again under each question.</p>`, foot('Answer the questions'));
     $('[data-go]', stage).addEventListener('click', next);
   }
 
@@ -145,22 +153,26 @@
       P.queue.splice(at, 0, ...add);
     }
     function feedback(res, rec) {
-      const m = S.mis[res.mis || e.tag], right = res.fix || EX.answer(e), other = res.other && EN.verbByName[res.other];
-      const good = ['Yes!', 'Well spotted.', 'Exactly.', 'You have got it.', 'Nice thinking.'][P.i % 5];
-      const f = $('.foot', stage); f.className = 'foot ' + (res.ok ? 'ok' : 'no');
-      f.innerHTML = `<div class="foot-in"><div class="fb" role="status">${ART.bleu(res.ok ? 'happy' : 'kind')}<div>
-        <h3>${res.ok ? good : 'Not yet. Here is why.'}${rec.xp ? ` <span class="plus">+${rec.xp} XP</span>` : ''}</h3>
-        ${rec.fixed ? '<p class="fixed">Mistake repaired.</p>' : ''}
-        ${res.ok ? `<p>${md(e.why)}</p>` : `${plain(e.why).includes(right) ? '' : `<p class="right">${esc(right).replace(/\n/g, '<br>')}</p>`}${other ? `<p><b>${esc(other.v)}</b> means “${esc(other.m)}”.</p>` : ''}<p>${md(e.why)}</p>${e.verb ? help(EN.verbById[e.verb]) : `<details><summary>${esc(m.n)}</summary><p>${esc(m.x.en)}</p>${help(m.x)}</details>`}`}
-        </div></div><div class="acts">${SND.canSpeak && !['match', 'sort', 'order'].includes(e.t) ? `<button type="button" class="icon" data-say aria-label="Listen to the answer">${ART.icon('sound')}</button>` : ''}<button type="button" class="btn main" data-go>Continue</button></div></div>`;
+      const m = S.mis[res.mis || e.tag], right = res.fix || EX.answer(e), other = res.other && EN.verbByName[res.other], dia = GRAMMAR.includes(e.c) ? DIA.structure(EX.answer(e)) : '';
+      P.run = res.ok ? P.run + 1 : 0; mark(res.ok ? 'ok' : 'no');
+      // Bleu shows up when there is something to say, not after every answer.
+      const says = rec.fixed ? 'You repaired an old mistake. It will come back once more, later, to be sure.' : !res.ok ? (rec.repeated ? 'This confusion came back. Let us compare the two forms next.' : it.diag ? 'Good to know. This is what the diagnostic is for.' : '') : P.run === 3 ? 'Three in a row. You are reading the pattern now.' : P.run === 7 ? 'Seven in a row. Time for harder questions?' : '';
+      const f = $('.foot', stage), n = $('.note', stage); f.className = 'foot'; n.className = 'note open ' + (res.ok ? 'ok' : 'no');
+      n.innerHTML = `<h3>${res.ok ? 'Correct' : esc(m.n)}${rec.xp ? ` <span class="plus">+${rec.xp} XP</span>` : ''}</h3>
+        ${dia ? `<div class="dia-in">${dia}</div>` : res.ok || plain(e.why).includes(right) ? '' : `<p class="right">${esc(right).replace(/\n/g, '<br>')}</p>`}${!res.ok && other ? `<p><b>${esc(other.v)}</b> means “${esc(other.m)}”.</p>` : ''}<p>${md(e.why)}</p>
+        ${res.ok ? '' : e.verb ? help(EN.verbById[e.verb]) : `<details><summary>Why people mix this up</summary><p>${esc(m.x.en)}</p>${help(m.x)}</details>`}
+        ${says ? `<div class="says">${ART.bleu(res.ok ? 'happy' : 'kind')}<p>${says}</p></div>` : ''}`;
+      f.innerHTML = `<div class="foot-in">${SND.canSpeak && !['match', 'sort', 'order'].includes(e.t) ? `<button type="button" class="link" data-say>${ART.icon('sound')} Hear it</button>` : ''}<button type="button" class="btn main" data-go>Continue</button></div>`;
       const say = $('[data-say]', f); if (say) say.addEventListener('click', () => SND.say(e.t === 'mc' && e.q.includes('___') && !e.verb ? plain(e.q).split('→').pop().replace('___', e.a) : e.verb ? EN.fillGap(EN.verbById[e.verb]) : EX.answer(e)));
       const g = $('[data-go]', f); g.addEventListener('click', () => { if (P.hearted && P.hearts <= 0) noHearts(); else next(); }); g.focus({ preventScroll: true });
       if (P.hearted && P.hearts <= 0) P.enter = noHearts;
+      const end = f.getBoundingClientRect().bottom - innerHeight, top = n.getBoundingClientRect().bottom - f.getBoundingClientRect().top;
+      if (Math.max(end, top) > 0) scrollBy({ top: Math.max(end, top) + 12, behavior: calm() ? 'auto' : 'smooth' });
     }
   }
   function noHearts() {
     P.enter = null;
-    frame(`<div class="mid">${ART.bleu('kind')}<h2 class="q" tabindex="-1">Three hearts used</h2><p>You answered ${P.right} of ${P.total} correctly so far. Nothing is locked: finish the challenge as practice, or start a new one later.</p></div>`, `<div class="foot-in"><button type="button" class="btn ghost" data-stop>Stop here</button><button type="button" class="btn main" data-go>Continue as practice</button></div>`);
+    frame(`<div class="mid">${ART.pose('calm')}<h2 class="q" tabindex="-1">Three sparks used</h2><p>You answered ${P.right} of ${P.total} correctly so far. Nothing is locked: finish the challenge as practice, or start a new one later.</p></div>`, `<div class="foot-in"><button type="button" class="btn ghost" data-stop>Stop here</button><button type="button" class="btn main" data-go>Continue as practice</button></div>`);
     P.hearted = false; P.scored = false;
     $('[data-go]', stage).addEventListener('click', next); $('[data-stop]', stage).addEventListener('click', () => { P.i = P.queue.length; done(); });
   }
@@ -172,14 +184,14 @@
     const s = P.c && EN.status(P.c), won = s && s.k === 'mastered' && before !== 'mastered', pct = total ? Math.round((right / total) * 100) : 0;
     P.enter = null; P.i = P.queue.length;
     const big = won || r.ach.length || (kind === 'boss' && pct >= 80);
-    SND.play(r.ach.length ? 'award' : 'stage'); if (big) confetti();
-    const rows = Object.keys(P.by).map((id) => ({ id, b: P.by[id], s: EN.status(id) })).sort((a, b) => a.b[0] / a.b[1] - b.b[0] / b.b[1]);
-    const line = P.kind === 'diag' ? 'Now the path knows you. It starts with what is still unclear.' : won ? 'This stage is mastered. You proved it on different kinds of questions.' : pct === 100 ? 'Not a single mistake.' : pct >= 70 ? 'Solid work. Your mistakes will come back in a new form.' : 'You found out what to work on. That is what practice is for.';
-    frame(`<div class="mid end">${won || kind === 'boss' ? `<div class="pic">${ART.get(won ? info(P.c).art : 'trophy')}</div>` : ART.bleu('happy')}<h2 class="q" tabindex="-1">${P.kind === 'diag' ? 'Your starting point' : won ? esc(info(P.c).title) + ': mastered' : esc(P.title)}</h2><p>${line}</p>
+    SND.play(r.ach.length ? 'award' : 'stage'); if (big) sparkle();
+    const line = P.kind === 'diag' ? 'The lab knows you now. It starts with what is still unclear.' : won ? 'This topic is mastered. You proved it on different kinds of questions.' : pct === 100 ? 'Not a single mistake.' : pct >= 70 ? 'Solid work. Your mistakes will come back in a new form.' : 'You found out what to work on. That is what practice is for.';
+    const seen = Object.keys(P.by), gained = lit() - P.lit0, pose = P.kind === 'diag' ? 'study' : won || pct >= 70 ? 'wave' : 'calm';
+    frame(`<div class="end"><div class="end-b">${ART.pose(pose)}</div><div><h2 class="q" tabindex="-1">${P.kind === 'diag' ? 'Your starting point' : won ? esc(info(P.c).title) + ': mastered' : esc(P.title)}</h2><p>${line}</p>
       <dl class="score">${total ? `<div><dt>First try</dt><dd>${right}/${total}</dd></div>` : ''}<div><dt>XP</dt><dd>+${P.xp}</dd></div><div><dt>Day streak</dt><dd>${EN.streakNow(now())}</dd></div></dl>
-      ${r.ach.map((a) => `<p class="medal">${ART.icon('star')}<span><b>${esc(a.n)}</b> ${esc(a.d)}</span></p>`).join('')}
-      ${rows.length > 1 ? `<ul class="rows">${rows.map((x) => `<li><span>${esc(info(x.id).title)}</span>${chip(x.s)}<b>${x.b[0]}/${x.b[1]}</b></li>`).join('')}</ul>` : s ? `<p>${chip(s)}</p>` : ''}</div>`,
-      `<div class="foot-in"><button type="button" class="btn ghost" data-home>${P.from === 'exam' ? 'Exam mode' : 'Journey'}</button><button type="button" class="btn main" data-go>${P.c && s.k !== 'mastered' ? 'One more round' : 'Next step'}</button></div>`);
+      ${r.ach.map((a) => `<p class="medal">${ART.spark}<span><b>${esc(a.n)}</b> ${esc(a.d)}</span></p>`).join('')}
+      ${seen.length ? `<h3>${gained > 0 ? `${gained} new ${gained === 1 ? 'pixel' : 'pixels'} on your map` : 'Your map'}</h3>${mapRows(seen)}` : ''}</div></div>`,
+      `<div class="foot-in"><button type="button" class="btn ghost" data-home>${P.from === 'exam' ? 'Exam mode' : 'Back to the lab'}</button><button type="button" class="btn main" data-go>${P.c && s.k !== 'mastered' ? 'One more round' : 'Next step'}</button></div>`);
     head(true); const g = $('[data-go]', stage), from = P.from, c = P.c; g.focus({ preventScroll: true });
     $('[data-home]', stage).addEventListener('click', () => quit(from === 'exam' ? '#/exam' : '#/'));
     g.addEventListener('click', () => { if (c && s.k !== 'mastered') { again(() => run('c:' + c, from)); } else again(() => run(EN.recommend(now()).go, from)); });
@@ -190,7 +202,7 @@
   function run(go, from) {
     const L = SND.canSpeak, opt = { from, go };
     if (go === 'diag') return start('diag', 'Diagnostic', EN.diagSession(), opt);
-    if (go === 'review') { const d = EN.due(now()), all = EN.mistakes().filter((m) => !m.done); return start('review', 'Mistakes repaired', EN.reviewSession((d.length ? d : all).sort((a, b) => b.n - a.n).map((m) => m.key)), opt); }
+    if (go === 'review') { const d = EN.due(now()), all = EN.mistakes().filter((m) => !m.done); return start('review', 'Repairing mistakes', EN.reviewSession((d.length ? d : all).sort((a, b) => b.n - a.n).map((m) => m.key)), opt); }
     if (go === 'boss') return start('boss', 'Final challenge', EN.mixed(15, 2, L), Object.assign(opt, { hearts3: true }));
     if (go === 'mixed') return start('mixed', 'Mixed exam-style set', EN.mixed(12, 2, L), opt);
     if (go === 'weak') { const w = EN.weakest().slice(0, 3); return start('weak', 'Weak points', w.flatMap(({ o }) => EN.conceptSession(o.id, { listen: L, n: 4 }).slice(0, 5)), opt); }
@@ -198,38 +210,48 @@
     if (go === 'words') return start('words', 'Key verbs', EN.verbItems(EN.essentials(), 5), opt);
     if (go === 'functions') return start('functions', 'Complaints and apologies', ['complaints', 'apologies'].flatMap((c) => EN.conceptSession(c, { listen: L, n: 5 })), opt);
     if (go.startsWith('r:')) { const r = S.readings.find((x) => x.id === go.slice(2)); return start('reading', r.title, [{ type: 'text', r: r.id, c: r.c }].concat(r.qs.map((q) => ({ type: 'ex', id: q.id }))), opt); }
-    if (go.startsWith('m:')) return start('review', 'Mistake repaired', EN.reviewSession([go.slice(2)]), opt);
+    if (go.startsWith('m:')) return start('review', 'Repairing a mistake', EN.reviewSession([go.slice(2)]), opt);
     if (go.startsWith('c:')) { const id = go.slice(2); return start('concept', info(id).title, EN.conceptSession(id, { listen: L }), Object.assign(opt, { c: id, was: EN.status(id).k, hue: info(id).hue })); }
   }
 
   /* ───── Pages ───── */
+  function welcome() {
+    const s = st(), t = now(), d = EN.due(t).length, last = s.activity[0], away = last ? Math.floor((t - last.at) / 864e5) : 0;
+    if (!last) return ['wave', 'Hello, I am Bleu. Show me what you know, and I will prepare the rest.'];
+    if (d) return ['study', `${d} of your old mistakes ${d === 1 ? 'is' : 'are'} ready. I rewrote ${d === 1 ? 'it' : 'them'} as new questions.`];
+    if (away >= 2) return ['wave', 'Good to see you again. Your map kept everything.'];
+    if (S.outline.every((o) => EN.status(o.id).k === 'mastered')) return ['calm', 'The whole map is lit. Only the final challenge is left.'];
+    return ['study', last.total && last.right === last.total ? 'Your last session had no mistakes. Let us go further.' : 'I marked what is still unclear. We can start there.'];
+  }
   function home() {
-    const rec = EN.recommend(now()), list = S.outline.map((o) => ({ o, s: EN.status(o.id) })), m = list.filter((x) => x.s.k === 'mastered').length, cur = rec.go.startsWith('c:') ? rec.go.slice(2) : '';
-    view.innerHTML = `<section class="hello"><div class="hello-b">${ART.bleu(m ? 'happy' : 'calm')}</div><div><p class="kick">English · 2 Bac</p><h1>${esc(rec.title)}</h1><p>${esc(rec.text)}</p><div class="btns"><button type="button" class="btn main" data-run="${rec.go}">${rec.go === 'diag' ? 'Start the diagnostic' : 'Continue'}</button><a class="btn ghost" href="#/exam">Exam tomorrow?</a></div></div></section>
-      <section aria-labelledby="j"><div class="sec-h"><h2 id="j">Your journey</h2><p>${m} of ${list.length} stages mastered. Every stage is open.</p></div>
-      <div class="path"><svg class="road" aria-hidden="true"><path class="r0"/><path class="r1"/></svg><ol>${list.map(({ o, s }, i) => `<li class="hue-${o.hue} st-${s.k}${o.id === cur ? ' cur' : ''}"><a class="node" href="#/c/${o.id}"><span class="disc" style="--p:${s.pct}">${ART.get(o.art)}${s.k === 'mastered' ? `<b class="ok">${ART.icon('check')}</b>` : ''}</span><span class="lab"><small>${esc(o.unit)}</small><strong>${esc(o.title)}</strong><span>${esc(o.sub)}</span>${chip(s)}</span></a></li>`).join('')}
-      <li class="hue-3 st-boss"><button type="button" class="node" data-run="boss"><span class="disc" style="--p:${st().boss.best}">${ART.get('trophy')}</span><span class="lab"><small>All stages</small><strong>Final challenge</strong><span>15 mixed questions</span>${st().boss.n ? `<span class="chip">Best ${st().boss.best} %</span>` : ''}</span></button></li></ol></div></section>`;
-    road(m);
+    const s = st(), rec = EN.recommend(now()), [pose, says] = welcome(), done = S.outline.filter((o) => EN.status(o.id).k === 'mastered').length;
+    const weak = EN.weakest().filter((x) => x.s.n && x.s.k !== 'new').slice(0, 3), ms = EN.mistakes().filter((m) => !m.done), total = S.outline.reduce((n, o) => n + pixels(o.id).length, 0);
+    const why = (id) => { const k = {}; ms.filter((m) => m.c === id).forEach((m) => { k[m.mis] = (k[m.mis] || 0) + 1; }); const top = Object.keys(k).sort((a, b) => k[b] - k[a])[0]; return top && S.mis[top] ? S.mis[top].n : 'needs more new questions'; };
+    const link = (id, cls, body) => { const o = info(id); return `<a class="tile-c hue-${o.hue} ${cls || ''}" href="#/c/${id}">${body}<span class="t"><strong>${esc(o.title)}</strong><span>${esc(o.sub)}</span></span></a>`; };
+    view.innerHTML = `<section class="desk"><div class="desk-t"><h1>${esc(rec.title.replace(' · ', ': '))}</h1><p>${esc(rec.text)}</p><div class="btns"><button type="button" class="btn main" data-run="${rec.go}">${rec.go === 'diag' ? 'Start the diagnostic' : 'Start'}</button><a class="link" href="#/exam">I have an exam soon</a></div></div><figure class="desk-b">${ART.pose(pose)}<figcaption>${esc(says)}</figcaption></figure></section>
+      <div class="over"><section class="mapbox"><div class="sec-h"><h2>Mastery map</h2><p>Each pixel is one question or one verb. It lights up when you get it right. ${lit()} of ${total} lit, ${done} of ${S.outline.length} topics mastered.</p></div>${mapRows(S.outline.map((o) => o.id))}<p class="legend"><span><i class="v3"></i> known</span><span><i class="v1"></i> recognised</span><span><i class="bad"></i> to repair</span></p></section>
+      <section class="weak"><h2>Weak points</h2>${weak.length ? `<ol>${weak.map((x) => `<li><a href="#/c/${x.o.id}">${esc(x.o.title)}</a><span>${esc(why(x.o.id))}</span></li>`).join('')}</ol><button type="button" class="btn ghost" data-run="weak">Work on these</button>` : `<p>${s.diag ? 'Nothing unclear right now.' : 'Unknown for now. The diagnostic finds them in about 5 minutes.'}</p>`}
+        <h3>Your mistakes</h3><p>${ms.length ? `${ms.length} waiting, ${EN.due(now()).length} ready now.` : 'None waiting.'}</p>${ms.length ? '<a class="link" href="#/mistakes">Open the collection</a>' : ''}</section></div>
+      <section class="col-g"><div class="sec-h"><h2>Sentence mechanics</h2><p>Two structures. Tap the diagrams and watch what changes.</p></div><div class="two"><div class="mech hue-1"><div data-dia="passive"></div>${link('passive', 'row', '')}</div><div class="mech hue-1"><div data-dia="usedto"></div>${link('usedto', 'row', '')}</div></div></section>
+      <section class="col-u"><div class="sec-h"><h2>Ideas to discuss</h2><p>The themes of Units 3 and 4, with two texts to read.</p></div><div class="mosaic">${link('women', 'big', ART.get('scales'))}${link('gifts', '', ART.get('gift'))}${link('youth', '', ART.get('megaphone'))}</div></section>
+      <section class="col-f"><div class="sec-h"><h2>Conversations</h2><p>The right phrase, for the right person.</p></div><div class="talks"><a class="hue-3 say-a" href="#/c/complaints">${ART.get('cup')}<span><q>I’m not satisfied with the way you …</q><strong>Complaints</strong></span></a><a class="hue-3 say-b" href="#/c/apologies"><span><q>I can’t tell you how sorry I am.</q><strong>${esc(info('apologies').title)}</strong></span>${ART.get('flower')}</a></div></section>
+      <section class="col-v hue-4"><div class="sec-h"><h2>Phrasal verbs, by their small word</h2><p>The ${VERBS.length} verbs of your class sheet. The bigger the word, the more verbs it makes.</p></div><div data-parts></div><p class="btns">${['pv1', 'pv2', 'pv3'].map((id) => `<a class="btn ghost" href="#/c/${id}">${esc(info(id).title.split('· ').pop())}</a>`).join('')}</p></section>
+      <div class="over last"><section class="shelf"><h2>Revision shelf</h2><ul>${[['#/sheet', 'book', 'Revision sheet', 'every rule on one page'], ['#/exam', 'clock', 'Exam mode', 'a plan for 20, 45 or 90 minutes'], ['#/write/wr1', 'pencil', 'Writing desk', 'three tasks with models']].map(([u, a, t, x]) => `<li><a href="${u}">${ART.get(a)}<span><strong>${t}</strong><small>${x}</small></span></a></li>`).join('')}${S.readings.map((x) => `<li><button type="button" data-run="r:${x.id}">${ART.get(x.art === 'scales' ? 'scales' : x.art)}<span><strong>${esc(x.title)}</strong><small>reading, 5 questions</small></span></button></li>`).join('')}</ul></section>
+      <section class="obs">${ART.get('trophy')}<h2>Final challenge</h2><p>15 mixed questions from the whole notebook.${s.boss.n ? ` Your best: ${s.boss.best} %.` : ''}</p><button type="button" class="btn main" data-run="boss">Enter the observatory</button></section></div>`;
+    $$('[data-dia]').forEach((x) => x.append(DIA.get(x.dataset.dia))); $('[data-parts]').append(DIA.particles(verbCard, '', 8));
   }
-  function road(m) {
-    const p = $('.path'); if (!p) return;
-    const b = p.getBoundingClientRect(), pts = $$('.disc', p).map((d) => { const r = d.getBoundingClientRect(); return [r.left - b.left + r.width / 2, r.top - b.top + r.height / 2]; });
-    const d = pts.map(([x, y], i) => { if (!i) return `M${x} ${y}`; const [a, c] = pts[i - 1], k = (y - c) / 2; return `C${a} ${c + k} ${x} ${y - k} ${x} ${y}`; }).join('');
-    const g = $('.road', p); g.setAttribute('viewBox', `0 0 ${b.width} ${b.height}`); $('.r0', g).setAttribute('d', d);
-    const r = $('.r1', g); r.setAttribute('d', d); const len = r.getTotalLength(), sum = S.outline.reduce((a, o) => a + EN.status(o.id).pct, 0) / (S.outline.length * 100);
-    r.style.strokeDasharray = len; r.style.strokeDashoffset = len * (1 - sum);
-  }
-  addEventListener('resize', () => road());
 
   function concept(id) {
     const o = info(id); if (!o) return home();
     const s = EN.status(id), d = discOf(id), pv = EN.isPv(id), found = EN.concept(id).found;
     const vs = pv ? VERBS.filter((v) => v.g === id) : [], known = vs.filter((v) => (st().verbs[v.id] || 0) >= 2).length, r = S.readings.filter((x) => x.c === id);
-    view.innerHTML = `<p class="crumb"><a href="#/">${ART.icon('back')} Journey</a></p><section class="stagehead hue-${o.hue}"><div class="pic">${ART.get(o.art)}</div><div><p class="kick">${esc(o.unit)}</p><h1>${esc(o.title)}</h1><p>${esc(d.hook)}</p><p class="meter">${bar(s.pct)}${chip(s)}</p>${pv ? `<p>${known} of ${vs.length} verbs used correctly in a sentence.</p>` : ''}
-      <div class="btns"><button type="button" class="btn main" data-run="c:${id}">${s.n ? 'Practise' : 'Discover'}</button>${r.map((x) => `<button type="button" class="btn ghost" data-run="r:${x.id}">Read: ${esc(x.title)}</button>`).join('')}</div></div></section>
-      <details class="fold hue-${o.hue}"${found ? ' open' : ''}><summary>The explanation</summary><div class="rulebox"><p>${esc(d.say.en)}</p>${help(d.say)}${ruleTable(d)}</div><div class="demo-slot"></div><details class="other"><summary>Explain it another way</summary><p>${esc(d.again)}</p></details></details>
-      ${pv ? `<details class="fold" open><summary>The ${vs.length} verbs</summary><ul class="verbs">${vs.map(verbCard).join('')}</ul></details>` : `<details class="fold"${found ? ' open' : ''}><summary>From your notebook</summary><div class="lists">${listsOf(id) || '<p>The rule above contains everything from this lesson.</p>'}</div></details>`}`;
-    if (d.demo) $('.demo-slot', view).append(demo());
+    const whole = ['women', 'complaints', 'apologies'].includes(id);   // their diagram already holds every phrase
+    view.innerHTML = `<p class="crumb"><a href="#/">${ART.icon('back')} The lab</a></p><section class="stagehead hue-${o.hue}"><div class="st-t"><h1>${esc(o.title.replace(' · ', ': '))}</h1><p>${esc(d.hook)}</p><div class="meter">${strip(id)}${chip(s)}</div>${pv ? `<p>${known} of ${vs.length} verbs used correctly in a sentence.</p>` : ''}
+      <div class="btns"><button type="button" class="btn main" data-run="c:${id}">${s.n ? 'Practise' : 'Discover the rule'}</button>${r.map((x) => `<button type="button" class="link" data-run="r:${x.id}">Read: ${esc(x.title)}</button>`).join('')}</div></div><div class="pic">${ART.get(o.art)}</div></section>
+      <details class="fold hue-${o.hue}"${found || s.n ? ' open' : ''}><summary>The explanation</summary><div class="exp"><div class="rulebox"><p>${esc(d.say.en)}</p>${help(d.say)}${ruleTable(d)}</div><details class="other"><summary>Explain it another way</summary><p>${esc(d.again)}</p></details></div></details>
+      <details class="fold hue-${o.hue}"${found || s.n || pv ? ' open' : ''}><summary>${pv ? `The ${vs.length} verbs, by their small word` : whole ? 'The phrases of your notebook' : 'See how it works'}</summary><div class="demo-slot"></div></details>
+      ${pv || whole ? '' : `<details class="fold"${found || s.n ? ' open' : ''}><summary>From your notebook</summary><div class="lists">${listsOf(id) || '<p>The rule above contains everything from this lesson.</p>'}</div></details>`}`;
+    $('.demo-slot', view).append(pv ? DIA.particles(verbCard, id) : DIA.get(id));
   }
 
   function verbCard(v) {
@@ -247,7 +269,7 @@
   const PLANS = { 20: ['diag', 'weak', 'sheet'], 45: ['diag', 'weak', 'grammar', 'words', 'sheet'], 90: ['diag', 'grammar', 'functions', 'words', 'r:rd2', 'write', 'weak', 'boss'] };
   const PARTS = {
     diag: ['lens', 'Diagnostic', 'Find your weak points first', 5], grammar: ['swap', 'Essential grammar', 'The passive and “used to”', 10], words: ['backpack', 'Key verbs', 'Verbs with a page number on your sheet', 6], functions: ['cup', 'Complaints and apologies', 'What to say, when', 8],
-    'r:rd1': ['megaphone', 'Reading · Youth', 'The club that changed a street', 7], 'r:rd2': ['scales', 'Reading · Women', 'My grandmother’s notebook', 7], write: ['book', 'Writing', 'A paragraph or an email, with a model', 20], weak: ['puzzle', 'My weak points', 'Three stages that need you most', 8], mixed: ['clock', 'Mixed exam-style set', '12 questions, no hearts', 8], boss: ['trophy', 'Final challenge', '15 questions, 3 hearts', 10], sheet: ['book', 'Revision sheet', 'Everything on one page, printable', 5]
+    'r:rd1': ['megaphone', 'Reading · Youth', 'The club that changed a street', 7], 'r:rd2': ['scales', 'Reading · Women', 'My grandmother’s notebook', 7], write: ['book', 'Writing', 'A paragraph or an email, with a model', 20], weak: ['puzzle', 'My weak points', 'Three topics that need you most', 8], mixed: ['clock', 'Mixed exam-style set', '12 questions, no limit', 8], boss: ['trophy', 'Final challenge', '15 questions, 3 sparks', 10], sheet: ['book', 'Revision sheet', 'Everything on one page, printable', 5]
   };
   /* The plan belongs to one day. Finished sessions tick themselves. */
   function planDone(k) {
@@ -260,7 +282,7 @@
     view.innerHTML = `<div class="sec-h"><h1>Exam mode</h1><p>Only what your notebook covers: Units 3 and 4, phrasal verbs, complaints, apologies and the passive.</p></div>
       <section class="planbox"><h2>How much time do you have?</h2><div class="seg" role="radiogroup" aria-label="Time">${[20, 45, 90].map((n) => `<button type="button" role="radio" aria-checked="${n === t}" data-t="${n}">${n} min</button>`).join('')}</div><ol class="todo">${PLANS[t].map((k) => `<li><label><input type="checkbox" data-k="${k}"${ok.includes(k) ? ' checked' : ''}><span>${PARTS[k][1]} <small>${PARTS[k][3]} min</small></span></label>${k === 'sheet' || k === 'write' ? `<a class="link" href="#/${k === 'write' ? 'write/wr1' : 'sheet'}">Open</a>` : `<button type="button" class="link" data-run="${k}" data-from="exam">Start<span class="sr"> ${PARTS[k][1]}</span></button>`}</li>`).join('')}</ol></section>
       <section><h2>Your weak points</h2>${st().diag || left.some((x) => x.s.n) ? `<ul class="rows">${left.map((x) => `<li><a href="#/c/${x.o.id}">${esc(x.o.title)}</a>${chip(x.s)}</li>`).join('') || '<li>Everything is mastered.</li>'}</ul>` : '<p>Take the diagnostic and they will appear here.</p>'}</section>
-      <section><h2>Choose what to revise</h2><p>Do them in any order. You do not need to finish the journey first.</p><ul class="parts">${Object.keys(PARTS).map(card).join('')}</ul></section>
+      <section><h2>Choose what to revise</h2><p>Do them in any order. You do not need to finish the topics first.</p><ul class="parts">${Object.keys(PARTS).map(card).join('')}</ul></section>
       <p class="tip">These are practice questions written for bleuupanda from your notes. They are not official exam papers.</p>`;
     $$('[data-t]').forEach((b) => b.addEventListener('click', () => { st().plan.t = Number(b.dataset.t); EN.save(); exam(); $(`[data-t="${b.dataset.t}"]`).focus(); }));
     $$('[data-k]').forEach((b) => b.addEventListener('change', () => { const p = st().plan; p.done = $$('[data-k]').filter((x) => x.checked).map((x) => x.dataset.k); p.d = d; EN.save(); }));
@@ -292,24 +314,24 @@
     const groups = {}; open.forEach((m) => { groups[m.mis] = (groups[m.mis] || 0) + 1; });
     view.innerHTML = `<div class="sec-h"><h1>My mistakes</h1><p>Each one comes back as a different question: after 10 minutes, 8 hours, 2 days, then 5 days.</p></div>${all.length ? `<div class="btns">${open.length ? `<button type="button" class="btn main" data-run="review">${d.length ? `Repair ${Math.min(10, d.length)} now` : `Review ${Math.min(10, open.length)} early`}</button>` : ''}</div>
       ${open.length ? `<h2>What they tell you</h2><ul class="tells">${Object.keys(groups).sort((a, b) => groups[b] - groups[a]).filter((k) => S.mis[k]).map((k) => `<li><details><summary>${esc(S.mis[k].n)} <b>× ${groups[k]}</b></summary><p>${esc(S.mis[k].x.en)}</p>${help(S.mis[k].x)}</details></li>`).join('')}</ul>` : ''}
-      <h2>The collection</h2><ul class="mks">${all.map((m) => { const e = EN.get(m.ex); return `<li class="${m.done ? 'done' : ''}"><p class="kick">${esc(info(m.c).title)} · ${when(m)}</p><p class="mq">${md(e.q)}</p><p class="no">${esc(m.given || '(empty)')}</p><p class="yes">${esc(EX.answer(e)).replace(/\n/g, '<br>')}</p>${m.done ? '' : `<button type="button" class="link" data-run="m:${esc(m.key)}">Try a different question</button>`}</li>`; }).join('')}</ul>` : `<div class="mid">${ART.bleu('calm')}<p>Nothing here yet. When you make a mistake, it will wait for you here with its explanation.</p><a class="btn main" href="#/">Go to the journey</a></div>`}`;
+      <h2>The collection</h2><ul class="mks">${all.map((m) => { const e = EN.get(m.ex); return `<li class="${m.done ? 'done' : ''}"><p class="kick">${esc(info(m.c).title)} · ${when(m)}</p><p class="mq">${md(e.q)}</p><p class="no">${esc(m.given || '(empty)')}</p><p class="yes">${esc(EX.answer(e)).replace(/\n/g, '<br>')}</p>${m.done ? '' : `<button type="button" class="link" data-run="m:${esc(m.key)}">Try a different question</button>`}</li>`; }).join('')}</ul>` : `<div class="mid">${ART.pose('calm')}<p>Nothing here yet. When you make a mistake, it will wait for you here with its explanation.</p><a class="btn main" href="#/">Go to the lab</a></div>`}`;
   }
 
   function me() {
     const s = st();
     view.innerHTML = `<div class="sec-h"><h1>My progress</h1></div><dl class="score left"><div><dt>XP</dt><dd>${s.xp}</dd></div><div><dt>Today</dt><dd>+${EN.today(now()).xp}</dd></div><div><dt>Day streak</dt><dd>${EN.streakNow(now())}</dd></div><div><dt>Best streak</dt><dd>${s.streak.best}</dd></div><div><dt>Verbs used</dt><dd>${Object.values(s.verbs).filter((l) => l >= 2).length}/${VERBS.length}</dd></div></dl>
-      <h2>What you know</h2><ul class="rows">${S.outline.map((o) => { const x = EN.status(o.id); return `<li><a href="#/c/${o.id}">${esc(o.title)}</a>${bar(x.pct)}${chip(x)}</li>`; }).join('')}</ul><p class="tip">Mastered means: at least 5 different questions right, including a new situation, 80 % of your last answers, and no repeated confusion.</p>
-      <h2>Achievements</h2><ul class="badges">${EN.ACH.map((a) => `<li class="${s.ach[a.id] ? 'on' : ''}">${ART.icon(s.ach[a.id] ? 'star' : 'lock')}<span><b>${esc(a.n)}</b><small>${esc(a.d)}</small></span></li>`).join('')}</ul>
-      <h2>Settings</h2><div class="sets"><label><input type="checkbox" id="s-sound"${s.set.sound ? ' checked' : ''}> Sound effects</label><label>Volume <input type="range" id="s-vol" min="0" max="100" step="5" value="${Math.round(s.set.vol * 100)}"></label><label><input type="checkbox" id="s-hearts"${s.set.hearts ? ' checked' : ''}> Three hearts in the final challenge</label><label>Help and translations in <select id="s-help"><option value="fr"${s.set.help === 'fr' ? ' selected' : ''}>Français</option><option value="ar"${s.set.help === 'ar' ? ' selected' : ''}>العربية</option></select></label></div>${SND.canSpeak ? '' : '<p class="tip">This device has no English voice, so listening questions are left out.</p>'}`;
+      <h2>What you know</h2><ul class="rows">${S.outline.map((o) => { const x = EN.status(o.id); return `<li><a href="#/c/${o.id}">${esc(o.title)}</a>${strip(o.id)}${chip(x)}</li>`; }).join('')}</ul><p class="tip">Mastered means: at least 5 different questions right, including a new situation, 80 % of your last answers, and no repeated confusion.</p>
+      <h2>Achievements</h2><ul class="badges">${EN.ACH.map((a) => `<li class="${s.ach[a.id] ? 'on' : ''}">${(s.ach[a.id] ? ART.spark : ART.icon('lock'))}<span><b>${esc(a.n)}</b><small>${esc(a.d)}</small></span></li>`).join('')}</ul>
+      <h2>Settings</h2><div class="sets"><label><input type="checkbox" id="s-sound"${s.set.sound ? ' checked' : ''}> Sound effects</label><label>Volume <input type="range" id="s-vol" min="0" max="100" step="5" value="${Math.round(s.set.vol * 100)}"></label><label><input type="checkbox" id="s-hearts"${s.set.hearts ? ' checked' : ''}> Three sparks (lives) in the final challenge</label><label>Help and translations in <select id="s-help"><option value="fr"${s.set.help === 'fr' ? ' selected' : ''}>Français</option><option value="ar"${s.set.help === 'ar' ? ' selected' : ''}>العربية</option></select></label></div>${SND.canSpeak ? '' : '<p class="tip">This device has no English voice, so listening questions are left out.</p>'}`;
     const on = (id, f) => $(id).addEventListener('change', (e) => { f(e.target); EN.save(); head(); });
     on('#s-sound', (x) => { s.set.sound = x.checked; SND.play('good'); }); on('#s-vol', (x) => { s.set.vol = x.value / 100; SND.play('good'); }); on('#s-hearts', (x) => { s.set.hearts = x.checked; }); on('#s-help', (x) => { s.set.help = x.value; });
   }
 
-  const TITLES = { '': 'Journey', c: 'Stage', exam: 'Exam mode', sheet: 'Revision sheet', write: 'Writing', mistakes: 'My mistakes', verbs: 'Phrasal verbs', me: 'My progress' };
+  const TITLES = { '': 'Knowledge Lab', c: 'Topic', exam: 'Exam mode', sheet: 'Revision sheet', write: 'Writing', mistakes: 'My mistakes', verbs: 'Phrasal verbs', me: 'My progress' };
   function render(e) {
     const [r, a] = location.hash.replace(/^#\/?/, '').split('/');
     ({ '': home, c: () => concept(a), exam, sheet, write: () => write(a), mistakes, verbs, me }[r] || home)();
-    document.title = `${TITLES[r] || 'Journey'} · English | bleuupanda`;
+    document.title = `${TITLES[r] || 'Knowledge Lab'} · English | bleuupanda`;
     const tab = { c: '', sheet: 'exam', write: 'exam' }[r]; $$('.en-tabs a').forEach((x) => { if (x.dataset.tab === (tab === undefined ? r : tab)) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
     head(); if (e && e.type === 'hashchange') { scrollTo(0, 0); view.focus({ preventScroll: true }); }
   }
@@ -321,12 +343,11 @@
   document.addEventListener('keydown', (e) => {
     if (!P || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'Escape') return quit();
-    if (/^[1-9]$/.test(e.key) && P.keys && e.target.tagName !== 'INPUT') P.keys(Number(e.key));
+    if (P.keys && e.target.tagName !== 'INPUT') { const n = /^[1-9]$/.test(e.key) ? Number(e.key) : /^[a-d]$/i.test(e.key) ? e.key.toLowerCase().charCodeAt(0) - 96 : 0; if (n) P.keys(n); }
     if (e.key === 'Enter' && P.enter && !e.target.closest('summary, [data-go], [data-say], [data-x], .tile, .turn, .word, .pair, .bucket, .ear')) { e.preventDefault(); P.enter(); }
   });
   $('#sound').addEventListener('click', () => { st().set.sound = !st().set.sound; EN.save(); head(); SND.play('good'); });
   window.EN_APP = { run, render, get player() { return P; } };
   if (window.BleuHub) window.BleuHub.mountSwitcher($('.site-header .nav'), { base: '../', lang: 'en', current: 'english' });
   render();
-  document.fonts && document.fonts.ready.then(() => road());
 })();

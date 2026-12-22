@@ -13,7 +13,7 @@
 
   function mc(e, on) {
     const opts = EN.shuffle([{ t: e.a, ok: true }].concat(e.o.map(([t, mis, v]) => ({ t, mis, v }))));
-    const el = h(`<div>${e.chat ? `<div class="chat">${e.chat.map((m, i) => `<p class="bub ${(e.chat.length - i) % 2 ? 'them' : 'me'}">${md(m)}</p>`).join('')}</div>` : ''}${stem(e)}<div class="opts" role="radiogroup" aria-label="Answers">${opts.map((o, i) => `<button type="button" class="opt" role="radio" aria-checked="false" data-i="${i}"><span class="key">${i + 1}</span><span>${md(o.t)}</span></button>`).join('')}</div></div>`);
+    const el = h(`<div>${e.chat ? `<div class="chat">${e.chat.map((m, i) => `<p class="bub ${(e.chat.length - i) % 2 ? 'them' : 'me'}">${md(m)}</p>`).join('')}</div>` : ''}${stem(e)}<div class="opts" role="radiogroup" aria-label="Answers">${opts.map((o, i) => `<button type="button" class="opt" role="radio" aria-checked="false" data-i="${i}"><span class="key" aria-hidden="true">${'ABCDEF'[i]}</span><span>${md(o.t)}</span></button>`).join('')}</div></div>`);
     let pick = -1, off = false;
     const btns = [...el.querySelectorAll('.opt')];
     const choose = (i) => { if (off || !btns[i]) return; pick = i; btns.forEach((b, k) => b.setAttribute('aria-checked', String(k === i))); SND.play('tap'); on.ready(true); };
@@ -95,7 +95,7 @@
 
   function sort(e, on) {
     const list = EN.shuffle(e.p.map(([t, b]) => ({ t, b }))); let i = 0; const wrong = [];
-    const el = h(`<div>${stem(e)}<div class="deck"><p class="count"></p><p class="phrase" aria-live="polite"></p></div><div class="buckets n${e.b.length}">${e.b.map((b, k) => `<div><button type="button" class="bucket" data-b="${k}"><span class="key">${k + 1}</span>${esc(b)}</button><ul></ul></div>`).join('')}</div></div>`);
+    const el = h(`<div>${stem(e)}<div class="deck"><p class="count"></p><p class="phrase" aria-live="polite"></p></div><div class="buckets n${e.b.length}">${e.b.map((b, k) => `<div><button type="button" class="bucket" data-b="${k}"><span class="key" aria-hidden="true">${'ABCDEF'[k]}</span>${esc(b)}</button><ul></ul></div>`).join('')}</div></div>`);
     const ph = el.querySelector('.phrase'), ct = el.querySelector('.count'), bs = [...el.querySelectorAll('.bucket')]; let busy = false;
     const show = () => { ph.textContent = list[i].t; ct.textContent = `${i + 1} / ${list.length}`; ph.classList.remove('in'); void ph.offsetWidth; ph.classList.add('in'); };
     const put = (k) => { if (busy || !bs[k] || i >= list.length) return; const x = list[i], ok = x.b === k; busy = true; if (!ok) wrong.push([x, k]); SND.play(ok ? 'xp' : 'bad'); bs[x.b].classList.add('pulse');

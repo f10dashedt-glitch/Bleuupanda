@@ -187,7 +187,8 @@
   const essentials = () => VERBS.filter((v) => v.page);
   function diagSession() { return S.outline.map((o) => EX(o.diag[0], { diag: o.diag[1] })); }
   function reviewSession(keys) {
-    return keys.slice(0, 10).map((k) => { const m = st.mistakes[k], ex = get(m.ex); if (m.mis) ex.miss = ex.vids ? undefined : m.mis; const s = sibling(ex, []); if (!ex.vids) delete ex.miss; return EX(s || m.ex, { mk: k }); });
+    const used = [];   // two mistakes never come back as the same question
+    return keys.slice(0, 10).map((k) => { const m = st.mistakes[k], ex = get(m.ex); if (m.mis) ex.miss = ex.vids ? undefined : m.mis; const s = sibling(ex, used) || m.ex; if (!ex.vids) delete ex.miss; if (used.includes(s)) return null; used.push(s); return EX(s, { mk: k }); }).filter(Boolean);
   }
   function mixed(n, minLevel, listen) {
     const order = S.outline.map((o) => ({ id: o.id, s: status(o.id) })).sort((a, b) => a.s.pct - b.s.pct), out = [], used = new Set();
