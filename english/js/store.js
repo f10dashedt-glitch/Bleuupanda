@@ -211,6 +211,7 @@
   }
 
   /* ───── Achievements ───── */
+  const learnt = () => (root.LEARN ? Object.values(root.LEARN.data.topics) : []);
   const ACH = [
     { id: 'first', n: 'First Discovery', d: 'Find a rule by yourself', ok: () => Object.values(st.concepts).some((c) => c.found) },
     { id: 'grammar', n: 'Grammar Explorer', d: 'Master the passive and “used to”', ok: () => ['passive', 'usedto'].every((c) => (concept(c).stages.mastery || {}).passed) },
@@ -218,6 +219,8 @@
     { id: 'crusher', n: 'Error Crusher', d: 'Repair 10 mistakes', ok: () => st.fixed >= 10 },
     { id: 'perfect', n: 'Perfect Challenge', d: 'Finish a session of 8 or more without a mistake', ok: (c) => !!(c && c.perfect) },
     { id: 'thinker', n: 'Independent Thinker', d: 'Find 4 rules at the first try', ok: () => Object.values(st.concepts).filter((c) => c.alone).length >= 4 },
+    { id: 'paper', n: 'Pen and Paper', d: 'Compare 5 paper tasks with their correction', ok: () => learnt().reduce((n, t) => n + (t.paper || 0), 0) >= 5 },
+    { id: 'teacher', n: 'Clear Explanation', d: 'Explain 3 ideas in your own words', ok: () => learnt().filter((t) => t.fx).length >= 3 },
     { id: 'streak', n: 'Three-Day Flame', d: 'Learn three days in a row', ok: () => st.streak.best >= 3 },
     { id: 'boss', n: 'Exam Ready', d: 'Score 80 % or more in the final challenge', ok: () => st.boss.best >= 80 }
   ];
