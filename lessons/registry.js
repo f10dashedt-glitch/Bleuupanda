@@ -20,6 +20,7 @@
       { id: 'maths', title: T('Mathématiques', 'Mathematics', 'الرياضيات') },
       { id: 'physique', title: T('Physique-chimie', 'Physics and chemistry', 'الفيزياء والكيمياء') },
       { id: 'si', title: T('Sciences de l’ingénieur', 'Engineering science', 'علوم المهندس') },
+      { id: 'anglais', title: T('Anglais', 'English', 'الإنجليزية') },
       { id: 'methode', title: T('Méthodes de travail', 'Study methods', 'طرق التعلم') }
     ],
     lessons: [
@@ -86,6 +87,14 @@
           '2nd year Engineering science: power chain, speeds, torque, efficiency, ratio, gear trains, gear dimensions, motion conversion and joints.',
           'الثانية باك علوم المهندس: سلسلة القدرة، السرعات، العزم، المردود، النسبة، قطارات المسننات، الأبعاد، تحويل الحركة والروابط.'),
         extras: [{ kind: 'pdf', href: 'need_image/Transmission_poster_bleupanda.pdf', label: T('Poster PDF', 'Poster PDF', 'الملصق PDF') }]
+      },
+      {
+        id: 'english', subject: 'anglais', kind: 'course', href: 'english/index.html', storageKey: 'bleuupanda.english.v1', concepts: 10,
+        title: T('Anglais : révision', 'English revision', 'مراجعة الإنجليزية'),
+        desc: T('2ᵉ Bac : Gifts of youth, Women and power, phrasal verbs, plaintes et excuses, used to, la voix passive. Avec un mode examen.',
+          '2nd year of the bac: Gifts of youth, Women and power, phrasal verbs, complaints and apologies, used to, the passive voice. With an exam mode.',
+          'الثانية باك: مواهب الشباب، المرأة والسلطة، الأفعال المركبة، الشكوى والاعتذار، used to، المبني للمجهول. مع وضع خاص بالامتحان.'),
+        extras: []
       },
       {
         id: 'recall-pdf', subject: 'methode', kind: 'pdf', href: 'need_image/actvR_bleupanda.pdf',
