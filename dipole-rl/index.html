@@ -14,6 +14,7 @@
         <script>try{var t=localStorage.getItem('bleuupanda.theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
         <link rel="stylesheet" href="../style.css?v=2">
         <link rel="stylesheet" href="../suites/suites.css?v=13">
+        <link rel="stylesheet" href="../suites/lab.css?v=1">
         <link rel="stylesheet" href="../lessons/hub.css?v=1">
     </head>
     <body>
@@ -44,6 +45,7 @@
         <nav class="su-tabs" data-i18n-label="tabsLabel" aria-label="Sections du module">
             <div class="su-tabs-inner page-width">
                 <a href="#/overview" data-tab="overview" data-i18n="tabPath">Parcours</a>
+                <a href="#/lab" data-tab="lab" data-i18n="tabLab">Séance</a>
                 <a href="#/challenge" data-tab="challenge" data-i18n="tabChallenge">Défi</a>
                 <a href="#/flashcards" data-tab="flashcards"><span data-i18n="tabCards">Flashcards</span> <span class="su-count" id="cards-badge" hidden></span></a>
                 <a href="#/recall" data-tab="recall" data-i18n="tabRecall">Rappel actif</a>
@@ -83,11 +85,17 @@
         <script src="content/tutor-2.js?v=1"></script>
         <script src="content/tutor-3.js?v=1"></script>
         <script src="content/tutor-4.js?v=1"></script>
+        <script src="content/model.js?v=1"></script>
+        <script src="content/lab-a.js?v=1"></script>
+        <script src="content/lab-b.js?v=1"></script>
         <script src="../lessons/registry.js?v=7"></script>
         <script src="../lessons/hub.js?v=2"></script>
         <script src="../suites/i18n.js?v=12"></script>
+        <script src="../learn/methods.js?v=1"></script>
+        <script src="../learn/engine.js?v=1"></script>
+        <script src="../suites/lab.js?v=1"></script>
         <script src="../suites/tutor.js?v=9"></script>
-        <script src="../suites/app.js?v=14"></script>
+        <script src="../suites/app.js?v=15"></script>
         <script src="../suites/magnifier.js?v=1"></script>
         <script src="../theme.js?v=2" defer></script>
     </body>

@@ -24,11 +24,11 @@ Classes: Not understood yet, Developing, Needs reinforcement, Mastered. Checked 
 3. Methods that `has()` refuses are never planned, so a subject can start with two or three.
 
 Science kinds already in `SEQ`: `formula` (problem, discovery, derivation, recall, paper) and `phenomenon`
-(predict, simulation, explain, derivation, paper). **No Maths, Physics or Chemistry module exists yet.** The test uses a small stub.
+(predict, simulation, explain, derivation, paper). **The first science module is `suites/lab.js`, used by Dipôle RL (material: `dipole-rl/content/lab-*.js`, check: `node dipole-rl/tools/verify-lab.js`). It keeps its data inside the course state, so it needs no storage key of its own. No Chemistry module exists yet.** The test uses a small stub.
 
 ## Contract for a simulation
 
-No simulation is built yet. One may be added only if it:
+Dipôle RL has computed graphs (`dipole-rl/content/model.js`). A simulation may be added only if it:
 
 - computes a stated model (equation, units, valid range), checked against known values in a test;
 - asks for a prediction first, then lets the student change one quantity, then asks what changed and why;

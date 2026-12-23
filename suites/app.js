@@ -343,6 +343,7 @@
         <div class="su-hero-progress">${bar(overallProgress(), t('overall'))}</div>
         ${done ? `<p class="su-note su-note-ok">${t('allDone')}</p>` : fresh.map((ch) => `<p class="su-note su-note-ok">${t('chOpenNote', { t: L(ch.title) })} <a class="text-link" href="#/challenge/${ch.id}">${t('chOpenLink')}</a></p>`).join('')}
         <a class="button button-primary" href="${cont}">${contLabel} <span aria-hidden="true">→</span></a>
+        ${LAB ? `<a class="button su-button-ghost su-hero-lab" href="#/lab">${t('lab_title')}</a>` : ''}
       </section>
       <section class="su-block" aria-labelledby="path-h">
         <h2 id="path-h" class="su-h2">${t('pathTitle')}</h2>
@@ -394,7 +395,7 @@
       <section class="su-block su-concept">
         <p class="su-crumb"><a href="#/overview">${t('tabPath')}</a> <span aria-hidden="true">/</span> ${t('conceptN', { n: cnum(id) })}</p>
         <h1 class="su-h1">${ctitle(id)}</h1>
-        <div class="su-concept-meta">${badge(status(id))}<span class="su-mini-track su-mini-wide" aria-hidden="true"><span style="width:${pct(conceptProgress(id))}%"></span></span><span class="su-muted">${pct(conceptProgress(id))} %</span></div>
+        <div class="su-concept-meta">${badge(status(id))}<span class="su-mini-track su-mini-wide" aria-hidden="true"><span style="width:${pct(conceptProgress(id))}%"></span></span><span class="su-muted">${pct(conceptProgress(id))} %</span>${LAB && S.lab[id] ? `<a class="text-link" href="#/lab/${id}">${t('lab_open')}</a>` : ''}</div>
         <ol class="su-stepper" aria-label="${t('stepsLabel')}">${stepper}</ol>
         <div class="su-panel">${body}</div>
       </section>`;
@@ -462,18 +463,19 @@
     quiz.orders = quiz.qs.map(() => shuffle([0, 1, 2, 3]));
     renderQuestion();
   }
-  function recordFirst(q, correct, mis) {
+  function recordFirst(q, correct, mis, stage) {
     const r = state.questions[q.id] || { attempts: 0, firstCorrect: 0, wrong: 0, firstEver: null };
     r.attempts += 1;
     if (correct) r.firstCorrect += 1; else r.wrong += 1;
     let gained = 0;
     if (r.firstEver === null) {
       r.firstEver = correct;
-      if (correct) gained = addPoints(quiz.kind === 'challenge' ? C.points.challenge : C.points[quiz.stage]);
+      if (correct) gained = addPoints(stage ? C.points[stage] : quiz.kind === 'challenge' ? C.points.challenge : C.points[quiz.stage]);
     }
     state.questions[q.id] = r;
     state.stats.first += 1; if (correct) state.stats.firstCorrect += 1;
     if (mis) state.misconceptions[mis] = (state.misconceptions[mis] || 0) + 1;
+    if (LAB) LAB.seen(q, correct, mis);
     markDay(); save();
     return gained;
   }
@@ -803,13 +805,22 @@
     });
     box.querySelectorAll('[data-rgrade]').forEach((b) => b.addEventListener('click', () => {
       const id = box.dataset.id, grade = b.dataset.rgrade, prev = state.recall[id];
-      const firstToday = !prev || today(prev.last) !== today();
-      state.recall[id] = schedule(prev, grade);
-      if (firstToday) addPoints(grade === 'good' ? C.points.recallGood : grade === 'hard' ? C.points.recallHard : 0);
-      markDay(); log('recall', { g: grade }); save();
+      gradeRecall(id, grade, prev);
       render();
     }));
   }
+  function gradeRecall(id, grade, prev) {
+    const firstToday = !prev || today(prev.last) !== today();
+    state.recall[id] = schedule(prev, grade);
+    if (firstToday) addPoints(grade === 'good' ? C.points.recallGood : grade === 'hard' ? C.points.recallHard : 0);
+    markDay(); log('recall', { g: grade }); save();
+  }
+
+  /* ───────── Learning methods ("Séance" tab, suites/lab.js): only for courses that provide S.lab ───────── */
+  const LAB = S.lab && window.SuLab && window.BP_ENGINE ? window.SuLab.create({
+    L, t, typeset, lang, state: () => state, save, mastered: isMastered, markDay: () => { markDay(); save(); },
+    record: recordFirst, recall: (id, grade) => gradeRecall(id, grade, state.recall[id]),
+  }) : null;
 
   /* ───────── Dashboard ───────── */
   function streak() {
@@ -1000,7 +1011,7 @@
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll('[data-i18n-label]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nLabel)); });
     const r = route().name;
-    const map = { overview: 'overview', learn: 'overview', challenge: 'challenge', flashcards: 'flashcards', recall: 'recall', dashboard: 'dashboard' };
+    const map = { overview: 'overview', learn: 'overview', challenge: 'challenge', flashcards: 'flashcards', recall: 'recall', dashboard: 'dashboard', lab: 'lab' };
     document.querySelectorAll('.su-tabs a').forEach((a) => {
       if (a.dataset.tab === map[r]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
@@ -1015,7 +1026,7 @@
   }
   function render(keepFocus, keepQuiz) {
     const r = route();
-    quiz = null;
+    quiz = null; if (LAB) LAB.stop();
     const resume = keepQuiz && !keepQuiz.finished ? keepQuiz : null;
     let html;
     if (r.name === 'learn') html = viewConcept(r.a, r.b);
@@ -1023,6 +1034,7 @@
     else if (r.name === 'flashcards') html = viewCards();
     else if (r.name === 'recall') html = viewRecall();
     else if (r.name === 'dashboard') html = viewDashboard();
+    else if (r.name === 'lab' && LAB) html = '<div id="lab"></div>';
     else html = viewOverview();
     view().innerHTML = html;
     refreshChrome();
@@ -1038,6 +1050,7 @@
     if (r.name === 'recall') bindRecall();
     if (r.name === 'dashboard') bindDashboard();
     typeset(view());
+    if (r.name === 'lab' && LAB) LAB.mount($('#lab'), r.a);
     if (!keepFocus) setFocus();
   }
 
@@ -1057,5 +1070,5 @@
   if (stateNote) flash(t(stateNote));
 
   // Small test hook for automated checks (read-only helpers).
-  window.SUITES_DEBUG = { get state() { return state; }, schedule, dueCards, recallQueue, status, isUnlocked, challengeStatus, path: PATH, readBackup, parseState, migrate, SCHEMA };
+  window.SUITES_DEBUG = { get state() { return state; }, schedule, dueCards, recallQueue, status, isUnlocked, challengeStatus, path: PATH, readBackup, parseState, migrate, SCHEMA, lab: LAB };
 })();
