@@ -816,6 +816,17 @@
     markDay(); log('recall', { g: grade }); save();
   }
 
+  /* ───────── Paper & pen exam ("Examen" tab, learn/paper-exam.js): only for courses that provide S.papers ───────── */
+  const EXAM = S.papers && window.BP_PAPER ? window.BP_PAPER.create({
+    papers: S.papers, L, lang, typeset, src: '../learn/img/', kit: 'kit', cls: ['button button-primary', 'button su-button-ghost'], exit: { href: '#/overview', get label() { return t('tabPath'); } },
+    pics: { cover: ['paper_first_kit', 1296, 960], report: ['paper_first_solving', 1200, 900], mark: ['paper_first_feedback', 1200, 900], good: ['bleupanda_celebrating', 1024, 1024], low: ['bleupanda_encouraging', 1024, 1024] },
+    get: () => state.exam, set: (x) => { state.exam = x; save(); },
+    check: (f, v) => { const x = window.SuLab.parseNum(v); return f.tol && Math.abs(x - f.v) <= f.tol ? 'ok' : window.SuLab.judge(v, f.v); },
+    concept: (id) => ({ title: L(outline(id).title), href: '#/lab/' + id }),
+    // The mark decides when each concept comes back. It never raises the level: only checked questions do.
+    done: (r, first) => { if (!first) return; Object.keys(r.by).forEach((c) => { if (LAB) { LAB.LEARN.load(); LAB.LEARN.observe(c, 'paper'); LAB.LEARN.reviewed(c, r.by[c][0] / r.by[c][1], Date.now()); } }); markDay(); save(); },
+  }) : null;
+
   /* ───────── Learning methods ("Séance" tab, suites/lab.js): only for courses that provide S.lab ───────── */
   const LAB = S.lab && window.SuLab && window.BP_ENGINE ? window.SuLab.create({
     L, t, typeset, lang, state: () => state, save, mastered: isMastered, markDay: () => { markDay(); save(); },
@@ -1011,7 +1022,7 @@
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll('[data-i18n-label]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nLabel)); });
     const r = route().name;
-    const map = { overview: 'overview', learn: 'overview', challenge: 'challenge', flashcards: 'flashcards', recall: 'recall', dashboard: 'dashboard', lab: 'lab' };
+    const map = { overview: 'overview', learn: 'overview', challenge: 'challenge', flashcards: 'flashcards', recall: 'recall', dashboard: 'dashboard', lab: 'lab', exam: 'exam' };
     document.querySelectorAll('.su-tabs a').forEach((a) => {
       if (a.dataset.tab === map[r]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
@@ -1026,7 +1037,7 @@
   }
   function render(keepFocus, keepQuiz) {
     const r = route();
-    quiz = null; if (LAB) LAB.stop();
+    quiz = null; if (LAB) LAB.stop(); if (EXAM) EXAM.stop();
     const resume = keepQuiz && !keepQuiz.finished ? keepQuiz : null;
     let html;
     if (r.name === 'learn') html = viewConcept(r.a, r.b);
@@ -1035,6 +1046,7 @@
     else if (r.name === 'recall') html = viewRecall();
     else if (r.name === 'dashboard') html = viewDashboard();
     else if (r.name === 'lab' && LAB) html = '<div id="lab"></div>';
+    else if (r.name === 'exam' && EXAM) html = '<div id="exam"></div>';
     else html = viewOverview();
     view().innerHTML = html;
     refreshChrome();
@@ -1051,6 +1063,7 @@
     if (r.name === 'dashboard') bindDashboard();
     typeset(view());
     if (r.name === 'lab' && LAB) LAB.mount($('#lab'), r.a);
+    if (r.name === 'exam' && EXAM) EXAM.mount($('#exam'));
     if (!keepFocus) setFocus();
   }
 

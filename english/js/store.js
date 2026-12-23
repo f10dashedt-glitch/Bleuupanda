@@ -12,7 +12,7 @@
 
   const fresh = () => ({
     v: 1, xp: 0, streak: { n: 0, best: 0, last: '' }, day: { d: '', ids: [], xp: 0 },
-    concepts: {}, verbs: {}, mistakes: {}, ach: {}, diag: 0, fixed: 0, boss: { best: 0, n: 0 }, drafts: {}, plan: {},
+    concepts: {}, verbs: {}, mistakes: {}, ach: {}, diag: 0, fixed: 0, boss: { best: 0, n: 0 }, drafts: {}, plan: {}, paper: {},
     set: { sound: true, vol: 0.4, hearts: true, help: 'fr' }, activity: []
   });
   let st = fresh(), blocked = false;

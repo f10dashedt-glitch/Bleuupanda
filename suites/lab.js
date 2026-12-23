@@ -8,7 +8,7 @@
   const S = window.SUITES, DAY = 86400000, WAIT = 600000;
   const UI = {
     fr: {
-      tabLab: 'Séance', lab_open: 'Séance sur ce concept', lab_title: 'Prépare ta séance', lab_intro: 'Dis ce que tu veux faire et combien de temps tu as. La séance se construit avec tes réponses précédentes.',
+      tabLab: 'Séance', tabExam: 'Examen', lab_exam: 'Tu peux aussi passer une vraie épreuve sur papier : sujet complet, montre et barème.', lab_examGo: 'Ouvrir l’examen sur papier', lab_open: 'Séance sur ce concept', lab_title: 'Prépare ta séance', lab_intro: 'Dis ce que tu veux faire et combien de temps tu as. La séance se construit avec tes réponses précédentes.',
       lab_goal: 'Ton objectif', lab_time: 'Ton temps', lab_min: '{n} min', lab_how: 'Comment tu travailles', lab_screen: 'Écran seul', lab_paper: 'Téléphone et papier', lab_screenCap: 'Partout : tu réponds sur l’écran.', lab_paperCap: 'Tu résous sur papier d’abord, puis tu vérifies ici.', lab_kit: 'Prépare : cahier, stylo, règle, calculatrice.',
       lab_topic: 'Concept', lab_auto: 'Choisi selon mes réponses', lab_plan: 'Ta séance', lab_total: 'environ {n} min', lab_start: 'Commencer', lab_resume: 'Reprendre ma séance', lab_resumeAt: 'Étape {i} sur {n}', lab_drop: 'Abandonner cette séance', lab_first: 'Rien à réviser pour l’instant : cette séance commence par apprendre.',
       lab_map: 'Ce que montrent tes réponses', lab_due: 'à revoir maintenant', lab_leave: 'Enregistrer et quitter', lab_step: '{i} sur {n}', lab_next: 'Continuer', lab_again: 'Préparer une autre séance',
@@ -29,7 +29,7 @@
       end_all: 'Aucune erreur au premier essai.', end_good: 'Solide. Regarde quand même les points ci-dessous.', end_low: 'Tu sais maintenant quoi travailler. C’est utile.', end_none: 'Séance terminée.', end_first: 'Au premier essai', end_time: 'Durée', end_steps: 'Étapes', end_show: 'Ce que montrent tes réponses', end_next: 'Prochaine révision : {d}', end_day: 'demain', end_days: 'dans {n} jours'
     },
     en: {
-      tabLab: 'Session', lab_open: 'Session on this concept', lab_title: 'Plan your session', lab_intro: 'Say what you want to do and how much time you have. The session is built from your earlier answers.',
+      tabLab: 'Session', tabExam: 'Exam', lab_exam: 'You can also sit a real paper exam: a complete paper, a clock and a marking scheme.', lab_examGo: 'Open the paper exam', lab_open: 'Session on this concept', lab_title: 'Plan your session', lab_intro: 'Say what you want to do and how much time you have. The session is built from your earlier answers.',
       lab_goal: 'Your goal', lab_time: 'Your time', lab_min: '{n} min', lab_how: 'How you work', lab_screen: 'Screen only', lab_paper: 'Phone and paper', lab_screenCap: 'Anywhere: you answer on the screen.', lab_paperCap: 'Solve on paper first, then check here.', lab_kit: 'Get ready: notebook, pen, ruler, calculator.',
       lab_topic: 'Concept', lab_auto: 'Chosen from my answers', lab_plan: 'Your session', lab_total: 'about {n} min', lab_start: 'Start', lab_resume: 'Resume my session', lab_resumeAt: 'Step {i} of {n}', lab_drop: 'Drop this session', lab_first: 'Nothing to review yet: this session teaches first.',
       lab_map: 'What your answers show', lab_due: 'review now', lab_leave: 'Save and leave', lab_step: '{i} of {n}', lab_next: 'Continue', lab_again: 'Plan another session',
@@ -50,7 +50,7 @@
       end_all: 'Not a single mistake on the first try.', end_good: 'Solid. Still look at the points below.', end_low: 'You found out what to work on. That is useful.', end_none: 'Session finished.', end_first: 'First try', end_time: 'Time', end_steps: 'Steps', end_show: 'What your answers show', end_next: 'Next review: {d}', end_day: 'tomorrow', end_days: 'in {n} days'
     },
     ar: {
-      tabLab: 'حصة', lab_open: 'حصة حول هذا المفهوم', lab_title: 'حضر حصتك', lab_intro: 'حدد ما تريد فعله والوقت المتوفر لديك. تُبنى الحصة انطلاقا من أجوبتك السابقة.',
+      tabLab: 'حصة', tabExam: 'امتحان', lab_exam: 'يمكنك أيضا اجتياز امتحان حقيقي على الورقة: موضوع كامل وساعة وسلم تنقيط.', lab_examGo: 'فتح الامتحان على الورقة', lab_open: 'حصة حول هذا المفهوم', lab_title: 'حضر حصتك', lab_intro: 'حدد ما تريد فعله والوقت المتوفر لديك. تُبنى الحصة انطلاقا من أجوبتك السابقة.',
       lab_goal: 'هدفك', lab_time: 'وقتك', lab_min: '{n} دقيقة', lab_how: 'كيف تعمل', lab_screen: 'الشاشة فقط', lab_paper: 'الهاتف والورقة', lab_screenCap: 'في أي مكان: تجيب على الشاشة.', lab_paperCap: 'تحل على الورقة أولا ثم تتحقق هنا.', lab_kit: 'حضر: دفترا وقلما ومسطرة وآلة حاسبة.',
       lab_topic: 'المفهوم', lab_auto: 'حسب أجوبتي', lab_plan: 'حصتك', lab_total: 'حوالي {n} دقيقة', lab_start: 'ابدأ', lab_resume: 'أتابع حصتي', lab_resumeAt: 'المرحلة {i} من {n}', lab_drop: 'إلغاء هذه الحصة', lab_first: 'لا يوجد ما تراجعه الآن: تبدأ هذه الحصة بالتعلم.',
       lab_map: 'ما تبينه أجوبتك', lab_due: 'للمراجعة الآن', lab_leave: 'حفظ وخروج', lab_step: '{i} من {n}', lab_next: 'متابعة', lab_again: 'تحضير حصة أخرى',
@@ -332,7 +332,7 @@
           <figure class="lab-where">${img(pick.paper ? 'paper_first_lap_desk' : 'paper_first_places', 'lab-where-pic')}<figcaption>${t(pick.paper ? 'lab_paperCap' : 'lab_screenCap')}</figcaption></figure>
           <h2 class="su-h2"><label for="lab-c">${t('lab_topic')}</label></h2><select id="lab-c" class="lab-select"><option value="">${t('lab_auto')}</option>${IDS.map((id) => `<option value="${id}"${pick.c === id ? ' selected' : ''}>${num(id)}. ${plain(title(id))}</option>`).join('')}</select>
         </div><div class="su-panel lab-steps"><h2 class="su-h2">${t('lab_plan')} <span class="su-muted">${t('lab_total', { n: plan.total })}</span></h2>
-          ${plan.note ? `<p class="su-note">${t('lab_first')}</p>` : ''}
+          ${pick.goal === 'exam' && S.papers ? `<p class="su-note">${t('lab_exam')} <a class="text-link" href="#/exam">${t('lab_examGo')}</a></p>` : ''}${plan.note ? `<p class="su-note">${t('lab_first')}</p>` : ''}
           <ol>${plan.steps.map((x) => `<li>${img(PIC[x.method], 'lab-m')}<div><strong>${t('m_' + x.method)}</strong>${x.c ? ` <span>${title(x.c)}</span>` : ''}<p class="su-muted">${t('w_' + x.method)}</p></div></li>`).join('')}</ol>
           ${pick.paper ? `<div class="lab-kit">${img('paper_first_kit', 'lab-kit-pic')}<p>${t('lab_kit')}</p></div>` : ''}
           <div class="su-actions">${btn('start', `${t('lab_start')} <span aria-hidden="true">→</span>`)}</div></div></div>

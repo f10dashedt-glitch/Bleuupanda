@@ -334,10 +334,11 @@
   }
 
   /* ───── Exam mode ───── */
-  const PLANS = { 20: ['diag', 'weak', 'sheet'], 45: ['diag', 'weak', 'grammar', 'words', 'sheet'], 90: ['diag', 'grammar', 'functions', 'words', 'r:rd2', 'write', 'weak', 'boss'] };
+  const HREF = { sheet: '#/sheet', write: '#/write/wr1', paper: '#/exam/paper' };
+  const PLANS = { 120: ['paper'], 20: ['diag', 'weak', 'sheet'], 45: ['diag', 'weak', 'grammar', 'words', 'sheet'], 90: ['diag', 'grammar', 'functions', 'words', 'r:rd2', 'write', 'weak', 'boss'] };
   const PARTS = {
     diag: ['lens', 'Diagnostic', 'Find your weak points first', 5], grammar: ['swap', 'Essential grammar', 'The passive and “used to”', 10], words: ['backpack', 'Key verbs', 'Verbs with a page number on your sheet', 6], functions: ['cup', 'Complaints and apologies', 'What to say, when', 8],
-    'r:rd1': ['megaphone', 'Reading · Youth', 'The club that changed a street', 7], 'r:rd2': ['scales', 'Reading · Women', 'My grandmother’s notebook', 7], write: ['book', 'Writing', 'A paragraph or an email, with a model', 20], weak: ['puzzle', 'My weak points', 'Three topics that need you most', 8], mixed: ['clock', 'Mixed exam-style set', '12 questions, no limit', 8], boss: ['trophy', 'Final challenge', '15 questions, 3 sparks', 10], sheet: ['book', 'Revision sheet', 'Everything on one page, printable', 5]
+    'r:rd1': ['megaphone', 'Reading · Youth', 'The club that changed a street', 7], 'r:rd2': ['scales', 'Reading · Women', 'My grandmother’s notebook', 7], write: ['book', 'Writing', 'A paragraph or an email, with a model', 20], paper: ['clock', 'Full exam on paper', 'Pen, paper, 2 hours, 40 marks', 120], weak: ['puzzle', 'My weak points', 'Three topics that need you most', 8], mixed: ['clock', 'Mixed exam-style set', '12 questions, no limit', 8], boss: ['trophy', 'Final challenge', '15 questions, 3 sparks', 10], sheet: ['book', 'Revision sheet', 'Everything on one page, printable', 5]
   };
   /* The plan belongs to one day. Finished sessions tick themselves. */
   function planDone(k) {
@@ -345,16 +346,28 @@
     p.done = p.done || []; if (k && !p.done.includes(k)) { p.done.push(k); EN.save(); } return p.done;
   }
   function exam() {
-    const t = st().plan.t || 45, d = EN.today(now()).d, ok = planDone(), left = EN.weakest().slice(0, 3);
-    const card = (k) => { const p = PARTS[k], tag = k === 'sheet' || k === 'write' ? `a href="#/${k === 'write' ? 'write/wr1' : 'sheet'}"` : `button type="button" data-run="${k}" data-from="exam"`; return `<li><${tag} class="part">${ART.get(p[0])}<span><strong>${p[1]}</strong><small>${p[2]}</small></span><em>${p[3]} min</em></${tag.split(' ')[0]}></li>`; };
+    const t = st().plan.t || 45, d = EN.today(now()).d, ok = planDone(), left = EN.weakest().slice(0, 3), sat = PAPER.open;
+    const card = (k) => { const p = PARTS[k], tag = HREF[k] ? `a href="${HREF[k]}"` : `button type="button" data-run="${k}" data-from="exam"`; return `<li><${tag} class="part">${ART.get(p[0])}<span><strong>${p[1]}</strong><small>${p[2]}</small></span><em>${p[3]} min</em></${tag.split(' ')[0]}></li>`; };
     view.innerHTML = `<div class="sec-h"><h1>Exam mode</h1><p>Only what your notebook covers: Units 3 and 4, phrasal verbs, complaints, apologies and the passive.</p></div>
-      <section class="planbox"><h2>How much time do you have?</h2><div class="seg" role="radiogroup" aria-label="Time">${[20, 45, 90].map((n) => `<button type="button" role="radio" aria-checked="${n === t}" data-t="${n}">${n} min</button>`).join('')}</div><ol class="todo">${PLANS[t].map((k) => `<li><label><input type="checkbox" data-k="${k}"${ok.includes(k) ? ' checked' : ''}><span>${PARTS[k][1]} <small>${PARTS[k][3]} min</small></span></label>${k === 'sheet' || k === 'write' ? `<a class="link" href="#/${k === 'write' ? 'write/wr1' : 'sheet'}">Open</a>` : `<button type="button" class="link" data-run="${k}" data-from="exam">Start<span class="sr"> ${PARTS[k][1]}</span></button>`}</li>`).join('')}</ol></section>
+      <section class="paper-in"><div><h2>${sat ? 'Your exam is waiting' : 'Sit a full exam on paper'}</h2><p>${sat ? 'You have started a paper exam. Your place is kept.' : 'A complete paper with the three parts of the exam. You write on your own sheet, the clock runs, and the correction comes only after you hand in.'}</p><a class="btn main" href="#/exam/paper">${sat ? 'Go back to it' : 'Choose a paper'}</a></div>${ART.learn('paper_first_solving')}</section>
+      <h2>Or revise on the screen</h2><section class="planbox"><h2>How much time do you have?</h2><div class="seg" role="radiogroup" aria-label="Time">${[20, 45, 90, 120].map((n) => `<button type="button" role="radio" aria-checked="${n === t}" data-t="${n}">${n} min</button>`).join('')}</div><ol class="todo">${PLANS[t].map((k) => `<li><label><input type="checkbox" data-k="${k}"${ok.includes(k) ? ' checked' : ''}><span>${PARTS[k][1]} <small>${PARTS[k][3]} min</small></span></label>${HREF[k] ? `<a class="link" href="${HREF[k]}">Open</a>` : `<button type="button" class="link" data-run="${k}" data-from="exam">Start<span class="sr"> ${PARTS[k][1]}</span></button>`}</li>`).join('')}</ol></section>
       <section><h2>Your weak points</h2>${st().diag || left.some((x) => x.s.n) ? `<ul class="rows">${left.map((x) => `<li><a href="#/c/${x.o.id}">${esc(x.o.title)}</a>${chip(x.o.id)}</li>`).join('') || '<li>Everything is mastered.</li>'}</ul>` : '<p>Take the diagnostic and they will appear here.</p>'}</section>
       <section><h2>Choose what to revise</h2><p>Do them in any order. You do not need to finish the topics first.</p><ul class="parts">${Object.keys(PARTS).map(card).join('')}</ul></section>
       <p class="tip">These are practice questions written for bleuupanda from your notes. They are not official exam papers.</p>`;
     $$('[data-t]').forEach((b) => b.addEventListener('click', () => { st().plan.t = Number(b.dataset.t); EN.save(); exam(); $(`[data-t="${b.dataset.t}"]`).focus(); }));
     $$('[data-k]').forEach((b) => b.addEventListener('change', () => { const p = st().plan; p.done = $$('[data-k]').filter((x) => x.checked).map((x) => x.dataset.k); p.d = d; EN.save(); }));
   }
+  /* The paper exam: learn/paper-exam.js shows the subject, the clock and the marking scheme. */
+  const PAPER = window.BP_PAPER.create({
+    papers: S.papers, L: (x) => x, lang: () => 'en', src: '../learn/img/', kit: 'kitE', cls: ['btn main', 'btn ghost'], exit: { href: '#/exam', label: 'Exam mode' },
+    pics: { cover: ['paper_first_kit', 1296, 960], report: ['paper_first_solving', 1200, 900], mark: ['paper_first_feedback', 1200, 900], good: ['bleupanda_celebrating', 1024, 1024], low: ['bleupanda_encouraging', 1024, 1024] },
+    get: () => st().paper, set: (x) => { st().paper = x; EN.save(); },
+    check: (f, v) => { const n = window.EN_GRADE.norm, x = n(v); return !x ? 'empty' : f.a.some((a) => n(a) === x || (f.s && n(f.s + ' ' + a) === x)) ? 'ok' : 'off'; },
+    concept: (id) => ({ title: esc(info(id).title), href: '#/c/' + id }),
+    // The mark decides when each topic comes back. It never raises the level: only checked questions do.
+    done: (r, first) => { if (!first) return; Object.keys(r.by).forEach((c) => { LEARN.observe(c, 'paper'); LEARN.reviewed(c, r.by[c][0] / r.by[c][1], now()); }); planDone('paper'); EN.gain(30, now()); EN.finish('paper', { right: 0, total: 0 }, now()); head(true); }
+  });
+  function paperExam() { view.innerHTML = '<div id="paper"></div>'; PAPER.mount($('#paper')); }
   function sheet() {
     const g = S.outline.filter((o) => !EN.isPv(o.id));
     view.innerHTML = `<p class="crumb"><a href="#/exam">${ART.icon('back')} Exam mode</a></p><div class="sec-h"><h1>Revision sheet</h1><button type="button" class="btn ghost" data-print>${ART.icon('print')} Print or save as PDF</button></div>
@@ -402,7 +415,8 @@
   const TITLES = { '': 'Knowledge Lab', c: 'Topic', exam: 'Exam mode', sheet: 'Revision sheet', write: 'Writing', mistakes: 'My mistakes', verbs: 'Phrasal verbs', me: 'My progress' };
   function render(e) {
     const [r, a] = location.hash.replace(/^#\/?/, '').split('/');
-    ({ '': home, c: () => concept(a), exam, sheet, write: () => write(a), mistakes, verbs, me }[r] || home)();
+    PAPER.stop();
+    ({ '': home, c: () => concept(a), exam: () => (a === 'paper' ? paperExam() : exam()), sheet, write: () => write(a), mistakes, verbs, me }[r] || home)();
     document.title = `${TITLES[r] || 'Knowledge Lab'} · English | bleuupanda`;
     const tab = { c: '', sheet: 'exam', write: 'exam' }[r]; $$('.en-tabs a').forEach((x) => { if (x.dataset.tab === (tab === undefined ? r : tab)) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
     head(); if (e && e.type === 'hashchange') { scrollTo(0, 0); view.focus({ preventScroll: true }); }

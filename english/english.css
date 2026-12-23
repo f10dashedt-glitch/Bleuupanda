@@ -168,3 +168,5 @@ mark { background: none; color: var(--a); font-weight: 700; } .lists { display: 
 .kit { display: flex; align-items: center; gap: 1rem; margin-top: .8rem; } .kit .lp { width: 120px; flex: none; } .kit .tip { margin: 0; }
 .with-pic { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; } .with-pic .lp { width: 190px; flex: none; }
 @media (max-width: 640px) { .lp-m { width: 58px; } .found-it { grid-template-columns: 1fr; gap: .6rem; } .found-it .lp-side { width: 140px; margin-inline: auto; } .talk.big .lp-side { width: 104px; } .paper .lp-paper { width: 118px; } .paper .lp-paper.sq { width: 92px; } .cmp-pic { gap: .8rem; } .cmp-pic .lp, .with-pic .lp { width: 108px; } .kit .lp { width: 92px; } }
+.paper-in { margin-bottom: 2.5rem; display: grid; grid-template-columns: minmax(0, 1fr) 260px; align-items: center; gap: 2rem; } .paper-in img { width: 100%; height: auto; } .paper-in .btn { margin-top: 1rem; }
+@media (max-width: 640px) { .paper-in { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .paper-in img { width: 180px; } }

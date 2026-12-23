@@ -34,3 +34,11 @@ Dipôle RL has computed graphs (`dipole-rl/content/model.js`). A simulation may 
 - asks for a prediction first, then lets the student change one quantity, then asks what changed and why;
 - draws with canvas or SVG, pauses when hidden, works by keyboard, and respects reduced motion;
 - has a still alternative (graph or table) and never presents a decorative animation as a result.
+
+## Paper & pen exam
+
+`paper-exam.js` + `paper-exam.css` show a whole exam paper and a clock; the student writes on real paper. Order: cover, write
+(no help, no feedback), report (final results, checked before any solution is shown), mark (the student ticks the marking scheme), end.
+Papers live in `english/content/papers.js` and `dipole-rl/content/papers.js`; check them with `node learn/verify-papers.js`.
+State is kept in the course state (`paper` in English, `exam` in Dipole RL). The mark schedules reviews; it never raises a level.
+Papers are original: never call them official.
