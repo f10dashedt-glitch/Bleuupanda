@@ -156,3 +156,15 @@ mark { background: none; color: var(--a); font-weight: 700; } .lists { display: 
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media print { :root, [data-theme] { --paper: #fff; --white: #fff; --ink: #000; --muted: #333; --line: #bbb; --as: #fff; } .site-header, .en-tabs, .site-footer, .crumb, .btn { display: none !important; } .en-main { max-width: none; padding: 0; font-size: 10pt; line-height: 1.35; } .sheet { display: block; } .sh { margin-bottom: 1rem; } .vt { columns: 3; } body { background: #fff; } }
+
+/* Pictures of the learning methods (learn/img). Square pixels stay square at every size. */
+.lp { display: block; height: auto; image-rendering: auto; } .pose.lp { image-rendering: auto; }
+.meth { display: flex; align-items: center; gap: .9rem; } .meth p { margin: 0; } .lp-m { width: 76px; flex: none; }
+.found-it { display: grid; grid-template-columns: 200px 1fr; gap: 1.6rem; align-items: center; } .found-it .lp-side { width: 100%; animation: lift .5s; }
+.talk.big .lp-side { width: 150px; flex: none; }
+.paper .lp-paper { float: right; width: 190px; margin: 0 0 .6rem 1rem; } .paper .lp-paper.sq { width: 130px; margin-block: -.4rem .2rem; } .paper::after { content: ''; display: block; clear: both; }
+.cmp-pic { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; } .cmp-pic .lp { width: 190px; flex: none; }
+.where { margin: 1.6rem 0 0; } .where .lp { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; } .where figcaption { margin-top: .6rem; color: var(--muted); font-size: .95rem; }
+.kit { display: flex; align-items: center; gap: 1rem; margin-top: .8rem; } .kit .lp { width: 120px; flex: none; } .kit .tip { margin: 0; }
+.with-pic { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; } .with-pic .lp { width: 190px; flex: none; }
+@media (max-width: 640px) { .lp-m { width: 58px; } .found-it { grid-template-columns: 1fr; gap: .6rem; } .found-it .lp-side { width: 140px; margin-inline: auto; } .talk.big .lp-side { width: 104px; } .paper .lp-paper { width: 118px; } .paper .lp-paper.sq { width: 92px; } .cmp-pic { gap: .8rem; } .cmp-pic .lp, .with-pic .lp { width: 108px; } .kit .lp { width: 92px; } }

@@ -74,7 +74,7 @@
     /* Recall: commit first (how much comes back?), then compare point by point */
     function recall(it) {
       const r = X.recall[it.c];
-      frame(`<p class="kick">Close your eyes, or take your paper</p>${q(r.q)}<div class="talk">${ART.bleu('think')}<p>Take your time. How much comes back?</p></div>`, `<div class="foot-in">${btn('none', 'Nothing yet')}${btn('part', 'A part of it')}${btn('all', 'I have it', 'main')}</div>`);
+      frame(`<p class="kick">Close your eyes, or take your paper</p>${q(r.q)}<div class="talk big">${ART.learn('bleupanda_thinking', 'lp-side')}<p>Take your time. How much comes back?</p></div>`, `<div class="foot-in">${btn('none', 'Nothing yet')}${btn('part', 'A part of it')}${btn('all', 'I have it', 'main')}</div>`);
       const compare = (sure) => {
         frame(`<p class="kick">Compare</p>${q('Tick what you had')}${ticks(r.p)}`, foot('Continue'));
         go(() => {
@@ -107,7 +107,7 @@
     /* Feynman: explain a friend's mistake, find the missing idea, answer one targeted question */
     function explain(it) {
       const f = X.explain[it.c];
-      frame(`<p class="kick">Explain it to a friend</p>${q(f.q)}<p class="tip">Say it aloud, write it on paper, or type it here. Simple words are best.</p><label class="sr" for="fx">Your explanation (optional)</label><textarea id="fx" class="typed" rows="3" lang="en" placeholder="Optional: type your explanation"></textarea>`, foot('I have explained it'));
+      frame(`<p class="kick">Explain it to a friend</p>${q(f.q)}<div class="talk big">${ART.learn('bleupanda_explaining', 'lp-side')}<p>Say it aloud, write it on paper, or type it here. Simple words are best. Even a duck should understand.</p></div><label class="sr" for="fx">Your explanation (optional)</label><textarea id="fx" class="typed" rows="3" lang="en" placeholder="Optional: type your explanation"></textarea>`, foot('I have explained it'));
       $('#fx').addEventListener('keydown', (e) => e.stopPropagation());
       go(() => {
         const text = $('#fx').value.trim(), typed = text.split(/\s+/).length >= 4, hit = f.k.map(([, re]) => typed && new RegExp('(^|[^a-z])(' + re + ')', 'i').test(text));
@@ -139,10 +139,10 @@
     /* A complete task away from the screen */
     function paper(it) {
       const p = X.paper[it.c]; let h = 0;
-      frame(`<p class="kick">${esc(info(it.c).title)} · about ${p.min} minutes</p>${q(p.t)}<div class="paper"><p><b>Take your paper.</b> You can put the phone down.</p><ol>${p.d.map((t) => `<li>${md(t)}</li>`).join('')}</ol></div><div class="found" aria-live="polite"></div>`, `<div class="foot-in choices">${CHOICES.map(([k, t, c]) => btn(k, k === 'done' ? 'I have finished' : t, c)).join('')}</div>`);
+      frame(`<p class="kick">${esc(info(it.c).title)} · about ${p.min} minutes</p>${q(p.t)}<div class="paper">${ART.learn('paper_first_solving', 'lp-paper')}<p><b>Take your paper.</b> You can put the phone down.</p><ol>${p.d.map((t) => `<li>${md(t)}</li>`).join('')}</ol></div><div class="found" aria-live="polite"></div>`, `<div class="foot-in choices">${CHOICES.map(([k, t, c]) => btn(k, k === 'done' ? 'I have finished' : t, c)).join('')}</div>`);
       const out = $('.found', stage), hint = (b) => { if (h < p.h.length) { out.insertAdjacentHTML('beforeend', `<p class="hintline"><b>Hint ${h + 1}</b> ${md(p.h[h])}</p>`); h += 1; near(out); } if (h >= p.h.length && b) b.disabled = true; };
       const check = (sure, told) => {
-        frame(`<p class="kick">Compare with your paper</p>${q('What does your work show?')}<div class="model"><h3>One possible answer</h3><p>${lines(p.m)}</p></div><ul class="crit">${p.c.map(([t], i) => `<li><p>${md(t)}</p><div class="seg" role="radiogroup" aria-label="Criterion ${i + 1}"><button type="button" role="radio" aria-checked="false" data-c="${i}" data-v="1">Yes</button><button type="button" role="radio" aria-checked="false" data-c="${i}" data-v="0">Not yet</button></div><p class="tip" hidden>${esc(p.c[i][1])}</p></li>`).join('')}</ul>`, foot('Continue', 'wait'));
+        frame(`<p class="kick">Compare with your paper</p><div class="cmp-pic">${q('What does your work show?')}${ART.learn('paper_first_feedback')}</div><div class="model"><h3>One possible answer</h3><p>${lines(p.m)}</p></div><ul class="crit">${p.c.map(([t], i) => `<li><p>${md(t)}</p><div class="seg" role="radiogroup" aria-label="Criterion ${i + 1}"><button type="button" role="radio" aria-checked="false" data-c="${i}" data-v="1">Yes</button><button type="button" role="radio" aria-checked="false" data-c="${i}" data-v="0">Not yet</button></div><p class="tip" hidden>${esc(p.c[i][1])}</p></li>`).join('')}</ul>`, foot('Continue', 'wait'));
         const v = {}, g = $('[data-go]', stage); g.disabled = true;
         $$('[data-c]', stage).forEach((b) => b.addEventListener('click', () => { const i = b.dataset.c, li = b.closest('li'); v[i] = b.dataset.v === '1'; SND.play('tap'); $$('[data-c]', li).forEach((x) => x.setAttribute('aria-checked', String(x === b))); $('.tip', li).hidden = v[i]; g.disabled = Object.keys(v).length < p.c.length; }));
         go(() => {
@@ -167,12 +167,12 @@
       const hints = paperHints(e); let h = 0;
       const words = e.t === 'build' ? EN.shuffle(e.a.split(' ').concat(e.x || [])) : null;
       const body = e.t === 'error' ? `${q('This sentence has one mistake. Write it correctly.')}<p class="from">${esc(e.w)}</p>` : e.from ? `${q('Translate into English.')}<p class="from" lang="${EX.helpLang()}" dir="auto">${esc(e.from[EX.helpLang()])}</p>` : `${q(e.q.replace('___', '……').replace(/Choose the same story in the passive\./, 'Write it in the passive.'))}${words ? `<p class="from">${words.map(esc).join(' / ')}</p>${(e.x || []).length ? '<p class="tip">Some words are not needed.</p>' : ''}` : ''}${e.verb ? `<p class="from">${esc(EN.verbById[e.verb].m)}</p>` : ''}`;
-      frame(`<p class="kick">${it.retry ? 'New question, same idea' : esc(info(e.c).title)}</p>${body}<div class="paper"><p><b>Take your paper and solve this.</b> Write your answer before you touch the screen.</p></div><div class="found" aria-live="polite"></div>`, `<div class="foot-in choices">${CHOICES.map(([k, t, c]) => btn(k, t, c)).join('')}</div>`);
+      frame(`<p class="kick">${it.retry ? 'New question, same idea' : esc(info(e.c).title)}</p>${body}<div class="paper">${ART.learn('bleupanda_notebook', 'lp-paper sq')}<p><b>Take your paper and solve this.</b> Write your answer before you touch the screen.</p></div><div class="found" aria-live="polite"></div>`, `<div class="foot-in choices">${CHOICES.map(([k, t, c]) => btn(k, t, c)).join('')}</div>`);
       const out = $('.found', stage), hint = (b) => { if (h < hints.length) { out.insertAdjacentHTML('beforeend', `<p class="hintline"><b>Hint ${h + 1}</b> ${md(hints[h])}</p>`); h += 1; near(out); } if (h >= hints.length && b) b.disabled = true; };
       const result = (sure) => (['build', 'fill'].includes(e.t) ? self(sure) : open(sure));
       /* Long answers are compared by eye: no typing. This is a self-check, so it never counts as proof of mastery. */
       function self(sure) {
-        frame(`<p class="kick">Compare with your paper</p>${q('Is your answer the same?')}<p class="right">${esc(EX.answer(e))}</p><p>${md(e.why)}</p>`, `<div class="foot-in">${btn('type', 'Check me with a question')}${btn('diff', 'Mine is different')}${btn('same', 'Mine is the same', 'main')}</div>`);
+        frame(`<p class="kick">Compare with your paper</p><div class="cmp-pic">${q('Is your answer the same?')}${ART.learn('paper_first_feedback')}</div><p class="right">${esc(EX.answer(e))}</p><p>${md(e.why)}</p>`, `<div class="foot-in">${btn('type', 'Check me with a question')}${btn('diff', 'Mine is different')}${btn('same', 'Mine is the same', 'main')}</div>`);
         // The answer is visible now, so a real check needs another question on the same idea.
         on({
           same: () => { LEARN.observe(e.c, 'paper'); LEARN.observe(e.c, 'conf', { sure, ok: true }); earn('pg:' + e.id, 5); A.mark('ok'); next(); },

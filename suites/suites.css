@@ -412,3 +412,10 @@ details.su-think > :not(summary) { margin: 0; padding: 0 1rem .9rem; animation: 
 .bp-mag-tip[hidden] { display: none; }
 @media (max-width: 640px) { .bp-mag { inset-inline-end: .75rem; bottom: .75rem; } .bp-mag-btn { width: 2.9rem; height: 2.9rem; } }
 @media (prefers-reduced-motion: reduce) { .bp-mag-btn { transition: none; } }
+
+/* Pictures from learn/img */
+.su-pic { display: block; height: auto; flex: none; }
+@media (min-width: 900px) { .su-hero-pic { position: relative; max-width: none; padding-inline-end: 340px; } .su-hero-pic .su-pic { position: absolute; inset-inline-end: 0; top: 50%; width: 300px; transform: translateY(-50%); } }
+@media (max-width: 899px) { .su-hero-pic .su-pic { width: 150px; margin-bottom: .5rem; } }
+.su-head-pic { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; } .su-head-pic .su-pic { width: 210px; }
+@media (max-width: 640px) { .su-head-pic { gap: .8rem; } .su-head-pic .su-pic { width: 104px; } }

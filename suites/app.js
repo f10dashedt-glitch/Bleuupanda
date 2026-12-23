@@ -315,6 +315,9 @@
     return e && !isMastered(e.c) ? e.c : null;
   }
   // Parts the student opened or closed on the overview during this visit.
+  /* Pictures shared with the other subjects (learn/img): decoration only, so the alt text is empty. */
+  const pic = (n, w, h) => `<img class="su-pic" src="../learn/img/${n}.webp" width="${w}" height="${h}" alt="" decoding="async">`;
+  const isMaths = ((((window.BLEU_LESSONS || {}).lessons || []).find((l) => l.id === COURSE)) || {}).subject === 'maths';
   const partOpen = {};
   function viewOverview() {
     const cur = lastStudied() || currentConcept();
@@ -332,7 +335,8 @@
       return `<li class="su-path-item is-${st}${isCur ? ' is-current' : ''}">${reachable ? `<a href="${stepHref(o.id, nextStep(o.id))}"${isCur ? ' aria-current="step"' : ''}>${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
     };
     return `
-      <section class="su-hero">
+      <section class="su-hero su-hero-pic">
+        ${pic(isMaths ? 'bleupanda_equations' : 'bleupanda_experimenting', 1024, 1024)}
         <p class="eyebrow">${t('eyebrow')}</p>
         <h1 class="section-title">${t('title')}<span>.</span></h1>
         <p class="su-lead">${t('intro')}</p>
@@ -786,8 +790,8 @@
     }
     return `
       <section class="su-block">
-        <h1 class="su-h1">${t('rcTitle')}</h1>
-        <p class="su-lead">${t('rcIntro')}</p>
+        <div class="su-head-pic"><div><h1 class="su-h1">${t('rcTitle')}</h1>
+        <p class="su-lead">${t('rcIntro')}</p></div>${pic('paper_first_calculations', 1280, 960)}</div>
         <div class="su-panel">${body}</div>
       </section>`;
   }
