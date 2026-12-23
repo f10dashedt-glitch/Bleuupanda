@@ -24,8 +24,8 @@
   function tiles(e, on, listen) {
     const words = e.a.split(' '), all = EN.shuffle(words.concat(e.x || []).map((w, k) => ({ w, k })));
     const src = e.from ? `<p class="from" dir="auto" lang="${helpLang()}">${esc(e.from[helpLang()])}</p>` : '';
-    const el = h(`<div>${stem(e)}${src}${listen ? `<div class="ears"><button type="button" class="ear">${ART.icon('sound')}<span>Play</span></button><button type="button" class="ear slow">${ART.icon('sound')}<span>Slowly</span></button></div>` : ''}<div class="line" aria-label="Your sentence" aria-live="polite"></div><div class="bank" aria-label="Words"></div></div>`);
-    const line = el.querySelector('.line'), bank = el.querySelector('.bank'); let mine = [], off = false;
+    const el = h(`<div>${stem(e)}${src}${listen ? `<div class="ears"><button type="button" class="ear">${ART.icon('sound')}<span>Play</span></button><button type="button" class="ear slow">${ART.icon('sound')}<span>Slowly</span></button></div>` : ''}<div class="line" aria-label="Your sentence" aria-live="polite"></div><div class="bank" aria-label="Words"></div><p class="slip" role="status" hidden></p></div>`);
+    const line = el.querySelector('.line'), bank = el.querySelector('.bank'), tip = el.querySelector('.slip'); let mine = [], off = false, tries = 0;
     const btns = all.map((t) => {
       const slot = h('<span class="slot-w"></span>'), b = h(`<button type="button" class="tile">${esc(t.w)}</button>`);
       slot.append(b); bank.append(slot);
@@ -34,11 +34,10 @@
     });
     if (listen) { const [a, b] = el.querySelectorAll('.ear'); a.addEventListener('click', () => SND.say(e.a)); b.addEventListener('click', () => SND.say(e.a, true)); setTimeout(() => el.isConnected && SND.say(e.a), 350); }
     return { el, check() {
-      off = true; btns.forEach((b) => { b.disabled = true; });
-      const given = mine.map((t) => t.w).join(' '), ok = [e.a].concat(e.alt || []).includes(given);
-      line.classList.add(ok ? 'is-ok' : 'is-no');
-      const same = given.split(' ').sort().join(' ') === words.slice().sort().join(' ');
-      return { ok, given, mis: same ? 'order' : e.tag };
+      const r = EN.judgeTiles(e, mine.map((t) => t.w).join(' '), tries);
+      tip.hidden = !r.again; tip.textContent = r.msg || ''; if (r.again) { tries += 1; return r; }
+      off = true; btns.forEach((b) => { b.disabled = true; }); line.classList.add(r.ok ? 'is-ok' : 'is-no');
+      return r;
     } };
   }
 
@@ -53,11 +52,11 @@
 
   function fill(e, on) {
     const el = h(`<div>${stem(e)}${e.hint ? `<p class="hint">Meaning: ${esc(e.hint)}</p>` : ''}<label class="sr" for="typed">Your answer</label><input id="typed" class="typed" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type your answer"><p class="slip" role="status"></p></div>`);
-    const inp = el.querySelector('input'); let slips = 0;
+    const inp = el.querySelector('input'); let tries = 0;
     inp.addEventListener('input', () => on.ready(!!inp.value.trim()));
     return { el, focus: () => inp.focus({ preventScroll: true }), check() {
-      const r = EN.judge(e, inp.value);
-      if (r.slip) { if (slips++) return finish({ ok: false, given: inp.value, mis: e.tag }); el.querySelector('.slip').textContent = 'So close! One letter is wrong. Look at the spelling and try again.'; inp.focus(); return { again: true }; }
+      const r = EN.judge(e, inp.value, tries);
+      if (r.again) { tries += 1; el.querySelector('.slip').textContent = r.msg; inp.focus(); return r; }
       return finish(r);
       function finish(x) { inp.disabled = true; inp.classList.add(x.ok ? 'is-ok' : 'is-no'); el.querySelector('.slip').textContent = ''; return x; }
     } };
@@ -108,7 +107,7 @@
   const kinds = { mc, build: (e, on) => tiles(e, on), listen: (e, on) => tiles(e, on, true), order, fill, error, match, sort };
   /* The right answer in one readable sentence, for the feedback panel and the mistake collection. */
   function answer(e) {
-    if (e.t === 'fill') return e.q.includes('___') && !e.verb && e.a[0].split(' ').length < 6 ? plain(e.q.split('→').pop().replace(/\(.*\)\s*$/, '').replace(/^.*?one (word|verb)[^:]*: /, '').trim()).replace('___', e.a[0]) : e.verb ? plain(EN.fillGap(EN.verbById[e.verb])) : e.a[0];
+    if (e.t === 'fill') return e.q.includes('___') && !e.verb ? window.EN_GRADE.sentence(e).replace('___', e.a[0]) : e.verb ? plain(EN.fillGap(EN.verbById[e.verb])) : e.a[0];
     if (e.t === 'error') return e.w.split(' ').map((w) => (w === e.bad ? (e.a === '(remove it)' ? '' : e.a) : w)).filter(Boolean).join(' ');
     if (e.t === 'match') return e.p.map((p) => `${p[0]} = ${p[1]}`).join('\n');
     if (e.t === 'sort') return e.b.map((b, i) => `${b}: ${e.p.filter((p) => p[1] === i).map((p) => p[0]).join(' / ')}`).join('\n');

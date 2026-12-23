@@ -26,7 +26,21 @@
         st[k] = (typeof d === 'object' && !Array.isArray(d)) ? Object.assign(d, r) : r;
       });
     } catch (e) { /* unreadable or blocked storage: start clean in memory */ }
+    try { if (heal()) save(); } catch (e) { /* damaged saved answers: leave them as they are */ }
     return st;
+  }
+  /* Answers that an older checker refused by error: judge them again, give the points back and take the false mistake away. */
+  function heal() {
+    let n = 0;
+    Object.keys(st.mistakes).forEach((key) => {
+      const m = st.mistakes[key]; if (!m || m.done || m.box || !m.given || !st.concepts[m.c]) return;
+      const h = (st.concepts[m.c].hist || []).find((x) => x.at === m.at && !x.ok), e = h && get(h.id); if (!e || !['fill', 'build', 'listen'].includes(e.t)) return;
+      const r = e.t === 'fill' ? judge(e, m.given) : judgeTiles(e, m.given); if (!r.ok) return;
+      h.ok = true; h.mis = ''; const c = concept(m.c); c.right[e.id] = e.l; if (e.verb) st.verbs[e.verb] = Math.max(st.verbs[e.verb] || 0, e.l);
+      st.xp += [0, 10, 12, 15][e.l] || 10; mirror(m.c); n += 1;
+      if (m.n > 1) { m.n -= 1; m.box = 1; m.due = m.at + STEPS[1]; } else delete st.mistakes[key];   // the earlier misses stay
+    });
+    return n;
   }
   function save() { try { root.localStorage.setItem(KEY, JSON.stringify(st)); blocked = false; } catch (e) { blocked = true; } return !blocked; }
 
@@ -103,7 +117,7 @@
     if (kind === 'm') return Object.assign(e, { t: 'mc', l: 1, q: `*${v.v}* means …`, a: v.m, o: ds.map((d) => [d.m, near(d), d.v]) });
     if (kind === 'r') return Object.assign(e, { t: 'mc', l: 1, q: `Which verb means “${v.m}”?`, a: v.v, o: ds.map((d) => [d.v, near(d), d.v]) });
     if (kind === 'g') return Object.assign(e, { t: 'mc', l: 2, q: v.s, a: v.v, o: ds.map((d) => [d.v, near(d), d.v]) });
-    return Object.assign(e, { t: 'fill', l: 3, q: `Type the phrasal verb (${v.v.split(' ').map((w) => w[0] + '…').join(' ')}): ${v.s}`, hint: v.m, a: [v.v], bad: [] });
+    return Object.assign(e, { t: 'fill', l: 3, q: `Type the phrasal verb (${v.v.split(' ').map((w) => w[0] + '…').join(' ')}): ${v.s}`, hint: v.m, frame: v.s, a: [v.v], also: (root.EN_VERB_ALSO || {})[v.v], bad: [] });
   }
   function pvMatch(ids) {
     const vs = ids.map((i) => verbById[i]);
@@ -241,27 +255,9 @@
   }
 
   /* ───── Typed answers ───── */
-  function norm(s) {
-    return String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/\bcan't\b|\bcannot\b/g, 'can not').replace(/\bwon't\b/g, 'will not').replace(/n't\b/g, ' not')
-      .replace(/\bi'm\b/g, 'i am').replace(/[.,!?;:"“”]/g, ' ').replace(/\s+/g, ' ').trim();
-  }
-  function dist(a, b) {
-    const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
-    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-    return d[a.length][b.length];
-  }
-  function judge(ex, text) {
-    const g = norm(text), answers = ex.a.map(norm);
-    if (answers.includes(g)) return { ok: true, given: text };
-    const hit = (ex.bad || []).find(([re]) => new RegExp(re).test(g));
-    if (hit) return { ok: false, given: text, mis: hit[1] };
-    if (ex.verb) { const o = VERBS.find((v) => v.v === g); if (o) return { ok: false, given: text, mis: o.v.split(' ')[0] === ex.a[0].split(' ')[0] ? 'pv-particle' : 'pv-meaning', other: o.v }; }
-    // One wrong letter inside a word is a spelling slip, not a misunderstanding: ask to look again.
-    if (answers.some((a) => { const x = a.split(' '), y = g.split(' '); if (x.length !== y.length) return false; const df = x.map((w, i) => [w, y[i]]).filter(([p, q]) => p !== q); if (df.length !== 1) return false; const [p, q] = df[0], [lo, sh] = p.length > q.length ? [p, q] : [q, p]; return p.length >= 5 && dist(p, q) === 1 && lo !== sh + 's' && lo !== sh + 'd'; })) return { slip: true, given: text };
-    return { ok: false, given: text, mis: ex.tag };
-  }
+  const { norm, judge, judgeTiles } = root.EN_GRADE;   // js/grade.js
 
   root.EN = { KEY, load, save, fresh, get state() { return st; }, set state(v) { st = v; }, get blocked() { return blocked; }, concept, status, LABEL, get, sibling, record, mistakes, due, conceptSession, diagSession, reviewSession, mixed,
-    verbItems, essentials, weakest, recommend, ACH, award, finish, discovered, norm, judge, shuffle, fillGap, streakNow, today, isPv, verbById, verbByName, clash, gain, STEPS };
+    verbItems, essentials, weakest, recommend, ACH, award, finish, discovered, norm, judge, judgeTiles, heal, shuffle, fillGap, streakNow, today, isPv, verbById, verbByName, clash, gain, STEPS };
   load();
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,7 +1,7 @@
 /* node english/tools/verify-learning.js : checks the learning engine, its English module and its material. */
 const fs = require('fs'), path = require('path'), vm = require('vm'), root = path.join(__dirname, '..', '..');
 const mem = {}, w = { console, localStorage: { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); } } }; w.window = w; vm.createContext(w);
-['english/content/verbs.js', 'english/content/course.js', 'english/js/store.js', 'learn/methods.js', 'learn/engine.js', 'english/content/methods.js', 'english/js/module.js'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), w, { filename: f }));
+['english/content/verbs.js', 'english/content/course.js', 'english/js/grade.js', 'english/js/store.js', 'learn/methods.js', 'learn/engine.js', 'english/content/methods.js', 'english/js/module.js'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), w, { filename: f }));
 const { SUITES: S, EN, LEARN: L, EN_MOD: M, EN_METH: X, BP_ENGINE: E, BP_METHODS: METH } = w, bad = new Set(), DAY = 864e5, T = 1.8e12; let n = 0;
 const ok = (c, m) => { n++; if (!c) bad.add(m); }, reset = () => { Object.keys(mem).forEach((k) => delete mem[k]); EN.load(); L.load(); };
 const ids = S.outline.map((o) => o.id), topics = ids.filter((i) => !EN.isPv(i)), answer = (c, list, now) => list.forEach(([id, good], i) => EN.record(EN.get(id), good ? { ok: true } : { ok: false, given: 'x', mis: EN.get(id).tag }, {}, (now || T) + i));

@@ -110,4 +110,7 @@ wear off|pv3||disappear gradually|se dissiper|يزول تدريجيا|The pain w
     ['give in', 'give up', 'give over', 'give away'], ['throw away', 'get rid of'], ['look for', 'look up'],
     ['make up', 'make out', 'fall for'], ['turn down', 'call off', 'put off'], ['set about', 'set off'], ['pay back', 'tell off']
   ];
+  /* Other correct verbs with the same first letters. They get a free new try, never a mistake. */
+  const N = 'Correct English! But your class sheet has another verb with the same meaning. Which one?';
+  window.EN_VERB_ALSO = { 'hold on': [['hang on', N]], 'figure out': [['find out', N]], 'find out': [['figure out', N]], 'set off': [['set out', N], ['start out', N], ['start off', N]], 'put on': [['pull on', N]], 'put through': [['patch through', N]], 'throw away': [['toss away', N]], 'break in': [['burst in', N], ['barge in', N]], 'come up': [['crop up', N]], 'set up': [['start up', N]], 'bring round': [['bring around', N]] };
 })();

@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const dir = path.join(__dirname, '..'), bad = []; const err = (m) => bad.push(m);
 const mem = {}; const w = { localStorage: { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); } } };
 w.window = w; w.console = console; vm.createContext(w);
-['content/verbs.js', 'content/course.js', 'js/store.js'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), w, { filename: f }));
+['content/verbs.js', 'content/course.js', 'js/grade.js', 'js/store.js'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), w, { filename: f }));
 const S = w.SUITES, EN = w.EN, V = w.EN_VERBS; let n = 0; const ok = (c, m) => { n++; if (!c) err(m); };
 
 // Verbs
@@ -37,7 +37,7 @@ S.outline.forEach((o) => {
 S.writing.forEach((x) => { const m = x.model.replace(/’/g, "'"); ok(m.split(/\s+/).length >= x.min, `${x.id}: model too short`); x.look.forEach(([k, re]) => ok(new RegExp(re, 'i').test(m), `${x.id}: the model fails its own check “${k}”`)); });
 
 // Typed answers: the usual errors must reach the right explanation
-[['ut7', "didn't used to", 'did-use'], ['ut7', 'didn’t use to', 1], ['ut5', 'use to write', 'did-use'], ['ut5', 'used to wrote', 'used-base'], ['ps7', 'is cooked', 'passive-tense'], ['ps6', 'has been arrested', 'passive-agree'], ['ps6', 'have been arested', 'slip'], ['ps8', 'Penicillin was discovered in 1928 by Fleming.', 1], ['ps8', 'Penicillin is discovered by Fleming in 1928', 'passive-tense'], ['pv:give-up:t', 'give in', 'pv-particle'], ['yt10', 'to develop their gifts', 'modal-base'], ['gf7', 'for sing', 'gift-prep']].forEach(([i, a, x]) => { const r = EN.judge(EN.get(i), a); ok(x === 1 ? r.ok : x === 'slip' ? r.slip : r.mis === x, `${i} “${a}” → ${JSON.stringify(r)}`); });
+[['ut7', "didn't used to", 'did-use'], ['ut7', 'didn’t use to', 1], ['ut5', 'use to write', 'did-use'], ['ut5', 'used to wrote', 'used-base'], ['ps7', 'is cooked', 'passive-tense'], ['ps6', 'has been arrested', 'passive-agree'], ['ps6', 'have been arested', 'slip'], ['ps8', 'Penicillin was discovered in 1928 by Fleming.', 1], ['ps8', 'Penicillin is discovered by Fleming in 1928', 'passive-tense'], ['pv:give-up:t', 'give in', 'pv-particle'], ['yt10', 'to develop their gifts', 'modal-base'], ['gf7', 'for sing', 'gift-prep']].forEach(([i, a, x]) => { const r = EN.judge(EN.get(i), a); ok(x === 1 ? r.ok : x === 'slip' ? r.again : r.mis === x, `${i} “${a}” → ${JSON.stringify(r)}`); });
 
 // Engine
 { const m = EN.get('pvm:give-in+let-down+act-up+break-up'); ok(EN.sibling(m, []) === 'pv:give-in:g', 'retry after a matching game'); ok(EN.sibling(m, ['pv:give-in:g']) === 'pv:give-in:r', 'retry never repeats a used question'); }
