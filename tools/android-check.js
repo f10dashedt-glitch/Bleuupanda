@@ -53,7 +53,7 @@ Promise.race([watch, (async () => {
 
   const s = `dipole-rc/index.html#/session/${cat['dipole-rc'][9]}`, step = `JSON.parse(localStorage.getItem('bleuupanda.dipole-rc.v1')).session.open['${cat['dipole-rc'][9]}'].i`, tap = (a) => `document.querySelector('[data-p="${a}"]').click()`;
   await go('app/index.html#/', "document.querySelector('.ap-hero')"); await go(s, "document.querySelector('.ps')"); await ev([tap('open'), tap('grade:good'), tap('gate'), tap('sel:1'), tap('keep')].join(';')); await sleep(600); shot('02-session-portrait');
-  const at = await ev(step); ok(at >= 2, 'work is saved during the session'); turn(1); await until(() => ev('innerWidth>innerHeight'), 'landscape');
+  const at = await ev(step); ok(at >= 2, 'work is saved during the session'); turn(1); await until(async () => { for (let i = 0; i < 12; i += 1) { if (await ev('innerWidth>innerHeight')) return true; await sleep(500); } turn(0); await sleep(1000); turn(1); return false; }, 'landscape', 60);   // an emulator sometimes ignores the first order
   ok(await ev(`${step}===${at} && !!document.querySelector('.ps.at-sim')`), 'turning the tablet keeps the session'); await sleep(600); shot('03-session-landscape'); ok(await ev('document.documentElement.scrollWidth<=innerWidth+1'), 'nothing is cut in landscape');
   await sleep(1500); adb('shell', 'am', 'force-stop', ID); await sleep(1000); start(); await connect(); await until(() => ev("!!document.querySelector('.ap-hero')"), 'home again');
   ok(await ev(step) === at, 'closing the application keeps the work'); ok(await ev(`document.querySelector('.ap-go').getAttribute('href').includes('${s}')`), 'the home screen offers to continue'); shot('04-home-landscape');
