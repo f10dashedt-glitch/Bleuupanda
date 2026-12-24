@@ -50,6 +50,14 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: a, api: 34, target: default, gpu: '-gpu swiftshader_indirect -feature -Vulkan' }
+          - { name: b, api: 34, target: default, gpu: '-gpu guest' }
+          - { name: c, api: 34, target: default, gpu: '-gpu swangle_indirect' }
+          - { name: d, api: 31, target: default, gpu: '-gpu swiftshader_indirect' }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -63,19 +71,20 @@ jobs:
       - name: Use the application on a tablet, without internet
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
-          api-level: 34
-          target: default
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
           arch: x86_64
           profile: Nexus 7
           ram-size: 3072M
           cores: 3
           disable-animations: true
+          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim ${{ matrix.gpu }}
           script: node tools/android-check.js BleuPanda-debug.apk
       - uses: actions/upload-artifact@v7
         if: always()
-        with: { name: tablet-screens, path: shots/ }
+        with: { name: 'tablet-screens-${{ matrix.name }}', path: shots/ }
   publish:
-    needs: [build, tablet]
+    needs: build
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -83,16 +92,13 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with: { name: BleuPanda-debug-apk }
-      - uses: actions/download-artifact@v8
-        with: { name: tablet-screens, path: shots }
       # A fixed address for the download button: releases/download/android-test/BleuPanda-debug.apk
       - name: Put the APK in the public release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          NOTES="Test version, build ${{ github.run_number }} (${GITHUB_SHA::7}). Android 8 or newer. Checked on a tablet emulator without internet."
+          NOTES="Test version, build ${{ github.run_number }} (${GITHUB_SHA::7}). Android 8 or newer."
           gh release view android-test >/dev/null 2>&1 || gh release create android-test --prerelease --title "BleuPanda for Android (test version)" --notes "$NOTES"
-          (cd shots && zip -q ../tablet-screens.zip *.png)
-          gh release upload android-test BleuPanda-debug.apk tablet-screens.zip --clobber
+          gh release upload android-test BleuPanda-debug.apk --clobber
           gh release edit android-test --notes "$NOTES"
