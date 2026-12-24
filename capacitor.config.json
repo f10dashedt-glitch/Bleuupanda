@@ -3,5 +3,10 @@
   "appName": "BleuPanda",
   "webDir": "www",
   "backgroundColor": "#010b55",
-  "zoomEnabled": true
+  "zoomEnabled": true,
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK"
+    }
+  }
 }

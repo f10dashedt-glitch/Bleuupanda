@@ -31,3 +31,5 @@ button.ps-opt { width: 100%; font: inherit; color: var(--ink); text-align: start
 /* Small tablets held in landscape have little height: the site header steps aside during a session. */
 @media (max-height: 640px) and (min-width: 760px) { .ps-on .site-header { display: none; } .ps { padding-top: .2rem; } .ps-title { margin: .6rem 0 .5rem; font-size: 1.35rem; } .at-sim .lab-graph svg { max-height: 46dvh; width: auto; margin-inline: auto; } }
 @media (max-width: 480px) { .ps-pic { width: 72px; height: 72px; } .ps .su-actions .button { width: 100%; } }
+
+.ps :is(h1, h2)[tabindex="-1"]:focus-visible { outline: none; } /* focused by the page for screen readers, not a control */
