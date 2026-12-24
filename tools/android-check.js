@@ -25,7 +25,7 @@ async function connect() {
 }
 const go = async (p, test) => { await ev(`location.href='https://localhost/${p}'`).catch(() => {}); await until(() => ev(`document.readyState==='complete' && location.href.includes(${JSON.stringify(p.split('#')[0])}) && !!(${test})`), p); await sleep(400); };
 const start = () => adb('shell', 'am', 'start', '-W', '-n', `${ID}/.MainActivity`);
-const turn = (r) => adb('shell', 'settings', 'put', 'system', 'user_rotation', String(r));
+const turn = (r) => { try { adb('shell', 'wm', 'user-rotation', 'lock', String(r)); } catch (e) { /* older Android */ } adb('shell', 'settings', 'put', 'system', 'user_rotation', String(r)); };
 
 let step = 'start'; const T0 = Date.now(), watch = new Promise((_, no) => setTimeout(() => no(new Error('More than 12 minutes')), 720000));
 Promise.race([watch, (async () => {
@@ -66,6 +66,7 @@ Promise.race([watch, (async () => {
   tell('passed', () => `${n} checks in ${Math.round((Date.now() - T0) / 1000)} s, last: ${step}`); tell('screen', () => adb('shell', 'dumpsys', 'power').split('\n').filter((l) => /mWakefulness=/.test(l)).join().trim()); tell('window', () => adb('shell', 'dumpsys', 'window').split('\n').filter((l) => /mCurrentFocus|mFocusedApp/.test(l)).join().trim());
   tell('process', () => adb('shell', 'ps -A -o PID,S,PCPU,RSS,NAME').split('\n').filter((l) => /bleuupanda|webview|system_server/.test(l)).join(' ; ')); tell('memory', () => adb('shell', 'cat', '/proc/meminfo').split('\n').slice(0, 3).join(' '));
   tell('log', () => adb('logcat', '-d', '-t', '6000').split('\n').filter((l) => /FATAL|lowmemory|lmkd|Killing|ANR in|has died|freez|Render|AndroidRuntime|Fatal signal/i.test(l)).slice(-14).map((l) => l.slice(19, 200)).join(' | '));
+  tell('rotation', () => adb('shell', 'dumpsys', 'window').split('\n').filter((l) => /mUserRotation|mRotation=|mLastOrientation|mFixedToUser|ignoreOrientation|mCurrentAppOrientation|SupportsAutoRotation/i.test(l)).map((l) => l.trim()).join(' | ').slice(0, 900) + ' accel ' + adb('shell', 'settings', 'get', 'system', 'accelerometer_rotation').trim() + ' user ' + adb('shell', 'settings', 'get', 'system', 'user_rotation').trim());
   tell('main thread', () => { const pid = adb('shell', 'pidof ' + ID).trim(); adb('root'); execFileSync('adb', ['wait-for-device'], { timeout: 20000 }); adb('shell', 'kill -3 ' + pid); execFileSync(process.execPath, ['-e', 'setTimeout(()=>{},4000)']); const x = adb('shell', 'cat $(ls -t /data/anr/* | head -1)'), i = x.indexOf('"main"'); return x.slice(i, i + 2600).split('\n').filter((l) => /state=|^\s+(at|native:|- )/.test(l)).map((l) => l.trim().slice(0, 130)).slice(0, 22).join(' | '); });
   try { shot('error'); } catch (x) { /* nothing more to show */ } })
   .finally(() => { if (process.env.CI) bad.forEach((m) => console.log('::error::' + m.replace(/\n/g, ' | ').slice(0, 3500))); else adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'disable'); console.log(bad.length ? `${bad.length} problems` : `The application works on the tablet (${n} checks)`); process.exit(bad.length ? 1 : 0); });

@@ -103,7 +103,7 @@ jobs:
           gh release edit android-test --notes "$NOTES"
   screens:
     needs: [publish, tablet]
-    if: github.ref == 'refs/heads/main'
+    if: always() && needs.publish.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -116,4 +116,5 @@ jobs:
         run: |
           (cd shots && zip -q ../tablet-screens.zip *.png)
           gh release upload android-test tablet-screens.zip --clobber
+          if [ "${{ needs.tablet.result }}" != "success" ]; then exit 0; fi
           gh release edit android-test --notes "Test version, build ${{ github.run_number }} (${GITHUB_SHA::7}). Android 8 or newer. Checked on tablet emulators (Android 12 and 14) without internet."
