@@ -2,29 +2,30 @@
 <html lang="fr" dir="ltr">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
         <meta name="theme-color" content="#f7f9fd">
         <meta name="description" content="Interactive course on differentiability and function study for the 2nd year Moroccan baccalauréat (Sciences Maths), in French, English and Arabic.">
         <title>La dérivabilité | bleuupanda</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+        <link rel="stylesheet" href="../vendor/fonts/fonts.css?v=1">
+        <link rel="stylesheet" href="../vendor/katex/katex.min.css?v=16">
         <meta name="color-scheme" content="light dark">
         <script>try{var t=localStorage.getItem('bleuupanda.theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
         <link rel="stylesheet" href="../style.css?v=2">
         <link rel="stylesheet" href="../suites/suites.css?v=13">
+        <link rel="stylesheet" href="../suites/lab.css?v=3">
+        <link rel="stylesheet" href="../learn/paper-session.css?v=1">
+        <link rel="stylesheet" href="../app/shell.css?v=1">
         <link rel="stylesheet" href="../lessons/hub.css?v=1">
     </head>
     <body>
         <a class="skip-link" href="#view" data-i18n="skip">Aller au contenu</a>
         <header class="site-header">
-            <a class="brand" href="../index.html" aria-label="bleuupanda home">
+            <a class="brand" href="../app/index.html" aria-label="BleuPanda, home">
                 <img src="../need_image/bleuupand.svg" alt="" width="48" height="48">
                 <span>bleuupanda<span class="brand-period">.</span></span>
             </a>
             <nav class="nav" aria-label="Main navigation">
-                <a href="../index.html#Notes" data-i18n="backToNotes">Notes</a>
+                <a href="../app/index.html#/subjects" data-i18n="backToNotes">Notes</a>
             </nav>
             <div class="su-lang">
                 <label for="su-lang" data-i18n="langLabel">Langue</label>
@@ -63,13 +64,13 @@
         <div class="su-toast" id="su-toast" role="status" hidden></div>
 
         <footer class="site-footer">
-            <a class="footer-brand" href="../index.html">bleuupanda<span>.</span></a>
+            <a class="footer-brand" href="../app/index.html">bleuupanda<span>.</span></a>
             <p data-i18n="footer">Cours source : Dérivation et étude des fonctions, séances 3-1 à 3-4 (AlloSchool)</p>
             <p>© 2026 bleuupanda</p>
         </footer>
 
-        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+        <script src="../vendor/katex/katex.min.js?v=16"></script>
+        <script src="../vendor/katex/auto-render.min.js?v=16"></script>
         <script src="content/core.js?v=1"></script>
         <script src="content/concepts-a.js?v=1"></script>
         <script src="content/concepts-b.js?v=1"></script>
@@ -83,12 +84,18 @@
         <script src="content/tutor-2.js?v=1"></script>
         <script src="content/tutor-3.js?v=1"></script>
         <script src="content/tutor-4.js?v=1"></script>
-        <script src="../lessons/registry.js?v=7"></script>
-        <script src="../lessons/hub.js?v=2"></script>
+        <script src="content/explore.js?v=1"></script>
+        <script src="../lessons/registry.js?v=8"></script>
+        <script src="../lessons/hub.js?v=3"></script>
         <script src="../suites/i18n.js?v=12"></script>
+        <script src="../learn/sim.js?v=1"></script>
+        <script src="../learn/paper-session.js?v=1"></script>
         <script src="../suites/tutor.js?v=9"></script>
-        <script src="../suites/app.js?v=16"></script>
+        <script src="../suites/app.js?v=17"></script>
         <script src="../suites/magnifier.js?v=1"></script>
         <script src="../theme.js?v=2" defer></script>
+        <script src="../app/progress.js?v=1"></script>
+        <script src="../app/sync.js?v=1"></script>
+        <script src="../app/shell.js?v=1"></script>
     </body>
 </html>

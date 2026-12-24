@@ -11,6 +11,7 @@
      storageKey  courses only: the localStorage key of the course (read-only here, for progress)
      concepts    courses only: number of concepts in the course path (checked by lessons/check.js)
      title, desc { fr, en, ar }
+     doc         PDFs only: id in app/sheets.js, where the pages and the paper tasks are
      extras      optional companion resources: [{ kind: 'pdf' | 'page', href, label: { fr, en, ar } }] */
 (function () {
   'use strict';
@@ -30,7 +31,7 @@
         desc: T('2ᵉ Bac Sciences Maths : récurrence, monotonie, suites arithmétiques et géométriques, limites, suites adjacentes.',
           '2nd year Sciences Maths: induction, monotonicity, arithmetic and geometric sequences, limits, adjacent sequences.',
           'الثانية باك علوم رياضية: الترجع، الرتابة، المتتاليات الحسابية والهندسية، النهايات، المتتاليات المتحاذية.'),
-        extras: [{ kind: 'pdf', href: 'need_image/Suites_numeriques_Cours_bleupanda.pdf', label: T('Cours PDF', 'Course PDF', 'الدرس PDF') }]
+        extras: [{ kind: 'pdf', href: 'need_image/Suites_numeriques_Cours_bleupanda.pdf', doc: 'suites-cours', label: T('Cours PDF', 'Course PDF', 'الدرس PDF') }]
       },
       {
         id: 'continuite', subject: 'maths', kind: 'course', href: 'continuite/index.html', storageKey: 'bleuupanda.continuite.v1', concepts: 13,
@@ -52,15 +53,15 @@
         desc: T('2ᵉ Bac Sciences Maths : définition, existence, primitives usuelles et composées, ajuster, décomposer, linéariser, et pièges fréquents.',
           '2nd year Sciences Maths: definition, existence, standard and composite antiderivatives, adjusting, decomposing, linearising, and common traps.',
           'الثانية باك علوم رياضية: التعريف، الوجود، الدوال الأصلية الاعتيادية والمركبة، التعديل والتفكيك والإخطاط، والأخطاء الشائعة.'),
-        extras: [{ kind: 'pdf', href: 'need_image/Primitives_poster_bleupanda.pdf', label: T('Poster PDF', 'Poster PDF', 'الملصق PDF') }]
+        extras: [{ kind: 'pdf', href: 'need_image/Primitives_poster_bleupanda.pdf', doc: 'primitives-poster', label: T('Poster PDF', 'Poster PDF', 'الملصق PDF') }]
       },
       {
-        id: 'limites-pdf', subject: 'maths', kind: 'pdf', href: 'need_image/Les_Limites_SM_B.pdf',
+        id: 'limites-pdf', subject: 'maths', kind: 'pdf', href: 'need_image/Les_Limites_SM_B.pdf', doc: 'limites-pdf',
         title: T('Asymptotes verticales', 'Vertical asymptotes', 'المقاربات العمودية'),
         desc: T('1ʳᵉ et 2ᵉ année du bac : la notion de 1/0.', '1st and 2nd year of the bac: the idea of 1/0.', 'الأولى والثانية باك: مفهوم 1/0.')
       },
       {
-        id: 'etude-pdf', subject: 'maths', kind: 'pdf', href: 'need_image/bleuupand1.pdf',
+        id: 'etude-pdf', subject: 'maths', kind: 'pdf', href: 'need_image/bleuupand1.pdf', doc: 'etude-pdf',
         title: T('Étude de fonction', 'Function study', 'دراسة دالة'),
         desc: T('Exercices de 1ʳᵉ et 2ᵉ année du bac.', 'Exercises for the 1st and 2nd year of the bac.', 'تمارين للسنة الأولى والثانية باك.')
       },
@@ -86,7 +87,7 @@
         desc: T('2ᵉ Bac SI : chaîne de puissance, vitesses, couple, rendement, rapport, trains d’engrenages, dimensions, transformation de mouvement et liaisons.',
           '2nd year Engineering science: power chain, speeds, torque, efficiency, ratio, gear trains, gear dimensions, motion conversion and joints.',
           'الثانية باك علوم المهندس: سلسلة القدرة، السرعات، العزم، المردود، النسبة، قطارات المسننات، الأبعاد، تحويل الحركة والروابط.'),
-        extras: [{ kind: 'pdf', href: 'need_image/Transmission_poster_bleupanda.pdf', label: T('Poster PDF', 'Poster PDF', 'الملصق PDF') }]
+        extras: [{ kind: 'pdf', href: 'need_image/Transmission_poster_bleupanda.pdf', doc: 'transmission-poster', label: T('Poster PDF', 'Poster PDF', 'الملصق PDF') }]
       },
       {
         id: 'english', subject: 'anglais', kind: 'course', href: 'english/index.html', storageKey: 'bleuupanda.english.v1', concepts: 10,
@@ -97,7 +98,7 @@
         extras: []
       },
       {
-        id: 'recall-pdf', subject: 'methode', kind: 'pdf', href: 'need_image/actvR_bleupanda.pdf',
+        id: 'recall-pdf', subject: 'methode', kind: 'pdf', href: 'need_image/actvR_bleupanda.pdf', doc: 'recall-pdf',
         title: T('Active recall', 'Active recall', 'الاسترجاع النشط'),
         desc: T('Comment utiliser le rappel actif pour apprendre plus efficacement.', 'How to use active recall to learn more effectively.', 'كيف تستعمل الاسترجاع النشط لتتعلم بفعالية أكبر.')
       }

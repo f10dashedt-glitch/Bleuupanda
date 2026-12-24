@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..', '..');
 global.window = global;
 const page = fs.readFileSync(path.join(root, 'dipole-rl', 'index.html'), 'utf8');
-[...page.matchAll(/<script src="([^"?]+)/g)].map((m) => m[1]).filter((f) => !/^https?:/.test(f) && !/(app|theme|tutor|magnifier|hub)\.js$/.test(f)).forEach((f) => (0, eval)(fs.readFileSync(path.join(root, 'dipole-rl', f), 'utf8')));
+[...page.matchAll(/<script src="([^"?]+)/g)].map((m) => m[1]).filter((f) => !/^https?:/.test(f) && !/(app|theme|tutor|magnifier|hub)\.js$/.test(f) && !/^\.\.\/(app|vendor)\//.test(f)).forEach((f) => (0, eval)(fs.readFileSync(path.join(root, 'dipole-rl', f), 'utf8')));
 const S = window.SUITES, M = window.SU_MODEL, LAB = window.SuLab; let n = 0; const bad = [];
 const ok = (c, m) => { n++; if (!c) bad.push(m); }, near = (a, b, m, tol) => ok(Math.abs(a - b) <= (tol || 1e-3) * Math.max(1e-12, Math.abs(b)), `${m}: ${a} ≠ ${b}`);
 

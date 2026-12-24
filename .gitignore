@@ -7,3 +7,13 @@ graphify-out/
 Thumbs.db
 desktop.ini
 .vscode/
+
+# Android application
+node_modules/
+www/
+*.keystore
+*.jks
+*.apk
+
+# Local design files (not published)
+design/

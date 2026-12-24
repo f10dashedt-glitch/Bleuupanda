@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), root = path.join(__dirname, '..');
 let n = 0; const bad = [], ok = (c, m) => { n++; if (!c) bad.push(m); }, near = (a, b, m) => ok(Math.abs(a - b) <= 2e-3 * Math.abs(b), `${m}: ${a} ≠ ${b}`);
 const load = (files) => { const w = { console }; w.window = w; vm.createContext(w); files.forEach((f) => vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), w, { filename: f })); return w; };
-const rl = load(['core', 'lab-a', 'lab-b', 'papers'].map((f) => `dipole-rl/content/${f}.js`).concat('suites/i18n.js', 'suites/lab.js'));
+const rl = load(['core', 'lab-a', 'lab-b', 'papers'].map((f) => `dipole-rl/content/${f}.js`).concat('suites/i18n.js', 'learn/sim.js', 'suites/lab.js'));
 const en = load(['english/content/verbs.js', 'english/content/course.js', 'english/content/papers.js', 'english/js/grade.js', 'english/js/store.js', 'learn/paper-exam.js']);
 const P = en.BP_PAPER, LG = ['fr', 'en', 'ar'];
 

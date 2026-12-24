@@ -18,8 +18,10 @@
   // Schema version of one course's saved state. Bump it together with a MIGRATIONS entry; never reset data instead.
   const SCHEMA = 2;
   const COURSE = C.courseId || 'suites';
+  // A course opened for the first time starts in the language chosen in the application.
+  const appLang = () => { try { const l = localStorage.getItem('bleuupanda.lang'); return ['fr', 'en', 'ar', 'ary'].includes(l) ? l : 'fr'; } catch (e) { return 'fr'; } };
   const blank = () => ({
-    v: SCHEMA, course: COURSE, lang: 'fr', points: 0,
+    v: SCHEMA, course: COURSE, lang: appLang(), points: 0,
     concepts: {}, questions: {}, misconceptions: {}, cards: {}, recall: {}, challenges: {},
     stats: { first: 0, firstCorrect: 0 }, activity: [], days: [], newCards: { day: '', n: 0 }
   });
@@ -320,19 +322,20 @@
   const isMaths = ((((window.BLEU_LESSONS || {}).lessons || []).find((l) => l.id === COURSE)) || {}).subject === 'maths';
   const partOpen = {};
   function viewOverview() {
-    const cur = lastStudied() || currentConcept();
+    const cur = (SESSION && SESSION.last()) || lastStudied() || currentConcept();
     const done = !cur;
-    const cont = done ? '#/challenge' : stepHref(cur, nextStep(cur));
+    const lessonHref = (id) => (SESSION ? `#/session/${id}` : stepHref(id, nextStep(id)));
+    const cont = done ? '#/challenge' : lessonHref(cur);
     // A challenge that is open but never attempted gets a one-line pointer on the overview.
     const fresh = S.challenges.filter((ch) => challengeReady(ch) && !state.challenges[ch.id]);
     const started = Object.keys(state.concepts).length > 0;
-    const contLabel = done ? t('chStart') : `${started ? t('continue') : t('start')} : ${t('conceptN', { n: cnum(cur) })} · ${t('step_' + nextStep(cur))}`;
+    const contLabel = done ? t('chStart') : `${SESSION ? SESSION.label(cur) : started ? t('continue') : t('start')} : ${t('conceptN', { n: cnum(cur) })}${SESSION ? '' : ` · ${t('step_' + nextStep(cur))}`}`;
     const row = (o) => {
       const st = status(o.id);
       const reachable = st !== 'locked' && st !== 'prep';
       const isCur = o.id === cur;
       const inner = `<span class="su-path-num" aria-hidden="true">${cnum(o.id)}</span><span class="su-path-body"><span class="su-path-title">${L(o.title)}</span>${o.ready ? `<span class="su-mini-track" aria-hidden="true"><span style="width:${pct(conceptProgress(o.id))}%"></span></span>` : ''}</span>${badge(st)}`;
-      return `<li class="su-path-item is-${st}${isCur ? ' is-current' : ''}">${reachable ? `<a href="${stepHref(o.id, nextStep(o.id))}"${isCur ? ' aria-current="step"' : ''}>${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
+      return `<li class="su-path-item is-${st}${isCur ? ' is-current' : ''}">${reachable ? `<a href="${lessonHref(o.id)}"${isCur ? ' aria-current="step"' : ''}>${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
     };
     return `
       <section class="su-hero su-hero-pic">
@@ -396,6 +399,7 @@
         <p class="su-crumb"><a href="#/overview">${t('tabPath')}</a> <span aria-hidden="true">/</span> ${t('conceptN', { n: cnum(id) })}</p>
         <h1 class="su-h1">${ctitle(id)}</h1>
         <div class="su-concept-meta">${badge(status(id))}<span class="su-mini-track su-mini-wide" aria-hidden="true"><span style="width:${pct(conceptProgress(id))}%"></span></span><span class="su-muted">${pct(conceptProgress(id))} %</span>${LAB && S.lab[id] ? `<a class="text-link" href="#/lab/${id}">${t('lab_open')}</a>` : ''}</div>
+        ${SESSION ? `<p class="su-session"><a class="button button-primary" href="#/session/${id}">${SESSION.label(id)} <span aria-hidden="true">→</span></a></p>` : ''}
         <ol class="su-stepper" aria-label="${t('stepsLabel')}">${stepper}</ol>
         <div class="su-panel">${body}</div>
       </section>`;
@@ -559,23 +563,28 @@
     btn.addEventListener('click', () => { if (last) finishQuiz(); else { quiz.i += 1; renderQuestion(); const s = $('#quiz .su-stem'); if (s) { s.setAttribute('tabindex', '-1'); s.focus(); } } });
     btn.focus();
   }
+  // One finished attempt at a stage, from the quiz or from the paper session: same thresholds, same points.
+  function passStage(id, stage, score) {
+    const st = cs(id).stages[stage], prevAttempts = st.attempts, prevBest = st.best, wasPassed = st.passed;
+    let bonus = 0;
+    st.attempts += 1;
+    if (prevAttempts > 0 && score > prevBest) bonus += addPoints(C.points.improvement);
+    st.best = Math.max(st.best, score);
+    const pass = score >= C.thresholds[stage] - 1e-9;
+    if (pass && !wasPassed) {
+      st.passed = true; bonus += addPoints(C.points.stagePass);
+      if (stage === 'mastery') bonus += addPoints(C.points.conceptMastered);
+    }
+    log('stage', { c: id, s: stage, p: pct(score) });
+    save();
+    return { pass, bonus };
+  }
   function finishQuiz() {
     quiz.finished = true;
     const n = quiz.qs.length, c = quiz.results.filter(Boolean).length, score = c / n;
     let bonus = 0;
     if (quiz.kind === 'stage') {
-      const st = cs(quiz.cid).stages[quiz.stage];
-      const prevAttempts = st.attempts, prevBest = st.best, wasPassed = st.passed;
-      st.attempts += 1;
-      if (prevAttempts > 0 && score > prevBest) bonus += addPoints(C.points.improvement);
-      st.best = Math.max(st.best, score);
-      const pass = score >= C.thresholds[quiz.stage] - 1e-9;
-      if (pass && !wasPassed) {
-        st.passed = true; bonus += addPoints(C.points.stagePass);
-        if (quiz.stage === 'mastery') bonus += addPoints(C.points.conceptMastered);
-      }
-      log('stage', { c: quiz.cid, s: quiz.stage, p: pct(score) });
-      save();
+      const r = passStage(quiz.cid, quiz.stage, score); bonus += r.bonus; const pass = r.pass;
       renderStageResult(pass, c, n, score, quiz.earned + bonus);
     } else {
       const ch = state.challenges[quiz.challenge.id] || { attempts: 0, best: 0, last: null };
@@ -833,6 +842,16 @@
     record: recordFirst, recall: (id, grade) => gradeRecall(id, grade, state.recall[id]),
   }) : null;
 
+  /* ───────── Paper-First session (learn/paper-session.js): the main way through every concept of every course ───────── */
+  const SESSION = window.BP_SESSION ? window.BP_SESSION.create({
+    S, L, lang, typeset, save, flash, state: () => state, num: cnum, title: ctitle, mastered: isMastered,
+    record: (q, ok, mis, stage) => recordFirst(q, ok, mis, stage),
+    grade: (id, g) => gradeRecall(id, g, state.recall[id]),
+    viewed: (id, step) => { const c = cs(id); if (!c.viewed[step]) { c.viewed[step] = true; markDay(); log('view', { c: id, s: step }); save(); } },
+    finish: (id, stage, results) => passStage(id, stage, results.filter(Boolean).length / results.length).pass,
+    next: (id) => PATH.slice(PATH.indexOf(id) + 1).find((x) => !isMastered(x)) || PATH.find((x) => x !== id && !isMastered(x)) || null,
+  }) : null;
+
   /* ───────── Dashboard ───────── */
   function streak() {
     const set = new Set(state.days);
@@ -1022,7 +1041,7 @@
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll('[data-i18n-label]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nLabel)); });
     const r = route().name;
-    const map = { overview: 'overview', learn: 'overview', challenge: 'challenge', flashcards: 'flashcards', recall: 'recall', dashboard: 'dashboard', lab: 'lab', exam: 'exam' };
+    const map = { overview: 'overview', learn: 'overview', session: 'overview', challenge: 'challenge', flashcards: 'flashcards', recall: 'recall', dashboard: 'dashboard', lab: 'lab', exam: 'exam' };
     document.querySelectorAll('.su-tabs a').forEach((a) => {
       if (a.dataset.tab === map[r]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
@@ -1037,7 +1056,7 @@
   }
   function render(keepFocus, keepQuiz) {
     const r = route();
-    quiz = null; if (LAB) LAB.stop(); if (EXAM) EXAM.stop();
+    quiz = null; if (LAB) LAB.stop(); if (EXAM) EXAM.stop(); if (SESSION) SESSION.stop();
     const resume = keepQuiz && !keepQuiz.finished ? keepQuiz : null;
     let html;
     if (r.name === 'learn') html = viewConcept(r.a, r.b);
@@ -1047,6 +1066,7 @@
     else if (r.name === 'dashboard') html = viewDashboard();
     else if (r.name === 'lab' && LAB) html = '<div id="lab"></div>';
     else if (r.name === 'exam' && EXAM) html = '<div id="exam"></div>';
+    else if (r.name === 'session' && SESSION && S.concepts[r.a]) html = '<div id="session"></div>';
     else html = viewOverview();
     view().innerHTML = html;
     refreshChrome();
@@ -1064,6 +1084,7 @@
     typeset(view());
     if (r.name === 'lab' && LAB) LAB.mount($('#lab'), r.a);
     if (r.name === 'exam' && EXAM) EXAM.mount($('#exam'));
+    if ($('#session')) { SESSION.mount($('#session'), r.a); return; }
     if (!keepFocus) setFocus();
   }
 

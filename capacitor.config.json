@@ -1,0 +1,7 @@
+{
+  "appId": "com.bleuupanda.app",
+  "appName": "BleuPanda",
+  "webDir": "www",
+  "backgroundColor": "#010b55",
+  "zoomEnabled": true
+}

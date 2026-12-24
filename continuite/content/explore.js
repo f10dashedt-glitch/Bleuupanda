@@ -1,0 +1,30 @@
+/* La continuité · computed experiments of the paper session (learn/paper-session.js). Exact functions, no approximation except the root of g, found by bisection.
+   ask.q.o[0] is the right answer. Each mode: (p) => { x, panels, marks, facts }, checked by learn/verify-session.js. */
+(function (root) {
+  'use strict';
+  const S = root.SUITES, T = (fr, en, ar) => ({ fr, en, ar });
+  const MODES = {
+    join: (p) => ({ x: { min: -1, max: 2.5, s: 1, u: '', n: 'x' }, panels: [{ min: -2, max: 9, s: 1, u: '', curves: [{ n: 'f(x)', f: (x) => (x < 1 ? x + p.a : x * x + 2) }] }], marks: [{ x: 1, l: '1' }], facts: [{ l: '\\lim\\limits_{x\\to1^-}f(x)=1+a', v: 1 + p.a, s: 1, u: '' }, { l: 'f(1)', v: 3, s: 1, u: '' }] }),
+    tvi: (p) => { const g = (x) => x * x * x + x - p.k; let a = 0, b = 2; for (let i = 0; i < 50; i++) { const m = (a + b) / 2; if (g(m) > 0) b = m; else a = m; } return { x: { min: 0, max: 2, s: 1, u: '', n: 'x' }, panels: [{ min: -10, max: 10, s: 1, u: '', curves: [{ n: 'g(x)', f: g }] }], marks: [{ x: a, l: 'c' }], facts: [{ l: 'g(0)', v: -p.k, s: 1, u: '' }, { l: 'g(2)', v: 10 - p.k, s: 1, u: '' }, { l: 'c', v: a, s: 1, u: '' }] }; },
+    atan: (p) => ({ x: { min: -8, max: 8, s: 1, u: '', n: 'x' }, panels: [{ min: -2, max: 2, s: 1, u: '', curves: [{ n: 'Arctan(ax)', f: (x) => Math.atan(p.a * x) }] }], level: Math.PI / 2, marks: [], facts: [{ l: '\\frac{\\pi}{2}', v: Math.PI / 2, s: 1, u: '' }, { l: '\\text{Arctan}(8a)', v: Math.atan(8 * p.a), s: 1, u: '' }] })
+  };
+  root.SU_MODEL = root.SU_MODEL || { modes: {} };
+  Object.assign(root.SU_MODEL.modes, MODES);
+  S.explore = {
+    k3: { sim: { mode: 'join', p: {}, w: [{ k: 'a', min: 0, max: 4, step: 0.1, val: 0.5, s: 1, u: '', l: 'a' }], x: 0.5 }, note: T('Le segment vertical en $x=1$ relie seulement les deux morceaux du dessin.', 'The vertical segment at $x=1$ only joins the two parts of the drawing.', 'القطعة العمودية عند $x=1$ تربط فقط جزأي الرسم.'), ask: { k: 'a',
+    s: T('$f(x)=x+a$ si $x\\lt1$ et $f(x)=x^2+2$ si $x\\ge1$. Change $a$ jusqu’à ce que les deux morceaux se rejoignent.', '$f(x)=x+a$ if $x\\lt1$ and $f(x)=x^2+2$ if $x\\ge1$. Change $a$ until the two parts meet.', '$f(x)=x+a$ إذا كان $x\\lt1$ و$f(x)=x^2+2$ إذا كان $x\\ge1$. غير $a$ حتى يلتقي الجزآن.'),
+    q: { q: T('Quelle condition rend $f$ continue en $1$ ?', 'Which condition makes $f$ continuous at $1$?', 'ما الشرط الذي يجعل $f$ متصلة في $1$؟'),
+    o: [T('La limite à gauche $1+a$ est égale à $f(1)=3$, donc $a=2$', 'The left limit $1+a$ equals $f(1)=3$, so $a=2$', 'النهاية على اليسار $1+a$ تساوي $f(1)=3$ إذن $a=2$'), T('Il suffit que $f(1)$ existe : tout $a$ convient', 'It is enough that $f(1)$ exists: any $a$ works', 'يكفي أن تكون $f(1)$ معرفة: كل قيمة $a$ مناسبة'), T('Les deux morceaux doivent avoir la même pente en $1$', 'The two parts must have the same slope at $1$', 'يجب أن يكون للجزأين نفس الميل في $1$')],
+    h: T('Continue en $1$ signifie : les limites à gauche et à droite existent et valent $f(1)$. La pente concerne la dérivabilité, pas la continuité.', 'Continuous at $1$ means: the left and right limits exist and equal $f(1)$. The slope is about differentiability, not continuity.', 'الاتصال في $1$ يعني أن النهايتين على اليسار واليمين موجودتان وتساويان $f(1)$. الميل يخص قابلية الاشتقاق وليس الاتصال.') } } },
+    k10: { sim: { mode: 'tvi', p: {}, w: [{ k: 'k', min: 1, max: 9, step: 0.5, val: 3, s: 1, u: '', l: 'k' }], x: 0.5 }, ask: { k: 'k',
+    s: T('$g(x)=x^3+x-k$ sur $[0;2]$, avec $0\\lt k\\lt10$. Augmente $k$ et suis le point $c$ où $g(c)=0$.', '$g(x)=x^3+x-k$ on $[0;2]$, with $0\\lt k\\lt10$. Increase $k$ and follow the point $c$ where $g(c)=0$.', '$g(x)=x^3+x-k$ على $[0;2]$ مع $0\\lt k\\lt10$. زد $k$ وتتبع النقطة $c$ حيث $g(c)=0$.'),
+    q: { q: T('L’équation $g(x)=0$ garde-t-elle une solution unique dans $[0;2]$ ?', 'Does $g(x)=0$ keep exactly one solution in $[0;2]$?', 'هل تحتفظ المعادلة $g(x)=0$ بحل وحيد في $[0;2]$؟'),
+    o: [T('Oui : $g$ est continue, strictement croissante et change de signe', 'Yes: $g$ is continuous, strictly increasing and changes sign', 'نعم: $g$ متصلة وتزايدية قطعا وتغير إشارتها'), T('Non : pour $k$ grand, la solution disparaît', 'No: for a large $k$ the solution disappears', 'لا: عندما يكبر $k$ يختفي الحل'), T('Oui, car toute fonction continue s’annule', 'Yes, because every continuous function has a zero', 'نعم لأن كل دالة متصلة تنعدم')],
+    h: T('$g(0)=-k\\lt0$ et $g(2)=10-k\\gt0$ : le TVI donne l’existence. La stricte monotonie donne l’unicité.', '$g(0)=-k\\lt0$ and $g(2)=10-k\\gt0$: the IVT gives existence. Strict monotonicity gives uniqueness.', '$g(0)=-k\\lt0$ و$g(2)=10-k\\gt0$: مبرهنة القيم الوسيطية تعطي الوجود، والرتابة القطعية تعطي الوحدانية.') } } },
+    k12: { sim: { mode: 'atan', p: {}, w: [{ k: 'a', min: 0.5, max: 5, step: 0.1, val: 1, s: 1, u: '', l: 'a' }], x: 1 }, ask: { k: 'a',
+    s: T('On compare $\\text{Arctan}(x)$ et $\\text{Arctan}(ax)$. Fais passer $a$ de $1$ à $5$.', 'Compare $\\text{Arctan}(x)$ and $\\text{Arctan}(ax)$. Move $a$ from $1$ to $5$.', 'نقارن $\\text{Arctan}(x)$ و$\\text{Arctan}(ax)$. غير $a$ من $1$ إلى $5$.'),
+    q: { q: T('Que deviennent les limites en $+\\infty$ et $-\\infty$ ?', 'What happens to the limits at $+\\infty$ and $-\\infty$?', 'ماذا يحدث للنهايتين عند $+\\infty$ و$-\\infty$؟'),
+    o: [T('Elles restent $\\frac{\\pi}{2}$ et $-\\frac{\\pi}{2}$', 'They stay $\\frac{\\pi}{2}$ and $-\\frac{\\pi}{2}$', 'تبقيان $\\frac{\\pi}{2}$ و$-\\frac{\\pi}{2}$'), T('Elles sont multipliées par $a$', 'They are multiplied by $a$', 'تضربان في $a$'), T('Elles deviennent $1$ et $-1$', 'They become $1$ and $-1$', 'تصبحان $1$ و$-1$')],
+    h: T('Quand $x\\to+\\infty$, on a aussi $ax\\to+\\infty$ (car $a\\gt0$), donc $\\text{Arctan}(ax)\\to\\frac{\\pi}{2}$. Seule la montée devient plus rapide.', 'When $x\\to+\\infty$, $ax\\to+\\infty$ too (since $a\\gt0$), so $\\text{Arctan}(ax)\\to\\frac{\\pi}{2}$. Only the climb gets steeper.', 'عندما $x\\to+\\infty$ فإن $ax\\to+\\infty$ أيضا (لأن $a\\gt0$) إذن $\\text{Arctan}(ax)\\to\\frac{\\pi}{2}$. الصعود فقط يصبح أسرع.') } } }
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

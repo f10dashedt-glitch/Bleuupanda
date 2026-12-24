@@ -14,8 +14,9 @@ const ctx = { window: {} };
 vm.createContext(ctx);
 const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1].split('?')[0])
-  .filter((f) => !/^https?:/.test(f) && !/^(\.\.\/)*(suites\/)?(app|theme|tutor|magnifier)\.js$/.test(f));
+  .filter((f) => !/^https?:/.test(f) && !/^(\.\.\/)*(suites\/)?(app|theme|tutor|magnifier)\.js$/.test(f) && !/^\.\.\/(app|vendor|learn|lessons)\//.test(f));
 if (!scripts.length) { console.log('No content scripts found in ' + COURSE + '/index.html'); process.exit(1); }
+if (scripts.some((f) => /lab\.js$/.test(f))) scripts.unshift('../learn/sim.js');
 scripts.forEach((f) => vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f }));
 const S = ctx.window.SUITES;
 const LANGS = ['fr', 'en', 'ar'];

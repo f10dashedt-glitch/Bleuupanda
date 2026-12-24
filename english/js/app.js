@@ -438,5 +438,5 @@
   window.EN_APP = { run, render, get player() { return P; } };
   if (window.BleuHub) window.BleuHub.mountSwitcher($('.site-header .nav'), { base: '../', lang: 'en', current: 'english' });
   render();
-  if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  if (!window.Capacitor && 'serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();

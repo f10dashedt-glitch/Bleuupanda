@@ -1,0 +1,10 @@
+/* Every check of the project, at the same time. Run: npm test */
+'use strict';
+const { spawn } = require('child_process'), path = require('path'), root = path.join(__dirname, '..');
+const LIST = [...['suites', 'continuite', 'derivabilite', 'primitives', 'dipole-rc', 'dipole-rl', 'transmission'].map((c) => ['suites/tools/verify.js', c]), ['dipole-rl/tools/verify-lab.js'], ['english/tools/verify.js'], ['english/tools/verify-grading.js'], ['english/tools/verify-learning.js'], ['learn/verify-papers.js'], ['learn/verify-session.js'], ['app/verify-sync.js'], ['lessons/check.js'], ['tools/build-catalog.js', '--check']];
+const queue = LIST.slice(); let failed = 0;
+const next = () => new Promise((done) => {
+  const a = queue.shift(); if (!a) return done(); let out = ''; const p = spawn(process.execPath, a, { cwd: root }); p.stdout.on('data', (d) => { out += d; }); p.stderr.on('data', (d) => { out += d; });
+  p.on('close', (c) => { if (c) failed += 1; const l = out.trim().split('\n'); console.log(`${c ? 'FAILED' : 'ok    '} ${a.join(' ')} : ${(c ? l.slice(0, 12).join('\n') : l.pop()).slice(0, c ? 2500 : 170)}`); done(next()); });
+});
+Promise.all([next(), next(), next(), next()]).then(() => { console.log(failed ? `${failed} of ${LIST.length} checks failed` : `All ${LIST.length} checks passed`); process.exit(failed ? 1 : 0); });

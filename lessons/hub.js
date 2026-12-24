@@ -63,7 +63,10 @@
     return `<div class="hub-progress">${track(p.pct)}<span>${label}</span></div>`;
   }
   const arrow = (kind) => (kind === 'pdf' ? '↓' : kind === 'page' ? '↗' : '→');
-  function linkAttrs(kind, href) {
+  // Documents open in the application's own reader: it works offline and inside the Android application.
+  function linkAttrs(kind, base, x) {
+    const href = base + x.href;
+    if (x.doc) return `href="${base}app/index.html#/doc/${x.doc}"`;
     if (kind === 'pdf') return `href="${href}" download`;
     if (kind === 'page') return `href="${href}" target="_blank" rel="noopener"`;
     return `href="${href}"`;
@@ -75,11 +78,11 @@
     const r = recent();
     const lessonRow = (l) => {
       const p = progress(l);
-      const extras = (l.extras || []).map((x) => `<a class="download-link hub-extra" ${linkAttrs(x.kind, o.base + x.href)}>${esc(pick(x.label, o.ui))} <span aria-hidden="true">${arrow(x.kind)}</span></a>`).join('');
+      const extras = (l.extras || []).map((x) => `<a class="download-link hub-extra" ${linkAttrs(x.kind, o.base, x)}>${esc(pick(x.label, o.ui))} <span aria-hidden="true">${arrow(x.kind)}</span></a>`).join('');
       return `<li class="hub-lesson${p.started ? ' is-started' : ''}">
         <span class="note-tag">${tr(o.ui, l.kind)}</span>
         <div class="note-copy"><h3>${esc(pick(l.title, o.lang))}</h3><p>${esc(pick(l.desc, o.lang))}</p>${progressLine(l, p, o.ui)}</div>
-        <div class="hub-actions"><a class="download-link" ${linkAttrs(l.kind, o.base + l.href)} aria-label="${esc(tr(o.ui, 'open') + ' · ' + pick(l.title, o.lang))}">${l.kind === 'pdf' ? 'PDF' : tr(o.ui, 'open')} <span aria-hidden="true">${arrow(l.kind)}</span></a>${extras}</div>
+        <div class="hub-actions"><a class="download-link" ${linkAttrs(l.kind, o.base, l)} aria-label="${esc(tr(o.ui, 'open') + ' · ' + pick(l.title, o.lang))}">${l.kind === 'pdf' ? 'PDF' : tr(o.ui, 'open')} <span aria-hidden="true">${arrow(l.kind)}</span></a>${extras}</div>
       </li>`;
     };
     const resume = r ? `<div class="hub-resume">
@@ -132,9 +135,9 @@
         <ul class="hub-mini">${ls.map((l) => {
           const p = progress(l), isCur = l.id === o.current;
           const meta = l.kind === 'course' ? `${track(p.pct)}<span>${p.pct} %</span>` : `<span>${tr(o.lang, l.kind)}</span>`;
-          return `<li><a ${linkAttrs(l.kind, o.base + l.href)}${isCur ? ' aria-current="page"' : ''}><span class="hub-mini-title">${esc(pick(l.title, o.lang))}${isCur ? ` <em>· ${tr(o.lang, 'current')}</em>` : ''}</span><span class="hub-mini-meta">${meta}</span></a></li>`;
+          return `<li><a ${linkAttrs(l.kind, o.base, l)}${isCur ? ' aria-current="page"' : ''}><span class="hub-mini-title">${esc(pick(l.title, o.lang))}${isCur ? ` <em>· ${tr(o.lang, 'current')}</em>` : ''}</span><span class="hub-mini-meta">${meta}</span></a></li>`;
         }).join('')}</ul></details>`;
-    }).join('') + `<a class="hub-all" href="${o.base}index.html#Notes">${tr(o.lang, 'allLessons')} <span aria-hidden="true">→</span></a>`;
+    }).join('') + `<a class="hub-all" href="${o.base}app/index.html#/subjects">${tr(o.lang, 'allLessons')} <span aria-hidden="true">→</span></a>`;
   }
 
   window.BleuHub = { progress, recent, renderHome, mountSwitcher };
