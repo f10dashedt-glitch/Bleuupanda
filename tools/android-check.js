@@ -7,11 +7,11 @@ const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 5e7,
 const bad = [], trouble = []; let n = 0, ws, num = 0, wait = new Map(), lost = true;
 const ok = (c, m) => { n += 1; if (!c) bad.push(m); console.log(`${Math.round((Date.now() - T0) / 1000)} s ${c ? 'ok    ' : 'FAILED'} ${m}`); step = m; };
 const shot = (name) => fs.writeFileSync(`shots/${name}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 5e7, timeout: 30000 }));
-const until = async (f, what, s = 30) => { const end = Date.now() + s * 1000; let last = ''; while (Date.now() < end) { try { const x = await f(); if (x) return x; last = 'answer ' + x; } catch (e) { last = e.message; } await sleep(500); } throw new Error(`Too long: ${what} (${last}; connection ${ws ? ws.readyState : 'none'})`); };
+const until = async (f, what, s = 45) => { const end = Date.now() + s * 1000; let last = ''; while (Date.now() < end) { try { const x = await f(); if (x) return x; last = 'answer ' + x; } catch (e) { last = e.message; } await sleep(500); } throw new Error(`Too long: ${what} (${last}; connection ${ws ? ws.readyState : 'none'})`); };
 const send = (method, params) => new Promise((yes, no) => { const id = ++num; wait.set(id, yes); ws.send(JSON.stringify({ id, method, params })); setTimeout(() => { if (wait.delete(id)) no(new Error(method + ' without answer')); }, 8000); });
 const ev = async (expression) => { const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails.exception || r.exceptionDetails).slice(0, 300)); return r.result.value; };
 async function connect() {
-  const socket = await until(() => (/webview_devtools_remote_\d+/.exec(adb('shell', 'cat', '/proc/net/unix')) || [])[0], 'the application starts', 60);
+  const socket = await until(() => { const pid = adb('shell', 'pidof ' + ID).trim(), name = 'webview_devtools_remote_' + pid; return pid && adb('shell', 'cat', '/proc/net/unix').includes('@' + name) && name; }, 'the application starts', 60);   // other applications also have such a socket
   adb('forward', 'tcp:9333', 'localabstract:' + socket);
   const page = await until(async () => (await (await fetch('http://127.0.0.1:9333/json', { signal: AbortSignal.timeout(5000) })).json()).find((x) => x.type === 'page'), 'the page');
   ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise((yes, no) => { ws.onopen = yes; ws.onerror = no; setTimeout(() => no(new Error('the debugging connection does not open')), 10000); });
@@ -27,13 +27,16 @@ const go = async (p, test) => { await ev(`location.href='https://localhost/${p}'
 const start = () => adb('shell', 'am', 'start', '-W', '-n', `${ID}/.MainActivity`);
 const turn = (r) => adb('shell', 'settings', 'put', 'system', 'user_rotation', String(r));
 
-let step = 'start'; const T0 = Date.now(), watch = new Promise((_, no) => setTimeout(() => no(new Error('More than 9 minutes')), 540000));
+let step = 'start'; const T0 = Date.now(), watch = new Promise((_, no) => setTimeout(() => no(new Error('More than 12 minutes')), 720000));
 Promise.race([watch, (async () => {
   fs.mkdirSync('shots', { recursive: true }); adb('install', '-r', APK);
   adb('shell', 'svc', 'power', 'stayon', 'true'); adb('shell', 'settings', 'put', 'system', 'screen_off_timeout', '1800000'); adb('shell', 'input', 'keyevent', 'KEYCODE_WAKEUP'); adb('shell', 'wm', 'dismiss-keyguard');   // a sleeping screen freezes the application
+  // A new emulator is very busy for a minute or two, and its own home screen can stop answering and cover the application.
+  adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1'); const load = () => Number(adb('shell', 'cat', '/proc/loadavg').split(' ')[0]);
+  for (let i = 0; i < 30 && load() > 3; i += 1) await sleep(5000); console.log('load', load());
   adb('shell', 'wm', 'size', '800x1340'); adb('shell', 'wm', 'density', '213');                 // an 8.7-inch tablet: 601 x 1007 CSS pixels
   adb('shell', 'settings', 'put', 'system', 'accelerometer_rotation', '0'); turn(0);
-  adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable'); await sleep(3000);
+  adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable'); await sleep(8000);
   start(); await connect(); await until(() => ev("!!document.querySelector('.ap-hero')"), 'home');
   lost = false; ok(!(await ev("fetch('https://example.com',{mode:'no-cors'}).then(()=>true,()=>false)")), 'the tablet has no internet'); await sleep(300); lost = true;
   ok(await ev('window.BP_SHELL.native'), 'runs as an Android application'); ok(await ev("document.querySelector('.ap-hero img').naturalWidth>0"), 'the logo is shown');
