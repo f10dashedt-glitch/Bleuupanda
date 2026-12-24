@@ -3,18 +3,18 @@
    Only a debug APK allows this (it talks to the WebView through its debugging port). */
 'use strict';
 const { execFileSync } = require('child_process'), fs = require('fs'), APK = process.argv[2], ID = 'com.bleuupanda.app';
-const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 5e7 }), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 5e7, timeout: 60000 }), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const bad = [], trouble = []; let n = 0, ws, num = 0, wait = new Map(), lost = true;
-const ok = (c, m) => { n += 1; if (!c) bad.push(m); console.log(`${c ? 'ok    ' : 'FAILED'} ${m}`); };
-const shot = (name) => fs.writeFileSync(`shots/${name}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 5e7 }));
+const ok = (c, m) => { n += 1; if (!c) bad.push(m); console.log(`${Math.round((Date.now() - T0) / 1000)} s ${c ? 'ok    ' : 'FAILED'} ${m}`); step = m; };
+const shot = (name) => fs.writeFileSync(`shots/${name}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 5e7, timeout: 30000 }));
 const until = async (f, what, s = 30) => { const end = Date.now() + s * 1000; let last = ''; while (Date.now() < end) { try { const x = await f(); if (x) return x; last = 'answer ' + x; } catch (e) { last = e.message; } await sleep(500); } throw new Error(`Too long: ${what} (${last}; connection ${ws ? ws.readyState : 'none'})`); };
 const send = (method, params) => new Promise((yes, no) => { const id = ++num; wait.set(id, yes); ws.send(JSON.stringify({ id, method, params })); setTimeout(() => { if (wait.delete(id)) no(new Error(method + ' without answer')); }, 8000); });
 const ev = async (expression) => { const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails.exception || r.exceptionDetails).slice(0, 300)); return r.result.value; };
 async function connect() {
   const socket = await until(() => (/webview_devtools_remote_\d+/.exec(adb('shell', 'cat', '/proc/net/unix')) || [])[0], 'the application starts', 60);
   adb('forward', 'tcp:9333', 'localabstract:' + socket);
-  const page = await until(async () => (await (await fetch('http://127.0.0.1:9333/json')).json()).find((x) => x.type === 'page'), 'the page');
-  ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise((yes, no) => { ws.onopen = yes; ws.onerror = no; });
+  const page = await until(async () => (await (await fetch('http://127.0.0.1:9333/json', { signal: AbortSignal.timeout(5000) })).json()).find((x) => x.type === 'page'), 'the page');
+  ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise((yes, no) => { ws.onopen = yes; ws.onerror = no; setTimeout(() => no(new Error('the debugging connection does not open')), 10000); });
   ws.onmessage = (e) => {
     const m = JSON.parse(e.data); if (m.id && wait.has(m.id)) { const f = wait.get(m.id); wait.delete(m.id); f(m.result || {}); return; }
     if (m.method === 'Runtime.exceptionThrown') trouble.push('error: ' + JSON.stringify(m.params.exceptionDetails).slice(0, 300));
@@ -27,7 +27,8 @@ const go = async (p, test) => { await ev(`location.href='https://localhost/${p}'
 const start = () => adb('shell', 'am', 'start', '-W', '-n', `${ID}/.MainActivity`);
 const turn = (r) => adb('shell', 'settings', 'put', 'system', 'user_rotation', String(r));
 
-(async () => {
+let step = 'start'; const T0 = Date.now(), watch = new Promise((_, no) => setTimeout(() => no(new Error('More than 9 minutes')), 540000));
+Promise.race([watch, (async () => {
   fs.mkdirSync('shots', { recursive: true }); adb('install', '-r', APK);
   adb('shell', 'svc', 'power', 'stayon', 'true'); adb('shell', 'settings', 'put', 'system', 'screen_off_timeout', '1800000'); adb('shell', 'input', 'keyevent', 'KEYCODE_WAKEUP'); adb('shell', 'wm', 'dismiss-keyguard');   // a sleeping screen freezes the application
   adb('shell', 'wm', 'size', '800x1340'); adb('shell', 'wm', 'density', '213');                 // an 8.7-inch tablet: 601 x 1007 CSS pixels
@@ -58,9 +59,10 @@ const turn = (r) => adb('shell', 'settings', 'put', 'system', 'user_rotation', S
   ok(await ev("!!document.querySelector('.ap-hero')"), 'the back button returns to the home screen');
   await go('app/index.html#/settings', "document.querySelector('.ap-set')"); shot('05-settings');
   ok(!trouble.length, 'no error, no missing file, no request to the internet' + (trouble.length ? '\n  ' + [...new Set(trouble)].slice(0, 15).join('\n  ') : ''));
-})().catch((e) => { bad.push(e.message, ...trouble.slice(0, 5)); console.error('FAILED', e.message); const tell = (n, f) => { try { bad.push(n + ': ' + f()); } catch (x) { bad.push(n + ' not available: ' + x.message.slice(0, 120)); } };
-  tell('passed', () => n); tell('screen', () => adb('shell', 'dumpsys', 'power').split('\n').filter((l) => /mWakefulness=/.test(l)).join().trim()); tell('window', () => adb('shell', 'dumpsys', 'window').split('\n').filter((l) => /mCurrentFocus|mFocusedApp/.test(l)).join().trim());
+})()]).catch((e) => { bad.push(e.message, ...trouble.slice(0, 5)); console.error('FAILED', e.message); const tell = (n, f) => { try { bad.push(n + ': ' + f()); } catch (x) { bad.push(n + ' not available: ' + x.message.slice(0, 120)); } };
+  tell('passed', () => `${n} checks in ${Math.round((Date.now() - T0) / 1000)} s, last: ${step}`); tell('screen', () => adb('shell', 'dumpsys', 'power').split('\n').filter((l) => /mWakefulness=/.test(l)).join().trim()); tell('window', () => adb('shell', 'dumpsys', 'window').split('\n').filter((l) => /mCurrentFocus|mFocusedApp/.test(l)).join().trim());
   tell('process', () => adb('shell', 'ps -A -o PID,S,PCPU,RSS,NAME').split('\n').filter((l) => /bleuupanda|webview|system_server/.test(l)).join(' ; ')); tell('memory', () => adb('shell', 'cat', '/proc/meminfo').split('\n').slice(0, 3).join(' '));
   tell('log', () => adb('logcat', '-d', '-t', '6000').split('\n').filter((l) => /FATAL|lowmemory|lmkd|Killing|ANR in|has died|freez|Render|AndroidRuntime|Fatal signal/i.test(l)).slice(-14).map((l) => l.slice(19, 200)).join(' | '));
+  tell('main thread', () => { const pid = adb('shell', 'pidof ' + ID).trim(); adb('root'); execFileSync('adb', ['wait-for-device'], { timeout: 20000 }); adb('shell', 'kill -3 ' + pid); execFileSync(process.execPath, ['-e', 'setTimeout(()=>{},4000)']); const x = adb('shell', 'cat $(ls -t /data/anr/* | head -1)'), i = x.indexOf('"main"'); return x.slice(i, i + 2600).split('\n').filter((l) => /state=|^\s+(at|native:|- )/.test(l)).map((l) => l.trim().slice(0, 130)).slice(0, 22).join(' | '); });
   try { shot('error'); } catch (x) { /* nothing more to show */ } })
   .finally(() => { if (process.env.CI) bad.forEach((m) => console.log('::error::' + m.replace(/\n/g, ' | ').slice(0, 3500))); else adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'disable'); console.log(bad.length ? `${bad.length} problems` : `The application works on the tablet (${n} checks)`); process.exit(bad.length ? 1 : 0); });
