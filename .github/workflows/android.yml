@@ -81,6 +81,8 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with: { name: BleuPanda-debug-apk }
+      - uses: actions/download-artifact@v8
+        with: { name: tablet-screens, path: shots }
       # A fixed address for the download button: releases/download/android-test/BleuPanda-debug.apk
       - name: Put the APK in the public release
         env:
@@ -89,5 +91,6 @@ jobs:
         run: |
           NOTES="Test version, build ${{ github.run_number }} (${GITHUB_SHA::7}). Android 8 or newer. Checked on a tablet emulator without internet."
           gh release view android-test >/dev/null 2>&1 || gh release create android-test --prerelease --title "BleuPanda for Android (test version)" --notes "$NOTES"
-          gh release upload android-test BleuPanda-debug.apk --clobber
+          (cd shots && zip -q ../tablet-screens.zip *.png)
+          gh release upload android-test BleuPanda-debug.apk tablet-screens.zip --clobber
           gh release edit android-test --notes "$NOTES"

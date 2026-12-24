@@ -7,7 +7,7 @@ const copy = (from, to) => { const t = path.join(www, to); fs.mkdirSync(path.dir
 fs.rmSync(www, { recursive: true, force: true });
 let size = 0; w.BP_FILES.concat('app/files.js').forEach((f) => { size += copy(f, f); });
 size += copy('node_modules/@capacitor/core/dist/capacitor.js', 'vendor/capacitor.js');
-fs.writeFileSync(path.join(www, 'index.html'), '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>BleuPanda</title><style>html{background:#010b55}</style><script>location.replace("app/index.html")</script></head><body></body></html>\n');
+fs.writeFileSync(path.join(www, 'index.html'), '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="icon" href="app/img/icon-192.png"><title>BleuPanda</title><style>html{background:#010b55}</style><script>location.replace("app/index.html")</script></head><body></body></html>\n');
 
 /* Every file that a packaged page or style asks for must be in the package, and nothing may come from the internet. */
 const bad = [], has = (p) => fs.existsSync(path.join(www, p));

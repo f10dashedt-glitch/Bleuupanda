@@ -29,6 +29,7 @@ const turn = (r) => adb('shell', 'settings', 'put', 'system', 'user_rotation', S
 
 (async () => {
   fs.mkdirSync('shots', { recursive: true }); adb('install', '-r', APK);
+  adb('shell', 'svc', 'power', 'stayon', 'true'); adb('shell', 'settings', 'put', 'system', 'screen_off_timeout', '1800000'); adb('shell', 'input', 'keyevent', 'KEYCODE_WAKEUP'); adb('shell', 'wm', 'dismiss-keyguard');   // a sleeping screen freezes the application
   adb('shell', 'wm', 'size', '800x1340'); adb('shell', 'wm', 'density', '213');                 // an 8.7-inch tablet: 601 x 1007 CSS pixels
   adb('shell', 'settings', 'put', 'system', 'accelerometer_rotation', '0'); turn(0);
   adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable'); await sleep(3000);
@@ -57,5 +58,9 @@ const turn = (r) => adb('shell', 'settings', 'put', 'system', 'user_rotation', S
   ok(await ev("!!document.querySelector('.ap-hero')"), 'the back button returns to the home screen');
   await go('app/index.html#/settings', "document.querySelector('.ap-set')"); shot('05-settings');
   ok(!trouble.length, 'no error, no missing file, no request to the internet' + (trouble.length ? '\n  ' + [...new Set(trouble)].slice(0, 15).join('\n  ') : ''));
-})().catch((e) => { bad.push(e.message, ...trouble.slice(0, 5)); console.error('FAILED', e.message); try { shot('error'); const log = adb('logcat', '-d', '-t', '4000').split('\n').filter((l) => /FATAL|crash|lowmemory|lmkd|Killing|ANR|am_kill|has died|Renderer|chromium.*ERROR|AndroidRuntime/i.test(l)); console.error(log.join('\n')); bad.push('log: ' + log.slice(-14).map((l) => l.slice(19, 210)).join(' | '), 'windows: ' + adb('shell', 'dumpsys window | grep -E "mCurrentFocus|mFocusedApp"').trim(), 'pid: ' + adb('shell', 'pidof ' + ID + ' || true').trim()); } catch (x) { /* nothing more to show */ } })
+})().catch((e) => { bad.push(e.message, ...trouble.slice(0, 5)); console.error('FAILED', e.message); const tell = (n, f) => { try { bad.push(n + ': ' + f()); } catch (x) { bad.push(n + ' not available: ' + x.message.slice(0, 120)); } };
+  tell('passed', () => n); tell('screen', () => adb('shell', 'dumpsys', 'power').split('\n').filter((l) => /mWakefulness=/.test(l)).join().trim()); tell('window', () => adb('shell', 'dumpsys', 'window').split('\n').filter((l) => /mCurrentFocus|mFocusedApp/.test(l)).join().trim());
+  tell('process', () => adb('shell', 'ps -A -o PID,S,PCPU,RSS,NAME').split('\n').filter((l) => /bleuupanda|webview|system_server/.test(l)).join(' ; ')); tell('memory', () => adb('shell', 'cat', '/proc/meminfo').split('\n').slice(0, 3).join(' '));
+  tell('log', () => adb('logcat', '-d', '-t', '6000').split('\n').filter((l) => /FATAL|lowmemory|lmkd|Killing|ANR in|has died|freez|Render|AndroidRuntime|Fatal signal/i.test(l)).slice(-14).map((l) => l.slice(19, 200)).join(' | '));
+  try { shot('error'); } catch (x) { /* nothing more to show */ } })
   .finally(() => { if (process.env.CI) bad.forEach((m) => console.log('::error::' + m.replace(/\n/g, ' | ').slice(0, 3500))); else adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'disable'); console.log(bad.length ? `${bad.length} problems` : `The application works on the tablet (${n} checks)`); process.exit(bad.length ? 1 : 0); });
