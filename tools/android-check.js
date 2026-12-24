@@ -34,7 +34,7 @@ Promise.race([watch, (async () => {
   // A new emulator is very busy for a minute or two, and its own home screen can stop answering and cover the application.
   adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1'); const load = () => Number(adb('shell', 'cat', '/proc/loadavg').split(' ')[0]);
   for (let i = 0; i < 30 && load() > 3; i += 1) await sleep(5000); console.log('load', load());
-  adb('shell', 'wm', 'size', '800x1340'); adb('shell', 'wm', 'density', '213');                 // an 8.7-inch tablet: 601 x 1007 CSS pixels
+  adb('shell', 'wm', 'density', '213');                 // 800 x 1280 at 213 dpi: 601 x 962 CSS pixels, as on a small tablet
   adb('shell', 'settings', 'put', 'system', 'accelerometer_rotation', '0'); turn(0);
   adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable'); await sleep(8000);
   start(); await connect(); await until(() => ev("!!document.querySelector('.ap-hero')"), 'home');

@@ -1,5 +1,5 @@
 # Builds the BleuPanda Android application (debug APK for tests).
-# 1. checks the lessons, 2. builds the APK, 3. opens it on an 8.7-inch Android tablet emulator without internet, 4. publishes it.
+# 1. checks the lessons, 2. builds the APK, 3. opens it on a small Android tablet emulator (601 x 962 CSS pixels) without internet, 4. publishes it.
 name: Android APK
 on:
   push:
@@ -63,12 +63,12 @@ jobs:
       - name: Use the application on a tablet, without internet
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
-          api-level: 35
-          target: google_apis
+          api-level: 34
+          target: default
           arch: x86_64
-          profile: pixel_tablet
-          ram-size: 4096M
-          cores: 4
+          profile: Nexus 7
+          ram-size: 3072M
+          cores: 3
           disable-animations: true
           script: node tools/android-check.js BleuPanda-debug.apk
       - uses: actions/upload-artifact@v7
