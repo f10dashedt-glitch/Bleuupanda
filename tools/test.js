@@ -5,6 +5,6 @@ const LIST = [...['suites', 'continuite', 'derivabilite', 'primitives', 'dipole-
 const queue = LIST.slice(); let failed = 0;
 const next = () => new Promise((done) => {
   const a = queue.shift(); if (!a) return done(); let out = ''; const p = spawn(process.execPath, a, { cwd: root }); p.stdout.on('data', (d) => { out += d; }); p.stderr.on('data', (d) => { out += d; });
-  p.on('close', (c) => { if (c) failed += 1; const l = out.trim().split('\n'); console.log(`${c ? 'FAILED' : 'ok    '} ${a.join(' ')} : ${(c ? l.slice(0, 12).join('\n') : l.pop()).slice(0, c ? 2500 : 170)}`); done(next()); });
+  p.on('close', (c) => { if (c) failed += 1; const l = out.trim().split('\n'); console.log(`${c ? 'FAILED' : 'ok    '} ${a.join(' ')} : ${(c ? l.slice(0, 12).join('\n') : l.pop()).slice(0, c ? 2500 : 170)}`); if (c && process.env.CI) console.log(`::error::${a.join(' ')}: ${l.slice(0, 12).join(' | ').slice(0, 900)}`); done(next()); });
 });
 Promise.all([next(), next(), next(), next()]).then(() => { console.log(failed ? `${failed} of ${LIST.length} checks failed` : `All ${LIST.length} checks passed`); process.exit(failed ? 1 : 0); });

@@ -58,4 +58,4 @@ const turn = (r) => adb('shell', 'settings', 'put', 'system', 'user_rotation', S
   await go('app/index.html#/settings', "document.querySelector('.ap-set')"); shot('05-settings');
   ok(!trouble.length, 'no error, no missing file, no request to the internet' + (trouble.length ? '\n  ' + [...new Set(trouble)].slice(0, 15).join('\n  ') : ''));
 })().catch((e) => { bad.push(e.message); console.error('FAILED', e.message, trouble.slice(0, 8)); try { shot('error'); console.error(adb('logcat', '-d', '-t', '200', '*:E').slice(-4000)); } catch (x) { /* nothing more to show */ } })
-  .finally(() => { console.log(bad.length ? `${bad.length} problems` : `The application works on the tablet (${n} checks)`); process.exit(bad.length ? 1 : 0); });
+  .finally(() => { if (process.env.CI) bad.forEach((m) => console.log('::error::' + m.replace(/\n/g, ' | ').slice(0, 1500))); else adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'disable'); console.log(bad.length ? `${bad.length} problems` : `The application works on the tablet (${n} checks)`); process.exit(bad.length ? 1 : 0); });
