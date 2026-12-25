@@ -65,22 +65,22 @@ Promise.race([watch, (async () => {
   await go('app/index.html#/settings', "document.querySelector('.ap-set')"); shot('05-settings');
 
   // Updates. The application really asks for latest-version.json; the answer is replaced here, because the tablet has no internet.
-  const home = async () => { await go('app/index.html#/settings', "document.querySelector('.ap-set')"); await go('app/index.html#/', "document.querySelector('.ap-hero')"); await ev('location.reload()'); await sleep(1500); await until(() => ev("document.readyState==='complete' && !!document.querySelector('.ap-hero') && !!(window.BP_UPDATE && BP_UPDATE.installed())"), 'home with updates'); await sleep(1200); };
+  const home = async (clean) => { await go('app/index.html#/settings', "document.querySelector('.ap-set')"); await go('app/index.html#/', "document.querySelector('.ap-hero')"); if (clean) { await sleep(1200); await forget(); } await ev('location.reload()'); await sleep(1500); await until(() => ev("document.readyState==='complete' && !!document.querySelector('.ap-hero') && !!(window.BP_UPDATE && BP_UPDATE.installed())"), 'home with updates'); await sleep(1200); };
   const forget = () => ev("localStorage.removeItem('bleuupanda.update'); sessionStorage.removeItem('bleuupanda.update')"), box = () => ev("(()=>{const d=document.querySelector('dialog.bp-up[open]');return d?(d.dataset.locked?'mandatory':'optional'):''})()"), press = (c) => ev(`document.querySelector('.bp-up-${c}').click()`);
   const news = (o) => JSON.stringify({ ...VERSION, versionName: '9.0.0', versionCode: VERSION.versionCode + 10, downloadUrl: U.SITE + 'x.apk', ...o });
   const data = () => ev("JSON.stringify(Object.keys(localStorage).filter(k=>k!=='bleuupanda.update').sort().map(k=>[k,localStorage.getItem(k)]))");
   ok(await ev(`BP_UPDATE.installed().code===${VERSION.versionCode} && BP_UPDATE.installed().version==='${VERSION.versionName}'`), 'Android gives the version of app/version.json');
   await send('Fetch.enable', { patterns: [{ urlPattern: U.SOURCE + '*' }] }); const before = await data();
-  await forget(); await home(); ok(await box() === '', 'update: without internet nothing is shown and the application works');
-  for (const [name, s] of [['damaged JSON', '{"versionCode": 9'], ['another address', news({ downloadUrl: 'https://example.com/a.apk' })], ['the installed version', news({ versionCode: VERSION.versionCode, minimumVersionCode: 1 })]]) { answer = s; await forget(); await home(); ok(await box() === '', `update: nothing is shown for ${name}`); }
-  answer = news({}); await forget(); await home(); ok(await box() === 'optional', 'update: an optional version is announced'); shot('06-update-optional');
+  await home(true); ok(await box() === '', 'update: without internet nothing is shown and the application works');
+  for (const [name, s] of [['damaged JSON', '{"versionCode": 9'], ['another address', news({ downloadUrl: 'https://example.com/a.apk' })], ['the installed version', news({ versionCode: VERSION.versionCode, minimumVersionCode: 1 })]]) { answer = s; await home(true); ok(await box() === '', `update: nothing is shown for ${name}`); }
+  answer = news({}); await home(true); ok(await box() === 'optional', 'update: an optional version is announced'); shot('06-update-optional');
   await press('later'); ok(await box() === '', 'update: "Later" closes the window'); await home(); ok(await box() === '', 'update: it is not announced again at once');
-  answer = news({ minimumVersionCode: VERSION.versionCode + 10 }); await forget(); await home(); ok(await box() === 'mandatory', 'update: a mandatory version is announced'); turn(0); await sleep(3000); shot('07-update-mandatory');
+  answer = news({ minimumVersionCode: VERSION.versionCode + 10 }); await home(true); ok(await box() === 'mandatory', 'update: a mandatory version is announced'); turn(0); await sleep(3000); shot('07-update-mandatory');
   adb('shell', 'input', 'keyevent', '4'); await sleep(2000); start(); await sleep(2500); ok(await box() === 'mandatory', 'update: the back button does not remove a mandatory update');
   ok(await data() === before, 'update: the announcements change nothing in the progress');
   await go(s, "document.querySelector('.ps')"); await until(async () => await box() === 'mandatory', 'the mandatory update in a lesson', 20); ok(true, 'update: a mandatory version is announced in a lesson too');
   answer = null; await press('go'); await until(() => ev("document.querySelectorAll('.bp-up footer button').length===2"), 'the way out without connection', 20); await press('later'); ok(await box() === '', 'update: without connection the student can continue');
-  answer = news({}); await forget(); await home(); adb('logcat', '-c'); await press('go'); await until(() => adb('logcat', '-d').split('\n').some((l) => /act=android\.intent\.action\.VIEW/.test(l) && l.includes('f10dashedt-glitch.github.io')), 'the official page opens in the browser', 20); ok(true, 'update: the button gives the official page to the browser');
+  answer = news({}); await home(true); adb('logcat', '-c'); await press('go'); await until(() => adb('logcat', '-d').split('\n').some((l) => /act=android\.intent\.action\.VIEW/.test(l) && l.includes('f10dashedt-glitch.github.io')), 'the official page opens in the browser', 20); ok(true, 'update: the button gives the official page to the browser');
   await sleep(1500); start(); await sleep(2500); ok(await ev("document.querySelectorAll('.bp-up ol li').length===4"), 'update: the installation is explained'); shot('08-update-steps');
   if (PUBLIC) {
     const kept = await data();
