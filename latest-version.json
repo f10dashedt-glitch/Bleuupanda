@@ -1,0 +1,31 @@
+{
+  "versionName": "1.1.0",
+  "versionCode": 100,
+  "minimumVersionCode": 1,
+  "releaseDate": "2026-12-25",
+  "title": "BleuPanda sait se mettre à jour",
+  "changelog": [
+    "L’application annonce les nouvelles versions. Tes progrès restent sur l’appareil.",
+    "Nouveau cours : Les nombres complexes, avec le cahier du professeur.",
+    "Réglages : un bouton pour rechercher une mise à jour."
+  ],
+  "downloadUrl": "https://github.com/f10dashedt-glitch/Bleuupanda/releases/download/v1.1.0/BleuPanda-1.1.0.apk",
+  "translations": {
+    "en": {
+      "title": "BleuPanda can now be updated",
+      "changelog": [
+        "The application announces new versions. Your progress stays on the device.",
+        "New course: Complex numbers, with the teacher’s notebook.",
+        "Settings: a button to look for an update."
+      ]
+    },
+    "ar": {
+      "title": "صار BleuPanda يعلن عن تحديثاته",
+      "changelog": [
+        "يعلن التطبيق عن الإصدارات الجديدة. يبقى تقدمك على الجهاز.",
+        "درس جديد: الأعداد العقدية، مع دفتر الأستاذ.",
+        "الإعدادات: زر للبحث عن تحديث."
+      ]
+    }
+  }
+}
