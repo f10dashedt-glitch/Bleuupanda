@@ -10,7 +10,7 @@
         <link rel="stylesheet" href="vendor/fonts/fonts.css">
         <meta name="color-scheme" content="light dark">
         <script>try{var t=localStorage.getItem('bleuupanda.theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
-        <link rel="stylesheet" href="style.css?v=3">
+        <link rel="stylesheet" href="style.css?v=4">
     </head>
     <body>
         <a class="skip-link" href="#main">Skip to content</a>
@@ -145,77 +145,8 @@
             <p>Made in Morocco <span aria-label="with love">♥</span></p>
             <p>© 2026 bleuupanda <button class="secret-trigger" id="secret-trigger" type="button" aria-label="Open the hidden bouquet surprise">✿</button></p>
         </footer>
-        <dialog class="surprise-dialog" id="surprise-dialog" aria-labelledby="surprise-title">
-            <div class="surprise-card">
-                <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span><p>bleuupanda.exe <i>—</i> a little surprise</p></div>
-                <div class="surprise-content">
-                    <p class="surprise-kicker">A LITTLE SOMETHING FOR YOU</p>
-                    <h2 id="surprise-title">For you.</h2>
-                    <p class="surprise-message">You’re the best. Thank you for always being by my side.</p>
-                    <div class="bouquet-art" aria-hidden="true">
-                        <svg class="bouquet-illustration" viewBox="0 0 480 380" role="presentation" focusable="false">
-                            <defs>
-                                <g id="bouquet-flower-form">
-                                    <ellipse cx="0" cy="-17" rx="9" ry="17" />
-                                    <ellipse cx="0" cy="-17" rx="9" ry="17" transform="rotate(45)" />
-                                    <ellipse cx="0" cy="-17" rx="9" ry="17" transform="rotate(90)" />
-                                    <ellipse cx="0" cy="-17" rx="9" ry="17" transform="rotate(135)" />
-                                    <ellipse cx="0" cy="-17" rx="9" ry="17" transform="rotate(180)" />
-                                    <ellipse cx="0" cy="-17" rx="9" ry="17" transform="rotate(225)" />
-                                    <ellipse cx="0" cy="-17" rx="9" ry="17" transform="rotate(270)" />
-                                    <ellipse cx="0" cy="-17" rx="9" ry="17" transform="rotate(315)" />
-                                    <circle r="8" fill="#ffd779" />
-                                    <circle r="3.5" fill="#fff4cc" />
-                                </g>
-                            </defs>
-
-                            <g class="bouquet-stems" fill="none" stroke-linecap="round">
-                                <path class="bouquet-stem stem-one" d="M240 315 C218 255 151 174 105 104" />
-                                <path class="bouquet-stem stem-two" d="M240 315 C220 253 187 157 166 83" />
-                                <path class="bouquet-stem stem-three" d="M240 315 C236 242 234 158 237 94" />
-                                <path class="bouquet-stem stem-four" d="M240 315 C255 245 281 160 302 96" />
-                                <path class="bouquet-stem stem-five" d="M240 315 C272 254 320 182 360 128" />
-                            </g>
-
-                            <g class="bouquet-leaves">
-                                <path class="bouquet-leaf leaf-one" d="M176 223 C142 214 134 193 137 177 C161 182 178 197 176 223Z" />
-                                <path class="bouquet-leaf leaf-two" d="M203 252 C226 219 250 220 264 229 C248 250 228 260 203 252Z" />
-                                <path class="bouquet-leaf leaf-three" d="M282 212 C286 183 310 169 328 174 C320 198 303 213 282 212Z" />
-                                <path class="bouquet-leaf leaf-four" d="M222 194 C197 180 193 159 200 144 C219 155 230 173 222 194Z" />
-                            </g>
-
-                            <g class="bouquet-blooms">
-                                <g class="bouquet-bloom bloom-one" transform="translate(105 101) scale(.88)"><use href="#bouquet-flower-form" class="flower-blue" /></g>
-                                <g class="bouquet-bloom bloom-two" transform="translate(166 79) scale(.76)"><use href="#bouquet-flower-form" class="flower-peach" /></g>
-                                <g class="bouquet-bloom bloom-three" transform="translate(237 91) scale(1.08)"><use href="#bouquet-flower-form" class="flower-pink" /></g>
-                                <g class="bouquet-bloom bloom-four" transform="translate(302 92) scale(.82)"><use href="#bouquet-flower-form" class="flower-lilac" /></g>
-                                <g class="bouquet-bloom bloom-five" transform="translate(360 124) scale(.7)"><use href="#bouquet-flower-form" class="flower-blue" /></g>
-                            </g>
-
-                            <g class="bouquet-paper">
-                                <path class="paper-back" d="M178 232 Q239 259 302 230 L335 321 Q241 354 144 316Z" />
-                                <path class="paper-left" d="M178 232 Q204 274 241 333 Q190 325 144 316Z" />
-                                <path class="paper-right" d="M302 230 Q273 278 241 333 Q290 326 335 321Z" />
-                                <path class="paper-fold" d="M178 232 Q239 270 302 230" />
-                                <path class="bouquet-ribbon" d="M240 278 C221 258 197 270 207 286 C214 297 229 290 240 282 C251 290 267 297 274 286 C284 270 259 258 240 278Z" />
-                                <path class="ribbon-tail" d="M235 288 L220 314 L239 308 L247 317 L247 287Z" />
-                                <circle class="ribbon-knot" cx="241" cy="283" r="7" />
-                            </g>
-
-                            <g class="bouquet-sparkles" fill="none" stroke-linecap="round">
-                                <path d="M75 166 V184 M66 175 H84" />
-                                <path d="M391 198 V212 M384 205 H398" />
-                                <path d="M330 57 V69 M324 63 H336" />
-                                <circle cx="129" cy="65" r="2.5" />
-                                <circle cx="382" cy="87" r="2" />
-                            </g>
-                        </svg>
-                    </div>
-                    <button class="surprise-close" id="surprise-close" type="button">Close surprise <span aria-hidden="true">×</span></button>
-                </div>
-            </div>
-        </dialog>
-        <script src="secret.js" defer></script>
+        <script src="secret/secret.js?v=1" defer></script>
+        <script>document.getElementById('secret-trigger').addEventListener('click', (e) => { if (window.BP_SECRET) BP_SECRET.open(e.currentTarget); });</script>
         <script src="theme.js" defer></script>
     </body>
 </html>

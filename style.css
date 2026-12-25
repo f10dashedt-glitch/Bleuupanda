@@ -21,7 +21,7 @@ body { min-width: 320px; overflow-x: hidden; background: var(--paper); color: va
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--focus, #1763d8); outline-offset: 4px; border-radius: 5px; }
-.community, .surprise-dialog { --focus: #9cc0ff; }
+.community { --focus: #9cc0ff; }
 .page-width { width: min(calc(100% - 2 * var(--gutter)), var(--page-width)); margin-inline: auto; }
 .skip-link { position: absolute; z-index: 20; top: -5rem; left: 1rem; padding: .8rem 1rem; border-radius: .5rem; background: var(--ink); color: var(--white); }
 .skip-link:focus { top: 1rem; }
@@ -118,69 +118,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--focus, #1763d8)
 .secret-trigger { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-left: .12rem; border: 0; border-radius: 50%; background: transparent; color: #a2b6d8; font: inherit; font-size: .78rem; line-height: 1; vertical-align: middle; cursor: pointer; opacity: .38; transition: opacity var(--ease), color var(--ease), background var(--ease), transform var(--ease); }
 .secret-trigger:hover, .secret-trigger:focus-visible { transform: scale(1.1); background: #e8effa; color: var(--blue); opacity: 1; }
 
-/* Hidden bouquet surprise */
-.surprise-dialog { width: min(92vw, 590px); max-width: none; max-height: 90vh; margin: auto; overflow: auto; padding: 0; border: 1px solid #34466b; border-radius: 1rem; background: #0c1221; color: #eef3ff; box-shadow: 0 28px 90px #0308179c; }
-.surprise-dialog::backdrop { background: rgb(5 10 22 / 78%); backdrop-filter: blur(4px); }
-.surprise-card { overflow: hidden; }
-.terminal-bar { display: flex; align-items: center; gap: .42rem; min-height: 40px; padding: .65rem .9rem; border-bottom: 1px solid #263450; background: #141d30; }
-.terminal-bar > span { width: 8px; height: 8px; border-radius: 50%; background: #ef6a68; }
-.terminal-bar > span:nth-child(2) { background: #e8bd58; }
-.terminal-bar > span:nth-child(3) { background: #55bd84; }
-.terminal-bar p { margin-left: .5rem; color: #aab8d0; font-family: ui-monospace, Consolas, monospace; font-size: .7rem; }
-.terminal-bar i { color: #667792; font-style: normal; }
-.surprise-content { display: grid; justify-items: center; padding: clamp(1.2rem, 5vw, 2rem); text-align: center; }
-.surprise-kicker { color: #93b5ff; font-size: .64rem; font-weight: 800; letter-spacing: .16em; }
-.surprise-content h2 { margin-top: .55rem; font-size: clamp(1.35rem, 5vw, 1.8rem); letter-spacing: -.04em; }
-.surprise-message { margin-top: .45rem; color: #aeb9cc; font-size: .87rem; line-height: 1.5; }
-.bouquet-art { display: grid; place-items: center; width: 100%; margin-block: .8rem .45rem; }
-.bouquet-illustration { display: block; width: min(100%, 430px); height: auto; overflow: visible; }
-.bouquet-stem { stroke: #64ad7a; stroke-width: 3.25; }
-.bouquet-leaf { fill: #78bd8b; stroke: #4e9764; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
-.bouquet-illustration use { fill: currentColor; stroke: #fff4e7; stroke-width: .7; }
-.flower-blue { color: #5d91f4; }
-.flower-peach { color: #ffbc8c; }
-.flower-pink { color: #f28db9; }
-.flower-lilac { color: #b6a0f2; }
-.bouquet-illustration .bouquet-paper .paper-back { fill: #759fe4; stroke: #a9c9ff; stroke-width: 2; }
-.bouquet-illustration .bouquet-paper .paper-left { fill: #aac9fa; stroke: #d5e5ff; stroke-width: 1.5; }
-.bouquet-illustration .bouquet-paper .paper-right { fill: #d1def7; stroke: #edf3ff; stroke-width: 1.5; }
-.bouquet-illustration .paper-fold { fill: none; stroke: #f2f6ff; stroke-width: 2; stroke-linecap: round; }
-.bouquet-ribbon { fill: #f2a5ce; stroke: #ffd4e8; stroke-width: 1.4; }
-.ribbon-tail { fill: #d97eaf; stroke: #ffd4e8; stroke-width: 1; }
-.ribbon-knot { fill: #ffd779; stroke: #fff0c7; stroke-width: 1.5; }
-.bouquet-sparkles { stroke: #92baff; stroke-width: 2; }
-.bouquet-sparkles circle { fill: #ffd779; stroke: none; }
-.surprise-dialog.is-opening .bouquet-stem { stroke-dasharray: 260; stroke-dashoffset: 260; animation: stem-draw 900ms cubic-bezier(.45, 0, .25, 1) forwards; }
-.surprise-dialog.is-opening .stem-one { animation-delay: .08s; }
-.surprise-dialog.is-opening .stem-two { animation-delay: .16s; }
-.surprise-dialog.is-opening .stem-three { animation-delay: .24s; }
-.surprise-dialog.is-opening .stem-four { animation-delay: .32s; }
-.surprise-dialog.is-opening .stem-five { animation-delay: .4s; }
-.surprise-dialog.is-opening .bouquet-leaf { opacity: 0; animation: leaf-unfurl 540ms cubic-bezier(.2, .8, .25, 1.2) forwards; }
-.surprise-dialog.is-opening .leaf-one { animation-delay: .62s; }
-.surprise-dialog.is-opening .leaf-two { animation-delay: .72s; }
-.surprise-dialog.is-opening .leaf-three { animation-delay: .82s; }
-.surprise-dialog.is-opening .leaf-four { animation-delay: .92s; }
-.surprise-dialog.is-opening .bouquet-bloom use { transform-box: fill-box; transform-origin: center; animation: flower-open 640ms cubic-bezier(.2, .8, .25, 1.25) both; }
-.surprise-dialog.is-opening .bloom-one use { animation-delay: .55s; }
-.surprise-dialog.is-opening .bloom-two use { animation-delay: .68s; }
-.surprise-dialog.is-opening .bloom-three use { animation-delay: .78s; }
-.surprise-dialog.is-opening .bloom-four use { animation-delay: .88s; }
-.surprise-dialog.is-opening .bloom-five use { animation-delay: 1s; }
-.surprise-dialog.is-opening .bouquet-paper > path { transform-box: fill-box; transform-origin: center bottom; animation: paper-fold 620ms cubic-bezier(.2, .8, .25, 1.2) 1.12s both; }
-.surprise-dialog.is-opening .bouquet-paper .bouquet-ribbon,
-.surprise-dialog.is-opening .bouquet-paper .ribbon-tail,
-.surprise-dialog.is-opening .bouquet-paper .ribbon-knot { transform-box: fill-box; transform-origin: center; animation: flower-open 500ms cubic-bezier(.2, .8, .25, 1.2) 1.42s both; }
-.surprise-dialog.is-opening .bouquet-sparkles { transform-box: fill-box; transform-origin: center; animation: sparkle-in 600ms ease 1.65s both; }
-.surprise-close { display: inline-flex; align-items: center; gap: .55rem; min-height: 40px; margin-top: .4rem; padding: .5rem .85rem; border: 1px solid #34466b; border-radius: .55rem; background: #141d30; color: #d6e2f7; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; transition: background var(--ease), border-color var(--ease); }
-.surprise-close:hover { border-color: #6c8fce; background: #1c2a43; }
-.surprise-close span { color: #93b5ff; font-size: 1rem; }
-@keyframes stem-draw { to { stroke-dashoffset: 0; } }
-@keyframes leaf-unfurl { from { opacity: 0; transform: scale(.15) rotate(-18deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
-@keyframes flower-open { from { opacity: 0; transform: scale(.08) rotate(-18deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
-@keyframes paper-fold { from { opacity: .45; transform: scaleY(.08); } to { opacity: 1; transform: scaleY(1); } }
-@keyframes sparkle-in { 0% { opacity: 0; transform: scale(.35); } 55% { opacity: 1; transform: scale(1.16); } 100% { opacity: .9; transform: scale(1); } }
-
 @media (max-width: 900px) {
     .site-header { grid-template-columns: auto 1fr auto; gap: 1rem; min-height: 78px; }
     .nav { gap: clamp(.75rem, 2vw, 1.3rem); }
@@ -246,17 +183,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--focus, #1763d8)
     .site-footer { grid-template-columns: 1fr auto; min-height: 100px; padding-block: 1.1rem; }
     .site-footer > p:nth-child(2) { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
     .site-footer > p:last-child { grid-column: 2; grid-row: 1; }
-    .surprise-dialog { width: calc(100vw - 1.25rem); }
-    .surprise-content { padding: 1.15rem .8rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0ms !important; }
-    .surprise-dialog.is-opening .bouquet-stem { stroke-dasharray: none; stroke-dashoffset: 0; }
-    .surprise-dialog.is-opening .bouquet-leaf { opacity: 1; }
-    .surprise-dialog.is-opening .bouquet-bloom use { opacity: 1; transform: none; }
-    .surprise-dialog.is-opening .bouquet-paper > path,
-    .surprise-dialog.is-opening .bouquet-sparkles { opacity: 1; transform: none; }
 }
 
 /* ───────── Images: <picture> wrappers stay out of the layout ───────── */

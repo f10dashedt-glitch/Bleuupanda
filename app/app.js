@@ -113,7 +113,7 @@
       return `${head(t('settings'))}<div class="ap-set"><section><h2>${t('lang')}</h2>${seg('lang', [['fr', 'Français'], ['en', 'English'], ['ar', 'العربية'], ['ary', 'الدارجة']], LG)}</section><section><h2>${t('theme')}</h2>${seg('theme', [['light', t('light')], ['dark', t('dark')]], th)}</section>
         <section><h2>${t('save')}</h2><p>${t('savep')}</p><div class="ap-acts"><button type="button" class="button button-primary" data-a="export">${t('exp')}</button><label class="button ap-file">${t('imp')}<input type="file" accept=".json,application/json" data-import></label></div><p role="status" id="ap-save"></p></section>
         <section><h2>${t('off')}</h2>${SH.native ? `<p>${t('offn')}</p>` : `<p>${t('offw', { m: 13 })}</p><button type="button" class="button ap-ghost" data-a="offline">${t('offb')}</button><p role="status" id="ap-off"></p>`}</section>
-        <section><h2>${t('sync')}</h2><p><span data-sync class="bp-sync"></span></p><p>${t('syncp')}</p></section></div><p class="ap-mute">BleuPanda · ${t('about', { v: VERSION })}</p>`;
+        <section><h2>${t('sync')}</h2><p><span data-sync class="bp-sync"></span></p><p>${t('syncp')}</p></section></div><p class="ap-mute">BleuPanda · ${t('about', { v: VERSION })} <button type="button" class="ap-flower" data-a="secret" aria-label="Secret">✿</button></p>`;
     },
     challenge() { return grand(); },
     doc(id) { return doc(id); }
@@ -191,7 +191,7 @@
   async function saveOffline(b) {
     b.disabled = true; let i = 0, miss = 0;
     try {
-      if (!window.BP_FILES) await new Promise((yes, no) => { const s = document.createElement('script'); s.src = 'files.js?v=2'; s.onload = yes; s.onerror = no; document.body.appendChild(s); });
+      if (!window.BP_FILES) await new Promise((yes, no) => { const s = document.createElement('script'); s.src = 'files.js?v=3'; s.onload = yes; s.onerror = no; document.body.appendChild(s); });
       const c = await caches.open('bleupanda-pages'), l = window.BP_FILES.slice(), n = l.length;
       const one = async () => { while (l.length) { const u = new URL('../' + l.shift().split('/').map(encodeURIComponent).join('/'), location.href); try { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); u.pathname = u.pathname.replace(/index\.html$/, ''); await c.put(u.href, r); i += 1; } catch (e) { miss += 1; } say('ap-off', t('offp', { i, n })); } };
       await Promise.all([one(), one(), one(), one()]);
@@ -206,6 +206,7 @@
     if (n === 'lang') { P.pref('lang', a); COURSES.filter((l) => SCI(l.id)).forEach((l) => { const s = P.read(l.id); if (s) { s.lang = a; P.write(l.id, s); } }); return render(true); }
     if (n === 'theme') { document.documentElement.dataset.theme = a; P.pref('theme', a); return render(true); }
     if (n === 'export') return exportAll(); if (n === 'offline') return saveOffline(b);
+    if (n === 'secret') { const go = () => window.BP_SECRET.open(b); if (window.BP_SECRET) return go(); const s = document.createElement('script'); s.src = '../secret/secret.js?v=1'; s.onload = go; document.body.append(s); return; }
     if (n === 'd-zoom') { b.classList.toggle('is-big'); return; } if (n.startsWith('d-')) return docAct(n, a);
     if (n === 'g-pick') { if (chosen.includes(a)) chosen = chosen.filter((x) => x !== a); else if (chosen.length < 4) chosen.push(a); else return say('ap-max', t('maxp')); return render(true); }
     if (n === 'g-go') { const seen = (id) => { const i = g.log.findIndex((r) => r.set.includes(id)); return i < 0 ? 1e9 : i; }; g.open = { id: 'open', at: Date.now(), i: 0, ans: [], ord: [], set: chosen.map((c) => window.BP_GRAND.filter((x) => x.course === c).sort((x, y) => seen(y.id) - seen(x.id))[0].id) }; keepOwn(g); return render(); }
