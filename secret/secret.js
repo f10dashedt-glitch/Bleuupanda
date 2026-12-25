@@ -3,7 +3,8 @@
    Order of the scene: one rose close up, the camera moves back while the bouquet is built, six buds open, the last words are typed. */
 (function () {
   'use strict';
-  { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = document.currentScript.src.replace(/secret\.js/, 'secret.css'); document.head.append(l); }
+  const HERE = document.currentScript.src;
+  { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = HERE.replace(/secret\.js/, 'secret.css'); document.head.append(l); }
 
   const TEXT = { opening: "Real flowers die. These don't.", closing: 'Yours, forever.', tag: 'for you', thanks: 'You’re the best. Thank you for always being by my side.' };
   const THEMES = {
@@ -286,6 +287,22 @@
     }
   }
 
+  /* The music of the video, 15 seconds. It is played once with the scene, fades at the end, and starts again with "Play again".
+     Read as a file and not as an <audio>, so that it also works from the saved pages, without internet. */
+  let tune = null;
+  function player(muted, now) {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    const ac = new AC(), out = ac.createGain(); out.gain.value = muted ? 0 : 1; out.connect(ac.destination); let src = null, gone = false;
+    const start = (t) => {
+      if (src) { src.onended = null; src.stop(); src.disconnect(); src = null; } if (!tune || gone || t >= tune.duration - 0.1) return;
+      const fade = ac.createGain(), end = ac.currentTime + tune.duration - t, from = Math.max(ac.currentTime, end - 1.3); src = ac.createBufferSource(); src.buffer = tune; src.connect(fade); fade.connect(out);
+      fade.gain.setValueAtTime(1, from); fade.gain.linearRampToValueAtTime(0, end); src.start(0, Math.max(0, t));
+    };
+    if (ac.state === 'suspended') ac.resume().catch(() => {});
+    if (tune) start(now()); else fetch(HERE.replace(/secret\.js/, 'music.m4a')).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then((b) => new Promise((yes, no) => ac.decodeAudioData(b, yes, no))).then((b) => { tune = b; start(now()); }).catch(() => { /* the scene plays without sound */ });
+    return { start, mute(m) { out.gain.setTargetAtTime(m ? 0 : 1, ac.currentTime, 0.04); }, hide(h) { (h ? ac.suspend() : ac.resume()).catch(() => {}); }, free() { gone = true; ac.close().catch(() => {}); }, get state() { return ac.state; }, get playing() { return !!src && ac.state === 'running'; } };
+  }
+
   /* The panel under the bouquet shows the real code of this page. */
   function codeLines() {
     const src = [`const TEXT = ${JSON.stringify(TEXT, null, 2)};`, `const ROSES = ${JSON.stringify(ROSES).replace(/\},/g, '},\n  ')};`, rosePoints, cameraAt, bouquetPoints].join('\n\n').replace(/^ {2}/gm, '').split('\n');
@@ -300,7 +317,7 @@
     const d = document.createElement('dialog'); d.className = 'bps'; d.setAttribute('aria-label', 'A bouquet for you'); d.dir = 'ltr';
     d.innerHTML = `<div class="bps-stage"><canvas class="bps-gl" aria-hidden="true"></canvas><canvas class="bps-ink" aria-hidden="true"></canvas><p class="bps-read"></p></div>
       <div class="bps-code"><p class="bps-name">@bleuupanda</p><div aria-hidden="true"><pre>${codeLines()}</pre></div></div>
-      <div class="bps-bar"><button type="button" data-t="blue" aria-label="Blue roses"></button><button type="button" data-t="pink" aria-label="Pink roses"></button><button type="button" data-r aria-label="Play again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button><button type="button" data-x aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
+      <div class="bps-bar"><button type="button" data-t="blue" aria-label="Blue roses"></button><button type="button" data-t="pink" aria-label="Pink roses"></button><button type="button" data-m aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button type="button" data-r aria-label="Play again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button><button type="button" data-x aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
     document.body.append(d); d.showModal(); document.documentElement.classList.add('bps-lock');
     const $ = (s) => d.querySelector(s), stage = $('.bps-stage'), glc = $('.bps-gl'), ink = $('.bps-ink'), c = ink.getContext('2d'), pre = $('pre');
     $('.bps-read').textContent = `${TEXT.opening} ${TEXT.closing} ${TEXT.thanks}`; $('[data-x]').focus();
@@ -316,12 +333,15 @@
       if (dt > 0 && dt < 0.5) { frames += 1; slow += dt; if (frames === 40) { if (slow / 40 > 0.03 && quality > 0.8) { quality = Math.max(0.8, quality * 0.78); size(); } frames = 0; slow = 0; } }
       paint();
     };
+    let muted = false; try { muted = localStorage.getItem('bleuupanda.secret.mute') === '1'; } catch (e) { /* private mode */ }
+    const sound = player(muted, () => (calm ? 0 : t)), bell = () => $('[data-m]').setAttribute('aria-pressed', String(!muted)), hide = () => { if (sound) sound.hide(document.hidden); };
+    bell(); document.addEventListener('visibilitychange', hide);
     const tone = (x) => { tint = x; d.dataset.tint = x; d.querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === x))); };
     const watch = new ResizeObserver(size); watch.observe(stage); tone(tint);
     glc.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (live) fail(); });
-    d.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.t) { tone(b.dataset.t); try { localStorage.setItem('bleuupanda.secret.tint', tint); } catch (x) { /* private mode */ } if (!raf) paint(); } else if ('r' in b.dataset) { if (!calm) t = 0; } else d.close(); });
-    d.addEventListener('close', () => { cancelAnimationFrame(raf); watch.disconnect(); const p = P; live = null; if (p) p.free(); d.remove(); document.documentElement.classList.remove('bps-lock'); if (opener && opener.isConnected) opener.focus(); });
-    live = { d, seek(x) { cancelAnimationFrame(raf); raf = 0; t = x; paint(); }, get t() { return t; }, get quality() { return quality; } };
+    d.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.t) { tone(b.dataset.t); try { localStorage.setItem('bleuupanda.secret.tint', tint); } catch (x) { /* private mode */ } if (!raf) paint(); } else if ('m' in b.dataset) { muted = !muted; bell(); if (sound) sound.mute(muted); try { localStorage.setItem('bleuupanda.secret.mute', muted ? '1' : '0'); } catch (x) { /* private mode */ } } else if ('r' in b.dataset) { if (!calm) t = 0; if (sound) sound.start(0); } else d.close(); });
+    d.addEventListener('close', () => { cancelAnimationFrame(raf); watch.disconnect(); document.removeEventListener('visibilitychange', hide); if (sound) sound.free(); const p = P; live = null; if (p) p.free(); d.remove(); document.documentElement.classList.remove('bps-lock'); if (opener && opener.isConnected) opener.focus(); });
+    live = { d, seek(x) { cancelAnimationFrame(raf); raf = 0; t = x; paint(); }, get t() { return t; }, get quality() { return quality; }, get sound() { return sound; } };
     size(); if (!P) fail(); else if (!calm) raf = requestAnimationFrame(loop);
   }
   window.BP_SECRET = { open, get live() { return live; } };
