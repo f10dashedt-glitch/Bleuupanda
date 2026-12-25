@@ -25,10 +25,56 @@ After changing a lesson or adding a file: `node tools/build-catalog.js`, then `n
 - Capacitor 9, `capacitor.config.json`. Name: **BleuPanda**. Package: **com.bleuupanda.app**. Android 8 (API 26) or newer.
 - `npm ci`, then `npm run android` copies the lessons into `www/` and then into `android/`. The APK is built with `./gradlew assembleDebug` in `android/` (Java 21 and the Android SDK are needed).
 - Without a computer set up for Android: GitHub does it. Open **Actions > Android APK > Run workflow**, or push to `main`.
-- Artifact of each run: `BleuPanda-debug-apk` (needs a GitHub login). Screens of the tablet check: `tablet-screens`.
-- Public file: `https://github.com/f10dashedt-glitch/Bleuupanda/releases/download/android-test/BleuPanda-debug.apk`. It is replaced after each successful build, so the portfolio button (`#download-app` in `index.html`) does not change. For another address, change that one `href`.
-- **Signing key.** Android installs a new version over the old one only if both have the same key. The key is not in this repository. Without the secret below it is kept in the Actions cache, which GitHub empties after 7 days without a build; the next APK would then need the old one to be removed first, which deletes the progress on that device (export it in Settings before). To keep one key for good: make a keystore (alias `androiddebugkey`, passwords `android`), keep it in a safe place, and paste its base64 text in **Settings > Secrets and variables > Actions > `DEBUG_KEYSTORE_BASE64`**.
-- A Play Store version needs a release key and a signed release build. Not done yet.
+- Artifact of each run: `BleuPanda-apk` (needs a GitHub login), with the public APK and the test APK. Screens of the tablet check: `tablet-screens`.
+
+## Updates of the Android application
+
+| What | Where |
+| --- | --- |
+| The version: name, number, oldest accepted number, date, news | `app/version.json`, the **only** place. The Android build, the settings screen and GitHub Actions read it |
+| The announcement, read by the installed applications | `latest-version.json` on the site. Written by GitHub Actions only, never by hand |
+| Detection, rules, window | `app/update.js`, `app/update.css`, started by `app/shell.js` on Android |
+| Official page, with the installation steps | `download/index.html` |
+| All versions | `CHANGELOG.md`, and the releases on GitHub |
+
+- The application reads the announcement when it starts, when it returns after 30 minutes or more, and when the connection returns. A good answer is kept 6 hours. Without internet, or if the file is damaged, nothing is shown and the next occasion is used.
+- Only `versionCode` decides. Installed below `minimumVersionCode`: mandatory, the window cannot be closed, in lessons too, unless the connection is missing. Otherwise optional: shown on the screens of the application only, and at most once a day.
+- Only HTTPS addresses of this project on GitHub are accepted. The application downloads and installs nothing: it opens the official page in the browser, and Android asks the student to confirm.
+
+### Publish a new version
+
+1. `git pull` (GitHub adds a commit to `main` after each publication).
+2. `node tools/release.js 1.2.0 "Title" "First news" "Second news"`. Add `--mandatory` only if older versions must not be used any more. It raises the number and completes `CHANGELOG.md`. Optional: `translations` (`en`, `ar`) in `app/version.json`.
+3. `npm test`, commit, push to `main`.
+
+GitHub Actions then builds the signed APK, checks its version and that its key is the key of the published one, uses it on two tablet emulators, publishes it as release `v1.2.0`, downloads it again from its public address, and only then writes `latest-version.json`. If a step fails, nothing is announced; correct and push again, or **Re-run failed jobs**.
+
+A push without a new version is built and checked, but not given to students.
+
+By hand, if GitHub Actions is not available: with Java 21, the Android SDK and the key, set `ANDROID_KEYSTORE`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`; `npm run android`; `./gradlew assembleRelease` in `android/`; on GitHub create the release `v1.2.0` with the APK under the two names `BleuPanda-1.2.0.apk` and `BleuPanda.apk`; open the address and check that it downloads; then `node tools/latest.js write`, commit `latest-version.json`, push.
+
+### Signing key
+
+Android installs a new version over the old one only if both have the same key. The key is not in this repository. Today it is only in the GitHub Actions cache, which is emptied after 7 days without a build. If it is lost, the build stops, and students would have to uninstall the application. **Save it once:**
+
+1. GitHub > **Settings > Secrets and variables > Actions > New repository secret**: `KEY_BACKUP_PASSWORD`, 16 characters or more. Keep this password.
+2. **Actions > Save the signing key > Run workflow**, then download the artifact `signing-key-locked` and unzip it.
+3. On the computer, in the project: `node tools/signing-key.js unlock "C:/path/signing-key.locked" "C:/path/outside/the/project"`. It asks for the password and writes `bleupanda.keystore` and `ANDROID_KEYSTORE_BASE64.txt`.
+4. Copy `bleupanda.keystore` to two safe places. Paste the text file in a new secret `ANDROID_KEYSTORE_BASE64`, then delete the text file.
+5. After a green build, delete the cache `debug-key-v1` (**Actions > Caches**), the artifact and the secret `KEY_BACKUP_PASSWORD`.
+
+This key was made as a test key (alias `androiddebugkey`, password `android`), so its protection is that nobody else has the file. The build also accepts `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. Google Play refuses debug certificates: a Play Store version will need another key.
+
+### If the format of the saved data changes
+
+An update replaces the files of the application, never its data (`localStorage`, IndexedDB). As long as the format does not change, nothing has to be done.
+
+1. Prefer adding a field with a default value when it is missing. No migration.
+2. If the shape must change: keep the same key, raise `v`, and convert when the lesson reads the state: first copy the old text to `<key>.before-v2`, convert, check, then write. If anything fails, keep the old text.
+3. `app/progress.js` refuses to merge two different `v`: teach it the conversion too, so that old backup files can still be imported.
+4. Never reuse or rename a concept or question id.
+5. Add a real old state to `app/verify-sync.js` and check that nothing is lost. The tablet check also compares all the data before and after installing the new APK.
+6. A higher `minimumVersionCode` is not a migration: students may skip versions, so every old format must stay readable.
 
 ## Progress
 

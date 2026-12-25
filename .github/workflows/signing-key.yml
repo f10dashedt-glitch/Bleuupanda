@@ -1,0 +1,19 @@
+# Started by hand, once: gives the owner a locked copy of the signing key, so that it no longer depends on the Actions cache.
+# Needs the secret KEY_BACKUP_PASSWORD (16 characters or more). The key itself is never shown nor published. See app/README.md, "Signing key".
+name: Save the signing key
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache/restore@v6
+        with: { path: ~/.android/debug.keystore, key: debug-key-v1, fail-on-cache-miss: true }
+      - env:
+          KEY_BACKUP_PASSWORD: ${{ secrets.KEY_BACKUP_PASSWORD }}
+        run: node tools/signing-key.js lock ~/.android/debug.keystore signing-key.locked
+      - uses: actions/upload-artifact@v7
+        with: { name: signing-key-locked, path: signing-key.locked, retention-days: 1, if-no-files-found: error }

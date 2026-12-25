@@ -6,7 +6,7 @@ const key = (url) => { const u = new URL(url); u.search = ''; u.hash = ''; u.pat
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', (e) => {
-  const r = e.request; if (r.method !== 'GET' || new URL(r.url).origin !== location.origin || r.headers.has('range') || /\.(pdf|apk)$/.test(new URL(r.url).pathname)) return;
+  const r = e.request; if (r.method !== 'GET' || new URL(r.url).origin !== location.origin || r.headers.has('range') || /\.(pdf|apk)$|latest-version\.json$/.test(new URL(r.url).pathname)) return;
   e.respondWith((async () => {
     const saved = await caches.match(key(r.url));
     const net = fetch(r).then((x) => { if (x.ok) { const c = x.clone(); e.waitUntil(caches.open(NAME).then((s) => s.put(key(r.url), c)).catch(() => {})); } return x; });

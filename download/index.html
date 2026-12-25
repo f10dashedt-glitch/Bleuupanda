@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+        <meta name="theme-color" content="#010a50">
+        <meta name="color-scheme" content="light dark">
+        <meta name="description" content="Download BleuPanda for Android, or install the new version without losing your progress.">
+        <title>BleuPanda · Android</title>
+        <script>try{var t=localStorage.getItem('bleuupanda.theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+        <link rel="icon" type="image/png" href="../app/img/icon-192.png">
+        <link rel="stylesheet" href="../vendor/fonts/fonts.css?v=1">
+        <link rel="stylesheet" href="../style.css?v=4">
+        <link rel="stylesheet" href="../app/update.css?v=1">
+    </head>
+    <body>
+        <main class="page-width bp-dl" id="page">
+            <img src="../app/img/logo-640.webp" width="112" height="112" alt="BleuPanda">
+            <h1 id="title">BleuPanda pour Android</h1>
+            <p id="which"></p>
+            <!-- Without JavaScript or without the version file, this address always gives the last published APK. -->
+            <a class="button button-primary" id="get" href="https://github.com/f10dashedt-glitch/Bleuupanda/releases/latest/download/BleuPanda.apk">Télécharger</a>
+            <small id="need">Android 8 ou plus récent.</small>
+            <section id="news" hidden><h2></h2><ul></ul></section>
+            <h2 id="how">Installer la mise à jour</h2>
+            <ol id="steps"></ol>
+            <p><strong id="warn"></strong></p>
+            <p id="keep"></p>
+        </main>
+        <script src="../app/update.js?v=1"></script>
+        <script>
+            (async () => {
+                const U = window.BP_UPDATE, $ = (id) => document.getElementById(id), wish = new URLSearchParams(location.search).get('lang') || (navigator.language || '').slice(0, 2), l = ['fr', 'en', 'ar'].includes(wish) ? wish : 'fr', t = U.texts(l);
+                const X = { fr: ['BleuPanda pour Android', 'Télécharger', 'Android 8 ou plus récent.', (v, d) => `Version ${v}, publiée le ${d}`], en: ['BleuPanda for Android', 'Download', 'Android 8 or newer.', (v, d) => `Version ${v}, published on ${d}`], ar: ['BleuPanda لنظام Android', 'تحميل', 'Android 8 أو أحدث.', (v, d) => `الإصدار ${v}، نشر يوم ${d}`] }[l];
+                document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+                $('title').textContent = X[0]; $('get').textContent = X[1]; $('need').textContent = X[2]; $('how').textContent = t.how; $('warn').textContent = t.warn; $('keep').textContent = t.keep;
+                const list = (ul, a) => ul.replaceChildren(...a.map((s) => { const li = document.createElement('li'); li.textContent = s; return li; })); list($('steps'), t.steps);
+                let x = null; try { const r = await fetch('../latest-version.json', { cache: 'no-store' }); if (r.ok) x = U.parse(await r.text()); } catch (e) { /* the address above still works */ }
+                if (!x) return; const w = U.words(x, l);
+                $('get').href = x.downloadUrl; $('which').textContent = X[3](x.versionName, new Date(x.releaseDate + 'T12:00:00').toLocaleDateString(l === 'ar' ? 'ar-MA' : l, { dateStyle: 'long' }));
+                $('news').hidden = false; $('news').querySelector('h2').textContent = w.title; list($('news').querySelector('ul'), w.list);
+            })();
+        </script>
+    </body>
+</html>

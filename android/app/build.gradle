@@ -7,15 +7,19 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
+// The version is written in one place only: app/version.json (see app/README.md, "Publish a new version").
+def bleuVersion = new groovy.json.JsonSlurper().parse(new File(rootDir, '../app/version.json'), 'UTF-8')
+// The key is never in the repository. GitHub gives its place in ANDROID_KEYSTORE; without it, Android Studio uses its own test key.
+def bleuKey = System.getenv('ANDROID_KEYSTORE')
+
 android {
     namespace = "com.bleuupanda.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "com.bleuupanda.app"
         minSdkVersion rootProject.ext.minSdkVersion
-        // Each GitHub build gets a higher number, so a new APK installs over the old one.
-        versionCode((project.findProperty("buildNumber") ?: "1").toInteger())
-        versionName "1.0.0"
+        versionCode bleuVersion.versionCode
+        versionName bleuVersion.versionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -23,8 +27,23 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    if (bleuKey) {
+        signingConfigs {
+            bleupanda {
+                storeFile new File(bleuKey)
+                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('ANDROID_KEY_ALIAS')
+                keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+            }
+        }
+    }
     buildTypes {
+        // Both have the same key, so that the checks can install one over the other, as a student does.
+        debug {
+            if (bleuKey) signingConfig signingConfigs.bleupanda
+        }
         release {
+            if (bleuKey) signingConfig signingConfigs.bleupanda
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

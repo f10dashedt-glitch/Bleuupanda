@@ -35,12 +35,13 @@ Never rename or reuse an id (`z4`, `z4-a1`, `app-reel`, `ch1`): the students' pr
 
 Never complete a page that is cut or unreadable: write the doubt in `flag` (item) or `sourceNotes` (course).
 
-## To confirm with the teacher
+## Readings confirmed on 2026-12-25
 
-- Page 10: the sign in |z − 1 ? i| = 4. Both cases are treated.
-- Page 11: the "+1" at the end of |iz + 3| = |z/i − 4i + 1| is cut on the photo.
-- Page 11: the sign in (3 − 2i)(1 ? i). The modulus is the same in both cases.
-- Page 8: the name of the parallelogram, deduced from AB = OC.
+- Page 8: the parallelogram is OABC, with AB = OC as vectors.
+- Page 10: |z − 1 + i| = 4.
+- Page 11: |iz + 3| = |z/i − 4i + 1|, and (3 − 2i)(1 + i).
+
+New doubts go to `PENDING_VALIDATION.md`.
 
 ## Not in the notebook yet
 

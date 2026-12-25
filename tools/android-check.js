@@ -1,10 +1,11 @@
-/* Uses the real application on an emulator or a tablet connected by USB: node tools/android-check.js BleuPanda-debug.apk
+/* Uses the real application on an emulator or a tablet connected by USB: node tools/android-check.js BleuPanda-debug.apk [BleuPanda.apk]
    Installs the APK, cuts the internet, opens every lesson, works, turns the tablet, closes the application, and checks that nothing is lost.
+   Then it announces pretend new versions to the real application, and installs the public APK over the test one, as an update does.
    Only a debug APK allows this (it talks to the WebView through its debugging port). */
 'use strict';
-const { execFileSync } = require('child_process'), fs = require('fs'), APK = process.argv[2], ID = 'com.bleuupanda.app';
+const { execFileSync } = require('child_process'), fs = require('fs'), APK = process.argv[2], PUBLIC = process.argv[3], VERSION = require('../app/version.json'), U = require('../app/update.js'), ID = 'com.bleuupanda.app';
 const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 5e7, timeout: 60000 }), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const bad = [], trouble = []; let n = 0, ws, num = 0, wait = new Map(), lost = true;
+const bad = [], trouble = []; let answer = null, n = 0, ws, num = 0, wait = new Map(), lost = true;
 const ok = (c, m) => { n += 1; if (!c) bad.push(m); console.log(`${Math.round((Date.now() - T0) / 1000)} s ${c ? 'ok    ' : 'FAILED'} ${m}`); step = m; };
 const shot = (name) => fs.writeFileSync(`shots/${name}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 5e7, timeout: 30000 }));
 const until = async (f, what, s = 45) => { const end = Date.now() + s * 1000; let last = ''; while (Date.now() < end) { try { const x = await f(); if (x) return x; last = 'answer ' + x; } catch (e) { last = e.message; } await sleep(500); } throw new Error(`Too long: ${what} (${last}; connection ${ws ? ws.readyState : 'none'})`); };
@@ -19,7 +20,8 @@ async function connect() {
     const m = JSON.parse(e.data); if (m.id && wait.has(m.id)) { const f = wait.get(m.id); wait.delete(m.id); f(m.result || {}); return; }
     if (m.method === 'Runtime.exceptionThrown') trouble.push('error: ' + JSON.stringify(m.params.exceptionDetails).slice(0, 300));
     if (m.method === 'Network.responseReceived' && m.params.response.status >= 400) trouble.push(m.params.response.status + ' ' + m.params.response.url);
-    if (m.method === 'Network.requestWillBeSent' && lost && /^https?:/.test(m.params.request.url) && !/^https:\/\/localhost\//.test(m.params.request.url)) trouble.push('outside: ' + m.params.request.url);
+    if (m.method === 'Fetch.requestPaused') { const id = m.params.requestId; send(answer === null ? 'Fetch.failRequest' : 'Fetch.fulfillRequest', answer === null ? { requestId: id, errorReason: 'InternetDisconnected' } : { requestId: id, responseCode: 200, responseHeaders: [{ name: 'Access-Control-Allow-Origin', value: '*' }], body: Buffer.from(answer).toString('base64') }).catch(() => {}); return; }
+    if (m.method === 'Network.requestWillBeSent' && lost && !m.params.request.url.startsWith(U.SOURCE) && /^https?:/.test(m.params.request.url) && !/^https:\/\/localhost\//.test(m.params.request.url)) trouble.push('outside: ' + m.params.request.url);
   };
   await send('Runtime.enable', {}); await send('Network.enable', {});
 }
@@ -61,6 +63,34 @@ Promise.race([watch, (async () => {
   for (let i = 0; i < 3 && !(await ev("!!document.querySelector('.ap-hero')").catch(() => false)); i += 1) { adb('shell', 'input', 'keyevent', '4'); await sleep(1500); }
   ok(await ev("!!document.querySelector('.ap-hero')"), 'the back button returns to the home screen');
   await go('app/index.html#/settings', "document.querySelector('.ap-set')"); shot('05-settings');
+
+  // Updates. The application really asks for latest-version.json; the answer is replaced here, because the tablet has no internet.
+  const home = async () => { await go('app/index.html#/settings', "document.querySelector('.ap-set')"); await go('app/index.html#/', "document.querySelector('.ap-hero')"); await ev('location.reload()'); await sleep(1500); await until(() => ev("document.readyState==='complete' && !!document.querySelector('.ap-hero') && !!(window.BP_UPDATE && BP_UPDATE.installed())"), 'home with updates'); await sleep(1200); };
+  const forget = () => ev("localStorage.removeItem('bleuupanda.update'); sessionStorage.removeItem('bleuupanda.update')"), box = () => ev("(()=>{const d=document.querySelector('dialog.bp-up[open]');return d?(d.dataset.locked?'mandatory':'optional'):''})()"), press = (c) => ev(`document.querySelector('.bp-up-${c}').click()`);
+  const news = (o) => JSON.stringify({ ...VERSION, versionName: '9.0.0', versionCode: VERSION.versionCode + 10, downloadUrl: U.SITE + 'x.apk', ...o });
+  const data = () => ev("JSON.stringify(Object.keys(localStorage).filter(k=>k!=='bleuupanda.update').sort().map(k=>[k,localStorage.getItem(k)]))");
+  ok(await ev(`BP_UPDATE.installed().code===${VERSION.versionCode} && BP_UPDATE.installed().version==='${VERSION.versionName}'`), 'Android gives the version of app/version.json');
+  await send('Fetch.enable', { patterns: [{ urlPattern: U.SOURCE + '*' }] }); const before = await data();
+  await forget(); await home(); ok(await box() === '', 'update: without internet nothing is shown and the application works');
+  for (const [name, s] of [['damaged JSON', '{"versionCode": 9'], ['another address', news({ downloadUrl: 'https://example.com/a.apk' })], ['the installed version', news({ versionCode: VERSION.versionCode, minimumVersionCode: 1 })]]) { answer = s; await forget(); await home(); ok(await box() === '', `update: nothing is shown for ${name}`); }
+  answer = news({}); await forget(); await home(); ok(await box() === 'optional', 'update: an optional version is announced'); shot('06-update-optional');
+  await press('later'); ok(await box() === '', 'update: "Later" closes the window'); await home(); ok(await box() === '', 'update: it is not announced again at once');
+  answer = news({ minimumVersionCode: VERSION.versionCode + 10 }); await forget(); await home(); ok(await box() === 'mandatory', 'update: a mandatory version is announced'); turn(0); await sleep(3000); shot('07-update-mandatory');
+  adb('shell', 'input', 'keyevent', '4'); await sleep(2000); start(); await sleep(2500); ok(await box() === 'mandatory', 'update: the back button does not remove a mandatory update');
+  ok(await data() === before, 'update: the announcements change nothing in the progress');
+  await go(s, "document.querySelector('.ps')"); await until(async () => await box() === 'mandatory', 'the mandatory update in a lesson', 20); ok(true, 'update: a mandatory version is announced in a lesson too');
+  answer = null; await press('go'); await until(() => ev("document.querySelectorAll('.bp-up footer button').length===2"), 'the way out without connection', 20); await press('later'); ok(await box() === '', 'update: without connection the student can continue');
+  answer = news({}); await forget(); await home(); adb('logcat', '-c'); await press('go'); await until(() => adb('logcat', '-d').split('\n').some((l) => /act=android\.intent\.action\.VIEW/.test(l) && l.includes('f10dashedt-glitch.github.io')), 'the official page opens in the browser', 20); ok(true, 'update: the button gives the official page to the browser');
+  await sleep(1500); start(); await sleep(2500); ok(await ev("document.querySelectorAll('.bp-up ol li').length===4"), 'update: the installation is explained'); shot('08-update-steps');
+  if (PUBLIC) {
+    const kept = await data();
+    adb('shell', 'am', 'force-stop', ID); adb('install', '-r', PUBLIC); const pack = adb('shell', 'dumpsys', 'package', ID);
+    ok(pack.includes(`versionName=${VERSION.versionName}`) && !/flags=\[[^\]]*DEBUGGABLE/.test(pack), 'the public APK installs over the test APK, without uninstalling');
+    start(); await sleep(12000); ok(adb('shell', 'dumpsys', 'activity', 'activities').split('\n').some((l) => /ResumedActivity/.test(l) && l.includes(ID)), 'the public APK opens and stays open'); shot('09-public-apk');
+    const seen = await until(() => { adb('shell', 'uiautomator', 'dump', '/sdcard/u.xml'); const x = adb('shell', 'cat', '/sdcard/u.xml'); return /Accueil|Home|الرئيسية/.test(x) && x; }, 'the home screen of the public APK', 60); ok(!!seen, 'the public APK shows its home screen');
+    adb('shell', 'am', 'force-stop', ID); adb('install', '-r', APK); start(); await connect(); await until(() => ev("!!document.querySelector('.ap-hero')"), 'home after the installations');
+    ok(kept.length > 100 && await data() === kept, 'installing over the old version keeps all the progress, results and settings');
+  }
   ok(!trouble.length, 'no error, no missing file, no request to the internet' + (trouble.length ? '\n  ' + [...new Set(trouble)].slice(0, 15).join('\n  ') : ''));
 })()]).catch((e) => { bad.push(e.message, ...trouble.slice(0, 5)); console.error('FAILED', e.message); const tell = (n, f) => { try { bad.push(n + ': ' + f()); } catch (x) { bad.push(n + ' not available: ' + x.message.slice(0, 120)); } };
   tell('passed', () => `${n} checks in ${Math.round((Date.now() - T0) / 1000)} s, last: ${step}`); tell('screen', () => adb('shell', 'dumpsys', 'power').split('\n').filter((l) => /mWakefulness=/.test(l)).join().trim()); tell('window', () => adb('shell', 'dumpsys', 'window').split('\n').filter((l) => /mCurrentFocus|mFocusedApp/.test(l)).join().trim());

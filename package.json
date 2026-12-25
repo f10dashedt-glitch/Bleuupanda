@@ -1,11 +1,11 @@
 {
   "name": "bleupanda",
-  "version": "1.0.0",
   "private": true,
   "description": "BleuPanda: paper-first lessons for the Moroccan baccalaureate. The website needs no build; this file is only for the Android application and the checks.",
   "scripts": {
     "test": "node tools/test.js",
     "build": "node tools/build-www.js",
+    "release": "node tools/release.js",
     "android": "node tools/build-www.js && node node_modules/@capacitor/cli/bin/capacitor sync android"
   },
   "dependencies": {

@@ -53,10 +53,13 @@
       // Back: close what is open, then go to the previous screen; on the home screen, leave the application.
       App.addListener('backButton', (x) => {
         const pop = document.querySelector('.hub-pop:not([hidden]), dialog[open]');
+        if (pop && pop.dataset.locked) { App.minimizeApp(); return; }                    // an update that cannot wait: leave, not close
         if (pop) { if (pop.close) pop.close(); else document.querySelector('.hub-switch-btn').click(); return; }
         if (isApp && active() === 'home') { App.minimizeApp(); return; }
         if (x.canGoBack && history.length > 1) history.back(); else location.href = '../app/index.html#/';
       });
+      const c = document.createElement('link'), u = document.createElement('script'); c.rel = 'stylesheet'; c.href = '../app/update.css'; u.src = '../app/update.js';
+      u.onload = () => window.BP_UPDATE.start(App).catch(() => {}); document.head.appendChild(c); document.body.appendChild(u);
     };
     document.body.appendChild(s);
   }
