@@ -49,6 +49,7 @@ Session = recall, predict, experiment, understand, rebuild, solve on paper, tran
 | La continuité (13) | done | one-hour exam on paper |
 | La dérivabilité (14) | done | one-hour exam on paper |
 | Les primitives (13) | done | one-hour exam on paper |
+| Les nombres complexes (12, first part) | done, with the teacher's notebook (`learn/notebook.js`) | next pages of the notebook, one-hour exam on paper |
 | Le dipôle RC (14) | done | one-hour exam on paper |
 | Le dipôle RL (14) | done, with exam on paper | |
 | Transmission de puissance (13) | done | one-hour exam on paper |

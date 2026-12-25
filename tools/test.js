@@ -1,7 +1,7 @@
 /* Every check of the project, at the same time. Run: npm test */
 'use strict';
 const { spawn } = require('child_process'), path = require('path'), root = path.join(__dirname, '..');
-const LIST = [...['suites', 'continuite', 'derivabilite', 'primitives', 'dipole-rc', 'dipole-rl', 'transmission'].map((c) => ['suites/tools/verify.js', c]), ['dipole-rl/tools/verify-lab.js'], ['english/tools/verify.js'], ['english/tools/verify-grading.js'], ['english/tools/verify-learning.js'], ['learn/verify-papers.js'], ['learn/verify-session.js'], ['app/verify-sync.js'], ['lessons/check.js'], ['tools/build-catalog.js', '--check']];
+const LIST = [...['suites', 'continuite', 'derivabilite', 'primitives', 'complexes', 'dipole-rc', 'dipole-rl', 'transmission'].map((c) => ['suites/tools/verify.js', c]), ['dipole-rl/tools/verify-lab.js'], ['english/tools/verify.js'], ['english/tools/verify-grading.js'], ['english/tools/verify-learning.js'], ['learn/verify-papers.js'], ['learn/verify-session.js'], ['learn/verify-notebook.js'], ['app/verify-sync.js'], ['lessons/check.js'], ['tools/build-catalog.js', '--check']];
 const queue = LIST.slice(); let failed = 0;
 const next = () => new Promise((done) => {
   const a = queue.shift(); if (!a) return done(); let out = ''; const p = spawn(process.execPath, a, { cwd: root }); p.stdout.on('data', (d) => { out += d; }); p.stderr.on('data', (d) => { out += d; });

@@ -3,9 +3,11 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), ROOT = path.join(__dirname, '..');
 let n = 0; const bad = []; const ok = (c, m) => { n += 1; if (!c) bad.push(m); };
 const near = (a, b, m) => ok(Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b)), `${m}: ${a} instead of ${b}`);
-const COURSES = ['suites', 'continuite', 'derivabilite', 'primitives', 'dipole-rc', 'dipole-rl', 'transmission'];
+const COURSES = ['suites', 'continuite', 'derivabilite', 'primitives', 'complexes', 'dipole-rc', 'dipole-rl', 'transmission'];
 const tex = (o, m) => ['fr', 'en', 'ar'].forEach((l) => { ok(o && o[l] && o[l].trim(), `${m}: no ${l} text`); if (o && o[l]) ok((o[l].match(/\$/g) || []).length % 2 === 0, `${m}: open $ in ${l}`); });
 const mode = (c, k, p) => c.w.SU_MODEL.modes[k](p), f = (m, x, p = 0, i = 0) => m.panels[p].curves[i].f(x), fact = (m, i) => m.facts[i].v;
+// A figure of the complex plane: every point, end of segment and value is finite, and every point is inside the frame.
+const checkPlane = (m, w) => { const [a, b, c, d] = m.plane.box, inside = (x, y) => isFinite(x) && isFinite(y) && x >= a && x <= b && y >= c && y <= d; m.plane.pts.forEach((p) => ok(inside(p.x, p.y), `${w}: point ${p.n} outside the plane`)); (m.plane.seg || []).forEach((s) => ok(inside(s.p[0], s.p[1]) && inside(s.p[2], s.p[3]), `${w}: segment outside the plane`)); (m.plane.circ || []).forEach((k) => ok(k.r > 0 && inside(k.x - k.r, k.y - k.r) && inside(k.x + k.r, k.y + k.r), `${w}: circle outside the plane`)); m.facts.forEach((x) => ok(isFinite(x.v), `${w}: ${x.l} not finite`)); };
 const total = {};
 function load(c) {
   const w = { Math, JSON, Object, Array, Number, String, Date }; w.window = w; vm.createContext(w);
@@ -32,7 +34,7 @@ for (const name of COURSES) {
       ok(x.sim.w.some((k) => k.k === x.ask.k), `${w}: the requested slider exists`);
       // Every slider position gives finite values that stay on the graph.
       const base = Object.assign({}, x.sim.p); x.sim.w.forEach((k) => { base[k.k] = k.val; });
-      x.sim.w.forEach((k) => [k.min, k.val, k.max].forEach((v) => { const m = c.w.SU_MODEL.modes[x.sim.mode](Object.assign({}, base, { [k.k]: v })); m.panels.forEach((P) => P.curves.forEach((cv) => { for (let i = 0; i <= 40; i++) { const y = cv.f(m.x.min + (m.x.max - m.x.min) * i / 40) * P.s; ok(isFinite(y), `${w}: ${cv.n} not finite`); if (S.explore) ok(y >= P.min - 1e-6 && y <= P.max + 1e-6 || cv.n === 'sécante' || cv.n === 'T', `${w}: ${cv.n}=${y} outside the graph, ${k.k}=${v}`); } })); }));
+      x.sim.w.forEach((k) => [k.min, k.val, k.max].forEach((v) => { const m = c.w.SU_MODEL.modes[x.sim.mode](Object.assign({}, base, { [k.k]: v })); if (m.plane) checkPlane(m, `${w}, ${k.k}=${v}`); m.panels.forEach((P) => P.curves.forEach((cv) => { for (let i = 0; i <= 40; i++) { const y = cv.f(m.x.min + (m.x.max - m.x.min) * i / 40) * P.s; ok(isFinite(y), `${w}: ${cv.n} not finite`); if (S.explore) ok(y >= P.min - 1e-6 && y <= P.max + 1e-6 || cv.n === 'sécante' || cv.n === 'T', `${w}: ${cv.n}=${y} outside the graph, ${k.k}=${v}`); } })); }));
     }
   }
   total[name] = `${ids.length} concepts, ${sims} experiments`;
@@ -40,6 +42,7 @@ for (const name of COURSES) {
   if (name === 'continuite') { near(fact(mode(c, 'tvi', { k: 2 }), 2), 1, 'tvi root'); near(fact(mode(c, 'join', { a: 2 }), 0), 3, 'join'); near(f(mode(c, 'atan', { a: 1 }), 1), Math.PI / 4, 'atan'); }
   if (name === 'derivabilite') { near(fact(mode(c, 'secant', { h: 0.1 }), 0), (1.1 * 1.1 - 1) / 0.1, 'secant'); near(f(mode(c, 'tangent', { a: 2 }), 3, 0, 1), 8, 'tangent'); near(f(mode(c, 'sign', { a: 1 }), 1, 1), 0, 'sign'); }
   if (name === 'primitives') { const m = mode(c, 'family', { c: 1 }); near((f(m, 1 + 1e-5) - f(m, 1 - 1e-5)) / 2e-5, f(m, 1, 1), "F' = f"); near(f(mode(c, 'through', { c: 2 }), 1), 3, 'through'); }
+  if (name === 'complexes') { near(fact(mode(c, 'cxturn', { a: 2, b: -3 }), 2), 3, 'Re(iz)'); near(fact(mode(c, 'cxmod', { b: -2 }), 1), Math.sqrt(13), '|3-2i|'); near(fact(mode(c, 'cxtri', { t: 0 }), 1), 3.5, 'triangle equality'); near(fact(mode(c, 'cxline', { m: 1 }), 0), 0, 'aligned'); near(fact(mode(c, 'cxcircle', { t: 75 }), 2), 2, 'circle'); near(fact(mode(c, 'cxmid', { a: 3, b: 1 }), 0), 0, 'midpoint'); }
   if (name === 'dipole-rc') {
     const m = mode(c, 'charge', { E: 10, R: 1000, C: 1e-5 }), h = 1e-7; near(fact(m, 0), 0.01, 'tau'); near(f(m, 0.01), 6.321205588, 'uc(tau)');
     [0.002, 0.03].forEach((t) => near(0.01 * (f(m, t + h) - f(m, t - h)) / (2 * h) + f(m, t), 10, 'RC equation'));

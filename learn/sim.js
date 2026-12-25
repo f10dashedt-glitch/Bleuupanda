@@ -1,6 +1,7 @@
 /* BleuPanda · computed simulation: sliders, curves and a cursor. Shared by the "Séance" player (suites/lab.js)
    and by the paper session (learn/paper-session.js). The curves come from window.SU_MODEL.modes[sim.mode], a stated
    model written by each course (content/model.js or content/explore.js); nothing here is a decorative animation.
+   A mode may return `plane` instead of curves: a figure of the complex plane, drawn by window.BP_PLANE (complexes/content/plane.js).
    mount(box, sim, s, { t, typeset, lang(), keep(), onMove(key, distance), note, fmt }) returns a function that stops it. */
 (function () {
   'use strict';
@@ -14,12 +15,13 @@
     const base = window.SU_MODEL.modes[sm.mode](p0), ax = base.x;
     box.innerHTML = `<div class="lab-sim" dir="ltr"><div class="lab-read" aria-live="off"></div><div class="lab-graph" role="img" aria-label="${t('s_graph')}"></div>
       <div class="lab-ctl">${sm.w.map((w) => `<label class="lab-slide"><span>$${w.l}$ <output data-out="${w.k}"></output></span><input type="range" data-w="${w.k}" min="${w.min}" max="${w.max}" step="${w.step}" value="${s.p[w.k]}"></label>`).join('')}
-      <label class="lab-slide lab-cur"><span>${ax.n === 'di/dt' ? '$\\frac{di}{dt}$' : `$${ax.n}$`} <output data-out="x"></output></span><input type="range" data-w="x" min="${ax.min}" max="${ax.max}" step="${(ax.max - ax.min) / 200}" value="${s.x}"></label></div>
+      ${base.plane ? '' : `<label class="lab-slide lab-cur"><span>${ax.n === 'di/dt' ? '$\\frac{di}{dt}$' : `$${ax.n}$`} <output data-out="x"></output></span><input type="range" data-w="x" min="${ax.min}" max="${ax.max}" step="${(ax.max - ax.min) / 200}" value="${s.x}"></label>`}</div>
       <div class="lab-facts">${base.facts.map((f, i) => `<span>$${f.l}$ = <b data-fact="${i}"></b></span>`).join('')}</div>
-      <p class="lab-foot"><button type="button" class="text-link" data-reset>${t('s_reset')}</button> <span dir="auto">${t('s_ghost')} ${api.note === undefined ? t('s_model') : api.note}</span></p></div>`;
+      <p class="lab-foot"><button type="button" class="text-link" data-reset>${t('s_reset')}</button> <span dir="auto">${base.plane ? '' : t('s_ghost')} ${api.note === undefined ? t('s_model') : api.note}</span></p></div>`;
     const $$ = (q) => box.querySelector(q), unit = (u) => (u ? ' ' + u : '');
     function draw() {
       const m = window.SU_MODEL.modes[sm.mode](s.p), moved = sm.w.some((w) => Math.abs(s.p[w.k] - p0[w.k]) > w.step / 2), W = Math.max(280, Math.min(760, Math.round($$('.lab-graph').clientWidth || 600)));
+      if (m.plane) { $$('.lab-graph').innerHTML = window.BP_PLANE(m.plane, Math.min(W, 520)); return numbers(m); }
       const n = m.panels.length, ph = n > 1 ? 150 : 250, l = 46, r = 14, top = 14, bot = 34, H = n * (ph + 10) + top + bot, X0 = (v) => l + (v - ax.min) / (ax.max - ax.min) * (W - l - r);
       let g = '';
       m.panels.forEach((P, k) => {
@@ -42,8 +44,11 @@
       if (m.sum) rd += `<span class="rd">${t('s_sum')} = <b>${fmt(sum)}${unit(u)}</b></span>`;
       if (m.lamps) rd += m.lamps.map((k) => { const b = clamp(k.f(s.x), 0, 1); return `<span class="lab-lamp"><i style="--b:${b.toFixed(3)}"></i>${k.n}</span>`; }).join('');
       $$('.lab-read').innerHTML = rd;
-      sm.w.forEach((w) => { $$(`[data-out="${w.k}"]`).textContent = fmt(s.p[w.k] * w.s) + unit(w.u); });
       $$('[data-out="x"]').textContent = fmt(s.x * ax.s) + unit(ax.u);
+      numbers(m);
+    }
+    function numbers(m) {
+      sm.w.forEach((w) => { $$(`[data-out="${w.k}"]`).textContent = fmt(s.p[w.k] * w.s) + unit(w.u); });
       m.facts.forEach((f, i) => { $$(`[data-fact="${i}"]`).textContent = fmt(f.v * f.s) + unit(f.u); });
       box.querySelectorAll('input[type=range]').forEach((i) => i.setAttribute('aria-valuetext', $$(`[data-out="${i.dataset.w}"]`).textContent));
     }

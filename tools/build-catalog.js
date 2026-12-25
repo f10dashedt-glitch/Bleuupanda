@@ -5,11 +5,11 @@
      app/files.js    every file needed to use the application without internet */
 const fs = require('fs'), path = require('path'), vm = require('vm'), ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n'), three = (o) => (o ? { fr: o.fr, en: o.en, ar: o.ar } : undefined);
-const SCI = ['suites', 'continuite', 'derivabilite', 'primitives', 'dipole-rc', 'dipole-rl', 'transmission'], cat = {}, grand = [];
+const SCI = ['suites', 'continuite', 'derivabilite', 'primitives', 'complexes', 'dipole-rc', 'dipole-rl', 'transmission'], cat = {}, grand = [];
 function load(c, only) { const w = {}; w.window = w; vm.createContext(w); [...read(c + '/index.html').matchAll(/src="(content\/[^"?]+)/g)].filter((m) => !only || only.test(m[1])).forEach((m) => vm.runInContext(read(c + '/' + m[1]), w)); return w; }
 for (const c of SCI) {
   const S = load(c).SUITES;
-  cat[c] = { c: S.outline.filter((o) => o.ready && S.concepts[o.id]).map((o) => ({ id: o.id, t: three(o.title) })), cards: S.flashcards.length, recall: S.recall.length, challenges: S.challenges.length, papers: (S.papers || []).length, lab: !!S.lab };
+  cat[c] = { c: S.outline.filter((o) => o.ready && S.concepts[o.id]).map((o) => ({ id: o.id, t: three(o.title) })), cards: S.flashcards.length, recall: S.recall.length, challenges: S.challenges.length, papers: (S.papers || []).length, lab: !!S.lab, book: S.notebook ? Object.keys(S.notebook.items).length : 0 };
   S.challenges.forEach((x) => grand.push({ id: `${c}/${x.id}`, course: c, title: three(x.title), intro: three(x.intro), q: x.questions.map((q) => ({ id: q.id, c: q.concept, stem: three(q.stem), o: q.options.map((o) => ({ t: three(o.t), why: three(o.why), m: o.mis && three(S.misconceptions[o.mis]) })), a: q.answer, e: three(q.explanation) })) }));
 }
 { const S = load('english', /course/).SUITES; cat.english = { c: S.outline.map((o) => ({ id: o.id, t: typeof o.title === 'string' ? { fr: o.title, en: o.title, ar: o.title } : three(o.title) })), papers: 2 }; }

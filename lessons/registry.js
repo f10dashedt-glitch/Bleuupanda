@@ -56,6 +56,13 @@
         extras: [{ kind: 'pdf', href: 'need_image/Primitives_poster_bleupanda.pdf', doc: 'primitives-poster', label: T('Poster PDF', 'Poster PDF', 'الملصق PDF') }]
       },
       {
+        id: 'complexes', subject: 'maths', kind: 'course', href: 'complexes/index.html', storageKey: 'bleuupanda.complexes.v1', concepts: 12,
+        title: T('Les nombres complexes', 'Complex numbers', 'الأعداد العقدية'),
+        desc: T('2ᵉ Bac Sciences Maths B : forme algébrique, conjugué, module, affixe, alignement, ensembles de points, et les applications du professeur. Première partie du cours.',
+          '2nd year Sciences Maths B: algebraic form, conjugate, modulus, affix, collinearity, sets of points, and the teacher’s applications. First part of the course.',
+          'الثانية باك علوم رياضية ب: الشكل الجبري، المرافق، المعيار، اللحق، الاستقامية، مجموعات النقط وتطبيقات الأستاذ. الجزء الأول من الدرس.')
+      },
+      {
         id: 'limites-pdf', subject: 'maths', kind: 'pdf', href: 'need_image/Les_Limites_SM_B.pdf', doc: 'limites-pdf',
         title: T('Asymptotes verticales', 'Vertical asymptotes', 'المقاربات العمودية'),
         desc: T('1ʳᵉ et 2ᵉ année du bac : la notion de 1/0.', '1st and 2nd year of the bac: the idea of 1/0.', 'الأولى والثانية باك: مفهوم 1/0.')

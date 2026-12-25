@@ -347,6 +347,7 @@
         ${done ? `<p class="su-note su-note-ok">${t('allDone')}</p>` : fresh.map((ch) => `<p class="su-note su-note-ok">${t('chOpenNote', { t: L(ch.title) })} <a class="text-link" href="#/challenge/${ch.id}">${t('chOpenLink')}</a></p>`).join('')}
         <a class="button button-primary" href="${cont}">${contLabel} <span aria-hidden="true">→</span></a>
         ${LAB ? `<a class="button su-button-ghost su-hero-lab" href="#/lab">${t('lab_title')}</a>` : ''}
+        ${BOOK ? `<a class="button su-button-ghost su-hero-lab" href="#/cahier">${BOOK.tab()}</a>` : ''}
       </section>
       <section class="su-block" aria-labelledby="path-h">
         <h2 id="path-h" class="su-h2">${t('pathTitle')}</h2>
@@ -852,6 +853,9 @@
     next: (id) => PATH.slice(PATH.indexOf(id) + 1).find((x) => !isMastered(x)) || PATH.find((x) => x !== id && !isMastered(x)) || null,
   }) : null;
 
+  /* ───────── Teacher's notebook ("Cahier du prof" tab, learn/notebook.js): only for courses that provide S.notebook ───────── */
+  const BOOK = S.notebook && window.BP_NOTEBOOK ? window.BP_NOTEBOOK.create({ book: S.notebook, L, lang, typeset, save, state: () => state, touch: markDay }) : null;
+
   /* ───────── Dashboard ───────── */
   function streak() {
     const set = new Set(state.days);
@@ -1041,7 +1045,8 @@
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll('[data-i18n-label]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nLabel)); });
     const r = route().name;
-    const map = { overview: 'overview', learn: 'overview', session: 'overview', challenge: 'challenge', flashcards: 'flashcards', recall: 'recall', dashboard: 'dashboard', lab: 'lab', exam: 'exam' };
+    const map = { overview: 'overview', learn: 'overview', session: 'overview', challenge: 'challenge', flashcards: 'flashcards', recall: 'recall', dashboard: 'dashboard', lab: 'lab', exam: 'exam', cahier: 'cahier' };
+    const bookTab = $('[data-tab="cahier"]'); if (bookTab && BOOK) bookTab.textContent = BOOK.tab();
     document.querySelectorAll('.su-tabs a').forEach((a) => {
       if (a.dataset.tab === map[r]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
@@ -1066,6 +1071,7 @@
     else if (r.name === 'dashboard') html = viewDashboard();
     else if (r.name === 'lab' && LAB) html = '<div id="lab"></div>';
     else if (r.name === 'exam' && EXAM) html = '<div id="exam"></div>';
+    else if (r.name === 'cahier' && BOOK) html = '<div id="cahier"></div>';
     else if (r.name === 'session' && SESSION && S.concepts[r.a]) html = '<div id="session"></div>';
     else html = viewOverview();
     view().innerHTML = html;
@@ -1084,6 +1090,7 @@
     typeset(view());
     if (r.name === 'lab' && LAB) LAB.mount($('#lab'), r.a);
     if (r.name === 'exam' && EXAM) EXAM.mount($('#exam'));
+    if ($('#cahier')) { BOOK.mount($('#cahier'), r.a); return; }
     if ($('#session')) { SESSION.mount($('#session'), r.a); return; }
     if (!keepFocus) setFocus();
   }

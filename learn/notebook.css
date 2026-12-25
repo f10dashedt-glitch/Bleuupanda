@@ -1,0 +1,26 @@
+/* "Cahier du prof" (learn/notebook.js). Layout and paper look come from paper-session.css. */
+.nb-list { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; gap: .7rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.nb-list a { display: grid; gap: .35rem; height: 100%; align-content: start; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--white); color: var(--ink); text-decoration: none; }
+.nb-list a:hover { border-color: var(--blue); } .nb-list strong { line-height: 1.5; }
+.nb-kind { color: var(--muted); font-size: .88rem; } .nb-st { font-size: .88rem; font-weight: 700; color: var(--muted); } .nb-run { color: var(--blue); } .nb-ok { color: #16805a; } .nb-redo { color: #b45309; }
+[data-theme="dark"] .nb-ok { color: #5fd6a4; } [data-theme="dark"] .nb-redo { color: #ffb35c; }
+.nb-src { margin: .7rem 0; font-size: .92rem; }
+.nb-flag { margin: .8rem 0; padding: .8rem 1rem; border: 1px dashed #b45309; border-radius: .6rem; line-height: 1.6; } .nb-flag p { margin: .3rem 0 0; }
+.nb-tool { padding: .9rem 1.1rem; border-radius: .8rem; background: var(--lilac); line-height: 1.7; overflow-x: auto; } .nb-tool p { margin: 0 0 .5rem; }
+.nb-todo { margin: 0 0 1rem; padding-inline-start: 1.4rem; line-height: 1.75; }
+.nb-in { display: grid; gap: .8rem; margin: .8rem 0; } .nb-in label { display: grid; gap: .35rem; }
+.nb-in input { width: 100%; min-height: 50px; padding: .5rem .9rem; border: 1.5px solid var(--line); border-radius: .7rem; background: var(--white); color: var(--ink); font: 600 1.15rem/1.3 inherit; font-family: inherit; }
+.nb-in input:focus { border-color: var(--blue); outline: 2px solid var(--blue); outline-offset: 1px; }
+.nb-keys { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .8rem; } .nb-keys button { min-width: 46px; min-height: 46px; border: 1px solid var(--line); border-radius: .6rem; background: var(--paper); color: var(--ink); font: inherit; font-size: 1.1rem; cursor: pointer; }
+.nb-fb { margin: .8rem 0; padding: .8rem 1rem; border-radius: .7rem; line-height: 1.65; border: 1px solid; } .nb-fb p { margin: 0 0 .4rem; } .nb-fb p:last-child { margin: 0; } .nb-fb-ok { border-color: #16805a; } .nb-fb-ko { border-color: #b45309; }
+.nb-tag { display: inline-block; padding: .05rem .5rem; border-radius: .4rem; background: var(--lilac); font-size: .86rem; font-weight: 700; }
+.nb-sol { margin: 0; padding: 0; list-style: none; counter-reset: l; display: grid; gap: .7rem; } .nb-sol li { counter-increment: l; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--white); line-height: 1.7; overflow-x: auto; }
+.nb-why { margin: .5rem 0 0; padding-top: .5rem; border-top: 1px dashed var(--line); color: var(--muted); font-size: .95rem; } .nb-why b { color: var(--ink); }
+.nb-crit { margin: 1.2rem 0; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .7rem; min-width: 0; } .nb-crit legend { font-weight: 700; padding: 0 .4rem; } .nb-crit label { display: flex; gap: .7rem; align-items: flex-start; min-height: 44px; padding: .4rem 0; line-height: 1.55; } .nb-crit input { width: 22px; height: 22px; flex: none; accent-color: var(--blue); }
+.nb-block { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0 1rem; } .nb-block [aria-pressed="true"] { background: var(--lilac); border-color: var(--blue); }
+.nb-var { margin-top: 1.6rem; outline: none; } .nb-vsol { margin: 1rem 0; line-height: 1.75; overflow-x: auto; }
+.cx-fig { margin: 1rem 0; } .cx-fig svg { display: block; width: 100%; max-width: 430px; height: auto; margin-inline: auto; } .cx-fig figcaption { text-align: center; color: var(--muted); font-size: .92rem; margin-top: .3rem; }
+.cx-fig, .lab-sim { --c0: #1763d8; --c1: #c2570c; --c2: #16805a; } [data-theme="dark"] .cx-fig, [data-theme="dark"] .lab-sim { --c0: #6ea8ff; --c1: #ffa45c; --c2: #5fd6a4; }
+.cx-fig text { fill: var(--ink); font: 600 13px inherit; font-family: inherit; }
+.pl-grid { stroke: var(--line); } .pl-axis { stroke: var(--muted); stroke-width: 1.5; } .pl { fill: none; stroke-width: 2.4; } .pl.d { stroke-dasharray: 5 5; stroke-width: 1.8; } .pl.c0 { stroke: var(--c0); } .pl.c1 { stroke: var(--c1); } .pl.c2 { stroke: var(--c2); } .pl.f { fill: var(--c0); fill-opacity: .14; } .pd.c0 { fill: var(--c0); } .pd.c1 { fill: var(--c1); } .pd.c2 { fill: var(--c2); }
+.lab-graph .pt { fill: var(--ink); font-weight: 700; font-size: 14px; }

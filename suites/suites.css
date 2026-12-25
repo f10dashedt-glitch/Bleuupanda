@@ -206,7 +206,7 @@ button.button { font-family: inherit; cursor: pointer; }
 .site-footer > p:nth-child(2) { color: #5f6b80; font-size: .82rem; text-align: center; }
 
 @media (max-width: 900px) {
-    .su-stepper { grid-template-columns: repeat(5, minmax(120px, 1fr)); overflow-x: auto; padding-bottom: .4rem; }
+    .su-stepper { grid-template-columns: repeat(5, minmax(168px, 1fr)); overflow-x: auto; scrollbar-width: thin; padding-bottom: .4rem; }
 }
 @media (max-width: 720px) {
     .su-lang { grid-column: 2; grid-row: 1; }
@@ -219,7 +219,7 @@ button.button { font-family: inherit; cursor: pointer; }
     .su-main { padding-block: 1.75rem 3rem; }
     .su-path-item > a, .su-path-item > div { grid-template-columns: auto 1fr; padding: .85rem; }
     .su-path-item .su-status { grid-column: 2; justify-self: start; }
-    .su-stepper { grid-template-columns: repeat(5, minmax(108px, 1fr)); }
+    .su-stepper { grid-template-columns: repeat(5, minmax(160px, 1fr)); }
     .su-panel { padding: 1.1rem; border-radius: .9rem; }
     .su-option { gap: .7rem; padding: .75rem .8rem; }
     .su-stem, .su-card-text, .su-recall-q { font-size: 1.04rem; }
