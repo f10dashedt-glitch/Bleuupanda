@@ -2,6 +2,15 @@
 
 `node tools/release.js` adds the newest one here.
 
+## 1.4.0 (103), 2026-12-27
+
+Deux nouvelles leçons et des rappels discrets
+
+- Nouvelle leçon de maths : logarithme et exponentielle, 10 concepts.
+- Nouvelle leçon de physique : le circuit RLC, 9 concepts et les exercices du livret.
+- Rappels de révision : un par jour au plus, seulement si tu les actives, à l’heure que tu choisis.
+- Corrigé : quelques formules mal affichées dans d’anciennes leçons.
+
 ## 1.3.0 (102), 2026-12-27
 
 Écris petit et propre, même sur un téléphone
