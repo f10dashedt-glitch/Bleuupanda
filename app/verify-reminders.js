@@ -48,9 +48,10 @@ LANGS.forEach((l) => [open, {}, { logarithme: { concepts: { n1: done, n2: done, 
 (async () => {
   const store = {}, calls = [], pend = new Map(); let grant = 'prompt', tap = null;
   global.localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = v; } }; global.location = { href: '' }; global.document = { documentElement: { dataset: {} }, addEventListener() {}, hidden: false };
-  Object.assign(global, { BLEU_LESSONS: REG, BP_CATALOG: CAT, BP_INSIGHT: w.BP_INSIGHT, BP_PROGRESS: { read: (id) => open[id] || null }, BP_SHELL: { lang: () => 'fr' } });
+  Object.assign(global, { addEventListener() {}, BLEU_LESSONS: REG, BP_CATALOG: CAT, BP_INSIGHT: w.BP_INSIGHT, BP_PROGRESS: { read: (id) => open[id] || null }, BP_SHELL: { lang: () => 'fr' } });
   const LN = { addListener: (e, f) => { tap = f; }, checkPermissions: async () => ({ display: grant }), areEnabled: async () => ({ value: grant === 'granted' }), requestPermissions: async () => { calls.push('ask'); grant = LN.answer; return { display: grant }; }, createChannel: async (c) => { calls.push('channel ' + c.id); }, getPending: async () => ({ notifications: [...pend.values()] }), cancel: async (o) => o.notifications.forEach((x) => pend.delete(x.id)), schedule: async (o) => { calls.push('schedule'); o.notifications.forEach((x) => pend.set(x.id, x)); }, removeDeliveredNotificationsById: async () => {} };
   await M.start(LN); ok(!calls.includes('ask') && !pend.size, 'opening the application asks nothing and plans nothing'); ok(M.get().last === key(Date.now()), 'a lesson opened today is remembered');
+  ok(!calls.length, 'while the reminders are off, Android is not called at all');
   LN.answer = 'denied'; ok(await M.enable() === false && M.get().on === false && !pend.size, 'refused: it stays off');
   LN.answer = 'granted'; ok(await M.enable() === true && M.get().on && pend.size === 5, 'accepted: planned');
   [...pend.values()].forEach((x) => ok(x.isExactNotification === false && x.channelId === 'reminders' && x.smallIcon === 'ic_stat_bleupanda' && x.schedule.at > new Date() && M.safe(x.extra.to, REG), 'a complete notification'));

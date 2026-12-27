@@ -139,8 +139,11 @@
     LN = plugin;
     LN.addListener('localNotificationActionPerformed', (e) => { const to = ((e && e.notification && e.notification.extra) || {}).to; if (safe(to, root.BLEU_LESSONS)) root.location.href = '../' + to; });
     if (document.documentElement.dataset.app !== 'shell') put({ last: day(new Date()) });          // a lesson was opened today
-    document.addEventListener('visibilitychange', () => { if (document.hidden) refresh().catch(() => {}); });
-    await refresh(); if (LN.removeDeliveredNotificationsById) LN.removeDeliveredNotificationsById({ ids: IDS }).catch(() => {});
+    // Android is called only when the reminders are on, and never from a page that is closing: old web engines may crash on an answer to a page that is gone.
+    let leaving = false; root.addEventListener('pagehide', () => { leaving = true; }); root.addEventListener('pageshow', () => { leaving = false; });
+    const update = () => { if (get().on && !leaving) return refresh(); return Promise.resolve([]); };
+    document.addEventListener('visibilitychange', () => { if (document.hidden) update().catch(() => {}); });
+    setTimeout(() => update().then((l) => { if (l.length && !leaving && LN.removeDeliveredNotificationsById) return LN.removeDeliveredNotificationsById({ ids: IDS }); }).catch(() => {}), 1500);
   }
 
   /* ───────── Settings and invitation ───────── */
