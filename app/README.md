@@ -115,6 +115,9 @@ Tests: `node app/verify-cloud.js` (pretend Firebase, in `npm test`), and the sam
 
 - Database `bleupanda-notes` (IndexedDB), apart from progress. `app/verify-notes.js` checks that no file of the synchronization opens it, and that no file of the notes can use the internet.
 - A place that can receive a note has `data-note="kind/item/part"` (`data-note-c` for the concept, `data-note-course` when the page is not the lesson). To add one in a new screen, write this attribute with a stable id: nothing else. Displayed formulas inside get their own button.
+- Zoom (1 to 6 times), the navigation mode and the magnified writing window are in `app/notes.js`. Both writing places use the same pen (`ink`) and write strokes in the coordinates of the note, so the format of the notes and of the backup is unchanged.
+- Zoom, position and choices of the window are kept in the `meta` store of the same database (`views`, `pen`), on the device only, and are not in the backup.
+- A basic touch pen looks like a finger to Android. A wide touch, or a touch that stays still while another one writes, is taken for the hand.
 - Never rename an id that students may have used. A note whose place is gone stays readable in "My mistakes and notes".
 - Backup file: `{ format: "bleupanda-notes", version, notes, labels }`. To change the format, raise `VERSION` in `app/notes-store.js` and add the conversion to `MIGRATE`; old files stay readable, newer files are refused with a clear message.
 

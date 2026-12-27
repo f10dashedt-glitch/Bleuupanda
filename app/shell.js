@@ -44,8 +44,8 @@
   new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ['lang'] });
 
   /* Sticky Notes, on every lesson and screen (app/notes.js). They stay on this device. */
-  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '../app/notes.css?v=3'; document.head.appendChild(css);
-  const ready = ['notes-store.js?v=1', 'notes.js?v=3'].reduce((p, f) => p.then(() => new Promise((yes) => { const s = document.createElement('script'); s.src = '../app/' + f; s.onload = s.onerror = yes; document.body.appendChild(s); })), Promise.resolve());
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '../app/notes.css?v=4'; document.head.appendChild(css);
+  const ready = ['notes-store.js?v=1', 'notes.js?v=4'].reduce((p, f) => p.then(() => new Promise((yes) => { const s = document.createElement('script'); s.src = '../app/' + f; s.onload = s.onerror = yes; document.body.appendChild(s); })), Promise.resolve());
 
   /* Web: keep a copy of the visited pages, so that they open again without internet. The Android application already contains everything. */
   if (!native && 'serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('../sw.js').catch(() => {}));

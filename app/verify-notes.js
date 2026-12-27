@@ -7,6 +7,8 @@ const a = S.clean(raw()), b = S.clean(raw({ color: 'blue', ctx: Object.assign({}
 ok(new Set(Array.from({ length: 500 }, S.uuid)).size === 500, 'unique ids'); eq(S.clean(a), a, 'cleaning a good note changes nothing');
 const inOrder = (l) => l.slice().sort((x, y) => (x.id < y.id ? -1 : 1)); eq(inOrder(back.notes), inOrder([a, b]), 'strokes, text, colour, place, size, dates and links are kept'); eq(back.labels.pink, 'Mes pièges', 'names of the categories kept'); eq(+new Date(back.at), 2e12, 'date of the file kept');
 const o = JSON.parse(file); eq([o.format, typeof o.version], ['bleupanda-notes', 'number'], 'format and version written');
+/* Zoom and the magnified window are ways of looking: the strokes do not know them, and old versions can read the file. */
+const small = S.clean(raw({ z: 3, px: 40, strokes: [{ c: 1, s: 1.2, p: [101, 203, 50, 104, 207, 50] }] })); ok(!('z' in small) && !('px' in small), 'the zoom is not in the note'); eq(small.strokes[0], { c: 1, s: 1.2, p: [101, 203, 50, 104, 207, 50] }, 'small writing is kept as it is'); eq(S.unpack(S.pack([small], {}, 2e12)).notes[0], small, 'small writing is in the backup');
 /* Bad files */
 eq(no('{bad'), 'json', 'not JSON'); eq(no(file.slice(0, -9)), 'json', 'cut file'); eq(no('{"v":1}'), 'format', 'another file'); eq(no(JSON.stringify(Object.assign({}, o, { version: 99 }))), 'newer', 'version of the future');
 [[(x) => { x.notes[1].strokes[0].p.pop(); }, 'stroke'], [(x) => { x.notes[0].id = 'x'; }, 'id'], [(x) => { x.notes[0].ctx.item = '../../evil'; }, 'link'], [(x) => { x.notes[0].strokes[0].p[0] = 'a'; }, 'number'], [(x) => { x.notes = {}; }, 'list']].forEach(([f, m]) => { const x = JSON.parse(file); f(x); eq(no(JSON.stringify(x)), 'damaged', `damaged file refused whole (${m})`); });
