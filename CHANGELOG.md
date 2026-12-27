@@ -2,6 +2,14 @@
 
 `node tools/release.js` adds the newest one here.
 
+## 1.2.0 (101), 2026-12-27
+
+Écris tes notes dans les leçons
+
+- Colle des notes à côté d’une formule, d’un exercice ou d’une correction, au stylet, au doigt ou au clavier.
+- Nouvelle page « Mes erreurs et mes notes » pour tout relire avant l’examen.
+- Exporte tes notes dans un fichier. Elles restent sur ton appareil et ne vont jamais sur internet.
+
 ## 1.1.0 (100), 2026-12-25
 
 BleuPanda sait se mettre à jour

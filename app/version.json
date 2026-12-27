@@ -1,29 +1,29 @@
 {
-  "versionName": "1.1.0",
-  "versionCode": 100,
+  "versionName": "1.2.0",
+  "versionCode": 101,
   "minimumVersionCode": 1,
-  "releaseDate": "2026-12-25",
-  "title": "BleuPanda sait se mettre à jour",
+  "releaseDate": "2026-12-27",
+  "title": "Écris tes notes dans les leçons",
   "changelog": [
-    "L’application annonce les nouvelles versions. Tes progrès restent sur l’appareil.",
-    "Nouveau cours : Les nombres complexes, avec le cahier du professeur.",
-    "Réglages : un bouton pour rechercher une mise à jour."
+    "Colle des notes à côté d’une formule, d’un exercice ou d’une correction, au stylet, au doigt ou au clavier.",
+    "Nouvelle page « Mes erreurs et mes notes » pour tout relire avant l’examen.",
+    "Exporte tes notes dans un fichier. Elles restent sur ton appareil et ne vont jamais sur internet."
   ],
   "translations": {
     "en": {
-      "title": "BleuPanda can now be updated",
+      "title": "Write your notes in the lessons",
       "changelog": [
-        "The application announces new versions. Your progress stays on the device.",
-        "New course: Complex numbers, with the teacher’s notebook.",
-        "Settings: a button to look for an update."
+        "Stick notes beside a formula, an exercise or a correction, with a stylus, a finger or the keyboard.",
+        "New page “My mistakes and notes” to read everything again before the exam.",
+        "Export your notes to a file. They stay on your device and never go to the internet."
       ]
     },
     "ar": {
-      "title": "صار BleuPanda يعلن عن تحديثاته",
+      "title": "اكتب ملاحظاتك داخل الدروس",
       "changelog": [
-        "يعلن التطبيق عن الإصدارات الجديدة. يبقى تقدمك على الجهاز.",
-        "درس جديد: الأعداد العقدية، مع دفتر الأستاذ.",
-        "الإعدادات: زر للبحث عن تحديث."
+        "ألصق ملاحظات بجانب علاقة أو تمرين أو تصحيح، بالقلم أو بالإصبع أو بلوحة المفاتيح.",
+        "صفحة جديدة «أخطائي وملاحظاتي» لمراجعة كل شيء قبل الامتحان.",
+        "صدر ملاحظاتك في ملف. تبقى على جهازك ولا ترسل أبدا إلى الإنترنت."
       ]
     }
   }
