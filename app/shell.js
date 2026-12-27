@@ -50,6 +50,7 @@
   /* Web: keep a copy of the visited pages, so that they open again without internet. The Android application already contains everything. */
   if (!native && 'serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('../sw.js').catch(() => {}));
 
+  let remOk; const reminders = new Promise((yes) => { remOk = yes; });
   if (native) {
     document.addEventListener('click', (e) => { const a = e.target.closest('a[target="_blank"]'); if (a && a.origin === location.origin) a.removeAttribute('target'); }, true);
     const s = document.createElement('script'); s.src = '../vendor/capacitor.js';
@@ -66,8 +67,10 @@
       });
       const c = document.createElement('link'), u = document.createElement('script'); c.rel = 'stylesheet'; c.href = '../app/update.css'; u.src = '../app/update.js';
       u.onload = () => window.BP_UPDATE.start(App).catch(() => {}); document.head.appendChild(c); document.body.appendChild(u);
+      const r = document.createElement('script'); r.src = '../app/reminders.js';
+      r.onload = () => { const M = window.BP_REMINDERS; M.start(window.capacitorExports.registerPlugin('LocalNotifications')).catch(() => {}); remOk(M); }; r.onerror = () => remOk(null); document.body.appendChild(r);
     };
     document.body.appendChild(s);
   }
-  window.BP_SHELL = { lang, native, notes: ready, state: () => sync, redraw() { drawn = ''; draw(); }, syncText: (l) => tr(l)[sync.k] };
+  window.BP_SHELL = { lang, native, notes: ready, reminders, state: () => sync, redraw() { drawn = ''; draw(); }, syncText: (l) => tr(l)[sync.k] };
 })();

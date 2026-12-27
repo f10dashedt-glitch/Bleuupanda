@@ -56,6 +56,13 @@
         extras: [{ kind: 'pdf', href: 'need_image/Primitives_poster_bleupanda.pdf', doc: 'primitives-poster', label: T('Poster PDF', 'Poster PDF', 'الملصق PDF') }]
       },
       {
+        id: 'logarithme', subject: 'maths', kind: 'course', href: 'logarithme/index.html', storageKey: 'bleuupanda.logarithme.v1', concepts: 10,
+        title: T('Logarithme et exponentielle', 'Logarithm and exponential', 'اللوغاريتم والأسية'),
+        desc: T('2ᵉ Bac : fonction ln, propriétés, étude, limites usuelles, fonction exponentielle, croissances comparées, inégalités, et les applications du professeur.',
+          '2nd year of the bac: the function ln, properties, study, standard limits, the exponential function, compared growth, inequalities, and the teacher’s applications.',
+          'الثانية باك: الدالة ln وخاصياتها ودراستها، النهايات الاعتيادية، الدالة الأسية، التزايد المقارن، المتفاوتات وتطبيقات الأستاذ.')
+      },
+      {
         id: 'complexes', subject: 'maths', kind: 'course', href: 'complexes/index.html', storageKey: 'bleuupanda.complexes.v1', concepts: 12,
         title: T('Les nombres complexes', 'Complex numbers', 'الأعداد العقدية'),
         desc: T('2ᵉ Bac Sciences Maths B : forme algébrique, conjugué, module, affixe, alignement, ensembles de points, et les applications du professeur. Première partie du cours.',
@@ -87,6 +94,13 @@
           '2nd year of the bac: coil and inductance, differential equations in i and u_L, current build-up and break, time constant, energy.',
           'الثانية باك: الوشيعة ومعامل التحريض، المعادلات التفاضلية بدلالة i و u_L، إقامة التيار وانقطاعه، ثابتة الزمن، الطاقة.'),
         extras: [{ kind: 'page', href: 'need_image/dipole-rl.html', label: T('Livre 3D', '3D book', 'الكتاب ثلاثي الأبعاد') }]
+      },
+      {
+        id: 'circuit-rlc', subject: 'physique', kind: 'course', href: 'circuit-rlc/index.html', storageKey: 'bleuupanda.circuit-rlc.v1', concepts: 9,
+        title: T('Le circuit RLC', 'The RLC circuit', 'الدارة RLC'),
+        desc: T('2ᵉ Bac : oscillations libres, trois régimes, équation différentielle, période propre, charge et intensité, énergie, entretien, et les exercices du livret du professeur.',
+          '2nd year of the bac: free oscillations, three regimes, differential equation, natural period, charge and current, energy, sustained oscillations, and the exercises of the teacher’s booklet.',
+          'الثانية باك: التذبذبات الحرة، الأنظمة الثلاثة، المعادلة التفاضلية، الدور الخاص، الشحنة وشدة التيار، الطاقة، الصيانة وتمارين كراسة الأستاذ.')
       },
       {
         id: 'transmission', subject: 'si', kind: 'course', href: 'transmission/index.html', storageKey: 'bleuupanda.transmission.v1', concepts: 13,

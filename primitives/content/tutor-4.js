@@ -125,7 +125,7 @@ window.SUITES = window.SUITES || {};
   add('ch3-q5',
     [L(R`$\tan x=-\frac{(\cos x)'}{\cos x}$ donne $-\ln|\cos x|$.`, R`$\tan x=-\frac{(\cos x)'}{\cos x}$ gives $-\ln|\cos x|$.`, R`$\tan x=-\frac{(\cos x)'}{\cos x}$ تعطي $-\ln|\cos x|$.`),
      L(R`Quel est le signe de $\cos x$ sur $\left]\frac\pi2,\frac{3\pi}{2}\right[$ ?`, R`What is the sign of $\cos x$ on $\left]\frac\pi2,\frac{3\pi}{2}\right[$?`, R`ما إشارة $\cos x$ على $\left]\frac\pi2,\frac{3\pi}{2}\right[$؟`)],
-    [[L('le signe de $\cos$', 'the sign of $\cos$', 'إشارة $\cos$'), L(R`Par exemple $\cos\pi=-1$ : $\cos x< 0$ sur tout cet intervalle.`, R`For example $\cos\pi=-1$: $\cos x< 0$ on this whole interval.`, R`مثلا $\cos\pi=-1$: $\cos x< 0$ على كل هذا المجال.`),
+    [[L('le signe de $\\cos$', 'the sign of $\\cos$', 'إشارة $\\cos$'), L(R`Par exemple $\cos\pi=-1$ : $\cos x< 0$ sur tout cet intervalle.`, R`For example $\cos\pi=-1$: $\cos x< 0$ on this whole interval.`, R`مثلا $\cos\pi=-1$: $\cos x< 0$ على كل هذا المجال.`),
       L(R`Que vaut alors $|\cos x|$ ?`, R`Then what is $|\cos x|$?`, R`كم تساوي إذن $|\cos x|$؟`), L(R`$-\cos x$.`, R`$-\cos x$.`, R`$-\cos x$.`)],
      [G.concl, L(R`Remplace $|\cos x|$ dans $-\ln|\cos x|$ en gardant le signe moins devant.`, R`Replace $|\cos x|$ in $-\ln|\cos x|$, keeping the minus sign in front.`, R`عوض $|\cos x|$ في $-\ln|\cos x|$ مع الاحتفاظ بالإشارة السالبة في المقدمة.`)]],
     M.ulog);

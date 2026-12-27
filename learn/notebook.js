@@ -5,7 +5,9 @@
             flag?  (what could not be read with certainty),
             notion (the tool), see (how to recognise the situation), goal, todo: [..], hints: [..],
             parts: [{ l: label, v: [re, im], traps: [[re, im, 'idea' | 'calc', text]] }],
-            sol: [[line, why it is allowed]], crit: [..], variant: { stem, hint, parts, sol } }
+sol: [[line, why it is allowed]], crit: [..], variant: { stem, hint, parts, sol } }
+   S.notebook.real = true: a course without complex numbers (no key i, other examples). part.tol: accepted difference (default 0.006), for values read on a graph;
+   part.u: unit shown after the box.  S.notebook.book = 'livret': the source is a printed booklet, not the teacher's notebook.
    Order: statement → which tool? → paper (hints one at a time) → results checked → correction line by line → what blocked me → variant.
    The correction never opens before a try or an explicit request. State: state.book[id], kept with the course (ids are stable). */
 (function (root) {
@@ -31,6 +33,18 @@
       varB: 'تمرين مشابه', varP: 'نفس الأداة ونص آخر. ابحث على ورقتك.', vhint: 'تلميح', next: 'التطبيق التالي', redo: 'أعد', end: 'انتهى التطبيق.', endKo: 'أعده بعد أيام قليلة دون مساعدة.', back: 'العودة إلى الدفتر' }
   };
 
+  /* Same interface for a course of real numbers, and for a printed booklet. */
+  const REAL = {
+    fr: { checkP: 'Recopie les résultats de ta feuille. Tu peux écrire 1/2, √2, 0,5.', bad: 'Je ne sais pas lire « {x} ». Exemple : -1/2', other: 'La méthode peut être bonne : relis d’abord les signes, les puissances et les unités, ligne par ligne.' },
+    en: { checkP: 'Copy the results from your sheet. You can write 1/2, √2, 0.5.', bad: 'I cannot read “{x}”. Example: -1/2', other: 'The method may be right: first check the signs, the powers and the units, line by line.' },
+    ar: { checkP: 'انقل النتائج من ورقتك. يمكنك كتابة 1/2 أو √2 أو 0,5.', bad: 'لا أستطيع قراءة «{x}». مثال: ‎-1/2', other: 'قد تكون الطريقة صحيحة: راجع أولا الإشارات والقوى والوحدات سطرا سطرا.' }
+  };
+  const BOOKLET = {
+    fr: { tab: 'Livret du prof', h: 'Le livret du prof', p: 'Les démonstrations et les exercices du livret de ton professeur. Tu cherches sur ta feuille ; l’écran guide, vérifie, puis corrige.', page: 'page {n} du livret', ex: 'Exercice', own: 'Situation du livret. Les cases y sont vides : la correction est rédigée ici.', theirs: 'Énoncé et résultat du livret ; rédaction détaillée ici.', flag: 'Lecture du livret à confirmer', back: 'Retour au livret' },
+    en: { tab: 'Teacher’s booklet', h: 'The teacher’s booklet', p: 'The proofs and exercises of your teacher’s booklet. You search on your sheet; the screen guides, checks, then corrects.', page: 'booklet page {n}', ex: 'Exercise', own: 'Situation from the booklet. Its boxes are empty: the correction is written here.', theirs: 'Statement and result from the booklet; detailed write-up here.', flag: 'Booklet reading to confirm', back: 'Back to the booklet' },
+    ar: { tab: 'كراسة الأستاذ', h: 'كراسة الأستاذ', p: 'براهين وتمارين كراسة أستاذك. تبحث على ورقتك، والشاشة توجه وتتحقق ثم تصحح.', page: 'الصفحة {n} من الكراسة', ex: 'تمرين', own: 'وضعية من الكراسة. الخانات فيها فارغة: التصحيح محرر هنا.', theirs: 'النص والنتيجة من الكراسة، والتحرير المفصل هنا.', flag: 'قراءة تحتاج تأكيدا من الكراسة', back: 'العودة إلى الكراسة' }
+  };
+
   /* Reads a complex number written by hand: -1/2+3i, 2√5, i√3, (1+i)/2, 0,5. Returns [re, im] or null. */
   function parse(text) {
     const s = String(text).toLowerCase().replace(/\s+/g, '').replace(/,/g, '.').replace(/[−–—]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/sqrt|racine|rac/g, '√').replace(/²/g, '^2').replace(/^[a-z]=/, '');
@@ -48,17 +62,17 @@
     function sum() { let g = 1; if (s[p] === '-' || s[p] === '+') { if (s[p] === '-') g = -1; p += 1; } let v = product(); v = [v[0] * g, v[1] * g]; while (s[p] === '+' || s[p] === '-') { const k = s[p] === '-' ? -1 : 1; p += 1; const w = product(); v = [v[0] + k * w[0], v[1] + k * w[1]]; } return v; }
     try { if (!s) return null; const v = sum(); return p === s.length && isFinite(v[0]) && isFinite(v[1]) ? v : null; } catch (e) { return null; }
   }
-  const same = (a, b) => Math.abs(a[0] - b[0]) < 0.006 && Math.abs(a[1] - b[1]) < 0.006;
+  const same = (a, b, tol) => Math.abs(a[0] - b[0]) < (tol || 0.006) && Math.abs(a[1] - b[1]) < (tol || 0.006);
   /* One answer: right, a known mistake (understanding or calculation), or an unknown one. */
   function judge(part, text) {
     const x = parse(text); if (!x) return { r: 'bad' };
-    if (same(x, part.v)) return { r: 'ok' };
+    if (same(x, part.v, part.tol)) return { r: 'ok' };
     const k = (part.traps || []).find((q) => same(x, q)); return k ? { r: 'ko', kind: k[2], why: k[3] } : { r: 'ko', kind: '' };
   }
 
   function create(h) {
     const N = h.book, L = h.L, order = [].concat(...N.groups.map((g) => g.ids));
-    const t = (k, v) => { const u = UI[h.lang()] || (h.lang() === 'ary' ? UI.ar : UI.fr); let s = u[k] || UI.fr[k]; Object.keys(v || {}).forEach((x) => { s = s.split('{' + x + '}').join(v[x]); }); return s; };
+    const t = (k, v) => { const l = UI[h.lang()] ? h.lang() : h.lang() === 'ary' ? 'ar' : 'fr', u = Object.assign({}, UI[l], N.real && REAL[l], N.book && BOOKLET[l]); let s = u[k] || UI.fr[k]; Object.keys(v || {}).forEach((x) => { s = s.split('{' + x + '}').join(v[x]); }); return s; };
     const all = () => { const s = h.state(); if (!s.book) s.book = {}; return s.book; }, rec = (id) => { const b = all(); if (!b[id]) b[id] = { s: 0, h: 0, a: {}, tries: 0, crit: {} }; return b[id]; };
     const esc = (x) => String(x || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const stat = (id) => { const r = all()[id]; return !r || (!r.s && !r.end) ? 'new' : r.end ? (r.end === 'ok' ? 'ok' : 'redo') : 'run'; };
@@ -69,8 +83,8 @@
       ${N.next ? `<p class="su-note">${L(N.next)}</p>` : ''}</section>`;
 
     const say = (f) => (f ? `<div class="nb-fb nb-fb-${f.r === 'ok' ? 'ok' : 'ko'}" role="status">${f.html}</div>` : '');
-    const boxes = (parts, vals, key) => `<div class="nb-in">${parts.map((q, i) => `<label><span>${L(q.l)}</span><input type="text" dir="ltr" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-f="${key}${i}" value="${esc(vals[key + i])}"></label>`).join('')}</div>
-      <div class="nb-keys" dir="ltr">${['i', '√', '-', '+', '/', '(', ')'].map((k) => `<button type="button" data-k="${k}">${k === '-' ? '−' : k}</button>`).join('')}</div>`;
+    const boxes = (parts, vals, key) => `<div class="nb-in">${parts.map((q, i) => `<label><span>${L(q.l)}</span><input type="text" dir="ltr" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-f="${key}${i}" value="${esc(vals[key + i])}">${q.u ? `<span class="nb-unit" dir="ltr">${q.u}</span>` : ''}</label>`).join('')}</div>
+      <div class="nb-keys" dir="ltr">${(N.real ? [',', '√', '-', '+', '/', '(', ')'] : ['i', '√', '-', '+', '/', '(', ')']).map((k) => `<button type="button" data-k="${k}">${k === '-' ? '−' : k}</button>`).join('')}</div>`;
     const btn = (a, label, main) => `<button type="button" class="button ${main ? 'button-primary' : 'su-button-ghost'}" data-b="${a}">${label}</button>`;
     const link = (a, label) => `<button type="button" class="ps-link" data-b="${a}">${label}</button>`;
 

@@ -43,8 +43,7 @@
   const L = (o) => (o ? o[LG] || o[base()] || o.fr || '' : '');
   const typeset = (el) => { if (window.renderMathInElement) window.renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false }); };
   const pct = (x) => Math.round(x * 100), GO = document.dir === 'rtl' ? '←' : '→';
-  const COURSES = REG.lessons.filter((l) => l.kind === 'course'), lesson = (id) => REG.lessons.find((l) => l.id === id), SCI = (id) => id !== 'english';
-  const read = (id) => (P.read ? P.read(id) : null) || {};
+  const { COURSES, SCI, read, due, weak, weakAll, openSession, state } = window.BP_INSIGHT(P, REG, CAT), lesson = (id) => REG.lessons.find((l) => l.id === id);
   const own = () => { const g = read('grand'); return Object.assign({ v: 1, log: [], sheets: {} }, g); };
   const keepOwn = (g) => { try { P.write('grand', g); } catch (e) { /* storage full or blocked: the challenge goes on in memory */ } mem = g; };
   let mem = null;
@@ -52,25 +51,6 @@
   const link = (id, hash) => `../${lesson(id).href}${hash || ''}`, conceptHref = (id, c) => link(id, SCI(id) ? `#/session/${c}` : `#/c/${c}`);
   const cname = (id, c) => { const x = CAT[id].c.find((o) => o.id === c); return x ? L(x.t) : c; };
   const bar = (p) => `<span class="ap-bar" aria-hidden="true"><i style="width:${p}%"></i></span>`;
-
-  /* ───────── What the saved progress says ───────── */
-  function due(id) {
-    const s = read(id), now = Date.now(), n = (m) => Object.values(m || {}).filter((r) => r && typeof r.due === 'number' && r.due <= now && !r.done).length;
-    return SCI(id) ? { cards: n(s.cards), recall: n(s.recall), total: n(s.cards) + n(s.recall) } : { mistakes: n(s.mistakes), total: n(s.mistakes) };
-  }
-  function weak(id) {
-    const s = read(id), by = {}, add = (c, ok, n) => { const x = by[c] || (by[c] = { n: 0, w: 0 }); x.n += n; x.w += n - ok; };
-    if (SCI(id)) Object.keys(s.questions || {}).forEach((q) => { const m = /^([a-z]+\d+)-[uam]\d+$/.exec(q), r = s.questions[q]; if (m) add(m[1], r.firstCorrect, r.attempts); });
-    else Object.keys(s.concepts || {}).forEach((c) => ((s.concepts[c] || {}).hist || []).slice(-12).forEach((h) => add(c, h.ok ? 1 : 0, 1)));
-    (G().log[0] && G().log[0].miss || []).filter((m) => m[0] === id).forEach((m) => add(m[1], 0, 1));
-    return CAT[id].c.filter((c) => by[c.id] && by[c.id].w >= 2 && by[c.id].w / by[c.id].n > 0.3).map((c) => ({ id, c: c.id, n: by[c.id].n, w: by[c.id].w }));
-  }
-  const weakAll = () => COURSES.flatMap((l) => weak(l.id)).sort((a, b) => b.w / b.n - a.w / a.n || b.w - a.w);
-  function openSession() {
-    let best = null; COURSES.filter((l) => SCI(l.id)).forEach((l) => { const o = (read(l.id).session || {}).open || {}; Object.keys(o).forEach((c) => { const r = o[c]; if (r && !r.done && r.i > 0 && r.q && CAT[l.id].c.some((x) => x.id === c) && (!best || r.at > best.r.at)) best = { id: l.id, c, r }; }); });
-    return best;
-  }
-  function state(id, c) { const s = read(id), k = (s.concepts || {})[c], o = ((s.session || {}).open || {})[c]; if (k && k.stages && k.stages.mastery && k.stages.mastery.passed) return 'done'; if (o && !o.done && o.i > 0) return 'open'; return k && (Object.values(k.viewed || {}).some(Boolean) || Object.values(k.stages || {}).some((x) => x && x.attempts) || (k.hist || []).length) ? 'seen' : 'new'; }
 
   /* ───────── Screens ───────── */
   const head = (h, p, back) => `<header class="ap-head">${back ? `<a class="text-link" href="${back}">${t('back')}</a>` : ''}<h1 tabindex="-1">${h}</h1>${p ? `<p>${p}</p>` : ''}</header>`;
@@ -83,7 +63,7 @@
         <div class="ap-cols"><section><h2>${t('due')}</h2>${d.length ? `<ul class="ap-list">${d.slice(0, 4).map((x) => `<li><a class="ap-row" href="#/review"><span><b>${L(x.l.title)}</b></span><em>${t('duen', { n: x.d.total })}</em></a></li>`).join('')}</ul>` : `<p class="ap-mute">${t('duenone')}</p>`}</section>
         <section><h2>${t('weakt')}</h2>${w.length ? `<ul class="ap-list">${w.map(weakRow).join('')}</ul><a class="text-link" href="#/weak">${t('all')}</a>` : `<p class="ap-mute">${t('weaknone')}</p>`}</section></div>
         <section class="ap-grand"><img src="../learn/img/paper_first_solving.webp" width="1200" height="900" alt="" loading="lazy"><div><h2>${t('gc')}</h2><p>${t('gcp')}</p><a class="button button-primary" href="#/challenge">${t('open')}</a></div></section>
-        <div id="ap-ndue" hidden></div><p class="ap-foot"><span data-sync class="bp-sync"></span><a class="text-link" href="#/notes">${t('notes')}</a><a class="text-link" href="#/settings">${t('settings')}</a></p>`;
+        <div id="ap-remask" hidden></div><div id="ap-ndue" hidden></div><p class="ap-foot"><span data-sync class="bp-sync"></span><a class="text-link" href="#/notes">${t('notes')}</a><a class="text-link" href="#/settings">${t('settings')}</a></p>`;
     },
     subjects() {
       return head(t('subjects'), t('p_intro')) + REG.subjects.map((s) => {
@@ -111,7 +91,7 @@
     settings() {
       const th = document.documentElement.dataset.theme, seg = (n, l, cur) => `<div class="ap-seg" role="group">${l.map(([k, x]) => `<button type="button" data-a="${n}:${k}" aria-pressed="${k === cur}">${x}</button>`).join('')}</div>`;
       return `${head(t('settings'))}<div class="ap-set"><section><h2>${t('lang')}</h2>${seg('lang', [['fr', 'Français'], ['en', 'English'], ['ar', 'العربية'], ['ary', 'الدارجة']], LG)}</section><section><h2>${t('theme')}</h2>${seg('theme', [['light', t('light')], ['dark', t('dark')]], th)}</section>
-        <section><h2>${t('save')}</h2><p>${t('savep')}</p><div class="ap-acts"><button type="button" class="button button-primary" data-a="export">${t('exp')}</button><label class="button ap-file">${t('imp')}<input type="file" accept=".json,application/json" data-import></label></div><p role="status" id="ap-save"></p></section>
+        ${SH.native ? '<section id="ap-rem"></section>' : ''}<section><h2>${t('save')}</h2><p>${t('savep')}</p><div class="ap-acts"><button type="button" class="button button-primary" data-a="export">${t('exp')}</button><label class="button ap-file">${t('imp')}<input type="file" accept=".json,application/json" data-import></label></div><p role="status" id="ap-save"></p></section>
         <section><h2>${t('off')}</h2>${SH.native ? `<p>${t('offn')}</p>` : `<p>${t('offw', { m: 13 })}</p><button type="button" class="button ap-ghost" data-a="offline">${t('offb')}</button><p role="status" id="ap-off"></p>`}</section>
         <section id="ap-account"><h2>${t('sync')}</h2><p><span data-sync class="bp-sync"></span></p><p>${t('syncp')}</p></section>${SH.native ? `<section><h2>${t('upd')}</h2><p>${t('updp')}</p><button type="button" class="button ap-ghost" data-a="update">${t('updb')}</button><p role="status" id="ap-up"></p></section>` : ''}</div><p class="ap-mute">BleuPanda · <span id="ap-ver">${t('about', { v: version || '…' })}</span> <button type="button" class="ap-flower" data-a="secret" aria-label="Secret">✿</button></p>`;
     },
@@ -126,7 +106,7 @@
   let chosen = null, loading = false;
   function needGrand() {
     if (window.BP_GRAND) return true;
-    if (!loading) { loading = true; const s = document.createElement('script'); s.src = 'grand.js?v=2'; s.onload = () => { loading = false; render(); }; s.onerror = () => { loading = false; }; document.body.appendChild(s); }
+    if (!loading) { loading = true; const s = document.createElement('script'); s.src = 'grand.js?v=3'; s.onload = () => { loading = false; render(); }; s.onerror = () => { loading = false; }; document.body.appendChild(s); }
     return false;
   }
   const flat = (o) => o.set.flatMap((id) => { const g = window.BP_GRAND.find((x) => x.id === id); return g ? g.q.map((q) => ({ g, q })) : []; });
@@ -198,7 +178,7 @@
   async function saveOffline(b) {
     b.disabled = true; let i = 0, miss = 0;
     try {
-      if (!window.BP_FILES) await new Promise((yes, no) => { const s = document.createElement('script'); s.src = 'files.js?v=4'; s.onload = yes; s.onerror = no; document.body.appendChild(s); });
+      if (!window.BP_FILES) await new Promise((yes, no) => { const s = document.createElement('script'); s.src = 'files.js?v=5'; s.onload = yes; s.onerror = no; document.body.appendChild(s); });
       const c = await caches.open('bleupanda-pages'), l = window.BP_FILES.slice(), n = l.length;
       const one = async () => { while (l.length) { const u = new URL('../' + l.shift().split('/').map(encodeURIComponent).join('/'), location.href); try { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); u.pathname = u.pathname.replace(/index\.html$/, ''); await c.put(u.href, r); i += 1; } catch (e) { miss += 1; } say('ap-off', t('offp', { i, n })); } };
       await Promise.all([one(), one(), one(), one()]);
@@ -227,6 +207,7 @@
   async function extra(r) {
     if (r === 'notes') { await SH.notes; if (!window.BP_NOTES_PAGE) await script('notes-page.js?v=1').catch(() => {}); const e = document.getElementById('notes-page'); if (e && window.BP_NOTES_PAGE) window.BP_NOTES_PAGE.mount(e, { L, lang: () => LG, cname: (id, c) => (CAT[id] ? cname(id, c) : ''), typeset, give }); }
     if (r === 'home') { await SH.notes; const S = window.BP_NOTES_STORE, e = document.getElementById('ap-ndue'); if (S && e) { const l = await S.all().catch(() => []), m = await S.get('backup').catch(() => null); if (S.reminder(l, m || {}, Date.now())) { e.hidden = false; e.className = 'ap-block np-due'; e.innerHTML = `<p>${t('ndue')}</p><a class="text-link" href="#/notes">${t('nexp')}</a>`; } } }
+    if (SH.native && (r === 'settings' || r === 'home')) SH.reminders.then((M) => { const e = document.getElementById(r === 'home' ? 'ap-remask' : 'ap-rem'); if (M && e) return r === 'home' ? M.card(e, LG) : M.panel(e, LG); }).catch(() => {});
     if (r === 'settings') { const e = document.getElementById('ap-account'), A = e && await window.BP_SYNC.account(); if (A && e.isConnected) { if (!window.BP_ACCOUNT_PAGE) await script('account.js?v=1').catch(() => {}); if (window.BP_ACCOUNT_PAGE) window.BP_ACCOUNT_PAGE(e, LG); } }
   }
   function render(stay) {

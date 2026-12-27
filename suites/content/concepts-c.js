@@ -132,7 +132,7 @@ $$\forall\varepsilon>0,\ \exists N\in\mathbb{N},\ \forall n\ge N,\ |u_n-\ell|< \
           options: [
             no(same('$100$'), L(R`$u_{100}=10^{-4}$ exactement : l’inégalité stricte n’est pas encore vraie.`, R`$u_{100}=10^{-4}$ exactly: the strict inequality doesn’t hold yet.`, R`$u_{100}=10^{-4}$ بالضبط: المتفاوتة القطعية غير محققة بعد.`), 'algebra'),
             ok(same('$101$')),
-            no(same('$10\,000$'), L(R`C’est la condition sur $n^2$, pas sur $n$ : il faut $n^2>10^4$, soit $n>100$.`, R`That is the condition on $n^2$, not on $n$: you need $n^2>10^4$, i.e. $n>100$.`, R`هذا شرط على $n^2$ وليس على $n$: يجب $n^2>10^4$ أي $n>100$.`), 'algebra'),
+            no(same('$10\\,000$'), L(R`C’est la condition sur $n^2$, pas sur $n$ : il faut $n^2>10^4$, soit $n>100$.`, R`That is the condition on $n^2$, not on $n$: you need $n^2>10^4$, i.e. $n>100$.`, R`هذا شرط على $n^2$ وليس على $n$: يجب $n^2>10^4$ أي $n>100$.`), 'algebra'),
             no(same('$51$'), L(R`$\frac{1}{51^2}\approx 3{,}8\times 10^{-4}$ : trop grand.`, R`$\frac{1}{51^2}\approx 3.8\times 10^{-4}$: too big.`, R`$\frac{1}{51^2}\approx 3{,}8\times 10^{-4}$: كبير جدا.`), 'algebra')
           ],
           answer: 1,

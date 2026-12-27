@@ -24,3 +24,6 @@
 .cx-fig text { fill: var(--ink); font: 600 13px inherit; font-family: inherit; }
 .pl-grid { stroke: var(--line); } .pl-axis { stroke: var(--muted); stroke-width: 1.5; } .pl { fill: none; stroke-width: 2.4; } .pl.d { stroke-dasharray: 5 5; stroke-width: 1.8; } .pl.c0 { stroke: var(--c0); } .pl.c1 { stroke: var(--c1); } .pl.c2 { stroke: var(--c2); } .pl.f { fill: var(--c0); fill-opacity: .14; } .pd.c0 { fill: var(--c0); } .pd.c1 { fill: var(--c1); } .pd.c2 { fill: var(--c2); }
 .lab-graph .pt { fill: var(--ink); font-weight: 700; font-size: 14px; }
+/* A box with its unit (physics courses): label above, box and unit on one line. */
+.nb-in label:has(.nb-unit) { grid-template-columns: 1fr auto; align-items: center; column-gap: .6rem; } .nb-in label:has(.nb-unit) > :first-child { grid-column: 1 / -1; } .nb-unit { min-width: 2.4rem; font-weight: 700; }
+.cx-fig .lg { font-weight: 700; } .cx-fig .lg.c0 { fill: var(--c0); } .cx-fig .lg.c1 { fill: var(--c1); } .cx-fig .lg.c2 { fill: var(--c2); }

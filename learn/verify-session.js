@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), ROOT = path.join(__dirname, '..');
 let n = 0; const bad = []; const ok = (c, m) => { n += 1; if (!c) bad.push(m); };
 const near = (a, b, m) => ok(Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b)), `${m}: ${a} instead of ${b}`);
-const COURSES = ['suites', 'continuite', 'derivabilite', 'primitives', 'complexes', 'dipole-rc', 'dipole-rl', 'transmission'];
+const COURSES = ['suites', 'continuite', 'derivabilite', 'primitives', 'logarithme', 'complexes', 'dipole-rc', 'dipole-rl', 'circuit-rlc', 'transmission'];
 const tex = (o, m) => ['fr', 'en', 'ar'].forEach((l) => { ok(o && o[l] && o[l].trim(), `${m}: no ${l} text`); if (o && o[l]) ok((o[l].match(/\$/g) || []).length % 2 === 0, `${m}: open $ in ${l}`); });
 const mode = (c, k, p) => c.w.SU_MODEL.modes[k](p), f = (m, x, p = 0, i = 0) => m.panels[p].curves[i].f(x), fact = (m, i) => m.facts[i].v;
 // A figure of the complex plane: every point, end of segment and value is finite, and every point is inside the frame.
@@ -43,6 +43,11 @@ for (const name of COURSES) {
   if (name === 'derivabilite') { near(fact(mode(c, 'secant', { h: 0.1 }), 0), (1.1 * 1.1 - 1) / 0.1, 'secant'); near(f(mode(c, 'tangent', { a: 2 }), 3, 0, 1), 8, 'tangent'); near(f(mode(c, 'sign', { a: 1 }), 1, 1), 0, 'sign'); }
   if (name === 'primitives') { const m = mode(c, 'family', { c: 1 }); near((f(m, 1 + 1e-5) - f(m, 1 - 1e-5)) / 2e-5, f(m, 1, 1), "F' = f"); near(f(mode(c, 'through', { c: 2 }), 1), 3, 'through'); }
   if (name === 'complexes') { near(fact(mode(c, 'cxturn', { a: 2, b: -3 }), 2), 3, 'Re(iz)'); near(fact(mode(c, 'cxmod', { b: -2 }), 1), Math.sqrt(13), '|3-2i|'); near(fact(mode(c, 'cxtri', { t: 0 }), 1), 3.5, 'triangle equality'); near(fact(mode(c, 'cxline', { m: 1 }), 0), 0, 'aligned'); near(fact(mode(c, 'cxcircle', { t: 75 }), 2), 2, 'circle'); near(fact(mode(c, 'cxmid', { a: 3, b: 1 }), 0), 0, 'midpoint'); }
+  if (name === 'logarithme') { near(fact(mode(c, 'lnfam', { c: 0 }), 0), 0, 'ln 1'); near(fact(mode(c, 'lntan', { a: 2 }), 0), 0.5, 'slope of ln'); near(fact(mode(c, 'expgap', { m: 1 }), 0), 0, 'e^x >= x+1'); near(f(mode(c, 'lncmp', { n: 1 }), Math.E), 1 / Math.E, 'max of ln x / x'); }
+  if (name === 'circuit-rlc') {
+    near(fact(mode(c, 'lcC', { C: 1e-5 }), 0), 2 * Math.PI * 1e-3, 'T0'); near(fact(mode(c, 'lcqi', { C: 4e-6 }), 1), 6 * Math.sqrt(4e-5), 'Im'); near(fact(mode(c, 'lcen', { U: 10 }), 0), 5e-4, 'LC energy');
+    const s = mode(c, 'rlcsum', { R: 300 }); [0, 0.002, 0.009].forEach((t) => near(f(s, t) + f(s, t, 0, 1) + f(s, t, 0, 2), 0, 'sum of the voltages')); near(f(mode(c, 'rlck', { K: 400 }), 2 * Math.PI * 1e-3), 6, 'sustained amplitude');
+  }
   if (name === 'dipole-rc') {
     const m = mode(c, 'charge', { E: 10, R: 1000, C: 1e-5 }), h = 1e-7; near(fact(m, 0), 0.01, 'tau'); near(f(m, 0.01), 6.321205588, 'uc(tau)');
     [0.002, 0.03].forEach((t) => near(0.01 * (f(m, t + h) - f(m, t - h)) / (2 * h) + f(m, t), 10, 'RC equation'));

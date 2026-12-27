@@ -32,7 +32,7 @@ window.SUITES = window.SUITES || {};
     [L(R`Développe $A(1-e^{-\alpha t})=A-Ae^{-\alpha t}$ et compare avec $E-Ee^{-t/\tau}$.`, R`Expand $A(1-e^{-\alpha t})=A-Ae^{-\alpha t}$ and compare with $E-Ee^{-t/\tau}$.`, R`انشر $A(1-e^{-\alpha t})=A-Ae^{-\alpha t}$ وقارن مع $E-Ee^{-t/\tau}$.`),
      L(R`Quelle valeur prend $u_C$ quand $t\to\infty$ ?`, R`What value does $u_C$ take as $t\to\infty$?`, R`ما القيمة التي يأخذها $u_C$ عندما $t\to\infty$؟`)],
     [[L('identifier $A$', 'identify $A$', 'تحديد $A$'), L(R`$u_C\to A$ à l’infini, et la tension finale est celle du générateur.`, R`$u_C\to A$ at infinity, and the final voltage is the generator’s.`, R`$u_C\to A$ في اللانهاية، والتوتر النهائي هو توتر المولد.`)],
-     [L('identifier $\alpha$', 'identify $\alpha$', 'تحديد $\alpha$'), L(R`Les exposants doivent coïncider : $\alpha t=\frac t\tau$.`, R`The exponents must match: $\alpha t=\frac t\tau$.`, R`يجب أن يتطابق الأسان: $\alpha t=\frac t\tau$.`),
+     [L('identifier $\\alpha$', 'identify $\\alpha$', 'تحديد $\\alpha$'), L(R`Les exposants doivent coïncider : $\alpha t=\frac t\tau$.`, R`The exponents must match: $\alpha t=\frac t\tau$.`, R`يجب أن يتطابق الأسان: $\alpha t=\frac t\tau$.`),
       L(R`Quelle est l’unité de $\alpha$ ?`, R`What is the unit of $\alpha$?`, R`ما وحدة $\alpha$؟`), L(R`$\text{s}^{-1}$.`, R`$\text{s}^{-1}$.`, R`$\text{s}^{-1}$.`)]],
     M.sol);
   add('r9-a2',

@@ -111,7 +111,7 @@ window.SUITES = window.SUITES || {};
   add('l7-a2',
     [L(R`Calcule $63\,\%$ de la valeur finale $60\,\text{mA}$.`, R`Compute $63\,\%$ of the final value $60\,\text{mA}$.`, R`احسب $63\,\%$ من القيمة النهائية $60\,\text{mA}$.`),
      L(R`Cherche à quel instant la courbe atteint cette valeur.`, R`Find when the curve reaches that value.`, R`ابحث متى يبلغ المنحنى هذه القيمة.`)],
-    [[L('valeur à $\tau$', 'value at $\tau$', 'القيمة عند $\tau$'), L(R`$0{,}63\times60\approx38\,\text{mA}$.`, R`$0.63\times60\approx38\,\text{mA}$.`, R`$0{,}63\times60\approx38\,\text{mA}$.`),
+    [[L('valeur à $\\tau$', 'value at $\\tau$', 'القيمة عند $\\tau$'), L(R`$0{,}63\times60\approx38\,\text{mA}$.`, R`$0.63\times60\approx38\,\text{mA}$.`, R`$0{,}63\times60\approx38\,\text{mA}$.`),
       L(R`L’énoncé donne-t-il cet instant ?`, R`Does the statement give that instant?`, R`هل يعطي النص هذه اللحظة؟`), L(R`Oui : la courbe passe par $38\,\text{mA}$ à l’instant indiqué.`, R`Yes: the curve passes through $38\,\text{mA}$ at the given time.`, R`نعم: يمر المنحنى من $38\,\text{mA}$ في اللحظة المعطاة.`)]],
     M.tau);
   add('l7-m1',

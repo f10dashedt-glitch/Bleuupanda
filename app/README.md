@@ -15,6 +15,8 @@ One application, two ways to open it: the website (`app/index.html`) and the And
 | Sticky Notes: storage and backup file, notes on the page, screen "My mistakes and notes" | `app/notes-store.js`, `app/notes.js`, `app/notes.css`, `app/notes-page.js` |
 | Paper work for the PDF lessons | `app/sheets.js`, page pictures in `need_image/pages/` |
 | Paper-First session of the science lessons | `learn/paper-session.js`, `learn/paper-session.css`, experiments in `learn/sim.js` and `*/content/explore.js` |
+| What the saved progress says (due, weak, left open), shared by the screens and the reminders | `app/insight.js` |
+| Study reminders (Android only) | `app/reminders.js` |
 | Lesson engine and content | `suites/app.js`, `<lesson>/content/` ; English: `english/` |
 | List of lessons | `lessons/registry.js` |
 | Generated, do not edit | `app/catalog.js`, `app/grand.js`, `app/files.js` (`node tools/build-catalog.js`) |
@@ -29,6 +31,19 @@ After changing a lesson or adding a file: `node tools/build-catalog.js`, then `n
 - `npm ci`, then `npm run android` copies the lessons into `www/` and then into `android/`. The APK is built with `./gradlew assembleDebug` in `android/` (Java 21 and the Android SDK are needed).
 - Without a computer set up for Android: GitHub does it. Open **Actions > Android APK > Run workflow**, or push to `main`.
 - Artifact of each run: `BleuPanda-apk` (needs a GitHub login), with the public APK and the test APK. Screens of the tablet check: `tablet-screens`.
+
+## Study reminders (Android)
+
+`app/reminders.js`. Everything is decided on the device: no server, no account, no message sent from outside.
+
+- **Permission.** Asked only when the student turns the reminders on, from the card on the home screen (shown once, after some real work) or from the settings. "No thanks" is final; the settings stay available.
+- **Rhythm.** One reminder a day at most, never on a day already worked, never between 22:00 and 7:00. Five at most, further and further apart (about two weeks), then silence until the application is opened again.
+- **Subjects.** A lesson to finish, a review that is due, a difficult concept, an exercise or a challenge. Each has three wordings in French, English and Arabic. The student chooses the time, the days and the subjects.
+- **Touching it** opens the session, the cards, the exercise or the challenge concerned. Only screens of the application are accepted.
+- **Plan.** Rebuilt when a page opens and when the application is left. The choices are in `bleuupanda.reminders`: on this device only, never synchronized.
+- Android may deliver a reminder a little late: the special "alarms" permission is removed in `AndroidManifest.xml` on purpose. Some phones also stop applications in the background to save the battery.
+
+Tests: `node app/verify-reminders.js` (pretend Android), and `tools/android-check.js` on an emulator (real permission question, real notification, touched with the application open and closed).
 
 ## Updates of the Android application
 
@@ -131,9 +146,11 @@ Session = recall, predict, experiment, understand, rebuild, solve on paper, tran
 | La continuité (13) | done | one-hour exam on paper |
 | La dérivabilité (14) | done | one-hour exam on paper |
 | Les primitives (13) | done | one-hour exam on paper |
+| Logarithme et exponentielle (10) | done, with the teacher's notebook | one-hour exam on paper |
 | Les nombres complexes (12, first part) | done, with the teacher's notebook (`learn/notebook.js`) | next pages of the notebook, one-hour exam on paper |
 | Le dipôle RC (14) | done | one-hour exam on paper |
 | Le dipôle RL (14) | done, with exam on paper | |
+| Le circuit RLC (9) | done, with the teacher's booklet | one-hour exam on paper |
 | Transmission de puissance (13) | done | one-hour exam on paper |
 | English (10 topics) | done, own engine, with exam on paper | |
 | Asymptotes verticales (PDF) | paper tasks and pages | full course with concepts and mistakes |
