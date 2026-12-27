@@ -1,29 +1,29 @@
 {
-  "versionName": "1.2.0",
-  "versionCode": 101,
+  "versionName": "1.3.0",
+  "versionCode": 102,
   "minimumVersionCode": 1,
   "releaseDate": "2026-12-27",
-  "title": "Écris tes notes dans les leçons",
+  "title": "Écris petit et propre, même sur un téléphone",
   "changelog": [
-    "Colle des notes à côté d’une formule, d’un exercice ou d’une correction, au stylet, au doigt ou au clavier.",
-    "Nouvelle page « Mes erreurs et mes notes » pour tout relire avant l’examen.",
-    "Exporte tes notes dans un fichier. Elles restent sur ton appareil et ne vont jamais sur internet."
+    "Corrigé : sur téléphone, le bouton de note ouvre bien une note.",
+    "Fenêtre d’écriture agrandie : écris grand en bas de l’écran, c’est petit et net dans la note. Un stylet simple suffit.",
+    "Zoome dans une note avec deux doigts, et déplace-toi sans dessiner."
   ],
   "translations": {
     "en": {
-      "title": "Write your notes in the lessons",
+      "title": "Write small and clean, even on a phone",
       "changelog": [
-        "Stick notes beside a formula, an exercise or a correction, with a stylus, a finger or the keyboard.",
-        "New page “My mistakes and notes” to read everything again before the exam.",
-        "Export your notes to a file. They stay on your device and never go to the internet."
+        "Fixed: on a phone, the note button opens a note again.",
+        "Magnified writing window: write large at the bottom of the screen, it is small and sharp in the note. A basic touch pen is enough.",
+        "Zoom inside a note with two fingers, and move around without drawing."
       ]
     },
     "ar": {
-      "title": "اكتب ملاحظاتك داخل الدروس",
+      "title": "اكتب بخط صغير وواضح حتى على الهاتف",
       "changelog": [
-        "ألصق ملاحظات بجانب علاقة أو تمرين أو تصحيح، بالقلم أو بالإصبع أو بلوحة المفاتيح.",
-        "صفحة جديدة «أخطائي وملاحظاتي» لمراجعة كل شيء قبل الامتحان.",
-        "صدر ملاحظاتك في ملف. تبقى على جهازك ولا ترسل أبدا إلى الإنترنت."
+        "تم الإصلاح: زر الملاحظة يفتح ملاحظة على الهاتف من جديد.",
+        "نافذة كتابة مكبرة: اكتب بخط كبير أسفل الشاشة، فيظهر صغيرا وواضحا في الملاحظة. يكفي قلم لمس بسيط.",
+        "كبر الملاحظة بإصبعين، وتنقل داخلها دون أن ترسم."
       ]
     }
   }

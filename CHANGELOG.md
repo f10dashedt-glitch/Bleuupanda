@@ -2,6 +2,14 @@
 
 `node tools/release.js` adds the newest one here.
 
+## 1.3.0 (102), 2026-12-27
+
+Écris petit et propre, même sur un téléphone
+
+- Corrigé : sur téléphone, le bouton de note ouvre bien une note.
+- Fenêtre d’écriture agrandie : écris grand en bas de l’écran, c’est petit et net dans la note. Un stylet simple suffit.
+- Zoome dans une note avec deux doigts, et déplace-toi sans dessiner.
+
 ## 1.2.0 (101), 2026-12-27
 
 Écris tes notes dans les leçons
