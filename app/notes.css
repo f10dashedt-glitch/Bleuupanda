@@ -1,5 +1,5 @@
 /* Sticky Notes: soft paper, a folded corner, nothing more on the screen than what is used. */
-.bn-layer { position: absolute; z-index: 45; top: 0; left: 0; width: 0; height: 0; }
+.bn-layer { position: absolute; z-index: 61; top: 0; left: 0; width: 0; height: 0; }
 .bn, .bn-mark, .bn-paperc { --p: #fff3b8; --e: #e2c65a; } .is-blue { --p: #d7e8ff; --e: #8db7ee; } .is-yellow { --p: #fff3b8; --e: #e2c65a; } .is-pink { --p: #ffdbe4; --e: #e99ab0; } .is-green { --p: #d8f3dd; --e: #8ccb9a; }
 .bn { position: absolute; top: 0; left: 0; color: #1d2a44; background: var(--p); border-radius: .35rem .35rem .35rem 1.3rem; box-shadow: 0 1px 1px #0b1a3820, 0 10px 24px #0b1a382b; }
 .bn[dir="rtl"] { border-radius: .35rem .35rem 1.3rem .35rem; }
