@@ -143,7 +143,7 @@
     const wipe = (e) => { const [x, y] = V.at(e, box), left = rub.filter((k) => !near(k, x, y, 10 / Math.sqrt(V.q()))); if (left.length !== rub.length) { rub = left; const keep = w.n.strokes; w.n.strokes = rub; paint(w); w.n.strokes = keep; } };
     const pinch = () => { const [a, b] = two.ids.map((k) => down.get(k)), z = real(two.z * Math.hypot(a.x - b.x, a.y - b.y) / two.d, 1, ZMAX, 1), q = w.k * z; look(w, z, two.at[0] - ((a.x + b.x) / 2 - box.left) / q, two.at[1] - ((a.y + b.y) / 2 - box.top) / q); };
     cv.addEventListener('pointerdown', (e) => {
-      if (e.button > 0 && !(e.pointerType === 'pen' && e.button === 5)) return; const touch = e.pointerType === 'touch', now = performance.now(), wide = touch && Math.max(e.width || 0, e.height || 0) > 60; w = V.w(); if (!w || wide) return; e.preventDefault();
+      if (e.button > 0 && !(e.pointerType === 'pen' && e.button === 5)) return; const touch = e.pointerType === 'touch', now = e.timeStamp, wide = touch && Math.max(e.width || 0, e.height || 0) > 60; w = V.w(); if (!w || wide) return; e.preventDefault();
       if (touch) down.set(e.pointerId, { x: e.clientX, y: e.clientY, t: now }); try { cv.setPointerCapture(e.pointerId); } catch (x) { /* already up */ }
       const still = start && Math.hypot(start.nx - start.x, start.ny - start.y) < 10, busy = id !== null;
       if (V.note && touch && !two && down.size === 2 && (pref.tool === 'hand' || (now - [...down.values()][0].t < 250 && (!busy || (type === 'touch' && still))))) {                 // two fingers together: zoom
