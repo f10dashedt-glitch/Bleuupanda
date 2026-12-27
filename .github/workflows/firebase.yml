@@ -1,0 +1,20 @@
+# Tests the account, the synchronization and the security rules with the real Firebase emulators. Free, no Firebase project, no secret.
+name: Firebase rules and synchronization
+on:
+  push:
+    paths: ['app/**', 'firebase/**', 'firebase.json', '.github/workflows/firebase.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  emulators:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npx -y firebase-tools@15 emulators:exec --only auth,firestore --project demo-bleupanda "node app/verify-cloud.js --emulator" 2>&1 | tee out.txt; r=${PIPESTATUS[0]}; [ $r = 0 ] || { echo "::error::$(grep -v '^i ' out.txt | tail -c 1500 | tr '\n' ' ')"; exit 1; }; grep -q 'real Firebase' out.txt && echo "::notice::$(grep 'real Firebase' out.txt)"
+        shell: bash

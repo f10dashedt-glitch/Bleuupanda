@@ -64,6 +64,17 @@ Promise.race([watch, (async () => {
   ok(await ev("!!document.querySelector('.ap-hero')"), 'the back button returns to the home screen');
   await go('app/index.html#/settings', "document.querySelector('.ap-set')"); shot('05-settings');
 
+  // Sticky Notes: a real finger writes, the page does not move, the application is closed, the note is still there and still editable.
+  const c4 = cat['dipole-rc'][3], page = `dipole-rc/index.html#/note/concept/${c4}`, notes = () => ev('BP_NOTES_STORE.all().then(l=>JSON.stringify(l))');
+  await go(page, "document.querySelector('.bn-add')"); await ev("document.querySelector('.bn-add').click()"); await until(() => ev("!!document.querySelector('.bn canvas')"), 'the note'); await sleep(700);
+  const cv = JSON.parse(await ev("(()=>{const r=document.querySelector('.bn canvas').getBoundingClientRect(),d=devicePixelRatio;return JSON.stringify([r.left*d,r.top*d,r.width*d,r.height*d,scrollY])})()")).map(Math.round), pt = (x, y) => [String(Math.round(cv[0] + cv[2] * x)), String(Math.round(cv[1] + cv[3] * y))];
+  adb('shell', 'input', 'swipe', ...pt(0.2, 0.3), ...pt(0.8, 0.7), '600'); await sleep(400); adb('shell', 'input', 'stylus', 'swipe', ...pt(0.8, 0.3), ...pt(0.2, 0.7), '600'); await sleep(1200); shot('10-note');
+  let kept0 = JSON.parse(await notes()); ok(kept0.length === 1 && kept0[0].strokes.length === 2 && kept0[0].strokes.every((x) => x.p.length > 15), `note: handwriting is recorded (${kept0.map((x) => x.strokes.map((y) => y.p.length / 3))} points)`); ok(await ev('scrollY') === cv[4], 'note: writing does not move the page');
+  await sleep(1000); adb('shell', 'am', 'force-stop', ID); await sleep(1000); start(); await connect(); await until(() => ev("!!document.querySelector('.ap-hero')"), 'home after the note');
+  await go(page, "document.querySelector('.bn')"); ok(await notes() === JSON.stringify(kept0), 'note: it is back in its place after closing the application'); await ev("[...document.querySelectorAll('.bn-tools button')].pop().click()"); await sleep(500); ok(JSON.parse(await notes()).length === 0, 'note: it can be deleted'); await ev("document.querySelector('.bn-toast button').click()"); await sleep(600); ok(JSON.parse(await notes()).length === 1, 'note: and brought back');
+  await go('app/index.html#/notes', "document.querySelector('.np-card')"); shot('11-notes'); await ev("document.querySelector('.np-backup .button-primary').click()"); await until(() => /ChooserActivity|ResolverActivity/.test(adb('shell', 'dumpsys', 'activity', 'activities').split('\n').filter((l) => /ResumedActivity/.test(l)).join()), 'the share window of Android', 25); ok(true, 'note: the export opens the share window of Android'); adb('shell', 'input', 'keyevent', '4'); await sleep(2000);
+  kept0 = await notes(); const file = await ev(`BP_NOTES_STORE.all().then(l=>{const t=BP_NOTES_STORE.pack(l,{},Date.now()),b=BP_NOTES_STORE.unpack(t);return BP_NOTES_STORE.replaceAll([]).then(()=>BP_NOTES_STORE.addAll(BP_NOTES_STORE.merge([],b.notes).add)).then(()=>JSON.stringify(b.notes.length))})`); ok(file === '1' && await notes() === kept0, 'note: the backup file gives back the same handwriting');
+
   // Updates. The application really asks for latest-version.json; the answer is replaced here, because the tablet has no internet.
   const home = async (clean) => { await go('app/index.html#/settings', "document.querySelector('.ap-set')"); await go('app/index.html#/', "document.querySelector('.ap-hero')"); if (clean) { await sleep(1200); await forget(); } await ev('location.reload()'); await sleep(1500); await until(() => ev("document.readyState==='complete' && !!document.querySelector('.ap-hero') && !!(window.BP_UPDATE && BP_UPDATE.installed())"), 'home with updates'); await sleep(1200); };
   const forget = () => ev("localStorage.removeItem('bleuupanda.update'); sessionStorage.removeItem('bleuupanda.update')"), box = () => ev("(()=>{const d=document.querySelector('dialog.bp-up[open]');return d?(d.dataset.locked?'mandatory':'optional'):''})()"), press = (c) => ev(`document.querySelector('.bp-up-${c}').click()`);
@@ -83,13 +94,13 @@ Promise.race([watch, (async () => {
   answer = news({}); await home(true); adb('logcat', '-c'); await press('go'); await until(() => adb('logcat', '-d').split('\n').some((l) => /act=android\.intent\.action\.VIEW/.test(l) && l.includes('f10dashedt-glitch.github.io')), 'the official page opens in the browser', 20); ok(true, 'update: the button gives the official page to the browser');
   await sleep(1500); start(); await sleep(2500); ok(await ev("document.querySelectorAll('.bp-up ol li').length===4"), 'update: the installation is explained'); shot('08-update-steps');
   if (PUBLIC) {
-    const kept = await data();
+    const kept = await data(), keptNotes = await notes();
     adb('shell', 'am', 'force-stop', ID); adb('install', '-r', PUBLIC); const pack = adb('shell', 'dumpsys', 'package', ID);
     ok(pack.includes(`versionName=${VERSION.versionName}`) && !/flags=\[[^\]]*DEBUGGABLE/.test(pack), 'the public APK installs over the test APK, without uninstalling');
     start(); await sleep(12000); ok(adb('shell', 'dumpsys', 'activity', 'activities').split('\n').some((l) => /ResumedActivity/.test(l) && l.includes(ID)), 'the public APK opens and stays open'); shot('09-public-apk');
     const seen = await until(() => { adb('shell', 'uiautomator', 'dump', '/sdcard/u.xml'); const x = adb('shell', 'cat', '/sdcard/u.xml'); return /Accueil|Home|الرئيسية/.test(x) && x; }, 'the home screen of the public APK', 60); ok(!!seen, 'the public APK shows its home screen');
     adb('shell', 'am', 'force-stop', ID); adb('install', '-r', APK); start(); await connect(); await until(() => ev("!!document.querySelector('.ap-hero')"), 'home after the installations');
-    ok(kept.length > 100 && await data() === kept, 'installing over the old version keeps all the progress, results and settings');
+    ok(kept.length > 100 && await data() === kept, 'installing over the old version keeps all the progress, results and settings'); ok(await notes() === keptNotes, 'and the handwritten notes');
   }
   ok(!trouble.length, 'no error, no missing file, no request to the internet' + (trouble.length ? '\n  ' + [...new Set(trouble)].slice(0, 15).join('\n  ') : ''));
 })()]).catch((e) => { bad.push(e.message, ...trouble.slice(0, 5)); console.error('FAILED', e.message); const tell = (n, f) => { try { bad.push(n + ': ' + f()); } catch (x) { bad.push(n + ' not available: ' + x.message.slice(0, 120)); } };

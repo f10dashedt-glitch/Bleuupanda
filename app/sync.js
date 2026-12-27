@@ -2,12 +2,13 @@
    capture()  compares each course with its last known records and puts what changed in a queue kept on the device (IndexedDB).
    sync()     sends the queue and brings back newer records, only when a cloud is connected and a student is signed in.
 
-   A cloud is any object with these three functions (Firebase Auth + Cloud Firestore would be one, see app/README.md):
+   A cloud is any object with these three functions (app/cloud.js: Firebase Authentication + Cloud Firestore):
      user()        → the student's id, or null
      pull(cursor)  → { records: [{ record, data, rev, seen }], cursor }
-     push(ops)     → { acked: [op id], stale: [record] }     each op: { id, student, device, seq, type, record, at, data, rev, seen, status, tries }
+     push(ops, cursor) → { acked: [op id], stale: [record], cursor }     each op: { id, student, device, seq, type, record, at, data, rev, seen, status, tries }
    `seen` is { device: last seq included }. It lets a device recognise its own work after an interrupted synchronization,
-   so nothing is counted twice. NO CLOUD IS CONNECTED TODAY: state() then answers "local" and never "synced". */
+   so nothing is counted twice. Without a student signed in, state() answers "local" and never "synced".
+   Sticky Notes have their own database (app/notes-store.js) that this file never opens. */
 (function (root) {
   'use strict';
   const P = root.BP_PROGRESS;
@@ -33,7 +34,7 @@
       if (!up) return { k: n ? 'waiting' : 'offline', n };
       if (phase === 'run') return { k: 'syncing', n };
       if (phase === 'fail') return { k: 'failed', n };
-      return { k: n || !D || !D.last ? 'waiting' : 'synced', n, at: D ? D.last : 0 };
+      return { k: n || !D || !D.last ? 'queued' : 'synced', n, at: D ? D.last : 0 };
     }
     const tell = () => { if (onState) onState(state()); };
     function put(rec, data) {
@@ -46,7 +47,8 @@
       Object.keys(repo.keys()).forEach((c) => {
         const raw = repo.raw(c); if (raws[c] === raw) return; raws[c] = raw;
         const recs = P.toRecords(c, repo.read(c) || {});
-        Object.keys(recs).forEach((id) => { const s = P.stable(recs[id]); if (D.shadow[id] === s) return; D.shadow[id] = s; put(id, recs[id]); changed += 1; });
+        Object.keys(recs).forEach((id) => { if (/^english\/drafts\//.test(id)) return; const s = P.stable(recs[id]);        // texts written by the student stay here
+           if (D.shadow[id] === s) return; D.shadow[id] = s; put(id, recs[id]); changed += 1; });
       });
       return changed;
     }
@@ -72,7 +74,7 @@
       if (touched.length && onRemote) onRemote(touched);
     }
     // A course met for the first time on this device: only the fields its loader needs.
-    const skeleton = (c) => (c === 'english' ? { v: 1, xp: 0 } : c === 'grand' ? { v: 1 } : { v: 2, course: c, points: 0 });
+    const skeleton = (c) => (c === 'english' ? { v: 1, xp: 0 } : c === 'grand' || c === 'prefs' ? { v: 1 } : { v: 2, course: c, points: 0 });
 
     async function once(allowPull) {
       await scan();
@@ -82,7 +84,7 @@
         const ops = Object.values(D.queue).slice(0, 200); if (!ops.length) break;
         ops.forEach((o) => { o.student = student(); o.rev = D.rev[o.record] || 0; o.seen = Object.assign({}, D.seen[o.record], { [D.device]: o.seq }); o.status = 'sent'; D.sent[o.record] = { seq: o.seq, data: o.data }; });
         await keep();                                                            // written before sending: a cut here is recognised later
-        const a = await cloud.push(P.copy(ops));
+        const a = await cloud.push(P.copy(ops), D.cursor); if (a.cursor !== undefined && !a.stale.length) D.cursor = a.cursor;
         ops.forEach((o) => { if (!a.acked.includes(o.id)) return; D.base[o.record] = o.data; D.rev[o.record] = (a.revs || {})[o.record] || o.rev + 1; D.seen[o.record] = o.seen; delete D.sent[o.record]; if (D.queue[o.record] && D.queue[o.record].id === o.id) delete D.queue[o.record]; });
         await keep();
         if (!allowPull && a.stale.length) break;                                 // needs a merge: done on the next app screen
@@ -101,7 +103,16 @@
       }).then(() => { busy = null; tell(); return state(); });
       return busy;
     }
-    return { capture, sync, state, ready: load, connect(c) { cloud = c; tell(); return sync(); }, disconnect() { cloud = null; phase = 'idle'; tell(); }, get data() { return D; }, stop() { clearTimeout(timer); } };
+    /* One device, several students. The progress of the one who leaves is put aside on the device, whole, and comes back with their account.
+       Progress made before any account joins the first account that signs in. */
+    const owner = () => load().then(() => D.owner || null);
+    const own = (uid) => lock(async () => {
+      await load(); detect(); const old = D.owner || null; if (uid === old) return; if (!old || !uid) { D.owner = uid; if (!uid) { D.cursor = null; D.last = 0; ['base', 'rev', 'seen', 'sent', 'shadow'].forEach((k) => { D[k] = {}; }); Object.keys(raws).forEach((k) => delete raws[k]); detect(); } await keep(); return; }
+      const names = Object.keys(repo.keys()), texts = {}; names.forEach((c) => { texts[c] = repo.raw(c); }); await kv.set('kept:' + old, { D, texts });
+      const back = await kv.get('kept:' + uid); names.forEach((c) => repo.drop(c)); Object.keys(raws).forEach((k) => delete raws[k]); D = null; await kv.set('sync', back ? back.D : null); await load(); D.owner = uid;
+      if (back) Object.keys(back.texts).forEach((c) => repo.put(c, back.texts[c])); await keep(); await kv.set('kept:' + uid, null); if (onRemote) onRemote(names);
+    });
+    return { capture, sync, state, owner, own, ready: load, connect(c, calm) { cloud = c; tell(); return calm ? capture() : sync(); }, disconnect() { cloud = null; phase = 'idle'; tell(); }, get data() { return D; }, stop() { clearTimeout(timer); } };
   }
 
   root.BP_SYNC = { create, memory, idb };
@@ -111,10 +122,15 @@
   const live = create({ repo: P, kv: idb('bleupanda'), online: () => navigator.onLine !== false, now: () => Date.now(), onState: (s) => dispatchEvent(new CustomEvent('bp:sync', { detail: s })), onRemote: (l) => dispatchEvent(new CustomEvent('bp:progress', { detail: l })) });
   const quiet = (p) => p.catch(() => {});                                        // private windows may refuse IndexedDB: lessons still save by themselves
   root.BP_SYNC.live = live; root.BP_SYNC.quiet = quiet;
-  const go = () => quiet(live.sync({ pushOnly: !app }));
-  addEventListener('online', go); addEventListener('offline', () => quiet(live.capture()));
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') quiet(live.capture()); else go(); });
+  /* Few exchanges, to stay inside the free plan: work leaves after 5 minutes, at the end of a lesson or when the connection returns; news of another device are asked every 15 minutes at most. */
+  const go = (min) => quiet(live.ready().then(() => { const s = live.state(), old = Date.now() - live.data.last; return s.k !== 'failed' && old >= 0 && old < (s.n ? (min === undefined ? 5 : min) : app ? 15 : 1e9) * 60000 ? live.capture() : live.sync({ pushOnly: !app }); }));
+  addEventListener('online', () => go(0)); addEventListener('offline', () => quiet(live.capture()));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') quiet(live.capture().then((n) => (live.state().n ? go(0) : n))); else go(1); });
   addEventListener('pagehide', () => quiet(live.capture()));
   setInterval(() => { if (document.visibilityState === 'visible') go(); }, 60000);
-  setTimeout(go, 1500);
+  setTimeout(() => go(app ? 0 : 5), 1500);
+  /* The account is loaded only when there is one; app/app.js loads it for the settings. */
+  let had = null; try { had = localStorage.getItem('bleuupanda.account'); } catch (e) { /* blocked */ }
+  root.BP_SYNC.account = () => root.BP_SYNC.loading || (root.BP_SYNC.loading = ['cloud-config.js', 'cloud.js'].reduce((p, f) => p.then(() => new Promise((yes) => { const s = document.createElement('script'); s.src = '../app/' + f; s.onload = s.onerror = yes; document.body.appendChild(s); })), Promise.resolve()).then(() => root.BP_ACCOUNT || null));
+  if (had) root.BP_SYNC.account();
 })(typeof window !== 'undefined' ? window : globalThis);

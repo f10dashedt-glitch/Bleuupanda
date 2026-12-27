@@ -418,7 +418,7 @@
     return `
       <h2 class="su-h2">${t('step_' + step)}</h2>
       <p class="su-note su-dari-note" id="su-dari-note"${p.dar ? '' : ' hidden'}>${t('dariMissing')}</p>
-      <div class="su-prose" id="su-explain" tabindex="-1">${p.body}</div>
+      <div class="su-prose" id="su-explain" tabindex="-1" data-note="concept/${id}/${step}">${p.body}</div>
       <div class="su-alt" id="su-alt">${p.bar}</div>
       <div class="su-actions">
         <a class="button button-primary" href="${stepHref(id, next)}">${t('readNext')} <span aria-hidden="true">→</span></a>
@@ -484,6 +484,7 @@
     markDay(); save();
     return gained;
   }
+  const noteC = (q) => (q.concept ? ` data-note-c="${q.concept}"` : '');
   function renderQuestion() {
     const host = $('#quiz'); if (!host) return;
     const q = quiz.qs[quiz.i], order = quiz.orders[quiz.i], n = quiz.qs.length;
@@ -494,7 +495,7 @@
       <div class="su-qhead"><span>${t('qOf', { i: quiz.i + 1, n })}</span><span class="su-dots" aria-hidden="true">${quiz.qs.map((_, k) => `<i class="${k < quiz.i ? (quiz.results[k] ? 'ok' : 'ko') : k === quiz.i ? 'cur' : ''}"></i>`).join('')}</span></div>
       <form class="su-q" novalidate>
         <fieldset>
-          <legend class="su-stem">${L(q.stem)}</legend>
+          <legend class="su-stem" data-note="question/${q.id}/stem"${noteC(q)}>${L(q.stem)}</legend>
           <p class="su-qmeta"><span>${t('skill')} : ${L(q.skill)}</span><span>${t('difficulty')} : <span aria-hidden="true">${'●'.repeat(q.difficulty)}${'○'.repeat(3 - q.difficulty)}</span><span class="su-sr">${q.difficulty}/3</span></span></p>
           <div class="su-options">${order.map((oi, k) => `<label class="su-option" data-oi="${oi}"><input type="radio" name="opt" value="${oi}"><span class="su-letter" aria-hidden="true">${LETTERS[k]}</span><span class="su-otext">${L(q.options[oi].t)}</span></label>`).join('')}</div>
         </fieldset>
@@ -532,13 +533,13 @@
     if (correct) {
       label.classList.add('is-correct');
       lockOptions(form);
-      fb.innerHTML = `<div class="su-fb su-fb-ok"><p><strong>${first ? t('correct') : t('correctRetry')}</strong></p><p>${L(q.explanation)}</p></div>`;
+      fb.innerHTML = `<div class="su-fb su-fb-ok" data-note="question/${q.id}/correction"${noteC(q)}><p><strong>${first ? t('correct') : t('correctRetry')}</strong></p><p>${L(q.explanation)}</p></div>`;
       resolve(form);
     } else {
       label.classList.add('is-wrong');
       sel.checked = false; sel.disabled = true;
       const tag = q.options[oi].mis, why = q.options[oi].why;
-      fb.innerHTML = `<div class="su-fb su-fb-ko"><p><strong>${t('wrong')}</strong></p>${why ? `<p>${L(why)}</p>` : ''}${tag && S.misconceptions[tag] ? `<p class="su-mis">${t('misLabel')} : ${L(S.misconceptions[tag])}</p>` : ''}</div>`;
+      fb.innerHTML = `<div class="su-fb su-fb-ko" data-note="question/${q.id}/mistake"${noteC(q)}><p><strong>${t('wrong')}</strong></p>${why ? `<p>${L(why)}</p>` : ''}${tag && S.misconceptions[tag] ? `<p class="su-mis">${t('misLabel')} : ${L(S.misconceptions[tag])}</p>` : ''}</div>`;
       actions.innerHTML = `<button class="button button-primary" type="submit">${t('retry')}</button><button class="button su-button-ghost" type="button" data-act="solution">${t('showSolution')}</button>`;
       actions.querySelector('[data-act="solution"]').addEventListener('click', () => showSolution(form));
     }
@@ -551,7 +552,7 @@
     lockOptions(form);
     form.querySelector(`label[data-oi="${q.answer}"]`).classList.add('is-correct');
     const fb = $('.su-feedback', form);
-    fb.insertAdjacentHTML('beforeend', `<div class="su-fb su-fb-sol"><p><strong>${t('solution')}</strong> · ${t('answerIs', { l: LETTERS[order.indexOf(q.answer)] })}</p><p>${L(q.explanation)}</p></div>`);
+    fb.insertAdjacentHTML('beforeend', `<div class="su-fb su-fb-sol" data-note="question/${q.id}/correction"${noteC(q)}><p><strong>${t('solution')}</strong> · ${t('answerIs', { l: LETTERS[order.indexOf(q.answer)] })}</p><p>${L(q.explanation)}</p></div>`);
     typeset(fb);
     resolve(form);
   }
@@ -788,7 +789,7 @@
         <p class="su-muted">${t('fcDue', { n: q.length })}</p>
         <div class="su-recall" data-id="${item.id}">
           <p class="su-card-kind">${t('kind_' + item.kind)} · ${t('conceptN', { n: cnum(item.concept) })} · ${ctitle(item.concept)} ${tags.map((g) => `<span class="su-tag su-tag-${g}">${t('why_' + g)}</span>`).join('')}</p>
-          <p class="su-recall-q">${L(item.q)}</p>
+          <div class="su-recall-q" data-note="recall/${item.id}/question" data-note-c="${item.concept}">${L(item.q)}</div>
           <label class="su-sr" for="rc-answer">${t('rcAnswerLabel')}</label>
           <textarea id="rc-answer" class="su-textarea" rows="4" placeholder="${t('rcPlaceholder')}"></textarea>
           <div class="su-actions"><button class="button button-primary" type="button" data-act="reveal">${t('reveal')}</button></div>
@@ -1033,6 +1034,20 @@
     });
   }
 
+  /* ───────── One piece of the course, to read again beside its Sticky Notes (app/notes.js). Nothing is scored here. ───────── */
+  const NOTE_UI = { fr: ['Relire', 'Correction', 'Étape {i}', 'Réponse', 'Ouvrir le concept', 'Mes notes', 'Ce contenu n’existe plus dans le cours. Ta note est toujours dans « Mes notes ».'], en: ['Read again', 'Correction', 'Step {i}', 'Answer', 'Open the concept', 'My notes', 'This content is no longer in the course. Your note is still in “My notes”.'], ar: ['إعادة القراءة', 'التصحيح', 'المرحلة {i}', 'الجواب', 'افتح المفهوم', 'ملاحظاتي', 'لم يعد هذا المحتوى في الدرس. ملاحظتك ما زالت في «ملاحظاتي».'] };
+  function viewNote(kind, id) {
+    const u = NOTE_UI[lang() === 'ary' ? 'ar' : lang()] || NOTE_UI.fr, q = kind === 'question' && allQuestions().find((x) => x.id === id), r = kind === 'recall' && S.recall.find((x) => x.id === id);
+    const pap = kind === 'exam' && (S.papers || []).find((p) => id.startsWith(p.id + '.')), [pi, qi] = pap ? id.slice(pap.id.length + 1).split('.') : [], ex = pap && pap.parts[pi] && pap.parts[pi].q[qi], c = kind === 'concept' && S.concepts[id] ? id : q ? q.concept : r ? r.concept : ex ? ex.c : null;
+    const part = (h, a, html, open) => `<details class="su-panel"${open ? ' open' : ''}><summary><strong>${h}</strong></summary><div class="su-prose" data-note="${kind}/${id}/${a}">${html}</div></details>`;
+    let body = `<p class="su-note">${u[6]}</p>`;
+    if (kind === 'concept' && c) body = ['sci', 'child'].map((k, i) => part(t('step_' + k), k, L(S.concepts[id][k]), !i)).join('');
+    else if (q) { const x = (S.tutor || {})[q.id] || {}, ch = S.challenges.find((k) => k.questions.includes(q)); body = `${ch ? `<div class="su-statement">${L(ch.intro)}</div>` : ''}<div class="su-panel"><div class="su-stem" data-note="question/${id}/stem">${L(q.stem)}</div></div>${(x.guidedSteps || []).map((g, i) => part(u[2].replace('{i}', i + 1) + ' · ' + L(g.goal), 'step-' + (i + 1), L(g.text))).join('')}${part(u[1], 'correction', `<p><strong>${L(q.options[q.answer].t)}</strong></p>${x.completeSolution ? L(x.completeSolution) : `<p>${L(q.explanation)}</p>`}`)}`; }
+    else if (r) body = `<div class="su-panel"><div class="su-stem" data-note="recall/${id}/question">${L(r.q)}</div></div>${part(u[3], 'answer', L(r.a))}`;
+    else if (ex) body = `<div class="su-panel"><div class="su-stem" data-note="exam/${id}/question">${L(ex.ask)}</div></div>${part(u[1], 'correction', L(ex.sol))}`;
+    return `<section class="su-block su-again"${c ? ` data-note-c="${c}"` : ''}><p class="su-crumb"><a href="../app/index.html#/notes">${u[5]}</a></p><h1 class="su-h1" tabindex="-1">${c && S.concepts[c] ? ctitle(c) : u[0]}</h1>${body}${c && S.concepts[c] ? `<p class="su-actions"><a class="button button-primary" href="#/${SESSION ? 'session' : 'learn'}/${c}">${u[4]}</a></p>` : ''}</section>`;
+  }
+
   /* ───────── Chrome, router ───────── */
   function route() {
     const parts = (location.hash || '#/overview').replace(/^#\/?/, '').split('/');
@@ -1072,6 +1087,7 @@
     else if (r.name === 'lab' && LAB) html = '<div id="lab"></div>';
     else if (r.name === 'exam' && EXAM) html = '<div id="exam"></div>';
     else if (r.name === 'cahier' && BOOK) html = '<div id="cahier"></div>';
+    else if (r.name === 'note') html = viewNote(r.a, r.b);
     else if (r.name === 'session' && SESSION && S.concepts[r.a]) html = '<div id="session"></div>';
     else html = viewOverview();
     view().innerHTML = html;

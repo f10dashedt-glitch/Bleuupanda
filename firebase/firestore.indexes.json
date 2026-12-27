@@ -1,0 +1,6 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    { "collectionGroup": "courses", "fieldPath": "r", "indexes": [] }
+  ]
+}

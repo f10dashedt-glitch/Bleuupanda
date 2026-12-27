@@ -10,6 +10,9 @@ One application, two ways to open it: the website (`app/index.html`) and the And
 | Navigation, state of the synchronization, Android back button (on every page) | `app/shell.js`, `app/shell.css` |
 | Progress: read, merge, backup | `app/progress.js` |
 | Offline queue and synchronization | `app/sync.js` |
+| Account and cloud (Firebase), settings of the project, account screen | `app/cloud.js`, `app/cloud-config.js`, `app/account.js` |
+| Security rules of the cloud | `firebase/firestore.rules`, `firebase/firestore.indexes.json`, `firebase.json` |
+| Sticky Notes: storage and backup file, notes on the page, screen "My mistakes and notes" | `app/notes-store.js`, `app/notes.js`, `app/notes.css`, `app/notes-page.js` |
 | Paper work for the PDF lessons | `app/sheets.js`, page pictures in `need_image/pages/` |
 | Paper-First session of the science lessons | `learn/paper-session.js`, `learn/paper-session.css`, experiments in `learn/sim.js` and `*/content/explore.js` |
 | Lesson engine and content | `suites/app.js`, `<lesson>/content/` ; English: `english/` |
@@ -79,11 +82,41 @@ An update replaces the files of the application, never its data (`localStorage`,
 ## Progress
 
 - Each lesson keeps its own `localStorage` key, unchanged: `bleuupanda.<lesson>.v1`, `bleuupanda.english.v1`. The application's own data is `bleuupanda.grand`.
-- The website and the Android application do not share storage. To move: Settings > Export on one, Import on the other. Import merges, it never replaces.
+- The website and the Android application do not share storage. To move: Settings > Export on one, Import on the other. Import merges, it never replaces. Notes have their own file: Notes > Export.
 
-## Synchronization: prepared, not connected
+## Accounts and synchronization
 
-`app/sync.js` saves first on the device, keeps a queue in IndexedDB, sends it when the connection returns, and merges without losing or counting twice. It is tested with a pretend cloud (`app/verify-sync.js`). **There is no real cloud yet**, so the application says that progress is saved on this device and never says "synchronized". To connect one (Firebase Auth and Firestore, for example), write a remote with the methods described at the top of `app/sync.js` and give it to `BP_SYNC`.
+**State: written and tested, waiting for a Firebase project.** While `app/cloud-config.js` is empty, no account is offered and nothing is sent. The application never says "synchronized" before the cloud has answered.
+
+`app/sync.js` saves first on the device, keeps a queue in IndexedDB, sends it when the connection returns, and merges without losing or counting twice. `app/cloud.js` signs the student in and talks to Cloud Firestore, through their public addresses, without a library.
+
+### Connect Firebase, once
+
+1. On https://console.firebase.google.com create a project on the free plan (Spark). Analytics is not needed.
+2. **Authentication > Sign-in method**: enable **Email/Password** only.
+3. **Firestore Database > Create database**, production mode, a location in Europe. In **Rules**, paste `firebase/firestore.rules` and publish.
+4. **Firestore > Indexes > Single field > Add exemption**: collection `courses`, field `r`, everything disabled (the same as `firebase/firestore.indexes.json`). Without it every small record is indexed for nothing.
+5. **Project settings > Your apps > Web app**: copy `apiKey` and `projectId` into `app/cloud-config.js`. They are public by design; the rules protect the data. Never add a service account key.
+6. `npm test`, push, open the settings on two devices with the same account.
+
+If you restrict the key to some websites in Google Cloud, allow the address of the site and `https://localhost` (the Android application).
+
+### What is sent, and how little
+
+- Sent: finished steps, results of exercises, mastery, weak concepts, Grand Challenge, review dates, statistics, language. Never sent: Sticky Notes, handwriting, English texts of the student, theme.
+- One document per student (`rev`) and one per lesson. Nothing new: 1 reading. A change: 2 writings, whatever the number of answers, with only the changed records inside.
+- Work leaves after 5 minutes, when the application is left, or when the connection returns. Another device is checked every 15 minutes at most.
+- Two devices at the same time: the second writing is refused by the cloud, then pulled, merged and sent again.
+- Signing out erases nothing on the device. If another student signs in, the progress of the first is put aside on the device and comes back with their account. Notes belong to the device, not to an account.
+
+Tests: `node app/verify-cloud.js` (pretend Firebase, in `npm test`), and the same story with the real emulators and rules in **Actions > Firebase rules and synchronization**.
+
+## Sticky Notes
+
+- Database `bleupanda-notes` (IndexedDB), apart from progress. `app/verify-notes.js` checks that no file of the synchronization opens it, and that no file of the notes can use the internet.
+- A place that can receive a note has `data-note="kind/item/part"` (`data-note-c` for the concept, `data-note-course` when the page is not the lesson). To add one in a new screen, write this attribute with a stable id: nothing else. Displayed formulas inside get their own button.
+- Never rename an id that students may have used. A note whose place is gone stays readable in "My mistakes and notes".
+- Backup file: `{ format: "bleupanda-notes", version, notes, labels }`. To change the format, raise `VERSION` in `app/notes-store.js` and add the conversion to `MIGRATE`; old files stay readable, newer files are refused with a clear message.
 
 ## Migration to Paper-First
 

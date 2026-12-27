@@ -1,5 +1,5 @@
 /* node app/verify-sync.js · progress repository, merge rules, queue and synchronization, with a pretend cloud and two devices.
-   It proves the logic. It does not prove a real cloud: none is connected yet. */
+   It proves the logic; app/verify-cloud.js proves the cloud itself. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 let n = 0; const bad = []; const ok = (c, m) => { n += 1; if (!c) bad.push(m); }; const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), `${m}: ${JSON.stringify(a)} instead of ${JSON.stringify(b)}`);
 const w = { console, setTimeout, clearTimeout }; w.window = w; vm.createContext(w);

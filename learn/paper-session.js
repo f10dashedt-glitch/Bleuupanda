@@ -111,7 +111,8 @@
     const order = (it, n) => { if (!it.s.o) { const a = Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } it.s.o = a; } return it.s.o; };
     const opts = (it, list, right, over) => `<div class="su-options ps-options">${order(it, list.length).map((i, k) => `<button type="button" class="su-option ps-opt${it.s.sel === i ? ' is-picked' : ''}${(it.s.bad || []).includes(i) ? ' is-wrong' : ''}${over && i === right ? ' is-correct' : ''}" data-p="sel:${i}" aria-pressed="${it.s.sel === i}"${over || (it.s.bad || []).includes(i) ? ' disabled' : ''}><span class="su-letter" aria-hidden="true">${'ABCD'[k]}</span><span class="su-otext">${L(list[i])}</span></button>`).join('')}</div>`;
     const two = (a, b) => `<div class="ps-split"><div class="ps-main">${a}</div><div class="ps-side">${b}</div></div>`;
-    const stem = (q) => `<div class="ps-sheet"><p class="ps-stem">${L(q.stem)}</p><p class="ps-skill">${t('skill')} : ${L(q.skill)}</p></div>`;
+    const noteC = (c) => (c ? ` data-note-c="${c}"` : '');
+    const stem = (q) => `<div class="ps-sheet" data-note="question/${q.id}/stem"${noteC(q.concept)}><p class="ps-stem" data-note-q>${L(q.stem)}</p><p class="ps-skill">${t('skill')} : ${L(q.skill)}</p></div>`;
 
     /* ───────── Screens ───────── */
     const D = {
@@ -119,19 +120,19 @@
       rebuild(it) { return prompt(it, 'rebuild_h', 'rebuild_p', 'bleupanda_writing'); },
       predict(it) {
         const x = !it.q && exploreOf(S, id), q = it.q ? Q[it.q] : null, list = x ? x.ask.q.o : q.options.map((o) => o.t), s = it.s;
-        const left = `<div class="ps-sheet">${x ? `<p>${L(x.ask.s)}</p>` : ''}<p class="ps-stem">${L(x ? x.ask.q.q : q.stem)}</p></div>`;
+        const left = `<div class="ps-sheet" data-note="${x ? `concept/${id}/experiment` : `question/${q.id}/stem`}"${noteC(id)}>${x ? `<p>${L(x.ask.s)}</p>` : ''}<p class="ps-stem">${L(x ? x.ask.q.q : q.stem)}</p></div>`;
         const right = s.gate ? `${opts(it, list)}<div class="su-actions">${btn('keep', t('keep'), false, s.sel === undefined)}</div>` : `<div class="ps-wait">${pic('bleupanda_thinking')}<p>${t('predict_p')}</p></div><div class="su-actions">${btn('gate', t('written'))}${link('skip', t('skip'))}</div>`;
         return [t('predict_h'), two(left, right)];
       },
       sim(it) {
         const x = exploreOf(S, id), a = x.ask, p = run().q.find((k) => k.t === 'predict').s.sel, s = it.s;
         const verdict = s.done ? `<div class="su-fb ${p === 0 ? 'su-fb-ok' : 'su-fb-sol'}">${p !== undefined ? `<p><strong>${t(p === 0 ? 'right' : 'notyet')}</strong></p>` : ''}<p>${L(a.q.o[0])}</p><p><strong>${t('because')}</strong> · ${L(a.q.h)}</p></div>` : '';
-        return [t('sim_h'), two(`<div id="ps-sim"></div>`, `<div class="ps-sheet"><p>${L(a.s)}</p><p class="ps-stem">${L(a.q.q)}</p></div>${p !== undefined ? `<p class="su-muted">${t('was')} : ${L(a.q.o[p])}</p>` : ''}${verdict}<div class="su-actions">${s.done ? btn('next', t('next')) : `${btn('simdone', t('sim_done'), false, !s.moved)}<span class="su-muted" id="ps-first"${s.moved ? ' hidden' : ''}>${t('sim_first')}</span>`}</div>`)];
+        return [t('sim_h'), two(`<div id="ps-sim"></div>`, `<div class="ps-sheet" data-note="concept/${id}/experiment"><p>${L(a.s)}</p><p class="ps-stem">${L(a.q.q)}</p></div>${p !== undefined ? `<p class="su-muted">${t('was')} : ${L(a.q.o[p])}</p>` : ''}${verdict}<div class="su-actions">${s.done ? btn('next', t('next')) : `${btn('simdone', t('sim_done'), false, !s.moved)}<span class="su-muted" id="ps-first"${s.moved ? ' hidden' : ''}>${t('sim_first')}</span>`}</div>`)];
       },
       learn(it) {
         const c = S.concepts[id], k = it.s.child ? 'child' : 'sci';
         h.viewed(id, k);
-        return [t('learn_h'), `<p class="ps-do">${t('learn_p')}</p><div class="ps-tabs" role="group"><button type="button" class="lab-chip${k === 'sci' ? ' is-on' : ''}" aria-pressed="${k === 'sci'}" data-p="ex:sci">${t('formal')}</button><button type="button" class="lab-chip${k === 'child' ? ' is-on' : ''}" aria-pressed="${k === 'child'}" data-p="ex:child">${t('simple')}</button></div><div class="su-prose ps-prose">${L(c[k])}</div><div class="su-actions">${btn('next', t('next'))}</div>`];
+        return [t('learn_h'), `<p class="ps-do">${t('learn_p')}</p><div class="ps-tabs" role="group"><button type="button" class="lab-chip${k === 'sci' ? ' is-on' : ''}" aria-pressed="${k === 'sci'}" data-p="ex:sci">${t('formal')}</button><button type="button" class="lab-chip${k === 'child' ? ' is-on' : ''}" aria-pressed="${k === 'child'}" data-p="ex:child">${t('simple')}</button></div><div class="su-prose ps-prose" data-note="concept/${id}/${k}">${L(c[k])}</div><div class="su-actions">${btn('next', t('next'))}</div>`];
       },
       ask(it) { return question(it, 'ask_h'); },
       fix(it) { return question(it, 'fix_h', t('fix_p')); },
@@ -148,32 +149,32 @@
     };
     function prompt(it, title, text, image) {
       const r = R[it.r], s = it.s;
-      return [t(title), two(`<div class="ps-sheet"><p class="ps-from">${h.title(r.concept)}</p><p class="ps-stem">${L(r.q)}</p></div>`,
-        s.open ? `<div class="su-fb su-fb-sol"><p><strong>${t('answer')}</strong></p><p>${L(r.a)}</p></div><div class="su-actions ps-grade">${btn('grade:good', t('m_yes'))}${btn('grade:hard', t('m_part'), true)}${btn('grade:again', t('m_no'), true)}</div>`
+      return [t(title), two(`<div class="ps-sheet" data-note="recall/${r.id}/question"${noteC(r.concept)}><p class="ps-from">${h.title(r.concept)}</p><p class="ps-stem" data-note-q>${L(r.q)}</p></div>`,
+        s.open ? `<div class="su-fb su-fb-sol" data-note="recall/${r.id}/answer"${noteC(r.concept)}><p><strong>${t('answer')}</strong></p><p>${L(r.a)}</p></div><div class="su-actions ps-grade">${btn('grade:good', t('m_yes'))}${btn('grade:hard', t('m_part'), true)}${btn('grade:again', t('m_no'), true)}</div>`
           : `<div class="ps-wait">${pic(image)}<p>${t(text)}</p></div><div class="su-actions">${btn('open', t('compare'))}${link('skip', t('skip'))}</div>`)];
     }
     // What a wrong option says about the reasoning. The diagnosis is written in the course for that exact option.
     function wrongBox(q, i) {
       const o = q.options[i], m = o.mis && S.misconceptions[o.mis];
-      return `<div class="su-fb su-fb-ko"><p><strong>${t('ko')}</strong></p>${o.why ? `<p><b>${t('think')}</b> · ${L(o.why)}</p>` : ''}${m ? `<p class="su-mis">${t('trap')} : ${L(m)}</p>` : ''}</div>`;
+      return `<div class="su-fb su-fb-ko" data-note="question/${q.id}/mistake"${noteC(q.concept)}><p><strong>${t('ko')}</strong></p>${o.why ? `<p><b>${t('think')}</b> · ${L(o.why)}</p>` : ''}${m ? `<p class="su-mis">${t('trap')} : ${L(m)}</p>` : ''}</div>`;
     }
     function question(it, title, note) {
       const q = Q[it.q], s = it.s, over = s.ok || s.sol, bad = s.bad || [], pre = it.t === 'ask' && run().q.find((k) => k.t === 'predict' && k.q === it.q), was = pre && pre.s.sel !== undefined && s.first === undefined ? `<p class="ps-do">${t('ask_was', { p: L(q.options[pre.s.sel].t) })}</p>` : '';
-      const fb = (bad.length && !s.ok ? wrongBox(q, bad[bad.length - 1]) : '') + (over ? `<div class="su-fb ${s.ok ? 'su-fb-ok' : 'su-fb-sol'}"><p><strong>${t(s.ok ? (s.first ? 'ok' : 'okHelp') : 'sol')}</strong></p><p>${L(q.explanation)}</p></div>` : '');
+      const fb = (bad.length && !s.ok ? wrongBox(q, bad[bad.length - 1]) : '') + (over ? `<div class="su-fb ${s.ok ? 'su-fb-ok' : 'su-fb-sol'}" data-note="question/${q.id}/correction"${noteC(q.concept)}><p><strong>${t(s.ok ? (s.first ? 'ok' : 'okHelp') : 'sol')}</strong></p><p>${L(q.explanation)}</p></div>` : '');
       return [t(title), two(stem(q), `${note ? `<p class="ps-do">${note}</p>` : ''}${was}${opts(it, q.options.map((o) => o.t), q.answer, over)}<div class="su-feedback" aria-live="polite">${fb}</div><div class="su-actions">${over ? btn('next', t('next')) : btn('check', t('check'), false, s.sel === undefined) + (bad.length ? link('sol', t('stuck')) : '')}</div>`)];
     }
     /* A paper exercise: write (nothing to tap but help) → check (the options appear) → correction beside the sheet. */
-    function helps(q) { const x = (S.tutor || {})[q.id] || {}; return (x.hints || []).map((k, i) => ({ l: t('hintn', { i: i + 1 }), b: L(k) })).concat((x.guidedSteps || []).map((g, i) => ({ l: `${t('stepn', { i: i + 1 })} · ${L(g.goal)}`, b: L(g.text) + (g.check ? `<details class="su-think"><summary>${L(g.check.q)}</summary>${L(g.check.a)}</details>` : '') }))); }
+    function helps(q) { const x = (S.tutor || {})[q.id] || {}; return (x.hints || []).map((k, i) => ({ l: t('hintn', { i: i + 1 }), b: L(k) })).concat((x.guidedSteps || []).map((g, i) => ({ l: `${t('stepn', { i: i + 1 })} · ${L(g.goal)}`, n: i + 1, b: L(g.text) + (g.check ? `<details class="su-think"><summary>${L(g.check.q)}</summary>${L(g.check.a)}</details>` : '') }))); }
     function sheet(it, title, text) {
       const q = Q[it.q], x = (S.tutor || {})[q.id] || {}, s = it.s, over = s.ok || s.sol, bad = s.bad || [], H = helps(q), n = Math.min(s.h || 0, H.length), free = it.t !== 'transfer' || s.first !== undefined;
-      const open = n && !over ? `<ol class="ps-hints">${H.slice(0, n).map((k) => `<li><b>${k.l}</b><div>${k.b}</div></li>`).join('')}</ol>` : '';
-      const lesson = free && !over ? `<details class="ps-course"><summary>${t('course')}</summary><div class="su-prose">${L(S.concepts[q.concept].sci)}</div></details>` : '';
+      const open = n && !over ? `<ol class="ps-hints">${H.slice(0, n).map((k) => `<li${k.n ? ` data-note="question/${q.id}/step-${k.n}"${noteC(q.concept)}` : ''}><b>${k.l}</b><div>${k.b}</div></li>`).join('')}</ol>` : '';
+      const lesson = free && !over ? `<details class="ps-course"><summary>${t('course')}</summary><div class="su-prose" data-note="concept/${q.concept}/sci">${L(S.concepts[q.concept].sci)}</div></details>` : '';
       let side;
       if (over) {
         const goals = (x.guidedSteps || []).map((g) => L(g.goal)).concat(t('concl')), tick = s.tick || [];
         side = `<div class="su-fb ${s.ok ? 'su-fb-ok' : 'su-fb-sol'}"><p><strong>${t(s.ok ? (s.first ? 'ok' : 'okHelp') : 'sol')}</strong> ${L(q.options[q.answer].t)}</p></div>
           ${bad.length ? wrongBox(q, bad[0]).replace(`<p><strong>${t('ko')}</strong></p>`, '') : ''}
-          <div class="ps-sol"><h3 class="su-h3">${t('sol')}</h3>${x.completeSolution ? L(x.completeSolution) : `<p>${L(q.explanation)}</p>`}</div>
+          <div class="ps-sol" data-note="question/${q.id}/correction"${noteC(q.concept)}><h3 class="su-h3">${t('sol')}</h3>${x.completeSolution ? L(x.completeSolution) : `<p>${L(q.explanation)}</p>`}</div>
           <fieldset class="ps-self"><legend>${t('self')}</legend>${goals.map((g, i) => `<label><input type="checkbox" data-tick="${i}"${tick.includes(i) ? ' checked' : ''}> <span>${g}</span></label>`).join('')}<p class="su-muted">${t('self_p')}</p></fieldset>
           <div class="su-actions">${btn('next', t('next'))}</div>`;
       } else if (s.gate) {

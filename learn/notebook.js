@@ -76,7 +76,7 @@
 
     function item(id) {
       const it = N.items[id], r = rec(id), n = it.hints.length, tool = `<div class="nb-tool"><p><b>${t('notion')}</b></p>${L(it.notion)}<p><b>${t('see')}</b></p>${L(it.see)}</div>`;
-      const left = `<div class="ps-sheet nb-stem"><p class="ps-from">${t(it.type)} · ${t('page', { n: it.page })}</p><div class="ps-stem">${L(it.stem)}</div></div>
+      const left = `<div class="ps-sheet nb-stem" data-note="notebook/${id}/stem"><p class="ps-from">${t(it.type)} · ${t('page', { n: it.page })}</p><div class="ps-stem" data-note-q>${L(it.stem)}</div></div>
         <p class="su-muted nb-src">${t(it.own ? 'own' : 'theirs')}</p>${it.flag ? `<aside class="nb-flag"><b>${t('flag')}</b><p>${L(it.flag)}</p></aside>` : ''}
         ${r.s > 0 ? `<details class="ps-course"${lost ? ' open' : ''}><summary>${t('notion')}</summary>${tool}</details>` : ''}`;
       let right = '';
@@ -90,15 +90,15 @@
       }
       if (r.s >= 3) {
         const v = it.variant;
-        right = `${say(fb)}<h2 class="su-h2">${t('corr')}</h2><ol class="nb-sol">${it.sol.map(([a, b]) => `<li><div>${L(a)}</div><p class="nb-why"><b>${t('why')}</b> ${L(b)}</p></li>`).join('')}</ol>
+        right = `${say(fb)}<h2 class="su-h2">${t('corr')}</h2><ol class="nb-sol">${it.sol.map(([a, b], i) => `<li data-note="notebook/${id}/step-${i + 1}"><div>${L(a)}</div><p class="nb-why"><b>${t('why')}</b> ${L(b)}</p></li>`).join('')}</ol>
           <fieldset class="nb-crit"><legend>${t('critH')}</legend><p class="su-muted">${t('critP')}</p>${it.crit.map((x, i) => `<label><input type="checkbox" data-c="${i}"${r.crit[i] ? ' checked' : ''}> <span>${L(x)}</span></label>`).join('')}</fieldset>
           <h3 class="su-h3">${t('blockH')}</h3><div class="nb-block">${['none', 'idea', 'calc', 'write'].map((k) => `<button type="button" class="button su-button-ghost" aria-pressed="${r.b === k}" data-b="b:${k}">${t('b_' + k)}</button>`).join('')}</div>
           ${r.b ? `<p class="su-note" role="status">${t('r_' + r.b)}${r.b === 'idea' ? ` <a class="text-link" href="#/session/${it.c}">${t('course')}</a>` : ''}</p>` : ''}`;
         if (r.s === 3) right += `<div class="su-actions">${btn('var', t('varB'), 1)}</div>`;
-        if (r.s >= 4) right += `<section class="nb-var" id="nb-var" tabindex="-1"><h2 class="su-h2">${t('varB')}</h2><p class="su-muted">${t('varP')}</p><div class="ps-sheet"><div class="ps-stem">${L(v.stem)}</div></div>${r.vh ? `<p class="su-note">${L(v.hint)}</p>` : ''}
+        if (r.s >= 4) right += `<section class="nb-var" id="nb-var" tabindex="-1"><h2 class="su-h2">${t('varB')}</h2><p class="su-muted">${t('varP')}</p><div class="ps-sheet" data-note="notebook/${id}/variant"><div class="ps-stem">${L(v.stem)}</div></div>${r.vh ? `<p class="su-note">${L(v.hint)}</p>` : ''}
           ${r.s === 4 ? `${boxes(v.parts, r.a, 'v')}${say(vfb)}<div class="su-actions">${btn('vcheck', t('check'), 1)}${r.vh ? '' : btn('vhint', t('vhint'))}${link('vsol', t('sol'))}</div>` : `${say(vfb)}<div class="nb-vsol">${L(v.sol)}</div><p class="su-note su-note-ok">${t(r.end === 'ok' ? 'end' : 'endKo')}</p><div class="su-actions">${order[order.indexOf(id) + 1] ? `<a class="button button-primary" href="#/cahier/${order[order.indexOf(id) + 1]}">${t('next')}</a>` : ''}<a class="button su-button-ghost" href="#/cahier">${t('back')}</a>${link('redo', t('redo'))}</div>`}</section>`;
       }
-      return `<section class="ps nb"><p class="su-crumb"><a href="#/cahier">${t('tab')}</a></p><h1 class="ps-title su-h1" tabindex="-1">${L(it.title)}</h1><div class="ps-split"><div class="ps-main">${left}</div><div class="ps-side">${right}</div></div></section>`;
+      return `<section class="ps nb" data-note-c="${it.c}"><p class="su-crumb"><a href="#/cahier">${t('tab')}</a></p><h1 class="ps-title su-h1" tabindex="-1">${L(it.title)}</h1><div class="ps-split"><div class="ps-main">${left}</div><div class="ps-side">${right}</div></div></section>`;
     }
     const paint = (focus) => { host.innerHTML = cur ? item(cur) : list(); h.typeset(host); if (focus) { const e = host.querySelector(focus); if (e) { e.focus({ preventScroll: true }); e.scrollIntoView({ block: 'nearest' }); } } };
 

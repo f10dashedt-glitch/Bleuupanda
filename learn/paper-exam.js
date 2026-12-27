@@ -75,9 +75,9 @@
       const o = st.open, p = paper(o.id);
       return `<div class="pe-bar"><strong>${t('total')} <bdi class="pe-total"></bdi></strong></div><div class="pe-page"><div class="pe-top"><div><h1>${t('mark')}</h1><p class="pe-lead">${t('markP')}</p></div>${pic('mark', 'pe-pic')}</div>
         ${p.parts.map((s, i) => `<section class="pe-part"><h2>${L(s.title)} <bdi class="pe-pts" data-part="${i}"></bdi></h2>${s.fig || s.text ? `<details><summary>${t('subj')}</summary>${s.fig ? `<div class="pe-figs">${s.fig.map((f) => `<figure dir="ltr">${f.svg}</figure>`).join('')}</div>` : ''}${s.intro ? `<div class="pe-intro">${L(s.intro)}</div>` : ''}</details>` : ''}
-          ${questions(p).filter((q) => q.part === i).map((q) => `<div class="pe-cor"><div class="pe-q"><b>${q.n}</b><div>${L(q.ask)}</div><span class="pe-pts">${pts(q.p)}</span></div>
+          ${questions(p).filter((q) => q.part === i).map((q) => `<div class="pe-cor"${q.c ? ` data-note-c="${q.c}"` : ''}><div class="pe-q"><b>${q.n}</b><div data-note="exam/${p.id}.${q.key}/question">${L(q.ask)}</div><span class="pe-pts">${pts(q.p)}</span></div>
             ${(q.f || []).map((f, k) => { const id = `${q.key}.${k}`, v = o.val[id], r = o.res[id]; return v ? `<p class="pe-got ${r === 'ok' ? 'is-ok' : 'is-no'}">${t('got', { x: `<bdi>${esc(v)}${f.u ? ' ' + f.u : ''}</bdi>` })} · <strong>${t(r === 'ok' ? 'ok' : 'no')}</strong></p>` : ''; }).join('')}
-            <div class="pe-sol"><strong>${t('sol')}</strong><div>${L(q.sol)}</div></div>
+            <div class="pe-sol" data-note="exam/${p.id}.${q.key}/correction"><strong>${t('sol')}</strong><div>${L(q.sol)}</div></div>
             <ul>${q.m.map((m, k) => { const id = `${q.key}.${k}`, a = m[2] !== undefined && o.res[`${q.key}.${m[2]}`] === 'ok'; return `<li><label><input type="checkbox" data-m="${id}"${o.marks[id] ? ' checked' : ''}><span>${L(m[1])}${a ? ` <small>${t('auto')}</small>` : ''}</span><b class="pe-pts">${pts(m[0])}</b></label></li>`; }).join('')}</ul></div>`).join('')}</section>`).join('')}
         <div class="pe-act">${btn('finish', t('fin'))}</div></div>`;
     }

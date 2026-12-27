@@ -4,7 +4,7 @@
 .bp-nav a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bp-nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .bp-nav a[aria-current] { color: var(--blue); } .bp-nav a:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
-.bp-nav .bp-nav-logo, .bp-nav .bp-sync, .bp-nav [data-k="weak"], .bp-nav [data-k="settings"] { display: none; }
+.bp-nav .bp-nav-logo, .bp-nav .bp-sync, .bp-nav [data-k="weak"], .bp-nav [data-k="settings"], .bp-nav [data-k="notes"] { display: none; }
 .has-shell { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
 .has-shell .site-header { padding-top: env(safe-area-inset-top); }
 .has-shell .bp-mag { bottom: calc(4.6rem + env(safe-area-inset-bottom)); } .has-shell .su-toast { bottom: calc(5rem + env(safe-area-inset-bottom)); }
@@ -15,7 +15,7 @@
 .ps-on .bp-mag, .playing .bp-mag { bottom: 1rem; }
 @media (min-width: 700px) {
   .bp-nav { inset-block: 0; inset-inline: 0 auto; width: calc(84px + env(safe-area-inset-left)); flex-direction: column; justify-content: flex-start; gap: .15rem; padding: calc(.6rem + env(safe-area-inset-top)) .4rem calc(.6rem + env(safe-area-inset-bottom)) calc(.4rem + env(safe-area-inset-left)); border-top: 0; border-inline-end: 1px solid var(--line); overflow-y: auto; scrollbar-width: none; }
-  .bp-nav a { flex: 0 1 62px; min-height: 48px; } .bp-nav .bp-nav-logo { display: flex; flex: 0 0 auto; margin-bottom: .3rem; } .bp-nav-logo img { border-radius: .7rem; } .bp-nav [data-k="weak"], .bp-nav [data-k="settings"] { display: flex; }
+  .bp-nav a { flex: 0 1 62px; min-height: 48px; } .bp-nav .bp-nav-logo { display: flex; flex: 0 0 auto; margin-bottom: .3rem; } .bp-nav-logo img { border-radius: .7rem; } .bp-nav [data-k="weak"], .bp-nav [data-k="settings"], .bp-nav [data-k="notes"] { display: flex; }
   .bp-nav a[aria-current] { background: var(--lilac); } .bp-nav .bp-sync { display: flex; justify-content: center; margin-top: auto; padding: .5rem 0; } .bp-nav .bp-sync span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .has-shell { padding-bottom: 0; padding-inline-start: calc(84px + env(safe-area-inset-left)); } .has-shell .bp-mag { bottom: 1rem; } .has-shell .su-toast { bottom: 1.25rem; }
 }

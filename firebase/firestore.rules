@@ -1,0 +1,17 @@
+rules_version = '2';
+// Each student reads and writes only their own progress. Nothing is public, nobody can list students.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /students/{uid} {
+      function mine() { return request.auth != null && request.auth.uid == uid; }
+      allow get, delete: if mine();
+      allow create: if mine() && request.resource.data.keys().hasOnly(['rev']) && request.resource.data.rev == 1;
+      allow update: if mine() && request.resource.data.keys().hasOnly(['rev']) && request.resource.data.rev == resource.data.rev + 1;
+      match /courses/{course} {
+        allow read, delete: if mine();
+        // Only lesson progress has a place here: a revision number and the map of small records.
+        allow create, update: if mine() && course.matches('[a-z0-9-]{1,40}') && request.resource.data.keys().hasOnly(['rev', 'r']) && request.resource.data.rev is int && request.resource.data.r is map;
+      }
+    }
+  }
+}

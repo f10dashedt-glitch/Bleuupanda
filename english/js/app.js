@@ -144,7 +144,7 @@
     if (it.gate && !it.open) return ACT.gate(it, e, (sure) => { it.open = 1; it.sure = sure; stepEx(it); });
     const r = e.read && S.readings.find((x) => x.id === e.read), c = info(e.c);
     let ready = false, over = false;
-    frame(`<p class="kick">${it.open ? 'Now enter your result' : it.retry ? 'New question, same idea' : it.mk ? 'A mistake comes back in a new form' : r ? 'Reading' : esc(c.title)}</p>${r ? `<details class="again"${innerWidth > 900 ? ' open' : ''}><summary>The text</summary>${passage(r)}</details>` : ''}<div class="slot-ex"></div>`, foot('Check', 'wait'));
+    frame(`<p class="kick">${it.open ? 'Now enter your result' : it.retry ? 'New question, same idea' : it.mk ? 'A mistake comes back in a new form' : r ? 'Reading' : esc(c.title)}</p>${r ? `<details class="again"${innerWidth > 900 ? ' open' : ''}><summary>The text</summary>${passage(r)}</details>` : ''}<div class="slot-ex" data-note="exercise/${e.id}/stem" data-note-c="${e.c}"></div>`, foot('Check', 'wait'));
     const go = $('[data-go]', stage); go.disabled = true;
     const ui = EX.make(e, { ready: (v) => { if (over) return; ready = v; go.disabled = !v; }, auto: () => { if (P && !over) answer(); } });
     $('.slot-ex', stage).append(ui.el); if (ui.auto) $('.foot', stage).classList.add('none');
@@ -182,7 +182,7 @@
       P.run = res.ok ? P.run + 1 : 0; mark(res.ok ? 'ok' : 'no');
       // Bleu shows up when there is something to say, not after every answer.
       const says = rec.fixed ? 'You repaired an old mistake. It will come back once more, later, to be sure.' : !res.ok ? (rec.repeated ? 'This confusion came back. Let us compare the two forms next.' : it.diag ? 'Good to know. This is what the diagnostic is for.' : '') : P.run === 3 ? 'Three in a row. You are reading the pattern now.' : P.run === 7 ? 'Seven in a row. Time for harder questions?' : '';
-      const f = $('.foot', stage), n = $('.note', stage); f.className = 'foot'; n.className = 'note open ' + (res.ok ? 'ok' : 'no');
+      const f = $('.foot', stage), n = $('.note', stage); f.className = 'foot'; n.className = 'note open ' + (res.ok ? 'ok' : 'no'); n.dataset.note = `exercise/${e.id}/${res.ok ? 'correction' : 'mistake'}`; n.dataset.noteC = e.c;
       n.innerHTML = `<h3>${res.ok ? 'Correct' : esc(m.n)}${rec.xp ? ` <span class="plus">+${rec.xp} XP</span>` : ''}</h3>${res.ok && res.note ? `<p><b>${esc(res.note)}</b> Model answer:</p>${dia ? '' : `<p class="right">${esc(right)}</p>`}` : ''}
         ${dia ? `<div class="dia-in">${dia}</div>` : res.ok || plain(e.why).includes(right) ? '' : `<p class="right">${esc(right).replace(/\n/g, '<br>')}</p>`}${!res.ok && other ? `<p><b>${esc(other.v)}</b> means “${esc(other.m)}”.</p>` : ''}<p>${md(e.why)}</p>
         ${res.ok ? '' : e.verb ? help(EN.verbById[e.verb]) : `<details><summary>Why people mix this up</summary><p>${esc(m.x.en)}</p>${help(m.x)}</details>`}
@@ -316,7 +316,7 @@
     const whole = ['women', 'complaints', 'apologies'].includes(id);   // their diagram already holds every phrase
     view.innerHTML = `<p class="crumb"><a href="#/">${ART.icon('back')} The lab</a></p><section class="stagehead hue-${o.hue}"><div class="st-t"><h1>${esc(o.title.replace(' · ', ': '))}</h1><p>${esc(d.hook)}</p><div class="meter">${strip(id)}${chip(id)}</div>${s.n ? `<p>${esc(model(id).why)}</p>` : ''}${pv ? `<p>${known} of ${vs.length} verbs used correctly in a sentence.</p>` : ''}
       <div class="btns"><button type="button" class="btn main" data-run="c:${id}">${s.n ? 'Practise' : 'Discover the rule'}</button><button type="button" class="btn ghost" data-run="p:${id}">With paper, 20 min</button>${r.map((x) => `<button type="button" class="link" data-run="r:${x.id}">Read: ${esc(x.title)}</button>`).join('')}</div></div><div class="pic">${ART.get(o.art)}</div></section>
-      <details class="fold hue-${o.hue}"${found || s.n ? ' open' : ''}><summary>The explanation</summary><div class="exp"><div class="rulebox"><p>${esc(d.say.en)}</p>${help(d.say)}${ruleTable(d)}</div><details class="other"><summary>Explain it another way</summary><p>${esc(d.again)}</p></details></div></details>
+      <details class="fold hue-${o.hue}"${found || s.n ? ' open' : ''}><summary>The explanation</summary><div class="exp" data-note="concept/${id}/rule"><div class="rulebox"><p>${esc(d.say.en)}</p>${help(d.say)}${ruleTable(d)}</div><details class="other"><summary>Explain it another way</summary><p>${esc(d.again)}</p></details></div></details>
       <details class="fold hue-${o.hue}"${found || s.n || pv ? ' open' : ''}><summary>${pv ? `The ${vs.length} verbs, by their small word` : whole ? 'The phrases of your notebook' : 'See how it works'}</summary><div class="demo-slot"></div></details>
       ${pv || whole ? '' : `<details class="fold"${found || s.n ? ' open' : ''}><summary>From your notebook</summary><div class="lists">${listsOf(id) || '<p>The rule above contains everything from this lesson.</p>'}</div></details>`}`;
     $('.demo-slot', view).append(pv ? DIA.particles(verbCard, id) : DIA.get(id));
@@ -412,11 +412,20 @@
     on('#s-sound', (x) => { s.set.sound = x.checked; SND.play('good'); }); on('#s-vol', (x) => { s.set.vol = x.value / 100; SND.play('good'); }); on('#s-hearts', (x) => { s.set.hearts = x.checked; }); on('#s-help', (x) => { s.set.help = x.value; });
   }
 
+  /* One exercise to read again beside its Sticky Notes (app/notes.js). Nothing is recorded here. */
+  function noted(kind, id) {
+    const top = (c) => `<p class="crumb"><a href="../app/index.html#/notes">${ART.icon('back')} My mistakes &amp; notes</a></p><div class="sec-h"><h1>${c && info(c) ? esc(info(c).title) : 'Read again'}</h1></div>`, link = (c) => (c && info(c) ? `<p class="btns"><a class="btn main" href="#/c/${c}">Open the topic</a></p>` : ''), gone = '<p class="tip">This content is no longer in the lesson. Your note is still in “My mistakes &amp; notes”.</p>';
+    if (kind === 'exam') { const p = S.papers.find((x) => id.startsWith(x.id + '.')), [i, k] = p ? id.slice(p.id.length + 1).split('.') : [], q = p && p.parts[i] && p.parts[i].q[k]; view.innerHTML = q ? `${top()}<div class="rulebox" data-note="exam/${id}/question">${q.ask}</div><details class="fold"><summary>Correction</summary><div class="exp" data-note="exam/${id}/correction">${q.sol}</div></details>` : top() + gone; return; }
+    const e = EN.get(id); if (!e) { view.innerHTML = top() + gone; return; }
+    view.innerHTML = `${top(e.c)}<div class="slot-ex" data-note="exercise/${id}/stem" data-note-c="${e.c}" inert></div><details class="fold"><summary>Correction</summary><div class="exp" data-note="exercise/${id}/correction" data-note-c="${e.c}"><p class="right">${esc(EX.answer(e)).replace(/\n/g, '<br>')}</p><p>${md(e.why)}</p></div></details>${link(e.c)}`;
+    const ui = EX.make(e, { ready() {}, auto() {} }); $('.slot-ex', view).append(ui.el);
+  }
+
   const TITLES = { '': 'Knowledge Lab', c: 'Topic', exam: 'Exam mode', sheet: 'Revision sheet', write: 'Writing', mistakes: 'My mistakes', verbs: 'Phrasal verbs', me: 'My progress' };
   function render(e) {
-    const [r, a] = location.hash.replace(/^#\/?/, '').split('/');
+    const [r, a, b] = location.hash.replace(/^#\/?/, '').split('/');
     PAPER.stop();
-    ({ '': home, c: () => concept(a), exam: () => (a === 'paper' ? paperExam() : exam()), sheet, write: () => write(a), mistakes, verbs, me }[r] || home)();
+    ({ '': home, c: () => concept(a), exam: () => (a === 'paper' ? paperExam() : exam()), sheet, write: () => write(a), mistakes, verbs, me, note: () => noted(a, b) }[r] || home)();
     document.title = `${TITLES[r] || 'Knowledge Lab'} · English | bleuupanda`;
     const tab = { c: '', sheet: 'exam', write: 'exam' }[r]; $$('.en-tabs a').forEach((x) => { if (x.dataset.tab === (tab === undefined ? r : tab)) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
     head(); if (e && e.type === 'hashchange') { scrollTo(0, 0); view.focus({ preventScroll: true }); }

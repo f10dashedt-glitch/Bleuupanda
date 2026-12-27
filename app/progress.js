@@ -87,19 +87,22 @@
   }
 
   /* ───────── Repository over localStorage ───────── */
-  const COURSE = /^bleuupanda\.([a-z0-9-]+)\.v1$/, GRAND = 'bleuupanda.grand';
+  const COURSE = /^bleuupanda\.([a-z0-9-]+)\.v1$/, GRAND = 'bleuupanda.grand', PREFS = 'bleuupanda.prefs';
   function repo(storage) {
     const get = (k) => { try { return JSON.parse(storage.getItem(k) || 'null'); } catch (e) { return null; } };
     return {
-      keys() { const out = {}; try { for (let i = 0; i < storage.length; i++) { const k = storage.key(i), m = COURSE.exec(k); if (m) out[m[1]] = k; else if (k === GRAND) out.grand = k; } } catch (e) { /* storage blocked */ } return out; },
-      key: (course) => (course === 'grand' ? GRAND : `bleuupanda.${course}.v1`),
+      keys() { const out = {}; try { for (let i = 0; i < storage.length; i++) { const k = storage.key(i), m = COURSE.exec(k); if (m) out[m[1]] = k; else if (k === GRAND) out.grand = k; else if (k === PREFS) out.prefs = k; } } catch (e) { /* storage blocked */ } return out; },
+      key: (course) => (course === 'grand' ? GRAND : course === 'prefs' ? PREFS : `bleuupanda.${course}.v1`),
+      put(course, text) { storage.setItem(this.key(course), text); }, drop(course) { storage.removeItem(this.key(course)); },
       raw(course) { try { return storage.getItem(this.key(course)); } catch (e) { return null; } },
       read(course) { const s = get(this.key(course)); return isObj(s) ? s : null; },
-      write(course, s) { storage.setItem(this.key(course), JSON.stringify(s)); },
-      pref(k, v) { try { if (v === undefined) return storage.getItem('bleuupanda.' + k); storage.setItem('bleuupanda.' + k, v); } catch (e) { /* storage blocked */ } return v; },
+      write(course, s) { storage.setItem(this.key(course), JSON.stringify(s)); if (course === 'prefs' && s.language) this.speak(s.language.value); },
+      /* The language chosen by the student, in the application and in every science lesson. It follows the account; theme and sound do not. */
+      speak(l) { if (!['fr', 'en', 'ar', 'ary'].includes(l)) return; storage.setItem('bleuupanda.lang', l); Object.keys(this.keys()).forEach((c) => { if (['english', 'grand', 'prefs'].includes(c)) return; const s = this.read(c); if (s && s.lang !== l) { s.lang = l; this.write(c, s); } }); },
+      pref(k, v) { try { if (v === undefined) return storage.getItem('bleuupanda.' + k); if (k === 'lang') this.write('prefs', { v: 1, language: { value: v, at: Date.now() } }); else storage.setItem('bleuupanda.' + k, v); } catch (e) { /* storage blocked */ } return v; },
       /* One file with everything. The lessons' own "import" button reads the same format. */
       backup(now) {
-        const courses = {}, extra = {}; Object.keys(this.keys()).forEach((c) => { const s = this.read(c); if (!s) return; if (c === 'grand') extra.grand = s; else courses[c] = { storageKey: this.key(c), schema: s.v, data: s }; });
+        const courses = {}, extra = {}; Object.keys(this.keys()).forEach((c) => { const s = this.read(c); if (!s || c === 'prefs') return; if (c === 'grand') extra.grand = s; else courses[c] = { storageKey: this.key(c), schema: s.v, data: s }; });
         return { format: 'bleuupanda-progress', schema: 1, exportedAt: new Date(now).toISOString(), courses, extra, preferences: { theme: this.pref('theme') || null } };
       },
       /* Adds a backup to this device. Nothing is replaced: both histories are merged. Checks everything before writing anything. */
