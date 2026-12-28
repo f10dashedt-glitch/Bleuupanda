@@ -66,3 +66,12 @@ All are recomputed by `tools/math.js`. Key values:
 - Ex 3: $I_P\approx0.30\,A$, $R_T\approx13.3\,\Omega$, $r\approx3.3\,\Omega$, $\tau\approx0.83\,ms$.
 - Ex 4 (ch2): $I_P\approx28.6\,mA$, $u_{AB}\to0.29\,V$, $u_{BC}\to5.71\,V$, $\tau\approx2\,ms$, $L\approx0.42\,H$.
 - ch3 (synthesis exercise written for the module, not an official exam): $E=12\,V$, $L=0.5\,H$, $r=5\,\Omega$, $R=45\,\Omega$; $I_0=0.24\,A$, $\tau=10\,ms$, $E_m=14.4\,mJ$.
+
+## 5. PDF review (2026-12-27)
+
+| Group | Content | Decision |
+| --- | --- | --- |
+| Missing and essential | lines di/dt = f(i) and ln(di/dt); crossing curves u_R and u_b; break through a diode and another resistor | six exercises (`content/notebook.js`), concepts l7, l12 (`content/complements.js`) |
+| Useful | inflection of E_m(t), which asymptote the tangent meets, RC and RL compared, INV button of the oscilloscope | concepts l7, l10, l13 and one exercise |
+| Redundant | definitions, basic equation and solution, dimension of L/R, duplicate PDFs | not added |
+| To verify | "τ = RC" misprint, coil associations, corrections written by BleuPanda | `PENDING_VALIDATION.md`, P12 to P14 |

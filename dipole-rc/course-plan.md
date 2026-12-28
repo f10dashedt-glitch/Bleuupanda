@@ -82,3 +82,12 @@ All are recomputed by `tools/math.js`. Key values:
   - $t_1=36\,s$, $E_e=3600\,J$
   - $\tau=3600\,s$, $t_2=t_1+\tau\ln\frac43\approx1071.7\,s$
   - $E_R=1575\,J$, $\mathscr P\approx1.52\,W$
+
+## 5. PDF review (2026-12-27)
+
+| Group | Content | Decision |
+| --- | --- | --- |
+| Missing and essential | lines i = f(u_C), -di/dt = f(i), ln i; initially charged capacitor and general solution; two resistors; crossing curves; energy fraction | concepts r9, r11, r14 (`content/complements.js`) and six exercises (`content/notebook.js`) |
+| Useful | E_e = f(t²), 50 % balance, half energy is not half voltage | same files |
+| Redundant | definitions, symbols, basic equation and solution, 63 % and 37 %, dimension of RC, exercise 6 of the set, duplicate PDFs | not added |
+| To verify | corrections written by BleuPanda, one generator symbol | `PENDING_VALIDATION.md`, P12 and P15 |

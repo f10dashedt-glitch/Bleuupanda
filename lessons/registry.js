@@ -63,11 +63,11 @@
           'الثانية باك: الدالة ln وخاصياتها ودراستها، النهايات الاعتيادية، الدالة الأسية، التزايد المقارن، المتفاوتات وتطبيقات الأستاذ.')
       },
       {
-        id: 'complexes', subject: 'maths', kind: 'course', href: 'complexes/index.html', storageKey: 'bleuupanda.complexes.v1', concepts: 12,
+        id: 'complexes', subject: 'maths', kind: 'course', href: 'complexes/index.html', storageKey: 'bleuupanda.complexes.v1', concepts: 16,
         title: T('Les nombres complexes', 'Complex numbers', 'الأعداد العقدية'),
-        desc: T('2ᵉ Bac Sciences Maths B : forme algébrique, conjugué, module, affixe, alignement, ensembles de points, et les applications du professeur. Première partie du cours.',
-          '2nd year Sciences Maths B: algebraic form, conjugate, modulus, affix, collinearity, sets of points, and the teacher’s applications. First part of the course.',
-          'الثانية باك علوم رياضية ب: الشكل الجبري، المرافق، المعيار، اللحق، الاستقامية، مجموعات النقط وتطبيقات الأستاذ. الجزء الأول من الدرس.')
+        desc: T('2ᵉ Bac Sciences Maths B : forme algébrique, conjugué, module, affixe, alignement, ensembles de points, argument, cercle trigonométrique, forme trigonométrique, et les applications du professeur. Première partie du cours.',
+          '2nd year Sciences Maths B: algebraic form, conjugate, modulus, affix, collinearity, sets of points, argument, trigonometric circle, trigonometric form, and the teacher’s applications. First part of the course.',
+          'الثانية باك علوم رياضية ب: الشكل الجبري، المرافق، المعيار، اللحق، الاستقامية، مجموعات النقط، العمدة، الدائرة المثلثية، الشكل المثلثي وتطبيقات الأستاذ. الجزء الأول من الدرس.')
       },
       {
         id: 'limites-pdf', subject: 'maths', kind: 'pdf', href: 'need_image/Les_Limites_SM_B.pdf', doc: 'limites-pdf',

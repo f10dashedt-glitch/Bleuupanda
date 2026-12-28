@@ -1,6 +1,6 @@
 # Les nombres complexes: course plan
 
-2BAC Sciences Maths B. Source: the teacher's notebook, 11 photos (pages 1 to 11). The course is not finished.
+2BAC Sciences Maths B. Source: the teacher's notebook, 14 photos (pages 1 to 13 and one loose sheet). The course is not finished.
 
 ## How it is organised
 
@@ -10,6 +10,7 @@
 | II. Le conjugué | z4 définition, z5 opérations, z6 quotient | 2 to 4 |
 | III. Le module | z7 définition et z·z̄, z8 opérations, z9 réel ou imaginaire pur | 4 to 6, 11 |
 | IV. Géométrie | z10 affixe, z11 alignement et parallélisme, z12 distances et ensembles de points | 7 to 11 |
+| V. Forme trigonométrique | z13 argument, z14 reconstruire cos et sin (BleuPanda, not in the notebook), z15 forme trigonométrique, z16 arguments et opérations | 12 to 13, one loose sheet |
 
 | File | Holds |
 | --- | --- |
@@ -45,4 +46,4 @@ New doubts go to `PENDING_VALIDATION.md`.
 
 ## Not in the notebook yet
 
-Argument, trigonometric and exponential forms, Moivre, Euler, equations of degree 2, transformations. They are not written, on purpose.
+Exponential form, Moivre as a named theorem, Euler, equations of degree 2, transformations. They are not written, on purpose.

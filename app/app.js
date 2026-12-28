@@ -106,7 +106,7 @@
   let chosen = null, loading = false;
   function needGrand() {
     if (window.BP_GRAND) return true;
-    if (!loading) { loading = true; const s = document.createElement('script'); s.src = 'grand.js?v=3'; s.onload = () => { loading = false; render(); }; s.onerror = () => { loading = false; }; document.body.appendChild(s); }
+    if (!loading) { loading = true; const s = document.createElement('script'); s.src = 'grand.js?v=4'; s.onload = () => { loading = false; render(); }; s.onerror = () => { loading = false; }; document.body.appendChild(s); }
     return false;
   }
   const flat = (o) => o.set.flatMap((id) => { const g = window.BP_GRAND.find((x) => x.id === id); return g ? g.q.map((q) => ({ g, q })) : []; });
@@ -178,7 +178,7 @@
   async function saveOffline(b) {
     b.disabled = true; let i = 0, miss = 0;
     try {
-      if (!window.BP_FILES) await new Promise((yes, no) => { const s = document.createElement('script'); s.src = 'files.js?v=5'; s.onload = yes; s.onerror = no; document.body.appendChild(s); });
+      if (!window.BP_FILES) await new Promise((yes, no) => { const s = document.createElement('script'); s.src = 'files.js?v=6'; s.onload = yes; s.onerror = no; document.body.appendChild(s); });
       const c = await caches.open('bleupanda-pages'), l = window.BP_FILES.slice(), n = l.length;
       const one = async () => { while (l.length) { const u = new URL('../' + l.shift().split('/').map(encodeURIComponent).join('/'), location.href); try { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); u.pathname = u.pathname.replace(/index\.html$/, ''); await c.put(u.href, r); i += 1; } catch (e) { miss += 1; } say('ap-off', t('offp', { i, n })); } };
       await Promise.all([one(), one(), one(), one()]);

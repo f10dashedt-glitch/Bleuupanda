@@ -27,3 +27,4 @@
 /* A box with its unit (physics courses): label above, box and unit on one line. */
 .nb-in label:has(.nb-unit) { grid-template-columns: 1fr auto; align-items: center; column-gap: .6rem; } .nb-in label:has(.nb-unit) > :first-child { grid-column: 1 / -1; } .nb-unit { min-width: 2.4rem; font-weight: 700; }
 .cx-fig .lg { font-weight: 700; } .cx-fig .lg.c0 { fill: var(--c0); } .cx-fig .lg.c1 { fill: var(--c1); } .cx-fig .lg.c2 { fill: var(--c2); }
+.cx-fig .cx-u { stroke: var(--c0); }

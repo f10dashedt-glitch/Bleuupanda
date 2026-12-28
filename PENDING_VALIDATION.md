@@ -24,6 +24,17 @@ Quand un passage est illisible, l'ajouter ici : question, information à vérifi
 | P10 | 6, 10 | Limites sans correction dans le cahier | corrections écrites par BleuPanda | `ex-lim-ln`, `ex-lim-exp` | comparer avec la classe |
 | P11 | 4, 7, 8, 9, 12 | Petites erreurs du cahier : lieu du minimum, dérivée de eˣ, signes de ∞, inégalité stricte | version juste, signalée dans la leçon | concepts `n3`, `n6` à `n8`, `app-exp` | me dire si une correction te surprend |
 
+## Fiches et séries RC, RL ; cahier de complexes, pages 11 à 13
+
+| N° | Source | Information à vérifier | Utilisé en attendant | Section | Si la réponse est différente |
+| --- | --- | --- | --- | --- | --- |
+| P12 | séries RC et RL | Les corrections sont écrites par BleuPanda : aucune correction officielle n'était fournie. Chaque valeur est recalculée dans `learn/notebook-values.js` | corrections BleuPanda | cahiers `dipole-rc`, `dipole-rl` | remplacer par la correction du professeur |
+| P13 | cours RL (filière PC) | Une ligne écrit « τ = RC » pour le dipôle RL | τ = L/(R + r), faute de frappe probable | concept `l7` | aucune |
+| P14 | fiche RL | Associations de bobines en série et en parallèle : au programme de 2BAC SM ? | non ajouté | aucune | ajouter une partie |
+| P15 | série RC, ex. 7 | Symbole du générateur peu lisible sur la figure 14 | générateur de tension E = 12 V | `charge-initiale` | changer l'énoncé |
+| P16 | cahier complexes, p. 13 | « Arg(α) ≡ 0 pour α ∈ ℝ* » | α > 0 ; un réel négatif a pour argument π | concepts `z13`, `z16` | aucune, c'est une correction mathématique |
+| P17 | cahier complexes, p. 13 | Il manque « i » dans une ligne z = \|z\|(cos θ + sin θ), et « k ∈ π » | « i » rétabli, k ∈ ℤ | concept `z15` | aucune |
+
 ## Points validés
 
 Cours **Les nombres complexes**, réponses du 2026-12-25.

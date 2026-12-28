@@ -1077,6 +1077,8 @@
   function render(keepFocus, keepQuiz) {
     const r = route();
     quiz = null; if (LAB) LAB.stop(); if (EXAM) EXAM.stop(); if (SESSION) SESSION.stop();
+    // A concept link without a step opens its next step, with its questions (the panel used to stay empty).
+    if (r.name === 'learn' && S.concepts[r.a] && outline(r.a) && !STEPS.includes(r.b)) r.b = nextStep(r.a);
     const resume = keepQuiz && !keepQuiz.finished ? keepQuiz : null;
     let html;
     if (r.name === 'learn') html = viewConcept(r.a, r.b);

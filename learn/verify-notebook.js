@@ -8,9 +8,11 @@ const NB = require('./notebook.js') && globalThis.BP_NOTEBOOK, near = (a, b) => 
 const keys = Object.keys(NB.UI.fr); ['en', 'ar'].forEach((l) => keys.forEach((k) => ok(NB.UI[l][k], `interface text ${k} missing in ${l}`)));
 let items = 0;
 fs.readdirSync(ROOT).filter((d) => fs.existsSync(path.join(ROOT, d, 'content', 'notebook.js'))).forEach((course) => {
-  const w = {}; w.window = w; vm.createContext(w); [...fs.readFileSync(path.join(ROOT, course, 'index.html'), 'utf8').matchAll(/src="(content\/[^"?]+)/g)].forEach((m) => vm.runInContext(fs.readFileSync(path.join(ROOT, course, m[1]), 'utf8'), w));
+  const w = {}; w.window = w; vm.createContext(w); vm.runInContext(fs.readFileSync(path.join(__dirname, 'figures.js'), 'utf8'), w); [...fs.readFileSync(path.join(ROOT, course, 'index.html'), 'utf8').matchAll(/src="(content\/[^"?]+)/g)].forEach((m) => vm.runInContext(fs.readFileSync(path.join(ROOT, course, m[1]), 'utf8'), w));
   const S = w.SUITES, N = S.notebook, ids = [].concat(...N.groups.map((g) => g.ids));
   const tex = (o, m) => ['fr', 'en', 'ar'].forEach((l) => { const s = o && o[l]; ok(typeof s === 'string' && s.trim(), `${m}: no ${l} text`); if (!s) return; ok((s.match(/\$/g) || []).length % 2 === 0, `${m}: open $ in ${l}`); ok(!/<[a-zA-Z]/.test((s.match(/\$[^$]+\$/g) || []).join(' ')), `${m}: "<" glued to a letter in a formula (${l})`); let d = 0; for (const ch of s) { if (ch === '{') d += 1; if (ch === '}') d -= 1; } ok(d === 0, `${m}: braces in ${l}`); });
+  const CALC = require('./notebook-values.js')[course];
+  if (CALC) ids.forEach((id) => { const it = N.items[id], c = CALC[id] && CALC[id](); ok(c, `${course}/${id}: not recomputed`); if (c) [it.parts, it.variant.parts].forEach((ps, j) => { ok(ps.length === c[j].length, `${course}/${id}: number of values`); ps.forEach((x, i) => ok(Math.abs(x.v[0] - c[j][i]) <= Math.abs(x.v[0]) * 0.012, `${course}/${id} ${j ? 'variant' : 'box'} ${i + 1}: ${x.v[0]}, recomputed ${c[j][i]}`)); }); });
   ok(new Set(ids).size === ids.length && ids.length === Object.keys(N.items).length, `${course}: every item is in one group`);
   ids.forEach((id) => {
     const it = N.items[id], m = `${course}/${id}`; items += 1; ok(it, `${m}: missing`); if (!it) return;

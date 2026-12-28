@@ -23,3 +23,7 @@ Doubts go to `PENDING_VALIDATION.md` and to `sourceNotes`.
 ## Not written, on purpose
 
 The two « Remarque » boxes of page 59: empty in the booklet, so not written.
+
+## Filled-in pages 59 to 61 (2026-12-27)
+
+Equation in q, I_m, T₀ and energy were already in the lesson. Added only the unit check on three mistakes seen on the pages (missing C twice, φ in seconds): `content/complements.js`, concept o5.
