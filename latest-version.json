@@ -1,33 +1,33 @@
 {
-  "versionName": "1.4.0",
-  "versionCode": 103,
+  "versionName": "1.5.0",
+  "versionCode": 104,
   "minimumVersionCode": 1,
-  "releaseDate": "2026-12-27",
-  "title": "Deux nouvelles leçons et des rappels discrets",
+  "releaseDate": "2026-12-28",
+  "title": "Reconstruis le cercle, sans tout apprendre par cœur",
   "changelog": [
-    "Nouvelle leçon de maths : logarithme et exponentielle, 10 concepts.",
-    "Nouvelle leçon de physique : le circuit RLC, 9 concepts et les exercices du livret.",
-    "Rappels de révision : un par jour au plus, seulement si tu les actives, à l’heure que tu choisis.",
-    "Corrigé : quelques formules mal affichées dans d’anciennes leçons."
+    "Nombres complexes, partie V : argument et forme trigonométrique, 4 nouveaux concepts.",
+    "Atelier : retrouve toutes les valeurs de cos et sin sur ta feuille, sans table.",
+    "Dipôles RC et RL : 12 exercices des séries du prof, avec leurs figures.",
+    "Corrigé : certains liens vers un concept ouvraient une page vide."
   ],
-  "downloadUrl": "https://github.com/f10dashedt-glitch/Bleuupanda/releases/download/v1.4.0/BleuPanda-1.4.0.apk",
+  "downloadUrl": "https://github.com/f10dashedt-glitch/Bleuupanda/releases/download/v1.5.0/BleuPanda-1.5.0.apk",
   "translations": {
     "en": {
-      "title": "Two new lessons and quiet reminders",
+      "title": "Rebuild the circle without learning it by heart",
       "changelog": [
-        "New maths lesson: logarithm and exponential, 10 concepts.",
-        "New physics lesson: the RLC circuit, 9 concepts and the booklet exercises.",
-        "Study reminders: one a day at most, only if you turn them on, at the time you choose.",
-        "Fixed: some formulas shown wrongly in older lessons."
+        "Complex numbers, part V: argument and trigonometric form, 4 new concepts.",
+        "Workshop: find every value of cos and sin on your sheet, without a table.",
+        "RC and RL circuits: 12 exercises from the teacher’s sets, with their figures.",
+        "Fixed: some links to a concept opened an empty page."
       ]
     },
     "ar": {
-      "title": "درسان جديدان وتذكيرات هادئة",
+      "title": "أعد بناء الدائرة دون حفظها",
       "changelog": [
-        "درس جديد في الرياضيات: اللوغاريتم والأسية، 10 مفاهيم.",
-        "درس جديد في الفيزياء: الدارة RLC، 9 مفاهيم وتمارين الكتيب.",
-        "تذكيرات المراجعة: مرة في اليوم على الأكثر، فقط إذا فعلتها، وفي الساعة التي تختارها.",
-        "تم الإصلاح: بعض الصيغ التي كانت تظهر بشكل خاطئ في دروس سابقة."
+        "الأعداد العقدية، الجزء V: العمدة والشكل المثلثي، 4 مفاهيم جديدة.",
+        "ورشة: أوجد كل قيم cos وsin على ورقتك بدون جدول.",
+        "ثنائيا القطب RC وRL: 12 تمرينا من سلاسل الأستاذ مع أشكالها.",
+        "تم الإصلاح: بعض الروابط نحو مفهوم كانت تفتح صفحة فارغة."
       ]
     }
   }
