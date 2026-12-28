@@ -2,6 +2,15 @@
 
 `node tools/release.js` adds the newest one here.
 
+## 1.5.0 (104), 2026-12-28
+
+Reconstruis le cercle, sans tout apprendre par cœur
+
+- Nombres complexes, partie V : argument et forme trigonométrique, 4 nouveaux concepts.
+- Atelier : retrouve toutes les valeurs de cos et sin sur ta feuille, sans table.
+- Dipôles RC et RL : 12 exercices des séries du prof, avec leurs figures.
+- Corrigé : certains liens vers un concept ouvraient une page vide.
+
 ## 1.4.0 (103), 2026-12-27
 
 Deux nouvelles leçons et des rappels discrets
