@@ -2,6 +2,15 @@
 
 `node tools/release.js` adds the newest one here.
 
+## 1.6.0 (105), 2026-12-29
+
+La chimie arrive dans BleuPanda
+
+- Trois nouvelles leçons de chimie : transformations limitées, état d’équilibre, acide-base et dosage, 19 concepts.
+- Dosages : trouve l’équivalence et choisis ton indicateur coloré, avec des simulations.
+- Nombres complexes : nouveaux exercices sur la forme trigonométrique.
+- Corrigé : l’exercice 1 du circuit RLC suit maintenant la correction faite en classe.
+
 ## 1.5.0 (104), 2026-12-28
 
 Reconstruis le cercle, sans tout apprendre par cœur
