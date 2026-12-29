@@ -18,22 +18,23 @@ window.SUITES = window.SUITES || {};
   S.outline = [
     { id: 'e1', ready: true, pdf: 'Unité 4', requires: [], title: L('Le quotient de réaction $Q_r$', 'The reaction quotient $Q_r$', 'خارج التفاعل $Q_r$') },
     { id: 'e2', ready: true, pdf: 'Unité 4', requires: ['e1'], title: L('La constante d’équilibre $K$', 'The equilibrium constant $K$', 'ثابتة التوازن $K$') },
-    { id: 'e3', ready: true, pdf: 'Unité 4', requires: ['e2'], title: L('Trouver $\\tau$ et $K$ avec la conductivité', 'Finding $\\tau$ and $K$ from conductivity', 'تحديد $\\tau$ و$K$ بواسطة الموصلية') }
+    { id: 'e3', ready: true, pdf: 'Unité 4', requires: ['e2'], title: L('Trouver $\\tau$ et $K$ avec la conductivité', 'Finding $\\tau$ and $K$ from conductivity', 'تحديد $\\tau$ و$K$ بواسطة الموصلية') },
+    { id: 'e4', ready: true, pdf: 'p. 111', requires: ['e3'], title: L('Ce qui fait varier $\\tau$', 'What changes $\\tau$', 'العوامل المؤثرة في $\\tau$') }
   ];
 
   S.parts = [
-    { ids: ['e1', 'e2', 'e3'], title: L('I · Quotient de réaction et constante d’équilibre', 'I · Reaction quotient and equilibrium constant', 'I · خارج التفاعل وثابتة التوازن'), note: L('Un nombre pour décrire le mélange, un autre pour savoir où il s’arrête.', 'One number to describe the mixture, another to know where it stops.', 'عدد يصف الخليط وعدد آخر يحدد أين يتوقف.') }
+    { ids: ['e1', 'e2', 'e3', 'e4'], title: L('I · Quotient de réaction et constante d’équilibre', 'I · Reaction quotient and equilibrium constant', 'I · خارج التفاعل وثابتة التوازن'), note: L('Un nombre pour décrire le mélange, un autre pour savoir où il s’arrête.', 'One number to describe the mixture, another to know where it stops.', 'عدد يصف الخليط وعدد آخر يحدد أين يتوقف.') }
   ];
 
   S.courseUi = {
-    fr: { pageTitle: 'État d’équilibre', title: 'État d’équilibre d’un système chimique', eyebrow: '2ᵉ Bac · Chimie', allDone: 'Les 3 concepts sont maîtrisés. Le défi et le livret du prof t’attendent.', footer: 'Source : livret du professeur, Unité 4 (photographiée). Les explications et corrections sont rédigées par BleuPanda.' },
-    en: { pageTitle: 'Equilibrium state', title: 'Equilibrium state of a chemical system', eyebrow: '2nd year Bac · Chemistry', allDone: 'All 3 concepts are mastered. The challenge and the teacher’s booklet are waiting.', footer: 'Source: the teacher’s booklet, Unit 4 (photographed). Explanations and corrections are written by BleuPanda.' },
-    ar: { pageTitle: 'حالة التوازن', title: 'حالة توازن مجموعة كيميائية', eyebrow: 'الثانية باك · الكيمياء', allDone: 'أتقنت المفاهيم الثلاثة. التحدي وكراسة الأستاذ في انتظارك.', footer: 'المصدر: كراسة الأستاذ، الوحدة 4 (مصورة). الشروح والتصحيحات من تحرير BleuPanda.' }
+    fr: { pageTitle: 'État d’équilibre', title: 'État d’équilibre d’un système chimique', eyebrow: '2ᵉ Bac · Chimie', allDone: 'Les 4 concepts sont maîtrisés. Le défi et le livret du prof t’attendent.', footer: 'Source : livret du professeur, Unité 4 (photographiée). Les explications et corrections sont rédigées par BleuPanda.' },
+    en: { pageTitle: 'Equilibrium state', title: 'Equilibrium state of a chemical system', eyebrow: '2nd year Bac · Chemistry', allDone: 'All 4 concepts are mastered. The challenge and the teacher’s booklet are waiting.', footer: 'Source: the teacher’s booklet, Unit 4 (photographed). Explanations and corrections are written by BleuPanda.' },
+    ar: { pageTitle: 'حالة التوازن', title: 'حالة توازن مجموعة كيميائية', eyebrow: 'الثانية باك · الكيمياء', allDone: 'أتقنت المفاهيم الأربعة. التحدي وكراسة الأستاذ في انتظارك.', footer: 'المصدر: كراسة الأستاذ، الوحدة 4 (مصورة). الشروح والتصحيحات من تحرير BleuPanda.' }
   };
 
   // What is corrected or still to be completed. Shown on the overview page.
   S.sourceNotes = [
-    L(R`<strong>À compléter.</strong> Le livret annonce un paragraphe sur les facteurs qui influencent $\tau$. Il n’est pas dans la première série de photos : il sera ajouté ici sans changer les concepts existants.`, R`<strong>To be completed.</strong> The booklet announces a section on the factors that influence $\tau$. It is not in the first set of photos: it will be added here without changing the existing concepts.`, R`<strong>قيد الإكمال.</strong> تعلن الكراسة عن فقرة حول العوامل المؤثرة في $\tau$. ليست ضمن المجموعة الأولى من الصور: ستضاف هنا دون تغيير المفاهيم الموجودة.`),
+    L(R`<strong>Page 112, exercice 2.</strong> L’énoncé donne la formule $\ce{HCOOH}$ mais écrit « acide ascorbique ». Avec $M=46\,\text{g/mol}$ et la formule, il s’agit de l’acide <strong>méthanoïque</strong>.`, R`<strong>Page 112, exercise 2.</strong> The statement gives the formula $\ce{HCOOH}$ but writes “ascorbic acid”. With $M=46\,\text{g/mol}$ and the formula, it is <strong>methanoic</strong> acid.`, R`<strong>الصفحة 112، التمرين 2.</strong> يعطي النص الصيغة $\ce{HCOOH}$ ويكتب «حمض الأسكوربيك». حسب $M=46\,\text{g/mol}$ والصيغة فهو حمض <strong>الميثانويك</strong>.`),
     L(R`<strong>Corrigé.</strong> Dans la liste des réactions, un « + » manque entre $\ce{S2O8^2-}$ et $2\,\ce{I-}$, et le coefficient 3 manque devant $\ce{Ag+}$. Les équations sont équilibrées ici.`, R`<strong>Corrected.</strong> In the list of reactions, a “+” is missing between $\ce{S2O8^2-}$ and $2\,\ce{I-}$, and the coefficient 3 is missing before $\ce{Ag+}$. The equations are balanced here.`, R`<strong>تصحيح.</strong> في لائحة التفاعلات تنقص «+» بين $\ce{S2O8^2-}$ و$2\,\ce{I-}$، وينقص المعامل 3 أمام $\ce{Ag+}$. المعادلات متوازنة هنا.`)
   ];
 
@@ -47,6 +48,8 @@ window.SUITES = window.SUITES || {};
     taille: I('sens de la valeur de $K$', 'meaning of the value of $K$', 'مدلول قيمة $K$'),
     cond: I('seuls les ions conduisent', 'only ions conduct', 'الأيونات فقط توصل التيار'),
     equil: I('concentrations à l’équilibre, pas initiales', 'equilibrium concentrations, not initial ones', 'تراكيز التوازن لا البدئية'),
+    dilue: I('diluer augmente $\\tau$, pas $K$', 'diluting increases $\\tau$, not $K$', 'التخفيف يزيد $\\tau$ لا $K$'),
+    inverse: I('réaction inverse : $\\frac1K$', 'reverse reaction: $\\frac1K$', 'التفاعل المعاكس: $\\frac1K$'),
     unite: K('unité : mol/m³ et mol/L', 'unit: mol/m³ and mol/L', 'الوحدة: mol/m³ وmol/L'),
     calc: K('calcul incomplet ou faux', 'incomplete or wrong calculation', 'حساب ناقص أو خاطئ')
   };

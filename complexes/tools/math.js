@@ -61,5 +61,7 @@ module.exports = function ({ num, err }) {
     same('z16-u3', neg(E(1, P / 6)), 1, 7 * P / 6); same('z16-a1', mul(E(2, P / 3), E(3, -P / 4)), 6, P / 12); is('z16-a2', pow(C(r3, 1), 6), -64); same('z16-m1', k(-2, E(1, P / 5)), 2, 6 * P / 5); is('z16 alt', pow(C(1, 1), 8), 16); is('z16 recall', pow(C(1, -1), 4), -4);
     is('nb perp', div(sub(C(1, 2), C(2)), sub(C(3, 2), C(1, 1))), 0, 1); same('nb 3-3i', C(3, -3), 3 * r2, -P / 4); same('nb bp-forme', C(-1, -r3), 2, -2 * P / 3); is('nb bp-forme cube', pow(C(-1, -r3), 3), 8); same('nb bp-forme v', C(-r3, 1), 2, 5 * P / 6); is('nb bp-forme v6', pow(C(-r3, 1), 6), -64);
     is('nb circle', [Math.cos(5 * P / 6) + r3 / 2, Math.sin(4 * P / 3) + r3 / 2, Math.sin(-P / 6) + 0.5, Math.cos(15 * P / 4) - r2 / 2, Math.sin(3 * P / 4) - r2 / 2, Math.cos(-2 * P / 3) + 0.5, Math.sin(19 * P / 6) + 0.5].reduce((a, x) => a + Math.abs(x), 0), 0);
+    { const z = div(mul(mul(pow(C(1, -1), 2), pow(C(-1, r3), 3)), C(0, 1)), k(-2, pow(C(r3, 1), 4))); same('nb polaire', z, 0.5, P / 3); is('nb polaire check', z, 0.25, r3 / 4); }
+    same('nb polaire v', div(pow(C(1, 1), 4), C(0, -2)), 2, -P / 2); is('nb -i', div(C(2, 1), C(-1, 2)), 0, -1); is('nb i', div(C(3, 1), C(1, -3)), 0, 1); is('nb pi12 wrong', Math.cos(P / 3) / Math.cos(P / 4), r2 / 2); is('nb sin pi12', Math.sin(P / 12), (Math.sqrt(6) - r2) / 4); is('nb tan pi12', Math.tan(P / 12), 2 - r3);
     const Z = div(C(1, r3), C(1, 1)); same('ch3-q2', Z, r2, P / 12); is('ch3-q3', Z, (r3 + 1) / 2, (r3 - 1) / 2); is('ch3-q4', Math.cos(P / 12), (Math.sqrt(6) + r2) / 4); }
 };

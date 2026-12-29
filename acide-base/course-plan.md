@@ -13,10 +13,22 @@ Source : cahier du professeur, Unité 5 (première série de photos). Aucune pho
 
 Erreurs du cahier corrigées : voir `S.sourceNotes` (`content/core.js`).
 
+Livret imprimé, Unité 5 (deuxième série de photos) :
+
+| Page | Contenu | Où |
+| --- | --- | --- |
+| 113 | problème du lait, objectifs | défi `ch3` (exercice BleuPanda) |
+| 114, 115 | autoprotolyse, échelle de pH, KA | k8, `demo-acide-pke` |
+| 116 | force des acides et des bases | k9 |
+| 117 | prédominance, distribution | k4, `app-propanoique` |
+| 118, 121 | indicateurs colorés, choix | k10 |
+| 119, 120 | dosage : définition, conditions, équivalence, tangentes, dérivée | k5, k6 |
+| 122 | vinaigre 7° | `ex-vinaigre-eau`, `ex-vinaigre-dosage` |
+
 ## À compléter (قيد الإكمال)
 
-- Échelle de pH et neutralité, force des acides et des bases, indicateurs colorés, dosage colorimétrique, vinaigre : pages imprimées de la deuxième série.
+- Exercices 1 à 3 de la page qui suit la 122 : photo floue (P24).
 
 ## Ajouter la suite
 
-Compléter k1, k2, k4, k5 et k6 (`content/part-*.js`), ajouter des éléments au cahier, ou un nouvel identifiant à la fin de `S.outline`. Ne jamais renommer un identifiant.
+Ajouter des éléments au cahier, ou un nouvel identifiant (k11…) à sa place logique dans `S.outline` et `S.parts` : le numéro affiché suit l'ordre, l'identifiant garde la progression. Ne jamais renommer un identifiant.

@@ -52,6 +52,17 @@ Cours **Les nombres complexes**, réponses du 2026-12-25.
 | P19 | photo 17 (floue) | Exercice 2 : V₀ = 500 mL, σ₀ = 34,3 et σ₁ = 10,7 mS/m ? | ces valeurs, signalées dans la leçon (elles donnent la même constante) | `serie-ex2` | nouvelles valeurs |
 | P20 | photos 1 à 8 | Erreurs du cahier : signe dans pH = pKe + log[HO⁻], K = Ke/KA pour la base dans l'eau, colonnes échangées dans le tableau du dosage | version démontrée, signalée dans la leçon | `acide-base`, k1, k2, k6, k7 | me dire si une correction te surprend |
 
+## Deuxième série de photos (chimie, complexes)
+
+| N° | Source | Information à vérifier | Utilisé en attendant | Section | Si la réponse est différente |
+| --- | --- | --- | --- | --- | --- |
+| P21 | livret p. 112 et 117 | Acide propanoïque, pH = 3,09 : C = 0,1 ou 0,01 mol/L ? Les deux pages se contredisent | C = 0,01 pour l'exercice de la page 117 (énoncé imprimé), écart signalé ; C = 0,1 est cohérent avec pKA = 4,9 | `app-propanoique`, `ex1-propanoique` | changer la donnée et les proportions |
+| P22 | livret p. 112, ex. 2 | « acide ascorbique » écrit pour HCOOH | acide méthanoïque | `ex2-methanoique` | aucune |
+| P23 | livret p. 122 | Dernier chiffre du pH flou : 3,4 ? | 3,4 (donne bien pKA = 4,8) | `ex-vinaigre-eau` | nouveaux calculs |
+| P24 | page après la 122 (floue) | Exercices 1 à 3 illisibles | non publiés, « à compléter » | notes de `acide-base` | ajouter les exercices avec une photo nette |
+| P25 | cahier complexes | « 3) Mesure d'angle de deux vecteurs » : titre sans texte | non publié, « en cours » | notes de `complexes` | ajouter la partie |
+| P26 | cahier complexes | Une ligne divise cos par cos et sin par sin pour trouver π/12 | étape remplacée, signalée | `ex-pi-12` | aucune, c'est une correction mathématique |
+
 ## Points validés
 
 - P1 : l'axe des courbes q(t) est bien en secondes, T = 6 ms (correction faite en classe).

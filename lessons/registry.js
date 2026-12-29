@@ -108,14 +108,14 @@
         desc: T('2ᵉ Bac, chimie : acides et bases, pH, avancement final et taux τ, équilibre dynamique, conductivité, et les activités du livret du professeur.', '2nd year of the bac, chemistry: acids and bases, pH, final advancement and ratio τ, dynamic equilibrium, conductivity, and the activities of the teacher’s booklet.', 'الثانية باك، كيمياء: الأحماض والقواعد، pH، التقدم النهائي ونسبة τ، التوازن الدينامي، الموصلية وأنشطة كراسة الأستاذ.')
       },
       {
-        id: 'etat-equilibre', subject: 'physique', kind: 'course', href: 'etat-equilibre/index.html', storageKey: 'bleuupanda.etat-equilibre.v1', concepts: 3,
+        id: 'etat-equilibre', subject: 'physique', kind: 'course', href: 'etat-equilibre/index.html', storageKey: 'bleuupanda.etat-equilibre.v1', concepts: 4,
         title: T('État d’équilibre d’un système chimique', 'Equilibrium state of a chemical system', 'حالة توازن مجموعة كيميائية'),
-        desc: T('2ᵉ Bac, chimie : quotient de réaction, constante d’équilibre, composition finale et mesure par conductivité.', '2nd year of the bac, chemistry: reaction quotient, equilibrium constant, final composition and measurement by conductivity.', 'الثانية باك، كيمياء: خارج التفاعل، ثابتة التوازن، التركيب النهائي والقياس بالموصلية.')
+        desc: T('2ᵉ Bac, chimie : quotient de réaction, constante d’équilibre, composition finale, mesure par conductivité et facteurs qui changent le taux d’avancement.', '2nd year of the bac, chemistry: reaction quotient, equilibrium constant, final composition, measurement by conductivity and what changes the advancement ratio.', 'الثانية باك، كيمياء: خارج التفاعل، ثابتة التوازن، التركيب النهائي والقياس بالموصلية والعوامل المؤثرة في نسبة التقدم.')
       },
       {
-        id: 'acide-base', subject: 'physique', kind: 'course', href: 'acide-base/index.html', storageKey: 'bleuupanda.acide-base.v1', concepts: 7,
+        id: 'acide-base', subject: 'physique', kind: 'course', href: 'acide-base/index.html', storageKey: 'bleuupanda.acide-base.v1', concepts: 10,
         title: T('Réactions acido-basiques et dosages', 'Acid-base reactions and titrations', 'التفاعلات حمض-قاعدة والمعايرة'),
-        desc: T('2ᵉ Bac, chimie : Ke, KA, relation pH et pKA, prédominance, dosage pH-métrique, équivalence, et les démonstrations du cahier.', '2nd year of the bac, chemistry: Ke, KA, relation between pH and pKA, predominance, pH titration, equivalence, and the proofs of the notebook.', 'الثانية باك، كيمياء: Ke وKA، العلاقة بين pH وpKA، الهيمنة، المعايرة pH-مترية، التكافؤ وبراهين الدفتر.')
+        desc: T('2ᵉ Bac, chimie : Ke, échelle de pH, KA, force des acides, prédominance, dosage pH-métrique, indicateurs colorés, équivalence, et les démonstrations du cahier.', '2nd year of the bac, chemistry: Ke, pH scale, KA, acid strength, predominance, pH titration, coloured indicators, equivalence, and the proofs of the notebook.', 'الثانية باك، كيمياء: Ke وسلم pH، KA وقوة الأحماض، الهيمنة، المعايرة pH-مترية، الكواشف الملونة، التكافؤ وبراهين الدفتر.')
       },
       {
         id: 'transmission', subject: 'si', kind: 'course', href: 'transmission/index.html', storageKey: 'bleuupanda.transmission.v1', concepts: 13,
