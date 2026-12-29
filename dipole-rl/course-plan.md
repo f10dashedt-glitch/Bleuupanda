@@ -2,7 +2,7 @@
 
 Sources:
 - AlloSchool, *Physique et Chimie, 2ème Année Bac, Séance 11 (Dipôle RL)*, Mr El Goufifa Jihad. 13 scanned pages: `seance-11-dipole-rl-2.pdf`.
-- Two photos of the student's notebook (class worksheet by Kamal Laourdani, GS La Tulipe), with handwritten derivations.
+- Two photos of the student's notebook (class worksheet), with handwritten derivations.
 
 ## 1. Source inventory
 
