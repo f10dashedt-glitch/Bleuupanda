@@ -14,7 +14,7 @@ module.exports = function ({ num, err }) {
   eq('ch1-q1', E(2 * u, 10), 0.1 * m); eq('ch1-q2', T0(0.2, 2 * u), 4 * m, 0.01); eq('ch1-q3', E(2 * u, 10) - E(2 * u, 8), 36 * u); eq('ch1-q4', 15 + 25, 40);
   eq('ch2-q2', sqrt(2 * 0.9 * m / (50 * u)), 6); eq('ch2-q3', Lof(2 * m, 50 * u, 10), 2 * m); eq('ch2-q4', sqrt(2 * 0.9 * m / (2 * m)), 0.95, 0.01); eq('ch2-q4 other way', 6 * sqrt(50 * u / (2 * m)), 0.95, 0.01);
   // Booklet, page 63
-  eq('ex1 L', Lof(6 * m, u), 0.912); eq('ex1 L with 10', Lof(6 * m, u, 10), 0.9); eq('ex1 loss', ((100 * u) ** 2 - (50 * u) ** 2) / (2 * u), 3.75 * m); eq('ex1 variant L', Lof(4 * m, 2 * u, 10), 0.2); eq('ex1 variant loss', ((80 * u) ** 2 - (40 * u) ** 2) / (4 * u), 1.2 * m);
+  eq('ex1 L', Lof(6 * m, u), 0.912); eq('ex1 L with 10', Lof(6 * m, u, 10), 0.9); eq('ex1 loss', ((100 * u) ** 2 - (40 * u) ** 2) / (2 * u), 4.2 * m); eq('ex1 variant L', Lof(4 * m, 2 * u, 10), 0.2); eq('ex1 variant loss', ((80 * u) ** 2 - (40 * u) ** 2) / (4 * u), 1.2 * m);
   eq('ex2 C', 2 * 0.4 * m / 16, 50 * u); eq('ex2 L', Lof(1.4 * m, 50 * u), 0.993 * m); eq('ex2 variant C', 2 * 0.9 * m / 36, 50 * u); eq('ex2 variant L', Lof(2 * m, 50 * u, 10), 2 * m); [0.1, 0.4, 1].forEach((t) => eq('ex2 Em', 50 * u * 16 / 4 * (1 - cos(4 * PI * t / 1.4)), 50 * u * 8 * sin(2 * PI * t / 1.4) ** 2, 1e-9));
   eq('demo variants', T0(0.2, 5 * u), 2 * PI * m); eq('ex2-uc variant', 6 * cos(2 * PI * 1 / 8), 4.24);
   // The curves drawn by the course satisfy L u'' C + R C u' + u = 0, u(0) = U, i(0) = 0, in the three regimes

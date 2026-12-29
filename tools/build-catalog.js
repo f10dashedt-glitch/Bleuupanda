@@ -5,7 +5,7 @@
      app/files.js    every file needed to use the application without internet */
 const fs = require('fs'), path = require('path'), vm = require('vm'), ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n'), three = (o) => (o ? { fr: o.fr, en: o.en, ar: o.ar } : undefined);
-const SCI = ['suites', 'continuite', 'derivabilite', 'primitives', 'logarithme', 'complexes', 'dipole-rc', 'dipole-rl', 'circuit-rlc', 'transmission'], cat = {}, grand = [];
+const SCI = ['suites', 'continuite', 'derivabilite', 'primitives', 'logarithme', 'complexes', 'dipole-rc', 'dipole-rl', 'circuit-rlc', 'transformations-limitees', 'etat-equilibre', 'acide-base', 'transmission'], cat = {}, grand = [];
 function load(c, only) { const w = {}; w.window = w; vm.createContext(w); [...read(c + '/index.html').matchAll(/src="(content\/[^"?]+)/g)].filter((m) => !only || only.test(m[1])).forEach((m) => vm.runInContext(read(c + '/' + m[1]), w)); return w; }
 for (const c of SCI) {
   const S = load(c).SUITES;

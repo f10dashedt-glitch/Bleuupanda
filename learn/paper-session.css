@@ -3,7 +3,7 @@
 .ps { max-width: 1240px; margin: 0 auto; padding: .4rem 0 2rem; }
 .ps-on .site-footer, .ps-on .su-tabs { display: none; } .ps-on .su-main { width: min(100% - 2 * var(--gutter), 1240px); }
 .ps-top { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .3rem 1rem; }
-.ps-top p { margin: 0; } .ps-where { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); } .ps-where b { color: var(--ink); margin-inline-end: .5rem; }
+.ps-top p { margin: 0; } .ps-where { position: relative; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); } .ps-where b { color: var(--ink); margin-inline-end: .5rem; }
 .ps-n { color: var(--muted); font-variant-numeric: tabular-nums; }
 .ps-line { grid-column: 1 / -1; display: flex; gap: 3px; } .ps-line i { flex: 1; height: 5px; border-radius: 3px; background: var(--line); } .ps-line .is-done { background: var(--blue); } .ps-line .is-cur { background: var(--ink); } .ps-line .is-fix { flex: .6; }
 .ps-title { margin: 1rem 0 .8rem; outline: none; }

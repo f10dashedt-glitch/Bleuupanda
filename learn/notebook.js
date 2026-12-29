@@ -8,6 +8,7 @@
 sol: [[line, why it is allowed]], crit: [..], variant: { stem, hint, parts, sol } }
    bp: true: an item written by BleuPanda, not found in the notebook (page = its number in the workshop).
    S.notebook.real = true: a course without complex numbers (no key i, other examples). part.tol: accepted difference (default 0.006), for values read on a graph;
+   page can be a text { fr, en, ar } when the page number is not visible on the photo (« Unité 3 »).
    part.u: unit shown after the box.  S.notebook.book = 'livret': the source is a printed booklet, not the teacher's notebook; 'serie': a set of exercises.
    Order: statement → which tool? → paper (hints one at a time) → results checked → correction line by line → what blocked me → variant.
    The correction never opens before a try or an explicit request. State: state.book[id], kept with the course (ids are stable). */
@@ -85,7 +86,7 @@ sol: [[line, why it is allowed]], crit: [..], variant: { stem, hint, parts, sol 
     const all = () => { const s = h.state(); if (!s.book) s.book = {}; return s.book; }, rec = (id) => { const b = all(); if (!b[id]) b[id] = { s: 0, h: 0, a: {}, tries: 0, crit: {} }; return b[id]; };
     const esc = (x) => String(x || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const stat = (id) => { const r = all()[id]; return !r || (!r.s && !r.end) ? 'new' : r.end ? (r.end === 'ok' ? 'ok' : 'redo') : 'run'; };
-    const from = (it) => (it.bp ? t('bp', { n: it.page }) : `${t(it.type)} · ${t('page', { n: it.page })}`);
+    const from = (it) => (it.bp ? t('bp', { n: it.page }) : `${t(it.type)} · ${typeof it.page === 'object' ? L(it.page) : t('page', { n: it.page })}`);
     let host = null, cur = null, fb = null, vfb = null, lost = false;
 
     const list = () => `<section class="su-block nb"><h1 class="su-h1" tabindex="-1">${t('h')}</h1><p class="su-lead">${t('p')}</p><p class="su-muted">${t('done', { c: order.filter((i) => stat(i) === 'ok').length, n: order.length })}</p>

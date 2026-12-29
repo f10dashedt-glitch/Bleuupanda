@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), ROOT = path.join(__dirname, '..');
 let n = 0; const bad = []; const ok = (c, m) => { n += 1; if (!c) bad.push(m); };
 const near = (a, b, m) => ok(Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b)), `${m}: ${a} instead of ${b}`);
-const COURSES = ['suites', 'continuite', 'derivabilite', 'primitives', 'logarithme', 'complexes', 'dipole-rc', 'dipole-rl', 'circuit-rlc', 'transmission'];
+const COURSES = ['suites', 'continuite', 'derivabilite', 'primitives', 'logarithme', 'complexes', 'dipole-rc', 'dipole-rl', 'circuit-rlc', 'transformations-limitees', 'etat-equilibre', 'acide-base', 'transmission'];
 const tex = (o, m) => ['fr', 'en', 'ar'].forEach((l) => { ok(o && o[l] && o[l].trim(), `${m}: no ${l} text`); if (o && o[l]) ok((o[l].match(/\$/g) || []).length % 2 === 0, `${m}: open $ in ${l}`); });
 const mode = (c, k, p) => c.w.SU_MODEL.modes[k](p), f = (m, x, p = 0, i = 0) => m.panels[p].curves[i].f(x), fact = (m, i) => m.facts[i].v;
 // A figure of the complex plane: every point, end of segment and value is finite, and every point is inside the frame.

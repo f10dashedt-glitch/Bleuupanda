@@ -103,6 +103,21 @@
           'الثانية باك: التذبذبات الحرة، الأنظمة الثلاثة، المعادلة التفاضلية، الدور الخاص، الشحنة وشدة التيار، الطاقة، الصيانة وتمارين كراسة الأستاذ.')
       },
       {
+        id: 'transformations-limitees', subject: 'physique', kind: 'course', href: 'transformations-limitees/index.html', storageKey: 'bleuupanda.transformations-limitees.v1', concepts: 5,
+        title: T('Transformations limitées et totales', 'Limited and complete transformations', 'التحولات المحدودة والكلية'),
+        desc: T('2ᵉ Bac, chimie : acides et bases, pH, avancement final et taux τ, équilibre dynamique, conductivité, et les activités du livret du professeur.', '2nd year of the bac, chemistry: acids and bases, pH, final advancement and ratio τ, dynamic equilibrium, conductivity, and the activities of the teacher’s booklet.', 'الثانية باك، كيمياء: الأحماض والقواعد، pH، التقدم النهائي ونسبة τ، التوازن الدينامي، الموصلية وأنشطة كراسة الأستاذ.')
+      },
+      {
+        id: 'etat-equilibre', subject: 'physique', kind: 'course', href: 'etat-equilibre/index.html', storageKey: 'bleuupanda.etat-equilibre.v1', concepts: 3,
+        title: T('État d’équilibre d’un système chimique', 'Equilibrium state of a chemical system', 'حالة توازن مجموعة كيميائية'),
+        desc: T('2ᵉ Bac, chimie : quotient de réaction, constante d’équilibre, composition finale et mesure par conductivité.', '2nd year of the bac, chemistry: reaction quotient, equilibrium constant, final composition and measurement by conductivity.', 'الثانية باك، كيمياء: خارج التفاعل، ثابتة التوازن، التركيب النهائي والقياس بالموصلية.')
+      },
+      {
+        id: 'acide-base', subject: 'physique', kind: 'course', href: 'acide-base/index.html', storageKey: 'bleuupanda.acide-base.v1', concepts: 7,
+        title: T('Réactions acido-basiques et dosages', 'Acid-base reactions and titrations', 'التفاعلات حمض-قاعدة والمعايرة'),
+        desc: T('2ᵉ Bac, chimie : Ke, KA, relation pH et pKA, prédominance, dosage pH-métrique, équivalence, et les démonstrations du cahier.', '2nd year of the bac, chemistry: Ke, KA, relation between pH and pKA, predominance, pH titration, equivalence, and the proofs of the notebook.', 'الثانية باك، كيمياء: Ke وKA، العلاقة بين pH وpKA، الهيمنة، المعايرة pH-مترية، التكافؤ وبراهين الدفتر.')
+      },
+      {
         id: 'transmission', subject: 'si', kind: 'course', href: 'transmission/index.html', storageKey: 'bleuupanda.transmission.v1', concepts: 13,
         title: T('Transmission de puissance', 'Power transmission', 'نقل القدرة'),
         desc: T('2ᵉ Bac SI : chaîne de puissance, vitesses, couple, rendement, rapport, trains d’engrenages, dimensions, transformation de mouvement et liaisons.',

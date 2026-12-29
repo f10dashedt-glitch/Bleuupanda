@@ -7,8 +7,6 @@ Quand un passage est illisible, l'ajouter ici : question, information à vérifi
 
 | N° | Page | Information à vérifier | Utilisé en attendant | Section | Si la réponse est différente |
 | --- | --- | --- | --- | --- | --- |
-| P1 | 58, 63 | L'axe des courbes q(t) dit « t (ms) » avec 0,01 à 0,06. Est-ce des secondes ? | secondes, donc T = 6 ms | `ex1-courbe`, `ex1-energie` | avec des ms, T = 6 µs et L ≈ 0,91 µH : à corriger |
-| P2 | 63, ex. 1 | Lectures q(0,006 s) ≈ 100 µC et q(0,03 s) ≈ 50 µC | 3,75 mJ perdus (3,45 à 4,05 accepté) | `ex1-energie` | nouvelle valeur et figure |
 | P3 | 63, ex. 2 | L'axe du temps de la figure 3 (énergie) n'a pas de valeurs. Sa période semble proche de 1,4 graduation ; le calcul donne T₀/2 = 0,7 ms. | seul le maximum 0,4 mJ est pris du livret | `ex2-energie` | remettre l'axe du livret |
 | P4 | 60 | φ est imprimée « en (s) » | corrigé : radians | concept `o4` | aucune, c'est une erreur d'impression |
 | P5 | 61 | q(t) a T₀ = 2 ms, i(t) a T₀ = 20 ms : deux circuits différents ? | les deux courbes ne sont pas reliées | concept `o6` | ajouter le lien |
@@ -45,3 +43,16 @@ Cours **Les nombres complexes**, réponses du 2026-12-25.
 | 2 | 10 | Signe dans \|z − 1 ? i\| = 4 | \|z − 1 + i\| = 4 | un seul énoncé, centre 1 − i, rayon 4 (`app-cercles`) |
 | 3 | 11 | « +1 » à la fin de \|iz + 3\| = \|z/i − 4i + 1\| | oui | avertissement retiré (`app-mediatrice`) |
 | 4 | 11 | Signe dans (3 − 2i)(1 ? i) | (3 − 2i)(1 + i) | énoncé et correction, module √26 inchangé (`ex-modules-op`) |
+
+## Chimie : transformations limitées, équilibre, acides et bases (série 1 de photos)
+
+| N° | Source | Information à vérifier | Utilisé en attendant | Section | Si la réponse est différente |
+| --- | --- | --- | --- | --- | --- |
+| P18 | photo 17 (floue) | Exercice 1 de la série de l'Unité 3 : illisible | non publié, marqué « à compléter » | notes de `transformations-limitees` | ajouter l'exercice |
+| P19 | photo 17 (floue) | Exercice 2 : V₀ = 500 mL, σ₀ = 34,3 et σ₁ = 10,7 mS/m ? | ces valeurs, signalées dans la leçon (elles donnent la même constante) | `serie-ex2` | nouvelles valeurs |
+| P20 | photos 1 à 8 | Erreurs du cahier : signe dans pH = pKe + log[HO⁻], K = Ke/KA pour la base dans l'eau, colonnes échangées dans le tableau du dosage | version démontrée, signalée dans la leçon | `acide-base`, k1, k2, k6, k7 | me dire si une correction te surprend |
+
+## Points validés
+
+- P1 : l'axe des courbes q(t) est bien en secondes, T = 6 ms (correction faite en classe).
+- P2 : q(0,03 s) = 40 µC, et non 50 : l'énergie perdue est 4,2 mJ (correction au tableau). Leçon et figure corrigées.
