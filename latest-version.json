@@ -1,33 +1,33 @@
 {
-  "versionName": "1.5.0",
-  "versionCode": 104,
+  "versionName": "1.6.0",
+  "versionCode": 105,
   "minimumVersionCode": 1,
-  "releaseDate": "2026-12-28",
-  "title": "Reconstruis le cercle, sans tout apprendre par cœur",
+  "releaseDate": "2026-12-29",
+  "title": "La chimie arrive dans BleuPanda",
   "changelog": [
-    "Nombres complexes, partie V : argument et forme trigonométrique, 4 nouveaux concepts.",
-    "Atelier : retrouve toutes les valeurs de cos et sin sur ta feuille, sans table.",
-    "Dipôles RC et RL : 12 exercices des séries du prof, avec leurs figures.",
-    "Corrigé : certains liens vers un concept ouvraient une page vide."
+    "Trois nouvelles leçons de chimie : transformations limitées, état d’équilibre, acide-base et dosage, 19 concepts.",
+    "Dosages : trouve l’équivalence et choisis ton indicateur coloré, avec des simulations.",
+    "Nombres complexes : nouveaux exercices sur la forme trigonométrique.",
+    "Corrigé : l’exercice 1 du circuit RLC suit maintenant la correction faite en classe."
   ],
-  "downloadUrl": "https://github.com/f10dashedt-glitch/Bleuupanda/releases/download/v1.5.0/BleuPanda-1.5.0.apk",
+  "downloadUrl": "https://github.com/f10dashedt-glitch/Bleuupanda/releases/download/v1.6.0/BleuPanda-1.6.0.apk",
   "translations": {
     "en": {
-      "title": "Rebuild the circle without learning it by heart",
+      "title": "Chemistry comes to BleuPanda",
       "changelog": [
-        "Complex numbers, part V: argument and trigonometric form, 4 new concepts.",
-        "Workshop: find every value of cos and sin on your sheet, without a table.",
-        "RC and RL circuits: 12 exercises from the teacher’s sets, with their figures.",
-        "Fixed: some links to a concept opened an empty page."
+        "Three new chemistry lessons: limited transformations, equilibrium state, acid-base and titration, 19 concepts.",
+        "Titrations: find the equivalence point and choose your coloured indicator, with simulations.",
+        "Complex numbers: new exercises on the trigonometric form.",
+        "Fixed: exercise 1 of the RLC circuit now follows the correction done in class."
       ]
     },
     "ar": {
-      "title": "أعد بناء الدائرة دون حفظها",
+      "title": "الكيمياء تصل إلى BleuPanda",
       "changelog": [
-        "الأعداد العقدية، الجزء V: العمدة والشكل المثلثي، 4 مفاهيم جديدة.",
-        "ورشة: أوجد كل قيم cos وsin على ورقتك بدون جدول.",
-        "ثنائيا القطب RC وRL: 12 تمرينا من سلاسل الأستاذ مع أشكالها.",
-        "تم الإصلاح: بعض الروابط نحو مفهوم كانت تفتح صفحة فارغة."
+        "ثلاثة دروس كيمياء جديدة: التحولات المحدودة، حالة التوازن، الحمض والقاعدة والمعايرة، 19 مفهوما.",
+        "المعايرة: أوجد نقطة التكافؤ واختر الكاشف الملون المناسب، مع محاكاة.",
+        "الأعداد العقدية: تمارين جديدة حول الشكل المثلثي.",
+        "تم الإصلاح: التمرين 1 في دارة RLC يتبع الآن التصحيح المنجز في القسم."
       ]
     }
   }
