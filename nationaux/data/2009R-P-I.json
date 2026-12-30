@@ -1,0 +1,1535 @@
+{
+ "v": 1,
+ "id": "2009R-P-I",
+ "year": 2009,
+ "session": "rattrapage",
+ "exercise": "Problème, partie I",
+ "code": "C:RS24",
+ "track": "2 Bac Sciences Mathématiques A et B",
+ "title": "Une fonction auxiliaire, puis une suite qui tend vers $\\alpha$",
+ "sources": {
+  "subject": "Sujet officiel en arabe, pages 2 et 3. Traduction française non officielle, comparée au sujet.",
+  "correction": "Le document officiel (C:RR24) ne donne que les points, sans solution. La correction affichée est rédigée par BleuPanda et vérifiée par le calcul."
+ },
+ "context": [
+  "$g$ est la fonction définie sur $\\mathbb R^+$ par : $g(x)=2\\left(1-e^{-x}\\right)-x$."
+ ],
+ "skills": {},
+ "errors": {
+  "derexpm": {
+   "type": "Dérivée de $e^{-x}$",
+   "skill": "derexp",
+   "cause": "Tu as peut-être oublié que $\\left(e^{-x}\\right)'=-e^{-x}$ : deux signes $-$ se compensent ici.",
+   "diag": {
+    "q": "Quelle est la dérivée de $-3e^{-x}$ ?",
+    "o": [
+     {
+      "t": "$3e^{-x}$",
+      "ok": true
+     },
+     {
+      "t": "$-3e^{-x}$",
+      "skill": "derexp"
+     },
+     {
+      "t": "$3e^{x}$",
+      "skill": "derexp"
+     }
+    ]
+   }
+  },
+  "expeq": {
+   "type": "Équation avec une exponentielle",
+   "skill": "lnalg",
+   "cause": "Tu as peut-être oublié le signe $-$ de l'exposant, ou que $\\ln\\frac12=-\\ln2$.",
+   "diag": {
+    "q": "$e^{-x}=\\dfrac13$. Que vaut $x$ ?",
+    "o": [
+     {
+      "t": "$\\ln3$",
+      "ok": true
+     },
+     {
+      "t": "$-\\ln3$",
+      "skill": "lnalg"
+     },
+     {
+      "t": "$\\dfrac13$",
+      "skill": "lnalg"
+     }
+    ]
+   }
+  },
+  "expln": {
+   "type": "Calcul de $e^{-\\ln a}$",
+   "skill": "lnalg",
+   "cause": "Tu as peut-être remplacé $e^{-\\ln a}$ par $a$ ou par $-a$.",
+   "diag": {
+    "q": "Que vaut $e^{-\\ln5}$ ?",
+    "o": [
+     {
+      "t": "$\\dfrac15$",
+      "ok": true
+     },
+     {
+      "t": "$-5$",
+      "skill": "lnalg"
+     },
+     {
+      "t": "$5$",
+      "skill": "lnalg"
+     }
+    ]
+   }
+  },
+  "liming": {
+   "type": "Limite de $g$ en $+\\infty$",
+   "skill": "limop",
+   "cause": "Tu as peut-être regardé seulement $2\\left(1-e^{-x}\\right)$, qui tend vers $2$, et oublié $-x$.",
+   "diag": {
+    "q": "Que vaut $\\lim\\limits_{x\\to+\\infty}(5-x)$ ?",
+    "o": [
+     {
+      "t": "$-\\infty$",
+      "ok": true
+     },
+     {
+      "t": "$5$",
+      "skill": "limop"
+     },
+     {
+      "t": "$+\\infty$",
+      "skill": "limop"
+     }
+    ]
+   }
+  },
+  "ouvar": {
+   "type": "Mauvais intervalle de variation",
+   "skill": "mono",
+   "cause": "Tu as peut-être oublié de situer $\\ln4$ et $\\ln6$ par rapport à $\\ln2$.",
+   "diag": {
+    "q": "$k$ croît sur $[0,3]$ et décroît sur $[3,+\\infty[$. Comment varie-t-elle sur $[4,5]$ ?",
+    "o": [
+     {
+      "t": "Elle décroît",
+      "ok": true
+     },
+     {
+      "t": "Elle croît",
+      "skill": "mono"
+     },
+     {
+      "t": "Elle croît puis décroît",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "zeronul": {
+   "type": "Zéro en une borne",
+   "skill": "mono",
+   "cause": "Tu as peut-être oublié la valeur $g(0)=0$, qui sert de point de départ.",
+   "diag": {
+    "q": "$k(0)=0$ et $k$ est strictement croissante sur $[0,1]$. Quel est le signe de $k$ sur $]0,1]$ ?",
+    "o": [
+     {
+      "t": "Strictement positif",
+      "ok": true
+     },
+     {
+      "t": "Strictement négatif",
+      "skill": "mono"
+     },
+     {
+      "t": "On ne peut pas savoir",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "lnun": {
+   "type": "Comparer $\\ln4$ à $1$",
+   "skill": "lnalg",
+   "cause": "Tu as peut-être oublié que $1=\\ln e$.",
+   "diag": {
+    "q": "Quel nombre est plus grand que $1$ ?",
+    "o": [
+     {
+      "t": "$\\ln3$",
+      "ok": true
+     },
+     {
+      "t": "$\\ln2$",
+      "skill": "lnalg"
+     },
+     {
+      "t": "$\\ln1$",
+      "skill": "lnalg"
+     }
+    ]
+   }
+  },
+  "ordexp": {
+   "type": "Ordre des lignes de l’encadrement",
+   "skill": "ineg",
+   "cause": "Tu as peut-être sauté une étape. On construit $u_{n+1}$ à partir de $u_n$, une opération à la fois.",
+   "diag": {
+    "q": "$2\\leq a\\lt3$. Que peut-on écrire ?",
+    "o": [
+     {
+      "t": "$e^{-3}\\lt e^{-a}\\leq e^{-2}$",
+      "ok": true
+     },
+     {
+      "t": "$e^{-2}\\leq e^{-a}\\lt e^{-3}$",
+      "skill": "ineg"
+     },
+     {
+      "t": "$-2\\leq-a\\lt-3$",
+      "skill": "ineg"
+     }
+    ]
+   }
+  },
+  "gafix": {
+   "type": "Utiliser $g(\\alpha)=0$",
+   "skill": "ineg",
+   "cause": "Tu as peut-être oublié de traduire $g(\\alpha)=0$ avec la formule de $g$.",
+   "diag": {
+    "q": "$k(x)=3\\sqrt x-x$ et $k(a)=0$. Que vaut $3\\sqrt a$ ?",
+    "o": [
+     {
+      "t": "$a$",
+      "ok": true
+     },
+     {
+      "t": "$0$",
+      "skill": "ineg"
+     },
+     {
+      "t": "$-a$",
+      "skill": "ineg"
+     }
+    ]
+   }
+  },
+  "diffsuite": {
+   "type": "Différence $u_{n+1}-u_n$",
+   "skill": "mono",
+   "cause": "Tu as peut-être oublié de retrancher $u_n$, ou mélangé $u_n$ et $n$.",
+   "diag": {
+    "q": "$w_{n+1}=w_n^2$. Que vaut $w_{n+1}-w_n$ ?",
+    "o": [
+     {
+      "t": "$w_n^2-w_n$",
+      "ok": true
+     },
+     {
+      "t": "$n^2-n$",
+      "skill": "mono"
+     },
+     {
+      "t": "$w_n^2$",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "suitevar": {
+   "type": "Fonction croissante et suite croissante",
+   "skill": "mono",
+   "cause": "Tu as peut-être confondu le sens de variation d'une fonction et celui de la suite. C'est le signe de $u_{n+1}-u_n$ qui compte.",
+   "diag": {
+    "q": "$w_0=1$ et $w_{n+1}=\\dfrac{w_n}2$. La fonction $x\\mapsto\\dfrac x2$ est croissante. Et la suite ?",
+    "o": [
+     {
+      "t": "Elle est décroissante",
+      "ok": true
+     },
+     {
+      "t": "Elle est croissante",
+      "skill": "mono"
+     },
+     {
+      "t": "Elle est constante",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "passcont": {
+   "type": "Passage à la limite",
+   "skill": "contpt",
+   "cause": "Tu as peut-être remplacé $u_n$ et $u_{n+1}$ par $\\ell$ sans dire quelle propriété le permet.",
+   "diag": {
+    "q": "$u_n\\to\\ell$. Quand est-on sûr que $h(u_n)\\to h(\\ell)$ ?",
+    "o": [
+     {
+      "t": "Quand $h$ est continue en $\\ell$",
+      "ok": true
+     },
+     {
+      "t": "Quand $h$ est croissante",
+      "skill": "contpt"
+     },
+     {
+      "t": "Toujours",
+      "skill": "contpt"
+     }
+    ]
+   }
+  },
+  "choixl": {
+   "type": "Choisir la bonne solution",
+   "skill": "ordre",
+   "cause": "Tu as peut-être oublié que l'équation a plusieurs solutions. La place des termes permet de choisir.",
+   "diag": {
+    "q": "$v_n\\geq2$ pour tout $n$ et $v_n\\to\\ell$. Que sait-on de $\\ell$ ?",
+    "o": [
+     {
+      "t": "$\\ell\\geq2$",
+      "ok": true
+     },
+     {
+      "t": "$\\ell=2$",
+      "skill": "ordre"
+     },
+     {
+      "t": "$\\ell=0$ est possible",
+      "skill": "ordre"
+     }
+    ]
+   }
+  },
+  "fonctionmax": {
+   "type": "Maximum et abscisse du maximum",
+   "skill": "mono",
+   "cause": "Tu as peut-être donné l'abscisse $\\ln2$ au lieu de la valeur $g(\\ln2)$.",
+   "diag": {
+    "q": "$k(3)=8$ est le plus grand nombre pris par $k$. Quel est son maximum ?",
+    "o": [
+     {
+      "t": "$8$",
+      "ok": true
+     },
+     {
+      "t": "$3$",
+      "skill": "mono"
+     },
+     {
+      "t": "$(3,8)$",
+      "skill": "mono"
+     }
+    ]
+   }
+  }
+ },
+ "ai": {
+  "beforeTry": "indice",
+  "afterTry": "explication",
+  "afterCorrection": "complet",
+  "never": [
+   "donner la réponse d’une question suivante",
+   "donner la réponse finale avant l’essai de l’élève"
+  ]
+ },
+ "questions": [
+  {
+   "id": "2009R-P-I-1a",
+   "num": "I – 1) a)",
+   "points": 0.5,
+   "page": 2,
+   "stem": "Étudier les variations de la fonction $g$.",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Étude de fonction"
+   ],
+   "short": "Variations de $g$",
+   "think": "Dérive $g$. Où la dérivée s'annule-t-elle ?",
+   "help": {
+    "hints": [
+     "Développe d'abord : $g(x)=2-2e^{-x}-x$.",
+     "Pour le signe, compare $e^{-x}$ à un nombre fixe."
+    ],
+    "steps": [
+     [
+      "Dérive chaque terme de la forme développée.",
+      "Quelle est la dérivée de $-x$ ?",
+      "$-1$."
+     ],
+     [
+      "Résous $g'(x)=0$ avec le logarithme.",
+      "Que fait $e^{-x}$ quand $x$ augmente ?",
+      "Elle diminue."
+     ]
+    ],
+    "skill": "derexp"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Dériver",
+     "q": "Que vaut $g'(x)$ ?",
+     "o": [
+      {
+       "t": "$2e^{-x}-1$",
+       "ok": true
+      },
+      {
+       "t": "$-2e^{-x}-1$",
+       "err": "derexpm"
+      },
+      {
+       "t": "$2e^{x}-1$",
+       "err": "derexpm"
+      },
+      {
+       "t": "$2e^{-x}-x$",
+       "err": "derexpm"
+      }
+     ],
+     "ok": "$\\left(-2e^{-x}\\right)'=2e^{-x}$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Annuler la dérivée",
+     "q": "Où a-t-on $2e^{-x}-1=0$ ?",
+     "o": [
+      {
+       "t": "En $x=\\ln2$",
+       "ok": true
+      },
+      {
+       "t": "En $x=-\\ln2$",
+       "err": "expeq"
+      },
+      {
+       "t": "En $x=\\dfrac12$",
+       "err": "expeq"
+      }
+     ],
+     "ok": "$e^{-x}=\\dfrac12\\iff-x=-\\ln2$.",
+     "why": {
+      "q": "Que se passe-t-il pour $x\\gt\\ln2$ ?",
+      "o": [
+       {
+        "t": "$2e^{-x}\\lt1$, donc $g$ est strictement décroissante",
+        "ok": true
+       },
+       {
+        "t": "$2e^{-x}\\gt1$, donc $g$ est strictement croissante",
+        "err": "expeq"
+       },
+       {
+        "t": "$g(x)\\lt0$, donc $g$ est strictement décroissante",
+        "err": "gvar"
+       }
+      ],
+      "ok": "$g$ croît sur $[0,\\ln2]$ et décroît sur $[\\ln2,+\\infty[$."
+     }
+    }
+   ],
+   "final": {
+    "q": "Calcule $g'(\\ln4)$.",
+    "v": -0.5,
+    "show": "$-\\dfrac12$",
+    "traps": [
+     [
+      -1.5,
+      "derexpm"
+     ],
+     [
+      7,
+      "expln"
+     ],
+     [
+      -9,
+      "expln"
+     ],
+     [
+      0.5,
+      "expln"
+     ]
+    ],
+    "err": "expln",
+    "ok": "$2e^{-\\ln4}-1=\\dfrac24-1$. C'est négatif : normal, car $\\ln4\\gt\\ln2$."
+   },
+   "crit": [
+    "J'ai écrit $g'(x)=2e^{-x}-1$.",
+    "J'ai trouvé $x=\\ln2$.",
+    "J'ai donné le sens sur chaque intervalle."
+   ],
+   "correction": {
+    "idea": "Dériver, puis comparer $e^{-x}$ à $\\dfrac12$.",
+    "lines": [
+     [
+      "calcul",
+      "$g'(x)=2e^{-x}-1$ pour tout $x\\in\\mathbb R^+$",
+      "$\\left(e^{-x}\\right)'=-e^{-x}$."
+     ],
+     [
+      "calcul",
+      "$g'(x)\\gt0\\iff e^{-x}\\gt\\dfrac12\\iff x\\lt\\ln2$",
+      "$\\ln$ est strictement croissante et $\\ln\\frac12=-\\ln2$."
+     ],
+     [
+      "justification",
+      "$g$ est strictement croissante sur $[0,\\ln2]$ et strictement décroissante sur $[\\ln2,+\\infty[$.",
+      "Signe de $g'$ sur chaque intervalle."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2009R-P-I-1b",
+   "num": "I – 1) b)",
+   "points": 0.5,
+   "page": 2,
+   "stem": "Dresser le tableau de variations de la fonction $g$.",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Étude de fonction",
+    "Limites"
+   ],
+   "short": "Tableau de variations de $g$",
+   "before": "On vient de montrer : $g$ croît sur $[0,\\ln2]$ et décroît sur $[\\ln2,+\\infty[$.",
+   "think": "Quelles sont les trois valeurs ou limites à écrire dans le tableau ?",
+   "help": {
+    "hints": [
+     "Il faut une valeur au départ, une en $\\ln2$ et une limite en $+\\infty$.",
+     "Pense à $e^{-\\ln a}=\\dfrac1a$."
+    ],
+    "steps": [
+     [
+      "Calcule d'abord $g(0)$.",
+      "Que vaut $e^0$ ?",
+      "$1$."
+     ],
+     [
+      "En $+\\infty$, sépare la partie qui a une limite finie de $-x$.",
+      "Que fait $e^{-x}$ ?",
+      "Elle tend vers zéro."
+     ]
+    ],
+    "skill": "limop"
+   },
+   "stages": [
+    {
+     "id": "s0",
+     "type": "valeur",
+     "goal": "Valeur de départ",
+     "q": "Que vaut $g(0)$ ?",
+     "v": 0,
+     "show": "$0$",
+     "traps": [
+      [
+       2,
+       "evaluer"
+      ],
+      [
+       1,
+       "evaluer"
+      ],
+      [
+       -2,
+       "evaluer"
+      ]
+     ],
+     "err": "evaluer",
+     "ok": "$e^0=1$, donc $g(0)=2(1-1)-0$."
+    },
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Calculer le maximum",
+     "q": "Que vaut $g(\\ln2)$ ?",
+     "o": [
+      {
+       "t": "$1-\\ln2$",
+       "ok": true
+      },
+      {
+       "t": "$-2-\\ln2$",
+       "err": "expln"
+      },
+      {
+       "t": "$2-\\ln2$",
+       "err": "expln"
+      },
+      {
+       "t": "$6-\\ln2$",
+       "err": "expln"
+      }
+     ],
+     "ok": "$2\\left(1-\\dfrac12\\right)-\\ln2$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Trouver la limite",
+     "q": "Que vaut $\\lim\\limits_{x\\to+\\infty}g(x)$ ?",
+     "o": [
+      {
+       "t": "$-\\infty$",
+       "ok": true
+      },
+      {
+       "t": "$2$",
+       "err": "liming"
+      },
+      {
+       "t": "$+\\infty$",
+       "err": "liming"
+      }
+     ],
+     "ok": "$2\\left(1-e^{-x}\\right)\\to2$ et $-x\\to-\\infty$."
+    }
+   ],
+   "final": {
+    "q": "Calcule le maximum de $g$ à $10^{-2}$ près.",
+    "v": 0.3068528194400547,
+    "show": "$1-\\ln2\\approx0{,}31$",
+    "traps": [
+     [
+      0.6931471805599453,
+      "fonctionmax"
+     ],
+     [
+      -2.6931471805599454,
+      "expln"
+     ],
+     [
+      1.3068528194400546,
+      "expln"
+     ]
+    ],
+    "err": "expln",
+    "ok": "Il est atteint en $x=\\ln2\\approx0{,}69$."
+   },
+   "crit": [
+    "J'ai écrit $g(0)=0$.",
+    "J'ai écrit $g(\\ln2)=1-\\ln2$.",
+    "J'ai justifié la limite en $+\\infty$."
+   ],
+   "correction": {
+    "idea": "Compléter le sens de variation avec les valeurs aux bornes.",
+    "lines": [
+     [
+      "calcul",
+      "$g(0)=2(1-1)-0=0$ et $g(\\ln2)=2\\left(1-\\dfrac12\\right)-\\ln2=1-\\ln2$",
+      "$e^0=1$ et $e^{-\\ln2}=\\dfrac12$."
+     ],
+     [
+      "calcul",
+      "$\\lim\\limits_{x\\to+\\infty}g(x)=-\\infty$",
+      "$2\\left(1-e^{-x}\\right)\\to2$ et $-x\\to-\\infty$."
+     ],
+     [
+      "justification",
+      "Tableau : $0$, flèche montante jusqu'à $1-\\ln2$ en $x=\\ln2$, puis flèche descendante vers $-\\infty$.",
+      "Question 1) a)."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2009R-P-I-2a",
+   "num": "I – 2) a)",
+   "points": 0.5,
+   "page": 2,
+   "stem": "Montrer que l'équation $g(x)=0$ admet une solution unique $\\alpha$ dans l'intervalle $\\left]\\ln4,\\ln6\\right[$. (On prend $\\ln2\\approx0{,}7$ et $\\ln3\\approx1{,}1$)",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Continuité (TVI)"
+   ],
+   "short": "Une solution unique dans $]\\ln4,\\ln6[$",
+   "before": "$g$ est strictement décroissante sur $[\\ln2,+\\infty[$.",
+   "think": "Quel théorème donne l'existence et l'unicité ? À quoi servent les valeurs approchées de l'énoncé ?",
+   "help": {
+    "hints": [
+     "Place $\\ln4$ et $\\ln6$ par rapport à $\\ln2$.",
+     "Écris $\\ln4$ et $\\ln6$ avec $\\ln2$ et $\\ln3$."
+    ],
+    "steps": [
+     [
+      "Choisis le sens de variation utile sur $[\\ln4,\\ln6]$.",
+      "Dans quelle partie du tableau es-tu ?",
+      "À droite du maximum."
+     ],
+     [
+      "Calcule les deux images et leur signe.",
+      "Que vaut $\\ln6$ ?",
+      "$\\ln2+\\ln3$."
+     ]
+    ],
+    "skill": "tvi"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Se placer dans le tableau",
+     "q": "Comment varie $g$ sur $[\\ln4,\\ln6]$ ?",
+     "o": [
+      {
+       "t": "Elle décroît strictement, car $\\ln4\\gt\\ln2$",
+       "ok": true
+      },
+      {
+       "t": "Elle croît strictement, car $\\ln4\\lt\\ln6$",
+       "err": "ouvar"
+      },
+      {
+       "t": "Elle croît, puis elle décroît",
+       "err": "ouvar"
+      }
+     ],
+     "ok": "$[\\ln4,\\ln6]\\subset[\\ln2,+\\infty[$."
+    },
+    {
+     "id": "s2",
+     "type": "valeur",
+     "goal": "Calculer $g(\\ln4)$",
+     "q": "Avec $\\ln2\\approx0{,}7$, que vaut $g(\\ln4)$ ?",
+     "v": 0.1,
+     "show": "$0{,}1$",
+     "traps": [
+      [
+       -7.4,
+       "expln"
+      ],
+      [
+       0.8,
+       "expln"
+      ],
+      [
+       2.9,
+       "expln"
+      ],
+      [
+       -0.9,
+       "expln"
+      ]
+     ],
+     "err": "expln",
+     "ok": "$2\\left(1-\\dfrac14\\right)-2\\ln2\\approx1{,}5-1{,}4$."
+    },
+    {
+     "id": "s3",
+     "type": "hypotheses",
+     "goal": "Réunir les arguments",
+     "q": "Coche les arguments justes et utiles, et seulement eux.",
+     "o": [
+      {
+       "t": "$g$ est continue sur $[\\ln4,\\ln6]$",
+       "need": true,
+       "err": "oublicont"
+      },
+      {
+       "t": "$g$ est strictement décroissante sur $[\\ln4,\\ln6]$",
+       "need": true,
+       "err": "unicite"
+      },
+      {
+       "t": "$g(\\ln4)\\gt0$ et $g(\\ln6)\\lt0$",
+       "need": true,
+       "err": "encadre"
+      },
+      {
+       "t": "$g(\\ln2)=1-\\ln2$",
+       "err": "superflu"
+      }
+     ],
+     "ok": "Existence et unicité sont justifiées."
+    }
+   ],
+   "final": {
+    "q": "Avec $\\ln2\\approx0{,}7$ et $\\ln3\\approx1{,}1$, calcule $g(\\ln6)$ à $10^{-2}$ près.",
+    "v": -0.1333333333333333,
+    "tol": 0.012,
+    "show": "$\\dfrac53-1{,}8\\approx-0{,}13$",
+    "traps": [
+     [
+      -11.8,
+      "expln"
+     ],
+     [
+      -1.4666666666666668,
+      "expln"
+     ],
+     [
+      3.466666666666667,
+      "expln"
+     ]
+    ],
+    "err": "expln",
+    "ok": "$2\\left(1-\\dfrac16\\right)-(\\ln2+\\ln3)$ : le signe est bien négatif."
+   },
+   "crit": [
+    "J'ai dit que $g$ est continue et strictement décroissante sur $[\\ln4,\\ln6]$.",
+    "J'ai calculé les deux images.",
+    "J'ai cité le théorème."
+   ],
+   "correction": {
+    "idea": "Théorème des valeurs intermédiaires avec stricte monotonie sur $[\\ln4,\\ln6]$.",
+    "lines": [
+     [
+      "justification",
+      "$g$ est continue et strictement décroissante sur $[\\ln4,\\ln6]$.",
+      "$\\ln4\\gt\\ln2$ et question 1)."
+     ],
+     [
+      "calcul",
+      "$g(\\ln4)=\\dfrac32-2\\ln2\\approx0{,}1\\gt0$",
+      "$e^{-\\ln4}=\\dfrac14$ et $\\ln4=2\\ln2$."
+     ],
+     [
+      "calcul",
+      "$g(\\ln6)=\\dfrac53-\\ln2-\\ln3\\approx-0{,}13\\lt0$",
+      "$e^{-\\ln6}=\\dfrac16$ et $\\ln6=\\ln2+\\ln3$."
+     ],
+     [
+      "justification",
+      "$g(x)=0$ admet une solution unique $\\alpha$ dans $]\\ln4,\\ln6[$.",
+      "Théorème des valeurs intermédiaires et stricte monotonie."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2009R-P-I-2b",
+   "num": "I – 2) b)",
+   "points": 0.5,
+   "page": 2,
+   "stem": "Étudier le signe de $g(x)$ sur $\\mathbb{R}^+$.",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Étude de fonction (signe)"
+   ],
+   "short": "Signe de $g(x)$",
+   "before": "$\\alpha$ est l'unique solution de $g(x)=0$ dans $]\\ln4,\\ln6[$.",
+   "think": "Lis ton tableau. En combien de points de $\\mathbb R^+$ la fonction s'annule-t-elle ?",
+   "help": {
+    "hints": [
+     "Sépare $[0,\\ln2]$ et $[\\ln2,+\\infty[$.",
+     "Regarde aussi la valeur en $0$."
+    ],
+    "steps": [
+     [
+      "Sur $[0,\\ln2]$, utilise la valeur de départ et le sens de variation.",
+      "Que vaut $g(0)$ ?",
+      "$0$."
+     ],
+     [
+      "Sur $[\\ln2,+\\infty[$, utilise la valeur en $\\alpha$ et le sens de variation.",
+      "$\\alpha$ est-il dans cet intervalle ?",
+      "Oui, car $\\alpha\\gt\\ln4$."
+     ]
+    ],
+    "skill": "mono"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Étudier $]0,\\ln2]$",
+     "q": "Quel est le signe de $g$ sur $]0,\\ln2]$ ?",
+     "o": [
+      {
+       "t": "Strictement positif, car $g(0)=0$ et $g$ croît strictement",
+       "ok": true
+      },
+      {
+       "t": "Strictement négatif, car $g(0)=0$",
+       "err": "zeronul"
+      },
+      {
+       "t": "Il change de signe, car $g(0)=0$",
+       "err": "zeronul"
+      }
+     ],
+     "ok": "$x\\gt0\\Rightarrow g(x)\\gt g(0)=0$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Étudier $[\\ln2,+\\infty[$",
+     "q": "Et sur $[\\ln2,+\\infty[$ ?",
+     "o": [
+      {
+       "t": "$g\\gt0$ avant $\\alpha$ et $g\\lt0$ après",
+       "ok": true
+      },
+      {
+       "t": "$g\\lt0$ partout, car $g$ décroît",
+       "err": "gvar"
+      },
+      {
+       "t": "$g\\lt0$ avant $\\alpha$ et $g\\gt0$ après",
+       "err": "sensdec"
+      }
+     ],
+     "ok": "$g$ est strictement décroissante et $g(\\alpha)=0$."
+    },
+    {
+     "id": "s3",
+     "type": "valeur",
+     "goal": "Compter les zéros",
+     "q": "Combien de solutions l'équation $g(x)=0$ a-t-elle dans $\\mathbb R^+$ tout entier ?",
+     "v": 2,
+     "show": "$2$",
+     "traps": [
+      [
+       1,
+       "zeronul"
+      ],
+      [
+       3,
+       "zeronul"
+      ]
+     ],
+     "err": "zeronul",
+     "ok": "$0$ et $\\alpha$. La question 2) a) parle seulement de $]\\ln4,\\ln6[$."
+    }
+   ],
+   "final": {
+    "q": "Parmi les six nombres $0$ ; $0{,}5$ ; $1$ ; $\\ln4$ ; $\\ln6$ ; $2$, combien vérifient $g(x)\\gt0$ ?",
+    "v": 3,
+    "show": "$3$",
+    "traps": [
+     [
+      4,
+      "zeronul"
+     ],
+     [
+      5,
+      "sensdec"
+     ],
+     [
+      2,
+      "ouvar"
+     ],
+     [
+      1,
+      "gvar"
+     ]
+    ],
+    "err": "zeronul",
+    "ok": "$0{,}5$, $1$ et $\\ln4$ sont dans $]0,\\alpha[$. Mais $g(0)=0$."
+   },
+   "crit": [
+    "J'ai utilisé $g(0)=0$.",
+    "J'ai utilisé $g(\\alpha)=0$.",
+    "J'ai donné le signe sur tout $\\mathbb R^+$."
+   ],
+   "correction": {
+    "idea": "Lire le signe à partir des deux zéros $0$ et $\\alpha$ et des variations.",
+    "lines": [
+     [
+      "justification",
+      "Sur $]0,\\ln2]$ : $g(x)\\gt g(0)=0$.",
+      "$g$ est strictement croissante sur $[0,\\ln2]$."
+     ],
+     [
+      "justification",
+      "Sur $[\\ln2,\\alpha[$ : $g(x)\\gt g(\\alpha)=0$ ; sur $]\\alpha,+\\infty[$ : $g(x)\\lt0$.",
+      "$g$ est strictement décroissante sur $[\\ln2,+\\infty[$."
+     ],
+     [
+      "justification",
+      "$g(0)=g(\\alpha)=0$, $g\\gt0$ sur $]0,\\alpha[$ et $g\\lt0$ sur $]\\alpha,+\\infty[$.",
+      "On réunit les deux études."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2009R-P-I-3a",
+   "num": "I – 3) a)",
+   "points": 0.5,
+   "page": 2,
+   "stem": "Montrer que $1\\leq u_n\\lt \\alpha$ pour tout $n$ de $\\mathbb{N}$.",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Suites (récurrence)"
+   ],
+   "short": "$1\\leq u_n\\lt\\alpha$",
+   "before": "$(u_n)$ est définie par $u_0=1$ et $u_{n+1}=2\\left(1-e^{-u_n}\\right)$ pour tout $n\\in\\mathbb N$. On a montré : $g(\\alpha)=0$ avec $\\ln4\\lt\\alpha\\lt\\ln6$, $g\\gt0$ sur $]0,\\alpha[$ et $g\\lt0$ sur $]\\alpha,+\\infty[$.",
+   "think": "« Pour tout $n$ » : quel raisonnement ? Comment passe-t-on de $u_n$ à $u_{n+1}$ ?",
+   "help": {
+    "hints": [
+     "Fais une récurrence.",
+     "Garde l'égalité $g(\\alpha)=0$ sous la main."
+    ],
+    "steps": [
+     [
+      "Vérifie la propriété pour $u_0=1$.",
+      "Que sais-tu de $\\alpha$ ?",
+      "$\\alpha\\gt\\ln4$."
+     ],
+     [
+      "Pars de l'encadrement de $u_n$ et construis $u_{n+1}$ pas à pas.",
+      "Que fait la multiplication par $-1$ ?",
+      "Elle change le sens des inégalités."
+     ]
+    ],
+    "skill": "rec"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Initialiser",
+     "q": "Pourquoi a-t-on $1\\leq u_0\\lt\\alpha$ ?",
+     "o": [
+      {
+       "t": "$u_0=1$ et $\\alpha\\gt\\ln4\\gt1$, car $4\\gt e$",
+       "ok": true
+      },
+      {
+       "t": "$u_0=1$ et $\\alpha\\gt\\ln2\\gt1$, car $2\\gt1$",
+       "err": "lnun"
+      },
+      {
+       "t": "$u_0=0$ et $\\alpha\\gt0$",
+       "err": "heredite"
+      }
+     ],
+     "ok": "$1=\\ln e\\lt\\ln4$."
+    },
+    {
+     "id": "s2",
+     "type": "ordre",
+     "goal": "Encadrer $u_{n+1}$",
+     "q": "On suppose $1\\leq u_n\\lt\\alpha$ pour un $n$ fixé. Remets les lignes dans l'ordre.",
+     "items": [
+      "$-\\alpha\\lt-u_n\\leq-1$",
+      "$e^{-\\alpha}\\lt e^{-u_n}\\leq e^{-1}$",
+      "$1-e^{-1}\\leq1-e^{-u_n}\\lt1-e^{-\\alpha}$",
+      "$2\\left(1-e^{-1}\\right)\\leq u_{n+1}\\lt2\\left(1-e^{-\\alpha}\\right)$"
+     ],
+     "err": "ordexp",
+     "ok": "Chaque ligne ajoute une seule opération."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Reconnaître les bornes",
+     "q": "Pourquoi peut-on conclure $1\\leq u_{n+1}\\lt\\alpha$ ?",
+     "o": [
+      {
+       "t": "$2\\left(1-e^{-1}\\right)\\geq1$ car $e\\geq2$, et $2\\left(1-e^{-\\alpha}\\right)=\\alpha$ car $g(\\alpha)=0$",
+       "ok": true
+      },
+      {
+       "t": "$2\\left(1-e^{-1}\\right)=1$ et $2\\left(1-e^{-\\alpha}\\right)=0$",
+       "err": "gafix"
+      },
+      {
+       "t": "Car la propriété est supposée vraie pour tout $n$",
+       "err": "heredite"
+      }
+     ],
+     "ok": "La propriété passe du rang $n$ au rang $n+1$."
+    }
+   ],
+   "final": {
+    "q": "Calcule $u_1$ à $10^{-2}$ près.",
+    "v": 1.2642411176571153,
+    "show": "$2-\\dfrac2e\\approx1{,}26$",
+    "traps": [
+     [
+      -3.43656365691809,
+      "evaluer"
+     ],
+     [
+      0.26424111765711533,
+      "diffsuite"
+     ],
+     [
+      2.7357588823428847,
+      "evaluer"
+     ],
+     [
+      0.7357588823428847,
+      "evaluer"
+     ]
+    ],
+    "err": "evaluer",
+    "ok": "C'est bien entre $1$ et $\\alpha$."
+   },
+   "crit": [
+    "J'ai justifié $\\alpha\\gt1$.",
+    "J'ai supposé la propriété pour un $n$ fixé.",
+    "J'ai utilisé $2\\left(1-e^{-\\alpha}\\right)=\\alpha$.",
+    "J'ai comparé $2\\left(1-e^{-1}\\right)$ à $1$."
+   ],
+   "correction": {
+    "idea": "Récurrence, avec $g(\\alpha)=0$ écrit sous la forme $2\\left(1-e^{-\\alpha}\\right)=\\alpha$.",
+    "lines": [
+     [
+      "justification",
+      "Initialisation : $u_0=1$ et $\\alpha\\gt\\ln4\\gt\\ln e=1$, donc $1\\leq u_0\\lt\\alpha$.",
+      "$4\\gt e$."
+     ],
+     [
+      "calcul",
+      "Hérédité : si $1\\leq u_n\\lt\\alpha$, alors $e^{-\\alpha}\\lt e^{-u_n}\\leq e^{-1}$, puis $2\\left(1-e^{-1}\\right)\\leq u_{n+1}\\lt2\\left(1-e^{-\\alpha}\\right)$.",
+      "$x\\mapsto e^{-x}$ est strictement décroissante."
+     ],
+     [
+      "justification",
+      "$2\\left(1-e^{-1}\\right)=2-\\dfrac2e\\geq1$ et $2\\left(1-e^{-\\alpha}\\right)=\\alpha$, donc $1\\leq u_{n+1}\\lt\\alpha$.",
+      "$e\\geq2$ et $g(\\alpha)=0$."
+     ],
+     [
+      "justification",
+      "Pour tout $n\\in\\mathbb N$ : $1\\leq u_n\\lt\\alpha$.",
+      "Principe de récurrence."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2009R-P-I-3b",
+   "num": "I – 3) b)",
+   "points": 0.25,
+   "page": 2,
+   "stem": "Montrer que $u_{n+1}-u_n=g\\left(u_n\\right)$ pour tout $n$ de $\\mathbb{N}$.",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Suites"
+   ],
+   "short": "$u_{n+1}-u_n=g(u_n)$",
+   "before": "$(u_n)$ est définie par $u_0=1$ et $u_{n+1}=2\\left(1-e^{-u_n}\\right)$ pour tout $n\\in\\mathbb N$.",
+   "think": "Écris les deux membres. Que devient $g(x)$ quand $x=u_n$ ?",
+   "help": {
+    "hints": [
+     "Une seule ligne de calcul suffit.",
+     "Remplace $u_{n+1}$ par sa définition."
+    ],
+    "steps": [
+     [
+      "Écris $u_{n+1}-u_n$ avec $u_n$ seulement.",
+      "Que vaut $u_{n+1}$ ?",
+      "Sa formule est dans l'énoncé."
+     ],
+     [
+      "Compare avec la formule de $g$.",
+      "Par quoi faut-il remplacer $x$ ?",
+      "Par $u_n$."
+     ]
+    ],
+    "skill": "mono"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Remplacer",
+     "q": "À quoi est égal $u_{n+1}-u_n$ ?",
+     "o": [
+      {
+       "t": "$2\\left(1-e^{-u_n}\\right)-u_n$",
+       "ok": true
+      },
+      {
+       "t": "$2\\left(1-e^{-n}\\right)-n$",
+       "err": "diffsuite"
+      },
+      {
+       "t": "$2\\left(1-e^{-u_n}\\right)$",
+       "err": "diffsuite"
+      },
+      {
+       "t": "$2\\left(1-e^{-u_n}\\right)+u_n$",
+       "err": "diffsuite"
+      }
+     ],
+     "ok": "C'est la formule de $g(x)$ avec $x=u_n$."
+    },
+    {
+     "id": "s2",
+     "type": "valeur",
+     "goal": "Vérifier sur un exemple",
+     "q": "Contrôle avec $n=0$ : calcule $g(u_0)$ à $10^{-2}$ près.",
+     "v": 0.26424111765711533,
+     "show": "$1-\\dfrac2e\\approx0{,}26$",
+     "traps": [
+      [
+       1.2642411176571153,
+       "diffsuite"
+      ],
+      [
+       0,
+       "diffsuite"
+      ],
+      [
+       -4.43656365691809,
+       "evaluer"
+      ]
+     ],
+     "err": "evaluer",
+     "ok": "$u_0=1$ et $u_1=2-\\dfrac2e$ : la différence est bien $g(1)$."
+    }
+   ],
+   "final": {
+    "q": "Même idée : $w_{n+1}=w_n^2-4$ et $w_{n+1}-w_n=k(w_n)$. Calcule $k(3)$.",
+    "v": 2,
+    "show": "$2$",
+    "traps": [
+     [
+      5,
+      "diffsuite"
+     ],
+     [
+      8,
+      "diffsuite"
+     ]
+    ],
+    "err": "diffsuite",
+    "ok": "$k(x)=x^2-4-x$, donc $k(3)=9-4-3=2$."
+   },
+   "crit": [
+    "J'ai remplacé $u_{n+1}$ par sa définition.",
+    "J'ai reconnu $g(u_n)$."
+   ],
+   "correction": {
+    "idea": "Remplacer $u_{n+1}$ par sa définition.",
+    "lines": [
+     [
+      "calcul",
+      "$u_{n+1}-u_n=2\\left(1-e^{-u_n}\\right)-u_n=g(u_n)$",
+      "Définition de $(u_n)$, puis de $g$, avec $u_n\\in\\mathbb R^+$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2009R-P-I-3c",
+   "num": "I – 3) c)",
+   "points": 0.25,
+   "page": 3,
+   "stem": "Montrer que la suite $\\left(u_n\\right)_{n\\geq0}$ est strictement croissante.",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Suites (monotonie)"
+   ],
+   "short": "$(u_n)$ est strictement croissante",
+   "before": "$(u_n)$ est définie par $u_0=1$ et $u_{n+1}=2\\left(1-e^{-u_n}\\right)$ pour tout $n\\in\\mathbb N$. On a montré : $g(\\alpha)=0$ avec $\\ln4\\lt\\alpha\\lt\\ln6$, $g\\gt0$ sur $]0,\\alpha[$ et $g\\lt0$ sur $]\\alpha,+\\infty[$. De plus, $1\\leq u_n\\lt\\alpha$ et $u_{n+1}-u_n=g(u_n)$.",
+   "think": "Quel signe faut-il connaître ? Où se trouve $u_n$ ?",
+   "help": {
+    "hints": [
+     "Une suite est strictement croissante si $u_{n+1}-u_n\\gt0$ pour tout $n$.",
+     "Les questions 2) b), 3) a) et 3) b) suffisent."
+    ],
+    "steps": [
+     [
+      "Place $u_n$ dans un des intervalles du tableau de signes de $g$.",
+      "Quel résultat donne la place de $u_n$ ?",
+      "La question 3) a)."
+     ],
+     [
+      "Conclus sur le signe de la différence.",
+      "Pour quels $n$ est-ce vrai ?",
+      "Pour tout $n\\in\\mathbb N$."
+     ]
+    ],
+    "skill": "mono"
+   },
+   "stages": [
+    {
+     "id": "s0",
+     "type": "choix",
+     "goal": "Traduire la question",
+     "q": "Que faut-il démontrer ?",
+     "o": [
+      {
+       "t": "$u_{n+1}-u_n\\gt0$ pour tout $n\\in\\mathbb N$",
+       "ok": true
+      },
+      {
+       "t": "$u_1-u_0\\gt0$",
+       "err": "exemple"
+      },
+      {
+       "t": "$u_n\\gt0$ pour tout $n\\in\\mathbb N$",
+       "err": "suitevar"
+      }
+     ],
+     "ok": "Strictement, et pour tous les rangs."
+    },
+    {
+     "id": "s00",
+     "type": "choix",
+     "goal": "Placer $u_n$",
+     "q": "Dans quel intervalle utile se trouve $u_n$ ?",
+     "o": [
+      {
+       "t": "Dans $]0,\\alpha[$",
+       "ok": true
+      },
+      {
+       "t": "Dans $]\\alpha,+\\infty[$",
+       "err": "ordexp"
+      },
+      {
+       "t": "Dans $]0,\\ln2]$",
+       "err": "ouvar"
+      }
+     ],
+     "ok": "$1\\leq u_n\\lt\\alpha$. Et $\\ln2\\lt1$, donc $u_n$ dépasse $\\ln2$."
+    },
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Choisir l’argument",
+     "q": "Quel raisonnement prouve que $(u_n)$ est strictement croissante ?",
+     "o": [
+      {
+       "t": "$u_n\\in]0,\\alpha[$, donc $g(u_n)\\gt0$, donc $u_{n+1}-u_n\\gt0$",
+       "ok": true
+      },
+      {
+       "t": "$g$ est croissante, donc $(u_n)$ est croissante",
+       "err": "suitevar"
+      },
+      {
+       "t": "$u_1\\gt u_0$, donc $(u_n)$ est croissante",
+       "err": "exemple"
+      },
+      {
+       "t": "$(u_n)$ est majorée par $\\alpha$, donc elle est croissante",
+       "err": "suitevar"
+      }
+     ],
+     "ok": "On utilise le signe de $g$, pas ses variations."
+    }
+   ],
+   "final": {
+    "q": "Une suite vérifie $v_{n+1}-v_n=v_n(3-v_n)$ et $0\\lt v_n\\lt m$ pour tout $n$. Quel est le plus grand $m$ qui garantit, avec ce seul encadrement, que $(v_n)$ est strictement croissante ?",
+    "v": 3,
+    "show": "$m=3$",
+    "traps": [
+     [
+      1.5,
+      "gvar"
+     ],
+     [
+      0,
+      "suitevar"
+     ],
+     [
+      2,
+      "suitevar"
+     ]
+    ],
+    "err": "suitevar",
+    "ok": "$x(3-x)\\gt0$ sur $]0,3[$."
+   },
+   "crit": [
+    "J'ai placé $u_n$ dans $]0,\\alpha[$.",
+    "J'ai utilisé le signe de $g$.",
+    "J'ai conclu pour tout $n$."
+   ],
+   "correction": {
+    "idea": "Le signe de $u_{n+1}-u_n$ est celui de $g(u_n)$.",
+    "lines": [
+     [
+      "justification",
+      "Pour tout $n$ : $1\\leq u_n\\lt\\alpha$, donc $u_n\\in]0,\\alpha[$.",
+      "Question 3) a)."
+     ],
+     [
+      "justification",
+      "$g(u_n)\\gt0$",
+      "$g\\gt0$ sur $]0,\\alpha[$, question 2) b)."
+     ],
+     [
+      "justification",
+      "$u_{n+1}-u_n=g(u_n)\\gt0$ : la suite est strictement croissante.",
+      "Question 3) b)."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2009R-P-I-3d",
+   "num": "I – 3) d)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Montrer que la suite $\\left(u_n\\right)_{n\\geq0}$ est convergente, puis calculer $\\lim\\limits_{n\\to+\\infty}u_n$.",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Suites (convergence)",
+    "Point fixe"
+   ],
+   "short": "Convergence et limite de $(u_n)$",
+   "before": "$(u_n)$ est définie par $u_0=1$ et $u_{n+1}=2\\left(1-e^{-u_n}\\right)$ pour tout $n\\in\\mathbb N$. On a montré : $g(\\alpha)=0$ avec $\\ln4\\lt\\alpha\\lt\\ln6$, $g\\gt0$ sur $]0,\\alpha[$ et $g\\lt0$ sur $]\\alpha,+\\infty[$. De plus, $1\\leq u_n\\lt\\alpha$ et $(u_n)$ est strictement croissante.",
+   "think": "Deux étapes séparées : d'abord la convergence, ensuite la valeur de la limite.",
+   "help": {
+    "hints": [
+     "La convergence vient de deux propriétés déjà montrées.",
+     "Ensuite, passe à la limite dans la relation de récurrence."
+    ],
+    "steps": [
+     [
+      "Cite le théorème sur les suites monotones et bornées.",
+      "De quel côté faut-il une borne ?",
+      "Du côté où la suite avance."
+     ],
+     [
+      "Écris l'équation vérifiée par la limite $\\ell$.",
+      "Combien de solutions a cette équation dans $\\mathbb R^+$ ?",
+      "Relis la question 2) b)."
+     ]
+    ],
+    "skill": "conv"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "hypotheses",
+     "goal": "Prouver la convergence",
+     "q": "Coche ce qui suffit pour prouver que $(u_n)$ converge, sans rien de superflu.",
+     "o": [
+      {
+       "t": "$(u_n)$ est croissante",
+       "need": true,
+       "err": "bornee"
+      },
+      {
+       "t": "$(u_n)$ est majorée par $\\alpha$",
+       "need": true,
+       "err": "majorant"
+      },
+      {
+       "t": "$(u_n)$ est minorée par $1$",
+       "err": "superflu"
+      },
+      {
+       "t": "$g(\\alpha)=0$",
+       "err": "pointfixe"
+      }
+     ],
+     "ok": "Croissante et majorée, donc convergente."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Passer à la limite",
+     "q": "Pourquoi a-t-on $\\ell=2\\left(1-e^{-\\ell}\\right)$ ?",
+     "o": [
+      {
+       "t": "Car $x\\mapsto2\\left(1-e^{-x}\\right)$ est continue en $\\ell$",
+       "ok": true
+      },
+      {
+       "t": "Car $(u_n)$ est majorée par $\\ell$",
+       "err": "passcont"
+      },
+      {
+       "t": "Car $x\\mapsto2\\left(1-e^{-x}\\right)$ est croissante",
+       "err": "passcont"
+      }
+     ],
+     "ok": "$u_{n+1}\\to\\ell$ et $2\\left(1-e^{-u_n}\\right)\\to2\\left(1-e^{-\\ell}\\right)$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Choisir la solution",
+     "q": "$g(\\ell)=0$ donne $\\ell=0$ ou $\\ell=\\alpha$. Que choisir ?",
+     "o": [
+      {
+       "t": "$\\ell=\\alpha$, car $u_n\\geq1$ donne $\\ell\\geq1$",
+       "ok": true
+      },
+      {
+       "t": "$\\ell=\\alpha$, car une suite croissante tend toujours vers son majorant",
+       "err": "majorant"
+      },
+      {
+       "t": "$\\ell=0$, car $g(0)=0$",
+       "err": "choixl"
+      }
+     ],
+     "ok": "La limite est $\\alpha$."
+    }
+   ],
+   "final": {
+    "q": "$(v_n)$ est positive et convergente, et $v_{n+1}=\\sqrt{v_n+6}$. Quelle est sa limite ?",
+    "v": 3,
+    "show": "$3$",
+    "traps": [
+     [
+      -2,
+      "choixl"
+     ],
+     [
+      6,
+      "majorant"
+     ],
+     [
+      0,
+      "choixl"
+     ]
+    ],
+    "err": "choixl",
+    "ok": "$\\ell^2=\\ell+6$ donne $3$ ou $-2$, et $\\ell\\geq0$."
+   },
+   "crit": [
+    "J'ai écrit « croissante et majorée ».",
+    "J’ai cité la continuité pour passer à la limite.",
+    "J'ai expliqué pourquoi $\\ell\\neq0$."
+   ],
+   "correction": {
+    "idea": "Convergence monotone, puis équation $g(\\ell)=0$ avec $\\ell\\geq1$.",
+    "lines": [
+     [
+      "justification",
+      "$(u_n)$ est croissante et majorée par $\\alpha$ : elle converge vers un réel $\\ell$, avec $1\\leq\\ell\\leq\\alpha$.",
+      "Questions 3) a) et 3) c), et limite d’une inégalité."
+     ],
+     [
+      "justification",
+      "$\\ell=2\\left(1-e^{-\\ell}\\right)$, c'est-à-dire $g(\\ell)=0$.",
+      "$x\\mapsto2\\left(1-e^{-x}\\right)$ est continue sur $\\mathbb R$."
+     ],
+     [
+      "justification",
+      "$\\lim\\limits_{n\\to+\\infty}u_n=\\alpha$",
+      "Sur $]0,+\\infty[$, $g$ s'annule seulement en $\\alpha$, et $\\ell\\geq1$."
+     ]
+    ]
+   }
+  }
+ ]
+}

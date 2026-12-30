@@ -1,0 +1,844 @@
+{
+ "v": 1,
+ "id": "2009R-P-II",
+ "year": 2009,
+ "session": "rattrapage",
+ "exercise": "Problème, partie II",
+ "code": "C:RS24",
+ "track": "2 Bac Sciences Mathématiques A et B",
+ "title": "Étude de $\\dfrac{1-e^x}{x^2}$",
+ "sources": {
+  "subject": "Sujet officiel en arabe, page 3 (partie I page 2). Traduction française non officielle, comparée au sujet.",
+  "correction": "Le document officiel (C:RR24) ne donne que les points, sans solution. La correction affichée est rédigée par BleuPanda et vérifiée par le calcul."
+ },
+ "context": [
+  "$f$ est définie sur $\\mathbb R_+^{\\ast}$ par : $f(x)=\\dfrac{1-e^x}{x^2}$.",
+  "$(C)$ est la courbe de $f$ dans un repère orthonormé $\\left(O,\\vec i,\\vec j\\right)$.",
+  "Partie I : $g(x)=2\\left(1-e^{-x}\\right)-x$ sur $\\mathbb R^+$. $g(\\alpha)=0$ avec $\\ln4\\lt\\alpha\\lt\\ln6$, $g\\gt0$ sur $]0,\\alpha[$ et $g\\lt0$ sur $]\\alpha,+\\infty[$."
+ ],
+ "skills": {},
+ "errors": {
+  "expwin": {
+   "type": "Croissance comparée",
+   "skill": "limexp",
+   "cause": "Tu as peut-être laissé $x^2$ l'emporter sur $e^x$, ou oublié le signe $-$.",
+   "diag": {
+    "q": "Que vaut $\\lim\\limits_{x\\to+\\infty}\\dfrac{-e^x}{x^5}$ ?",
+    "o": [
+     {
+      "t": "$-\\infty$",
+      "ok": true
+     },
+     {
+      "t": "$0$",
+      "skill": "limexp"
+     },
+     {
+      "t": "$+\\infty$",
+      "skill": "limexp"
+     }
+    ]
+   }
+  },
+  "tauxexp": {
+   "type": "Limite de $\\dfrac{e^x-1}x$",
+   "skill": "limexp",
+   "cause": "Tu as peut-être remplacé $x$ par $0$, ou oublié le facteur qui reste.",
+   "diag": {
+    "q": "Que vaut $\\lim\\limits_{x\\to0}\\dfrac{e^x-1}x$ ?",
+    "o": [
+     {
+      "t": "$1$",
+      "ok": true
+     },
+     {
+      "t": "$0$",
+      "skill": "limexp"
+     },
+     {
+      "t": "$+\\infty$",
+      "skill": "limexp"
+     }
+    ]
+   }
+  },
+  "dirasym": {
+   "type": "Direction de la branche infinie",
+   "skill": "branche",
+   "cause": "Tu as peut-être échangé $(Ox)$ et $(Oy)$. Un rapport $\\frac{f(x)}x$ infini veut dire que la courbe devient de plus en plus raide.",
+   "diag": {
+    "q": "$\\dfrac{k(x)}x\\to+\\infty$ en $+\\infty$. Quelle direction ?",
+    "o": [
+     {
+      "t": "$(Oy)$",
+      "ok": true
+     },
+     {
+      "t": "$(Ox)$",
+      "skill": "branche"
+     },
+     {
+      "t": "La droite $y=x$",
+      "skill": "branche"
+     }
+    ]
+   }
+  },
+  "isolexp": {
+   "type": "Isoler $e^{-\\alpha}$",
+   "skill": "expo",
+   "cause": "Tu as peut-être perdu un signe ou un facteur $2$ en isolant $e^{-\\alpha}$.",
+   "diag": {
+    "q": "$3\\left(1-t\\right)=a$. Que vaut $t$ ?",
+    "o": [
+     {
+      "t": "$1-\\dfrac a3$",
+      "ok": true
+     },
+     {
+      "t": "$\\dfrac a3-1$",
+      "skill": "expo"
+     },
+     {
+      "t": "$1-3a$",
+      "skill": "expo"
+     }
+    ]
+   }
+  },
+  "expinv": {
+   "type": "Passer de $e^{-\\alpha}$ à $e^{\\alpha}$",
+   "skill": "expo",
+   "cause": "Tu as peut-être changé le signe au lieu de prendre l'inverse.",
+   "diag": {
+    "q": "$e^{-a}=\\dfrac34$. Que vaut $e^{a}$ ?",
+    "o": [
+     {
+      "t": "$\\dfrac43$",
+      "ok": true
+     },
+     {
+      "t": "$-\\dfrac34$",
+      "skill": "expo"
+     },
+     {
+      "t": "$\\dfrac14$",
+      "skill": "expo"
+     }
+    ]
+   }
+  },
+  "fracsimp": {
+   "type": "Calcul de la fraction",
+   "skill": "expo",
+   "cause": "Tu as peut-être mal réduit au même dénominateur, ou oublié de prendre l'inverse à la fin.",
+   "diag": {
+    "q": "Que vaut $1-\\dfrac5{5-a}$ ?",
+    "o": [
+     {
+      "t": "$\\dfrac{-a}{5-a}$",
+      "ok": true
+     },
+     {
+      "t": "$\\dfrac{a}{5-a}$",
+      "skill": "expo"
+     },
+     {
+      "t": "$\\dfrac{-4}{5-a}$",
+      "skill": "expo"
+     }
+    ]
+   }
+  },
+  "factoexp": {
+   "type": "Mettre $e^x$ en facteur",
+   "skill": "expo",
+   "cause": "Tu as peut-être sauté une étape : d'abord simplifier par $x$, ensuite factoriser, enfin reconnaître $g(x)$.",
+   "diag": {
+    "q": "$e^x-2=e^x(\\ldots)$. Que faut-il écrire dans la parenthèse ?",
+    "o": [
+     {
+      "t": "$1-2e^{-x}$",
+      "ok": true
+     },
+     {
+      "t": "$1-2e^{x}$",
+      "skill": "expo"
+     },
+     {
+      "t": "$-2$",
+      "skill": "expo"
+     }
+    ]
+   }
+  },
+  "soussigne": {
+   "type": "Position par rapport à l'axe des abscisses",
+   "skill": "expo",
+   "cause": "Tu as peut-être oublié que $e^x\\gt1$ quand $x\\gt0$.",
+   "diag": {
+    "q": "$x\\gt0$. Quel est le signe de $1-e^x$ ?",
+    "o": [
+     {
+      "t": "Négatif",
+      "ok": true
+     },
+     {
+      "t": "Positif",
+      "skill": "expo"
+     },
+     {
+      "t": "Cela dépend de $x$",
+      "skill": "expo"
+     }
+    ]
+   }
+  },
+  "maxplace": {
+   "type": "Placer le maximum",
+   "skill": "mono",
+   "cause": "Tu as peut-être confondu le zéro de $g$ et celui de $f$. En $\\alpha$, c'est $f'$ qui s'annule.",
+   "diag": {
+    "q": "$k'(2)=0$, $k$ croît avant $2$ et décroît après. Que se passe-t-il en $2$ ?",
+    "o": [
+     {
+      "t": "Un maximum, avec une tangente horizontale",
+      "ok": true
+     },
+     {
+      "t": "La courbe coupe $(Ox)$",
+      "skill": "mono"
+     },
+     {
+      "t": "Une tangente verticale",
+      "skill": "mono"
+     }
+    ]
+   }
+  }
+ },
+ "ai": {
+  "beforeTry": "indice",
+  "afterTry": "explication",
+  "afterCorrection": "complet",
+  "never": [
+   "donner la réponse d’une question suivante",
+   "donner la réponse finale avant l’essai de l’élève"
+  ]
+ },
+ "questions": [
+  {
+   "id": "2009R-P-II-1",
+   "num": "II – 1)",
+   "points": 1,
+   "page": 3,
+   "stem": "Calculer $\\lim\\limits_{x\\to+\\infty}f(x)$, $\\lim\\limits_{\\substack{x\\to0\\\\ x\\gt 0}}f(x)$ et $\\lim\\limits_{x\\to+\\infty}\\dfrac{f(x)}{x}$",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Limites",
+    "Branches infinies"
+   ],
+   "short": "Trois limites",
+   "think": "Pour chaque limite, y a-t-il une forme indéterminée ? Quelle limite usuelle fais-tu apparaître ?",
+   "help": {
+    "hints": [
+     "En $+\\infty$, sépare la fraction en deux.",
+     "En $0^+$, fais apparaître $\\dfrac{e^x-1}x$."
+    ],
+    "steps": [
+     [
+      "Écris $f(x)=\\dfrac1{x^2}-\\dfrac{e^x}{x^2}$ et cherche chaque limite.",
+      "Qui l'emporte en $+\\infty$, $e^x$ ou $x^2$ ?",
+      "L’exponentielle."
+     ],
+     [
+      "En $0^+$, écris $f(x)=-\\dfrac{e^x-1}x\\times\\dfrac1x$.",
+      "Que fait $\\dfrac1x$ en $0^+$ ?",
+      "Il devient infini, avec un signe positif."
+     ]
+    ],
+    "skill": "limexp"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Limite en $+\\infty$",
+     "q": "Que vaut $\\lim\\limits_{x\\to+\\infty}f(x)$ ?",
+     "o": [
+      {
+       "t": "$-\\infty$, car $\\dfrac1{x^2}\\to0$ et $\\dfrac{e^x}{x^2}\\to+\\infty$",
+       "ok": true
+      },
+      {
+       "t": "$0$, car $x^2\\to+\\infty$",
+       "err": "expwin"
+      },
+      {
+       "t": "$+\\infty$, car $\\dfrac{e^x}{x^2}\\to+\\infty$",
+       "err": "expwin"
+      }
+     ],
+     "ok": "Croissance comparée, avec un signe $-$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Limite en $0^+$",
+     "q": "Que vaut $\\lim\\limits_{x\\to0^+}f(x)$ ?",
+     "o": [
+      {
+       "t": "$-\\infty$, car $\\dfrac{e^x-1}x\\to1$ et $\\dfrac1x\\to+\\infty$",
+       "ok": true
+      },
+      {
+       "t": "$0$, car $1-e^x\\to0$",
+       "err": "tauxexp"
+      },
+      {
+       "t": "$-1$, car $\\dfrac{e^x-1}x\\to1$",
+       "err": "tauxexp"
+      }
+     ],
+     "ok": "$f(x)=-\\dfrac{e^x-1}x\\times\\dfrac1x$. La droite $x=0$ est asymptote."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Limite de $\\dfrac{f(x)}x$",
+     "q": "$\\dfrac{f(x)}x=\\dfrac1{x^3}-\\dfrac{e^x}{x^3}$. Que peut-on conclure en $+\\infty$ ?",
+     "o": [
+      {
+       "t": "La limite est $-\\infty$ : branche parabolique de direction $(Oy)$",
+       "ok": true
+      },
+      {
+       "t": "La limite est $-\\infty$ : branche parabolique de direction $(Ox)$",
+       "err": "dirasym"
+      },
+      {
+       "t": "La limite est $0$ : branche parabolique de direction $(Ox)$",
+       "err": "expwin"
+      }
+     ],
+     "ok": "$\\dfrac{e^x}{x^3}\\to+\\infty$."
+    }
+   ],
+   "final": {
+    "q": "Calcule $\\lim\\limits_{x\\to0}\\dfrac{1-e^{3x}}x$.",
+    "v": -3,
+    "show": "$-3$",
+    "traps": [
+     [
+      -1,
+      "tauxexp"
+     ],
+     [
+      0,
+      "tauxexp"
+     ],
+     [
+      3,
+      "tauxexp"
+     ],
+     [
+      -0.3333333333333333,
+      "tauxexp"
+     ]
+    ],
+    "err": "tauxexp",
+    "ok": "$-3\\times\\dfrac{e^{3x}-1}{3x}\\to-3$."
+   },
+   "crit": [
+    "J'ai séparé la fraction en $+\\infty$.",
+    "J'ai utilisé $\\lim\\limits_{x\\to0}\\dfrac{e^x-1}x=1$.",
+    "J'ai cité les croissances comparées."
+   ],
+   "correction": {
+    "idea": "Faire apparaître $\\dfrac{e^x}{x^n}$ en $+\\infty$ et $\\dfrac{e^x-1}x$ en $0$.",
+    "lines": [
+     [
+      "calcul",
+      "$f(x)=\\dfrac1{x^2}-\\dfrac{e^x}{x^2}$, donc $\\lim\\limits_{x\\to+\\infty}f(x)=-\\infty$",
+      "$\\dfrac1{x^2}\\to0$ et $\\dfrac{e^x}{x^2}\\to+\\infty$."
+     ],
+     [
+      "calcul",
+      "$f(x)=-\\dfrac{e^x-1}x\\times\\dfrac1x$, donc $\\lim\\limits_{x\\to0^+}f(x)=-\\infty$",
+      "$\\dfrac{e^x-1}x\\to1$ et $\\dfrac1x\\to+\\infty$."
+     ],
+     [
+      "calcul",
+      "$\\dfrac{f(x)}x=\\dfrac1{x^3}-\\dfrac{e^x}{x^3}$, donc $\\lim\\limits_{x\\to+\\infty}\\dfrac{f(x)}x=-\\infty$",
+      "$\\dfrac{e^x}{x^3}\\to+\\infty$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2009R-P-II-2a",
+   "num": "II – 2) a)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Vérifier que : $f(\\alpha)=\\dfrac{1}{\\alpha(\\alpha-2)}$",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Calcul sur une fonction"
+   ],
+   "short": "Valeur de $f(\\alpha)$",
+   "think": "Le résultat ne contient plus d'exponentielle. Quelle égalité permet de la remplacer ?",
+   "help": {
+    "hints": [
+     "Utilise $g(\\alpha)=0$.",
+     "$f(\\alpha)$ contient $e^{\\alpha}$, mais $g(\\alpha)$ contient $e^{-\\alpha}$."
+    ],
+    "steps": [
+     [
+      "Isole $e^{-\\alpha}$ dans $2\\left(1-e^{-\\alpha}\\right)-\\alpha=0$.",
+      "Que faut-il faire du facteur $2$ ?",
+      "Diviser par $2$."
+     ],
+     [
+      "Prends l'inverse, puis calcule $1-e^{\\alpha}$.",
+      "L'inverse existe-t-il ?",
+      "Oui, une exponentielle n'est jamais nulle."
+     ]
+    ],
+    "skill": "expo"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Isoler $e^{-\\alpha}$",
+     "q": "Que donne $g(\\alpha)=0$ ?",
+     "o": [
+      {
+       "t": "$e^{-\\alpha}=\\dfrac{2-\\alpha}2$",
+       "ok": true
+      },
+      {
+       "t": "$e^{-\\alpha}=\\dfrac{\\alpha-2}2$",
+       "err": "isolexp"
+      },
+      {
+       "t": "$e^{-\\alpha}=2-\\alpha$",
+       "err": "isolexp"
+      }
+     ],
+     "ok": "$1-e^{-\\alpha}=\\dfrac\\alpha2$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Trouver $e^{\\alpha}$",
+     "q": "On en déduit que $e^{\\alpha}$ est égal à :",
+     "o": [
+      {
+       "t": "$\\dfrac2{2-\\alpha}$",
+       "ok": true
+      },
+      {
+       "t": "$-\\dfrac{2-\\alpha}2$",
+       "err": "expinv"
+      },
+      {
+       "t": "$\\dfrac{2+\\alpha}2$",
+       "err": "expinv"
+      }
+     ],
+     "ok": "$e^{\\alpha}=\\dfrac1{e^{-\\alpha}}$, et $2-\\alpha\\neq0$ car $e^{-\\alpha}\\gt0$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Terminer",
+     "q": "Que vaut $1-e^{\\alpha}$ ?",
+     "o": [
+      {
+       "t": "$\\dfrac{\\alpha}{\\alpha-2}$",
+       "ok": true
+      },
+      {
+       "t": "$\\dfrac{\\alpha}{2-\\alpha}$",
+       "err": "fracsimp"
+      },
+      {
+       "t": "$\\dfrac{-1}{2-\\alpha}$",
+       "err": "fracsimp"
+      }
+     ],
+     "ok": "$1-\\dfrac2{2-\\alpha}=\\dfrac{-\\alpha}{2-\\alpha}$. On divise ensuite par $\\alpha^2$."
+    }
+   ],
+   "final": {
+    "q": "La calculatrice donne $\\alpha\\approx1{,}5936$. Calcule $f(\\alpha)$ à $10^{-2}$ près avec la formule.",
+    "v": -1.544069980710242,
+    "show": "$f(\\alpha)\\approx-1{,}54$",
+    "traps": [
+     [
+      1.544069980710242,
+      "fracsimp"
+     ],
+     [
+      -0.6476390400000002,
+      "fracsimp"
+     ],
+     [
+      0.17461877787195088,
+      "fracsimp"
+     ]
+    ],
+    "err": "fracsimp",
+    "ok": "$\\alpha-2\\lt0$, donc $f(\\alpha)\\lt0$ : c'est cohérent avec $1-e^x\\lt0$ pour $x\\gt0$."
+   },
+   "crit": [
+    "J'ai utilisé $g(\\alpha)=0$.",
+    "J'ai justifié $2-\\alpha\\neq0$.",
+    "J'ai simplifié par $\\alpha$, qui n'est pas nul."
+   ],
+   "correction": {
+    "idea": "Remplacer $e^{\\alpha}$ grâce à $g(\\alpha)=0$.",
+    "lines": [
+     [
+      "calcul",
+      "$g(\\alpha)=0\\iff e^{-\\alpha}=1-\\dfrac\\alpha2=\\dfrac{2-\\alpha}2$",
+      "On isole $e^{-\\alpha}$."
+     ],
+     [
+      "justification",
+      "$2-\\alpha\\gt0$ et $e^{\\alpha}=\\dfrac2{2-\\alpha}$",
+      "$e^{-\\alpha}\\gt0$, puis on prend l'inverse."
+     ],
+     [
+      "calcul",
+      "$1-e^{\\alpha}=\\dfrac{2-\\alpha-2}{2-\\alpha}=\\dfrac{\\alpha}{\\alpha-2}$",
+      "Même dénominateur."
+     ],
+     [
+      "calcul",
+      "$f(\\alpha)=\\dfrac1{\\alpha^2}\\cdot\\dfrac{\\alpha}{\\alpha-2}=\\dfrac1{\\alpha(\\alpha-2)}$",
+      "$\\alpha\\neq0$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2009R-P-II-2b",
+   "num": "II – 2) b)",
+   "points": 0.75,
+   "page": 3,
+   "stem": "Montrer que $f'(x)=\\dfrac{e^x g(x)}{x^3}$ pour tout $x$ de $\\mathbb{R}_+^{\\ast}$, puis dresser le tableau de variations de la fonction $f$.",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Dérivation",
+    "Étude de fonction"
+   ],
+   "short": "Dérivée et tableau de $f$",
+   "think": "Le résultat est donné : dérive le quotient, puis cherche ce qu'il faut mettre en facteur.",
+   "help": {
+    "hints": [
+     "Dérive avec la formule du quotient.",
+     "Simplifie par $x$ avant de factoriser."
+    ],
+    "steps": [
+     [
+      "Écris $u=1-e^x$ et $v=x^2$ avec leurs dérivées.",
+      "Que vaut $u'$ ?",
+      "$-e^x$."
+     ],
+     [
+      "Après la factorisation, étudie le signe de chaque facteur.",
+      "Lequel peut changer de signe ?",
+      "Seulement $g(x)$."
+     ]
+    ],
+    "skill": "oper"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Dériver le quotient",
+     "q": "Quel est le numérateur de $f'(x)$ avant simplification, sur $x^4$ ?",
+     "o": [
+      {
+       "t": "$-x^2e^x-2x\\left(1-e^x\\right)$",
+       "ok": true
+      },
+      {
+       "t": "$2x\\left(1-e^x\\right)+x^2e^x$",
+       "err": "quotient"
+      },
+      {
+       "t": "$-x^2e^x+2x\\left(1-e^x\\right)$",
+       "err": "quotient"
+      }
+     ],
+     "ok": "$u'v-uv'$ avec $u'=-e^x$ et $v'=2x$."
+    },
+    {
+     "id": "s2",
+     "type": "ordre",
+     "goal": "Faire apparaître $g(x)$",
+     "q": "Remets les écritures de $f'(x)$ dans l'ordre du calcul.",
+     "items": [
+      "$\\dfrac{-x^2e^x-2x\\left(1-e^x\\right)}{x^4}$",
+      "$\\dfrac{2e^x-2-xe^x}{x^3}$",
+      "$\\dfrac{e^x\\left(2-2e^{-x}-x\\right)}{x^3}$",
+      "$\\dfrac{e^xg(x)}{x^3}$"
+     ],
+     "err": "factoexp",
+     "ok": "$2-2e^{-x}-x=2\\left(1-e^{-x}\\right)-x=g(x)$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Lire les variations",
+     "q": "Comment varie $f$ sur $]0,+\\infty[$ ?",
+     "o": [
+      {
+       "t": "Elle croît sur $]0,\\alpha]$, puis décroît sur $[\\alpha,+\\infty[$",
+       "ok": true
+      },
+      {
+       "t": "Elle croît sur $]0,\\ln2]$, puis décroît sur $[\\ln2,+\\infty[$",
+       "err": "gvar"
+      },
+      {
+       "t": "Elle décroît sur $]0,\\alpha]$, puis croît sur $[\\alpha,+\\infty[$",
+       "err": "maxplace"
+      }
+     ],
+     "ok": "$e^x\\gt0$ et $x^3\\gt0$ : $f'(x)$ a le signe de $g(x)$."
+    }
+   ],
+   "final": {
+    "q": "Calcule $f'(\\ln2)$ à $10^{-2}$ près.",
+    "v": 1.8428234523025957,
+    "show": "$\\dfrac{2(1-\\ln2)}{(\\ln2)^3}\\approx1{,}84$",
+    "traps": [
+     [
+      0,
+      "gvar"
+     ],
+     [
+      0.4607058630756489,
+      "evaluer"
+     ],
+     [
+      0.9214117261512978,
+      "evaluer"
+     ],
+     [
+      -1.8428234523025957,
+      "quotient"
+     ]
+    ],
+    "err": "evaluer",
+    "ok": "$g(\\ln2)=1-\\ln2$ et $e^{\\ln2}=2$. La dérivée de $f$ n'est pas nulle en $\\ln2$."
+   },
+   "crit": [
+    "J'ai écrit la formule du quotient.",
+    "J'ai factorisé par $e^x$.",
+    "Mon tableau contient $-\\infty$, $f(\\alpha)$ et $-\\infty$."
+   ],
+   "correction": {
+    "idea": "Dériver le quotient et mettre $e^x$ en facteur pour reconnaître $g(x)$.",
+    "lines": [
+     [
+      "calcul",
+      "$f'(x)=\\dfrac{-x^2e^x-2x\\left(1-e^x\\right)}{x^4}=\\dfrac{2e^x-2-xe^x}{x^3}$",
+      "$\\left(\\frac uv\\right)'=\\frac{u'v-uv'}{v^2}$, puis on simplifie par $x\\neq0$."
+     ],
+     [
+      "calcul",
+      "$f'(x)=\\dfrac{e^x\\left(2-2e^{-x}-x\\right)}{x^3}=\\dfrac{e^xg(x)}{x^3}$",
+      "$e^x\\cdot e^{-x}=1$."
+     ],
+     [
+      "justification",
+      "$f'(x)$ a le signe de $g(x)$ : $f$ est strictement croissante sur $]0,\\alpha]$ et strictement décroissante sur $[\\alpha,+\\infty[$.",
+      "$e^x\\gt0$ et $x^3\\gt0$, et partie I, question 2) b)."
+     ],
+     [
+      "calcul",
+      "Tableau : $-\\infty$ en $0^+$, maximum $f(\\alpha)=\\dfrac1{\\alpha(\\alpha-2)}$, $-\\infty$ en $+\\infty$.",
+      "Questions 1) et 2) a)."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2009R-P-II-3",
+   "num": "II – 3)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Construire $(C)$. (On prend $\\alpha\\approx1{,}5$)",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Courbe"
+   ],
+   "short": "Construire $(C)$",
+   "think": "Fais la liste : asymptote, branche infinie, maximum, position par rapport à $(Ox)$.",
+   "help": {
+    "hints": [
+     "Les questions 1) et 2) donnent tout.",
+     "Cherche le signe de $1-e^x$ pour $x\\gt0$."
+    ],
+    "steps": [
+     [
+      "Trace d'abord l'asymptote et le point le plus haut.",
+      "Comment est la tangente en ce point ?",
+      "Pense à $f'(\\alpha)=0$."
+     ],
+     [
+      "Ajoute un ou deux points calculés.",
+      "Quel point est facile à calculer ?",
+      "Celui d'abscisse $1$."
+     ]
+    ],
+    "skill": "asym"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Près de $0$",
+     "q": "Comment se comporte $(C)$ près de l'axe des ordonnées ?",
+     "o": [
+      {
+       "t": "Elle descend le long de la droite $x=0$",
+       "ok": true
+      },
+      {
+       "t": "Elle monte le long de la droite $x=0$",
+       "err": "soussigne"
+      },
+      {
+       "t": "Elle part de l'origine",
+       "err": "tauxexp"
+      }
+     ],
+     "ok": "$\\lim\\limits_{x\\to0^+}f(x)=-\\infty$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Au point d'abscisse $\\alpha$",
+     "q": "Que faut-il montrer au point d'abscisse $\\alpha$ ?",
+     "o": [
+      {
+       "t": "Un maximum avec une tangente horizontale",
+       "ok": true
+      },
+      {
+       "t": "Une intersection avec l'axe des abscisses",
+       "err": "maxplace"
+      },
+      {
+       "t": "Une tangente verticale",
+       "err": "maxplace"
+      }
+     ],
+     "ok": "$f'(\\alpha)=0$, et $f$ croît puis décroît."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Position de la courbe",
+     "q": "Où se trouve $(C)$ par rapport à l'axe des abscisses ?",
+     "o": [
+      {
+       "t": "Toujours au-dessous",
+       "ok": true
+      },
+      {
+       "t": "Toujours au-dessus",
+       "err": "soussigne"
+      },
+      {
+       "t": "Au-dessus avant $\\alpha$, au-dessous après",
+       "err": "maxplace"
+      }
+     ],
+     "ok": "$1-e^x\\lt0$ et $x^2\\gt0$ pour $x\\gt0$."
+    }
+   ],
+   "final": {
+    "q": "Contrôle un point : calcule $f(1)$ à $10^{-2}$ près.",
+    "v": -1.718281828459045,
+    "show": "$1-e\\approx-1{,}72$",
+    "traps": [
+     [
+      1.718281828459045,
+      "soussigne"
+     ],
+     [
+      0,
+      "evaluer"
+     ],
+     [
+      0.6321205588285577,
+      "evaluer"
+     ],
+     [
+      3.718281828459045,
+      "evaluer"
+     ]
+    ],
+    "err": "evaluer",
+    "ok": "Ce point est plus bas que le maximum : c'est cohérent."
+   },
+   "crit": [
+    "J'ai tracé l'asymptote $x=0$.",
+    "J'ai placé le maximum avec une tangente horizontale.",
+    "Toute ma courbe est sous l'axe des abscisses.",
+    "Ma courbe descend de plus en plus vite en $+\\infty$."
+   ],
+   "correction": {
+    "idea": "Placer l'asymptote, le maximum et la branche infinie, puis relier en respectant le tableau.",
+    "figure": {
+     "src": "data/fig/2009R.svg",
+     "alt": "Courbe de f : elle monte le long de l’axe des ordonnées depuis moins l’infini, atteint un maximum négatif en alpha, puis redescend vers moins l’infini",
+     "w": 460,
+     "h": 394
+    },
+    "lines": [
+     [
+      "justification",
+      "La droite $x=0$ est asymptote, et $(C)$ a une branche parabolique de direction $(Oy)$ en $+\\infty$.",
+      "Question 1)."
+     ],
+     [
+      "justification",
+      "Maximum au point $\\left(\\alpha,f(\\alpha)\\right)$, avec une tangente horizontale.",
+      "Question 2) b)."
+     ],
+     [
+      "calcul",
+      "Avec $\\alpha\\approx1{,}5$, la valeur de l'énoncé, la formule donne $f(\\alpha)\\approx-1{,}33$. Avec $\\alpha\\approx1{,}5936$, plus précis, elle donne $f(\\alpha)\\approx-1{,}54$.",
+      "La formule est très sensible à l'arrondi de $\\alpha$. La figure utilise la valeur précise."
+     ],
+     [
+      "justification",
+      "$(C)$ est entièrement au-dessous de l'axe des abscisses.",
+      "$1-e^x\\lt0$ pour $x\\gt0$."
+     ]
+    ]
+   }
+  }
+ ]
+}

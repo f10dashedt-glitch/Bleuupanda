@@ -325,28 +325,6 @@
     ]
    }
   },
-  "gvar": {
-   "type": "Variations et signe confondus",
-   "skill": "mono",
-   "cause": "Tu as peut-être utilisé les variations de $g$. Dans $f'(x)$, c'est le signe de $g(x)$ qui compte.",
-   "diag": {
-    "q": "$f'(x)=g(x)$ et $g$ est décroissante, toujours positive. Comment varie $f$ ?",
-    "o": [
-     {
-      "t": "Elle est croissante",
-      "ok": true
-     },
-     {
-      "t": "Elle est décroissante",
-      "skill": "mono"
-     },
-     {
-      "t": "On ne peut pas savoir",
-      "skill": "mono"
-     }
-    ]
-   }
-  },
   "antimono": {
    "type": "Extremum mal placé",
    "skill": "mono",

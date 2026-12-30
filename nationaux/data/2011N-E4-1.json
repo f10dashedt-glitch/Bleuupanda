@@ -259,28 +259,6 @@
      }
     ]
    }
-  },
-  "sensdec": {
-   "type": "Fonction décroissante mal lue",
-   "skill": "mono",
-   "cause": "Tu as peut-être oublié que $f$ décroît : dépasser l'abscisse fait descendre $f(x)$.",
-   "diag": {
-    "q": "$g$ décroît et $g(a)=3$. Si $x\\gt a$, que peut-on dire ?",
-    "o": [
-     {
-      "t": "$g(x)\\lt3$",
-      "ok": true
-     },
-     {
-      "t": "$g(x)\\gt3$",
-      "skill": "mono"
-     },
-     {
-      "t": "Rien",
-      "skill": "mono"
-     }
-    ]
-   }
   }
  },
  "ai": {

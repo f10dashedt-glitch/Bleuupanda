@@ -90,6 +90,86 @@
   "points": 2.75
  },
  {
+  "id": "2009R-P-I",
+  "year": 2009,
+  "session": "rattrapage",
+  "exercise": "Problème, partie I",
+  "title": "Une fonction auxiliaire, puis une suite qui tend vers $\\alpha$",
+  "questions": [
+   {
+    "id": "2009R-P-I-1a",
+    "num": "I – 1) a)",
+    "short": "Variations de $g$"
+   },
+   {
+    "id": "2009R-P-I-1b",
+    "num": "I – 1) b)",
+    "short": "Tableau de variations de $g$"
+   },
+   {
+    "id": "2009R-P-I-2a",
+    "num": "I – 2) a)",
+    "short": "Une solution unique dans $]\\ln4,\\ln6[$"
+   },
+   {
+    "id": "2009R-P-I-2b",
+    "num": "I – 2) b)",
+    "short": "Signe de $g(x)$"
+   },
+   {
+    "id": "2009R-P-I-3a",
+    "num": "I – 3) a)",
+    "short": "$1\\leq u_n\\lt\\alpha$"
+   },
+   {
+    "id": "2009R-P-I-3b",
+    "num": "I – 3) b)",
+    "short": "$u_{n+1}-u_n=g(u_n)$"
+   },
+   {
+    "id": "2009R-P-I-3c",
+    "num": "I – 3) c)",
+    "short": "$(u_n)$ est strictement croissante"
+   },
+   {
+    "id": "2009R-P-I-3d",
+    "num": "I – 3) d)",
+    "short": "Convergence et limite de $(u_n)$"
+   }
+  ],
+  "points": 3.5
+ },
+ {
+  "id": "2009R-P-II",
+  "year": 2009,
+  "session": "rattrapage",
+  "exercise": "Problème, partie II",
+  "title": "Étude de $\\dfrac{1-e^x}{x^2}$",
+  "questions": [
+   {
+    "id": "2009R-P-II-1",
+    "num": "II – 1)",
+    "short": "Trois limites"
+   },
+   {
+    "id": "2009R-P-II-2a",
+    "num": "II – 2) a)",
+    "short": "Valeur de $f(\\alpha)$"
+   },
+   {
+    "id": "2009R-P-II-2b",
+    "num": "II – 2) b)",
+    "short": "Dérivée et tableau de $f$"
+   },
+   {
+    "id": "2009R-P-II-3",
+    "num": "II – 3)",
+    "short": "Construire $(C)$"
+   }
+  ],
+  "points": 2.75
+ },
+ {
   "id": "2010N-E4-I",
   "year": 2010,
   "session": "normale",

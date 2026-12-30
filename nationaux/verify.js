@@ -89,6 +89,14 @@ index.forEach((x) => {
       ok(near(d(f, c), F(2), 1e-5), '3 final'); ok(near(f(c), F(3)), '4a final'); ok(near(f(0.5), F(4)) && near(F(4), 0.59, 5e-3) && near(d(f, 1e-5), -1, 1e-3), '4b'); ok(f(0.5) > 0.5 && f(0.6) < 0.6 && F(5) === 0.6 && near(f(0.5) - 0.5, 0.09, 5e-3) && near(f(0.6) - 0.6, -0.08, 5e-3), '5'); ok(near(f(F(6)), 0.5), '6a'); ok(near(f(F(7)), 1 / 3) && [0.1, 0.5, 1].every((z) => near(f(1 - Math.exp(1 - 1 / z)), z, 1e-3)), '6b');
     } else { pts.forEach((z) => ok(near(d(p, z), Math.log(1 - z), 1e-4) && p(z) > 0 && near(f(z) / (1 - z), 1 / p(z)) && d((y) => 1 / p(y), z) > 0, '2')); ok(near(Math.log(1 - F(0)), -1), '2a'); ok(near(f(c) / (1 - c), F(1)), '2b'); }
   }
+  if (x.id === '2009R-P-I' || x.id === '2009R-P-II') {
+    const g = (z) => 2 * (1 - Math.exp(-z)) - z, f = (z) => (1 - Math.exp(z)) / z ** 2, near = (a, b, t) => Math.abs(a - b) < (t || 1e-6), F = (k) => ex.questions[k].final.v, d = (h, z) => (h(z + 1e-5) - h(z - 1e-5)) / 2e-5, l = Math.log; let a = l(4), b = l(6); for (let i = 0; i < 60; i++) { const c = (a + b) / 2; if (g(c) > 0) a = c; else b = c; }
+    ok(g(l(4)) > 0 && g(l(6)) < 0 && near(a, 1.594, 5e-4), 'alpha');
+    if (x.id === '2009R-P-I') {
+      [0.1, 0.5, 1, 3].forEach((z) => ok(near(d(g, z), 2 * Math.exp(-z) - 1) && d(g, z) > 0 === z < l(2), '1a')); ok(near(d(g, l(4)), F(0)), '1a final'); ok(near(g(l(2)), F(1)) && g(0) === 0 && g(50) < -47, '1b'); ok(near(1.5 - 2 * 0.7, ex.questions[2].stages[1].v) && near(g(1), ex.questions[5].stages[1].v) && near(5 / 3 - 0.7 - 1.1, F(2)), '2a');
+      ok([0, 0.5, 1, l(4), l(6), 2].filter((z) => g(z) > 1e-12).length === F(3), '2b'); let u = 1; for (let n = 0; n < 25; n++) { const w = 2 * (1 - Math.exp(-u)); if (!n) ok(near(w, F(4)), '3a final'); ok(u >= 1 && u < a && w > u && near(w - u, g(u)), '3'); u = w; } ok(near(u, a, 1e-4), '3d'); ok(3 * 3 - 4 - 3 === F(5) && F(6) * (3 - F(6)) === 0 && near(Math.sqrt(F(7) + 6), F(7)), '3 finals');
+    } else { ok(f(1e-6) < -1e5 && f(60) / 60 < -1e5 && near((1 - Math.exp(3e-7)) / 1e-7, F(0), 1e-4), '1'); ok(near(f(a), 1 / (a * (a - 2))) && near(F(1), f(a), 5e-3) && near(1 / (1.5 * -0.5), -1.33, 5e-3), '2a'); [0.3, 1, 1.5, 2, 4].forEach((z) => ok(near(d(f, z), Math.exp(z) * g(z) / z ** 3, 1e-4) && f(z) < 0 && d(f, z) > 0 === z < a, '2b')); ok(near(d(f, l(2)), F(2), 1e-4), '2b final'); ok(near(f(1), F(3)) && f(1) < f(a), '3'); }
+  }
 
   /* ───── Whole sessions, with a pretend page ───── */
   const st = { v: 1, questions: {}, skills: {} }, host = { innerHTML: '', pick: {}, querySelector: (s) => (s === '#nx-v' ? { value: host.val } : null), querySelectorAll: (s) => (host.pick[/"(.*?)"/.exec(s)[1]] || []).map((v) => ({ value: v })) };
