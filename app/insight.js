@@ -14,6 +14,7 @@
       if (SCI(id)) Object.keys(s.questions || {}).forEach((q) => { const m = /^([a-z]+\d+)-[uam]\d+$/.exec(q), r = s.questions[q]; if (m) add(m[1], r.firstCorrect, r.attempts); });
       else Object.keys(s.concepts || {}).forEach((c) => ((s.concepts[c] || {}).hist || []).slice(-12).forEach((h) => add(c, h.ok ? 1 : 0, 1)));
       (log[0] && log[0].miss || []).filter((m) => m[0] === id).forEach((m) => add(m[1], 0, 1));
+      Object.values(read('nationaux').skills || {}).filter((k) => k && k.course === id).forEach((k) => add(k.c, k.n - k.w, k.n));   // mistakes diagnosed in Pro in Analyse
       return CAT[id].c.filter((c) => by[c.id] && by[c.id].w >= 2 && by[c.id].w / by[c.id].n > 0.3).map((c) => ({ id, c: c.id, n: by[c.id].n, w: by[c.id].w }));
     }
     const weakAll = () => COURSES.flatMap((l) => weak(l.id)).sort((a, b) => b.w / b.n - a.w / a.n || b.w - a.w);

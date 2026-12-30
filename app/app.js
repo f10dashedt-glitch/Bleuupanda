@@ -7,7 +7,7 @@
   const view = document.getElementById('app');
   const UI = {
     fr: {
-      tag: 'Le téléphone guide. La feuille travaille.', hello: 'Prends une feuille et un stylo.', cont: 'Continuer', start: 'Commencer', startp: 'Choisis une matière. Chaque leçon te fait prévoir, écrire, vérifier, puis comprendre tes erreurs.', choose: 'Choisir une matière', at: 'étape {i} sur {n}', due: 'À réviser aujourd’hui', duen: '{n} à revoir', duenone: 'Rien à réviser pour le moment.', weakt: 'À renforcer', weaknone: 'Aucun point faible repéré. Il en faut quelques-uns pour progresser : attaque un exercice sur feuille.', all: 'Tout voir', gc: 'Grand Défi', gcp: 'Plusieurs matières, sur feuille, corrigé à la fin.',
+      tag: 'Le téléphone guide. La feuille travaille.', hello: 'Prends une feuille et un stylo.', cont: 'Continuer', start: 'Commencer', startp: 'Choisis une matière. Chaque leçon te fait prévoir, écrire, vérifier, puis comprendre tes erreurs.', choose: 'Choisir une matière', at: 'étape {i} sur {n}', due: 'À réviser aujourd’hui', duen: '{n} à revoir', duenone: 'Rien à réviser pour le moment.', weakt: 'À renforcer', weaknone: 'Aucun point faible repéré. Il en faut quelques-uns pour progresser : attaque un exercice sur feuille.', all: 'Tout voir', nat: 'Pro in Analyse', natp: 'Questions du Bac national, avec diagnostic des erreurs', gc: 'Grand Défi', gcp: 'Plusieurs matières, sur feuille, corrigé à la fin.',
       subjects: 'Matières', more: 'D’autres matières et d’autres leçons sont en préparation.', concepts: '{m}/{n} concepts maîtrisés', lessons: 'Leçons', open: 'Ouvrir', doc: 'Document', tools: 'Dans cette leçon', t_ch: 'Défi', t_cards: 'Flashcards', t_recall: 'Rappel actif', t_exam: 'Examen sur feuille', t_lab: 'Séance libre', t_book: 'Cahier du prof', t_steps: 'Tout le parcours', t_dash: 'Tableau de bord', s_new: 'À commencer', s_open: 'En cours', s_seen: 'Commencé', s_done: 'Maîtrisé', p_intro: 'Chaque leçon s’ouvre en séance sur papier.', book: 'Livre 3D', e_home: 'Séance du jour', e_exam: 'Examen sur feuille', e_mist: 'Mes erreurs',
       review: 'Réviser', reviewp: 'Ce qui revient aujourd’hui, avant que tu l’oublies.', cards: 'Flashcards', recall: 'Rappel actif', mistakes: 'Erreurs à reprendre', newp: 'Pas encore commencé : tu peux aussi réviser librement.', free: 'Réviser librement',
       weak: 'À renforcer', weakp: 'Repéré à partir de tes réponses vérifiées, jamais deviné.', wrongn: '{w} erreurs sur {n} réponses', repair: 'Reprendre sur feuille',
@@ -17,7 +17,7 @@
       d_tasks: 'Travailler sur feuille', d_read: 'Lire le document', d_q: 'Question {i} sur {n}', d_hint: 'Un indice', d_cmp: 'Comparer', d_ans: 'Correction', d_no: 'À refaire', d_part: 'En partie', d_yes: 'Réussi', d_end: 'Fiche terminée', d_endp: '{c} réussies sur {n}. Garde les autres pour demain.', d_again: 'Recommencer', d_pdf: 'Télécharger le PDF', d_page: 'Page {i}', zoom: 'Agrandir', back: 'Retour'
     },
     en: {
-      tag: 'The phone guides. The paper does the work.', hello: 'Take a sheet and a pen.', cont: 'Continue', start: 'Start', startp: 'Choose a subject. Every lesson makes you predict, write, check, then understand your mistakes.', choose: 'Choose a subject', at: 'step {i} of {n}', due: 'To review today', duen: '{n} to review', duenone: 'Nothing to review right now.', weakt: 'Weak points', weaknone: 'No weak point found yet. You need a few to improve: try an exercise on paper.', all: 'See all', gc: 'Grand Challenge', gcp: 'Several subjects, on paper, corrected at the end.',
+      tag: 'The phone guides. The paper does the work.', hello: 'Take a sheet and a pen.', cont: 'Continue', start: 'Start', startp: 'Choose a subject. Every lesson makes you predict, write, check, then understand your mistakes.', choose: 'Choose a subject', at: 'step {i} of {n}', due: 'To review today', duen: '{n} to review', duenone: 'Nothing to review right now.', weakt: 'Weak points', weaknone: 'No weak point found yet. You need a few to improve: try an exercise on paper.', all: 'See all', nat: 'Pro in Analyse', natp: 'National exam questions, with a diagnosis of mistakes', gc: 'Grand Challenge', gcp: 'Several subjects, on paper, corrected at the end.',
       subjects: 'Subjects', more: 'More subjects and lessons are being prepared.', concepts: '{m}/{n} concepts mastered', lessons: 'Lessons', open: 'Open', doc: 'Document', tools: 'In this lesson', t_ch: 'Challenge', t_cards: 'Flashcards', t_recall: 'Active recall', t_exam: 'Exam on paper', t_lab: 'Free session', t_book: 'Teacher’s notebook', t_steps: 'The whole path', t_dash: 'Dashboard', s_new: 'To start', s_open: 'In progress', s_seen: 'Started', s_done: 'Mastered', p_intro: 'Every lesson opens as a session on paper.', book: '3D book', e_home: 'Today’s session', e_exam: 'Exam on paper', e_mist: 'My mistakes',
       review: 'Review', reviewp: 'What comes back today, before you forget it.', cards: 'Flashcards', recall: 'Active recall', mistakes: 'Mistakes to fix', newp: 'Not started yet: you can also review freely.', free: 'Review freely',
       weak: 'Weak points', weakp: 'Found from your checked answers, never guessed.', wrongn: '{w} mistakes in {n} answers', repair: 'Work on it on paper',
@@ -27,7 +27,7 @@
       d_tasks: 'Work on paper', d_read: 'Read the document', d_q: 'Question {i} of {n}', d_hint: 'A hint', d_cmp: 'Compare', d_ans: 'Correction', d_no: 'To redo', d_part: 'Partly', d_yes: 'Done well', d_end: 'Sheet finished', d_endp: '{c} of {n} done well. Keep the others for tomorrow.', d_again: 'Start again', d_pdf: 'Download the PDF', d_page: 'Page {i}', zoom: 'Enlarge', back: 'Back'
     },
     ar: {
-      tag: 'الهاتف يوجه والورقة تعمل.', hello: 'خذ ورقة وقلما.', cont: 'متابعة', start: 'ابدأ', startp: 'اختر مادة. كل درس يجعلك تتوقع وتكتب وتتحقق ثم تفهم أخطاءك.', choose: 'اختر مادة', at: 'المرحلة {i} من {n}', due: 'للمراجعة اليوم', duen: '{n} للمراجعة', duenone: 'لا شيء للمراجعة الآن.', weakt: 'نقط الضعف', weaknone: 'لا توجد نقط ضعف بعد. تحتاج إلى بعضها لتتقدم: جرب تمرينا على الورق.', all: 'عرض الكل', gc: 'التحدي الكبير', gcp: 'عدة مواد، على الورق، والتصحيح في النهاية.',
+      tag: 'الهاتف يوجه والورقة تعمل.', hello: 'خذ ورقة وقلما.', cont: 'متابعة', start: 'ابدأ', startp: 'اختر مادة. كل درس يجعلك تتوقع وتكتب وتتحقق ثم تفهم أخطاءك.', choose: 'اختر مادة', at: 'المرحلة {i} من {n}', due: 'للمراجعة اليوم', duen: '{n} للمراجعة', duenone: 'لا شيء للمراجعة الآن.', weakt: 'نقط الضعف', weaknone: 'لا توجد نقط ضعف بعد. تحتاج إلى بعضها لتتقدم: جرب تمرينا على الورق.', all: 'عرض الكل', nat: 'Pro in Analyse', natp: 'أسئلة من الامتحان الوطني مع تشخيص الأخطاء', gc: 'التحدي الكبير', gcp: 'عدة مواد، على الورق، والتصحيح في النهاية.',
       subjects: 'المواد', more: 'مواد ودروس أخرى قيد التحضير.', concepts: '{m}/{n} مفاهيم متقنة', lessons: 'الدروس', open: 'افتح', doc: 'وثيقة', tools: 'في هذا الدرس', t_ch: 'تحد', t_cards: 'بطاقات', t_recall: 'استرجاع نشط', t_exam: 'امتحان على الورق', t_lab: 'حصة حرة', t_book: 'دفتر الأستاذ', t_steps: 'المسار كاملا', t_dash: 'لوحة القيادة', s_new: 'لم يبدأ', s_open: 'جار', s_seen: 'بدأ', s_done: 'متقن', p_intro: 'كل درس يفتح كحصة على الورق.', book: 'الكتاب ثلاثي الأبعاد', e_home: 'حصة اليوم', e_exam: 'امتحان على الورق', e_mist: 'أخطائي',
       review: 'المراجعة', reviewp: 'ما يعود اليوم قبل أن تنساه.', cards: 'بطاقات', recall: 'استرجاع نشط', mistakes: 'أخطاء للتصحيح', newp: 'لم يبدأ بعد: يمكنك المراجعة بحرية.', free: 'مراجعة حرة',
       weak: 'نقط الضعف', weakp: 'مستخرجة من أجوبتك المصححة وليست تخمينا.', wrongn: '{w} أخطاء من {n} أجوبة', repair: 'اعمل عليها على الورق',
@@ -52,6 +52,8 @@
   const cname = (id, c) => { const x = CAT[id].c.find((o) => o.id === c); return x ? L(x.t) : c; };
   const bar = (p) => `<span class="ap-bar" aria-hidden="true"><i style="width:${p}%"></i></span>`;
 
+  const NAT = () => `<li><a class="ap-row" href="../nationaux/index.html"><span><b>${t('nat')}</b><small>${t('natp')}</small></span><em>${t('open')}</em></a></li>`;
+
   /* ───────── Screens ───────── */
   const head = (h, p, back) => `<header class="ap-head">${back ? `<a class="text-link" href="${back}">${t('back')}</a>` : ''}<h1 tabindex="-1">${h}</h1>${p ? `<p>${p}</p>` : ''}</header>`;
   const weakRow = (w) => `<li><a class="ap-row" href="${conceptHref(w.id, w.c)}"><span><b>${cname(w.id, w.c)}</b><small><bdi>${L(lesson(w.id).title)}</bdi> · ${t('wrongn', { w: w.w, n: w.n })}</small></span><em>${t('repair')}</em></a></li>`;
@@ -63,12 +65,12 @@
         <div class="ap-cols"><section><h2>${t('due')}</h2>${d.length ? `<ul class="ap-list">${d.slice(0, 4).map((x) => `<li><a class="ap-row" href="#/review"><span><b>${L(x.l.title)}</b></span><em>${t('duen', { n: x.d.total })}</em></a></li>`).join('')}</ul>` : `<p class="ap-mute">${t('duenone')}</p>`}</section>
         <section><h2>${t('weakt')}</h2>${w.length ? `<ul class="ap-list">${w.map(weakRow).join('')}</ul><a class="text-link" href="#/weak">${t('all')}</a>` : `<p class="ap-mute">${t('weaknone')}</p>`}</section></div>
         <section class="ap-grand"><img src="../learn/img/paper_first_solving.webp" width="1200" height="900" alt="" loading="lazy"><div><h2>${t('gc')}</h2><p>${t('gcp')}</p><a class="button button-primary" href="#/challenge">${t('open')}</a></div></section>
-        <div id="ap-remask" hidden></div><div id="ap-ndue" hidden></div><p class="ap-foot"><span data-sync class="bp-sync"></span><a class="text-link" href="#/notes">${t('notes')}</a><a class="text-link" href="#/settings">${t('settings')}</a></p>`;
+        <ul class="ap-list ap-nat">${NAT()}</ul><div id="ap-remask" hidden></div><div id="ap-ndue" hidden></div><p class="ap-foot"><span data-sync class="bp-sync"></span><a class="text-link" href="#/notes">${t('notes')}</a><a class="text-link" href="#/settings">${t('settings')}</a></p>`;
     },
     subjects() {
       return head(t('subjects'), t('p_intro')) + REG.subjects.map((s) => {
         const ls = REG.lessons.filter((l) => l.subject === s.id); if (!ls.length) return '';
-        return `<section class="ap-subject"><h2>${L(s.title)}</h2><ul class="ap-list ap-two">${ls.map((l) => {
+        return `<section class="ap-subject"><h2>${L(s.title)}</h2><ul class="ap-list ap-two">${s.id === 'maths' ? NAT() : ''}${ls.map((l) => {
           const p = l.kind === 'course' && HUB.progress(l); return `<li><a class="ap-row" href="#/${l.kind === 'course' ? 'lesson' : 'doc'}/${l.id}"><span><b>${L(l.title)}</b><small>${p ? t('concepts', { m: p.mastered, n: p.total }) : t('doc')}</small>${p ? bar(p.pct) : ''}</span><em>${t('open')}</em></a></li>`; }).join('')}</ul></section>`;
       }).join('') + `<p class="ap-mute">${t('more')}</p>`;
     },
@@ -115,6 +117,7 @@
     const g = G(), o = g.open; if (o && !o.pause) { const l = flat(o); if (l.length) return o.i < l.length ? question(o, l) : report(o, l); g.open = null; }
     if (!chosen) chosen = COURSES.filter((l) => SCI(l.id) && HUB.progress(l).started).slice(0, 2).map((l) => l.id);
     return `${head(t('grand'), t('grandp'))}${g.open ? `<div class="ap-block ap-resume"><button type="button" class="button button-primary" data-a="g-resume">${t('resume')}</button><button type="button" class="ap-text" data-a="g-drop">${t('drop')}</button></div>` : ''}
+      <ul class="ap-list ap-nat">${NAT()}</ul>
       <h2 class="ap-h2">${t('pick')}</h2><div class="ap-pick">${COURSES.filter((l) => SCI(l.id)).map((l) => `<button type="button" data-a="g-pick:${l.id}" aria-pressed="${chosen.includes(l.id)}">${L(l.title)}</button>`).join('')}</div><p class="ap-mute" id="ap-max" role="status"></p><button type="button" class="button button-primary" data-a="g-go"${chosen.length ? '' : ' disabled'}>${t('go')}</button>
       <div class="ap-cols"><section><h2>${t('hist')}</h2>${g.log.length ? `<ul class="ap-list">${g.log.slice(0, 5).map((r) => `<li class="ap-row"><span><b>${t('score', { c: r.c, n: r.n })}</b><small>${r.set.map((x) => L(lesson(x.split('/')[0]).title)).join(', ')}</small></span><em>${pct(r.c / r.n)} %</em></li>`).join('')}</ul><p class="ap-mute">${t('best', { p: Math.max(...g.log.map((r) => pct(r.c / r.n))) })}</p>` : `<p class="ap-mute">${t('gcp')}</p>`}</section><section><h2>${t('enfinal')}</h2><p class="ap-mute">${t('enfinalp')}</p><a class="text-link" href="../english/index.html#/">${t('open')}</a></section></div>`;
   }
@@ -178,7 +181,7 @@
   async function saveOffline(b) {
     b.disabled = true; let i = 0, miss = 0;
     try {
-      if (!window.BP_FILES) await new Promise((yes, no) => { const s = document.createElement('script'); s.src = 'files.js?v=8'; s.onload = yes; s.onerror = no; document.body.appendChild(s); });
+      if (!window.BP_FILES) await new Promise((yes, no) => { const s = document.createElement('script'); s.src = 'files.js?v=9'; s.onload = yes; s.onerror = no; document.body.appendChild(s); });
       const c = await caches.open('bleupanda-pages'), l = window.BP_FILES.slice(), n = l.length;
       const one = async () => { while (l.length) { const u = new URL('../' + l.shift().split('/').map(encodeURIComponent).join('/'), location.href); try { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); u.pathname = u.pathname.replace(/index\.html$/, ''); await c.put(u.href, r); i += 1; } catch (e) { miss += 1; } say('ap-off', t('offp', { i, n })); } };
       await Promise.all([one(), one(), one(), one()]);

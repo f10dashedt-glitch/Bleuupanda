@@ -1,0 +1,1711 @@
+[
+ {
+  "id": "2008N-E4-I-1a",
+  "n": 1,
+  "year": 2008,
+  "session": "normale",
+  "question": "I – 1) a)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Limites",
+   "Asymptotes"
+  ],
+  "needs": "exp",
+  "level": 1,
+  "stem": "**I – 1) a)** Calculer la limite $\\lim\\limits_{x\\to+\\infty}\\left(f(x)-2x\\right)$ puis interpréter géométriquement le résultat obtenu.   **[0,5 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,5 pt"
+  },
+  "correction": "$f(x)-2x=-e^{-x^2}$. Comme $-x^2\\to-\\infty$, on a $\\lim\\limits_{x\\to+\\infty}\\left(f(x)-2x\\right)=0$.\n\n**Interprétation :** la droite d'équation $y=2x$ est asymptote oblique à $(C)$ au voisinage de $+\\infty$. De plus $f(x)-2x<0$ : $(C)$ est au-dessous de cette asymptote."
+ },
+ {
+  "id": "2008N-E4-I-1b",
+  "n": 2,
+  "year": 2008,
+  "session": "normale",
+  "question": "I – 1) b)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Dérivation",
+   "Étude de fonction"
+  ],
+  "needs": "exp",
+  "level": 1,
+  "stem": "**I – 1) b)** Calculer $f'(x)$ pour tout $x$ de $\\mathbb{R}_+$, puis dresser le tableau de variations de la fonction $f$.   **[0,5 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,5 pt"
+  },
+  "correction": "$f$ est dérivable sur $\\mathbb{R}_+$ et $f'(x)=2+2x\\,e^{-x^2}>0$. Donc $f$ est strictement croissante sur $\\mathbb{R}_+$.\n\n$f(0)=-1$ et $\\lim\\limits_{x\\to+\\infty}f(x)=+\\infty$.\n\n$$\\begin{array}{c|lcr}x&0&&+\\infty\\\\\\hline f'(x)&&+&\\\\\\hline f(x)&-1&\\nearrow&+\\infty\\end{array}$$"
+ },
+ {
+  "id": "2008N-E4-I-1c",
+  "n": 3,
+  "year": 2008,
+  "session": "normale",
+  "question": "I – 1) c)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Continuité (TVI)"
+  ],
+  "needs": "exp",
+  "level": 1,
+  "stem": "**I – 1) c)** Montrer que l'équation $f(x)=0$ admet une solution unique $\\alpha$ dans $\\mathbb{R}_+$ et que $0<\\alpha<1$.   **[0,5 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,5 pt"
+  },
+  "correction": "$f$ est continue et strictement croissante sur $\\mathbb{R}_+$, donc c'est une bijection de $\\mathbb{R}_+$ sur $\\left[-1,+\\infty\\right[$. Comme $0\\in\\left[-1,+\\infty\\right[$, l'équation $f(x)=0$ admet une solution unique $\\alpha$ dans $\\mathbb{R}_+$.\n\n$f(0)=-1<0$ et $f(1)=2-\\dfrac1e>0$, donc $0<\\alpha<1$."
+ },
+ {
+  "id": "2008N-E4-I-1d",
+  "n": 4,
+  "year": 2008,
+  "session": "normale",
+  "question": "I – 1) d)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Étude de fonction (signe)"
+  ],
+  "needs": "exp",
+  "level": 1,
+  "stem": "**I – 1) d)** Étudier le signe de $f(x)$ sur l'intervalle $\\left[0,1\\right]$.   **[0,5 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,5 pt"
+  },
+  "correction": "$f$ est strictement croissante et $f(\\alpha)=0$. Donc $f(x)<0$ sur $\\left[0,\\alpha\\right[$, $f(\\alpha)=0$ et $f(x)>0$ sur $\\left]\\alpha,1\\right]$."
+ },
+ {
+  "id": "2008N-E4-I-2",
+  "n": 5,
+  "year": 2008,
+  "session": "normale",
+  "question": "I – 2)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Courbe"
+  ],
+  "needs": "exp",
+  "level": 1,
+  "stem": "**I – 2)** Construire la courbe $(C)$. (On prend : $\\alpha\\approx0{,}4$)   **[0,5 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,5 pt"
+  },
+  "correction": "Éléments du tracé : point $(0,-1)$, demi-tangente en ce point de pente $f'(0)=2$, intersection avec $(Ox)$ en $\\alpha\\approx0{,}4$, point $\\left(1,\\,2-\\frac1e\\right)$, asymptote $y=2x$ avec $(C)$ au-dessous.\n\n![Courbe 2008 N](figures/2008N.svg)"
+ },
+ {
+  "id": "2008R-E4-I-1",
+  "n": 6,
+  "year": 2008,
+  "session": "rattrapage",
+  "question": "I – 1)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Continuité",
+   "Limites"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**I – 1)** Montrer que la fonction $f$ est continue en zéro.   **[0,5 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,5 pt"
+  },
+  "correction": "En posant $X=2x$ : $\\lim\\limits_{x\\to0}\\dfrac{\\ln(1+2x)}{x}=\\lim\\limits_{X\\to0}2\\cdot\\dfrac{\\ln(1+X)}{X}=2=f(0)$. Donc $f$ est continue en $0$."
+ },
+ {
+  "id": "2008R-E4-I-2a",
+  "n": 7,
+  "year": 2008,
+  "session": "rattrapage",
+  "question": "I – 2) a)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Théorème de Rolle"
+  ],
+  "needs": "ln",
+  "level": 3,
+  "stem": "**I – 2) a)** Calculer $h_a(a)$ et $h_a(0)$, puis en déduire qu'il existe un réel $b$ compris entre $0$ et $a$ tel que :\n\n$$\\frac{\\ln(1+2a)-2a}{a^2}=\\frac{-2}{1+2b}$$   **[0,5 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,5 pt"
+  },
+  "correction": "$h_a(a)=\\left(\\ln(1+2a)-2a\\right)a^2-\\left(\\ln(1+2a)-2a\\right)a^2=0$ et $h_a(0)=0-(\\ln1-0)a^2=0$.\n\n$h_a$ est dérivable sur $I$, donc continue sur l'intervalle fermé d'extrémités $0$ et $a$ et dérivable sur l'ouvert, avec $h_a(0)=h_a(a)$. D'après le **théorème de Rolle**, il existe $b$ strictement compris entre $0$ et $a$ tel que $h_a'(b)=0$.\n\nOr $h_a'(x)=2x\\left(\\ln(1+2a)-2a\\right)-a^2\\left(\\dfrac{2}{1+2x}-2\\right)=2x\\left(\\ln(1+2a)-2a\\right)+\\dfrac{4x\\,a^2}{1+2x}$.\n\n$h_a'(b)=0$ donne $2b\\left(\\ln(1+2a)-2a\\right)=-\\dfrac{4b\\,a^2}{1+2b}$. Comme $b\\neq0$ et $a\\neq0$, on divise par $2b\\,a^2$ :\n\n$$\\frac{\\ln(1+2a)-2a}{a^2}=\\frac{-2}{1+2b}.$$"
+ },
+ {
+  "id": "2008R-E4-I-2b",
+  "n": 8,
+  "year": 2008,
+  "session": "rattrapage",
+  "question": "I – 2) b)",
+  "page": 3,
+  "points": 0.75,
+  "themes": [
+   "Dérivabilité",
+   "Limites"
+  ],
+  "needs": "ln",
+  "level": 2,
+  "stem": "**I – 2) b)** En déduire que la fonction $f$ est dérivable en zéro et que : $f'(0)=-2$.   **[0,75 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,75 pt"
+  },
+  "correction": "Pour $a\\in I\\setminus\\{0\\}$ : $\\dfrac{f(a)-f(0)}{a-0}=\\dfrac{\\frac{\\ln(1+2a)}{a}-2}{a}=\\dfrac{\\ln(1+2a)-2a}{a^2}=\\dfrac{-2}{1+2b}$, avec $b$ strictement compris entre $0$ et $a$.\n\nQuand $a\\to0$, on a $b\\to0$ par encadrement, donc $\\lim\\limits_{a\\to0}\\dfrac{f(a)-f(0)}{a}=-2$. Ainsi $f$ est dérivable en $0$ et $f'(0)=-2$."
+ },
+ {
+  "id": "2008R-E4-I-3a",
+  "n": 9,
+  "year": 2008,
+  "session": "rattrapage",
+  "question": "I – 3) a)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Dérivation"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**I – 3) a)** Montrer que la fonction $f$ est dérivable sur $I\\setminus\\{0\\}$\n\net que : $\\left(\\forall x\\in I\\setminus\\{0\\}\\right)\\ ;\\ f'(x)=\\dfrac{g(x)}{x^2(1+2x)}$, où : $g(x)=2x-(1+2x)\\ln(1+2x)$   **[0,5 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,5 pt"
+  },
+  "correction": "Sur $I\\setminus\\{0\\}$, $f$ est le quotient de deux fonctions dérivables dont le dénominateur ne s'annule pas. Donc $f$ y est dérivable et\n\n$$f'(x)=\\frac{\\frac{2}{1+2x}\\,x-\\ln(1+2x)}{x^2}=\\frac{2x-(1+2x)\\ln(1+2x)}{x^2(1+2x)}=\\frac{g(x)}{x^2(1+2x)}.$$"
+ },
+ {
+  "id": "2008R-E4-I-3b",
+  "n": 10,
+  "year": 2008,
+  "session": "rattrapage",
+  "question": "I – 3) b)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Étude de fonction (signe)"
+  ],
+  "needs": "ln",
+  "level": 2,
+  "stem": "**I – 3) b)** Montrer que : $\\left(\\forall x\\in I\\setminus\\{0\\}\\right)\\ ;\\ g(x)<0$   **[0,5 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,5 pt"
+  },
+  "correction": "$g$ est dérivable sur $I$ et $g'(x)=2-2\\ln(1+2x)-2=-2\\ln(1+2x)$.\n\nSur $\\left]-\\frac12,0\\right[$ : $0<1+2x<1$, donc $g'(x)>0$. Sur $\\left]0,+\\infty\\right[$ : $1+2x>1$, donc $g'(x)<0$. Ainsi $g$ admet en $0$ un maximum strict égal à $g(0)=0$, d'où $g(x)<0$ pour tout $x\\in I\\setminus\\{0\\}$."
+ },
+ {
+  "id": "2008R-E4-I-3c",
+  "n": 11,
+  "year": 2008,
+  "session": "rattrapage",
+  "question": "I – 3) c)",
+  "page": 3,
+  "points": 0.25,
+  "themes": [
+   "Étude de fonction"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**I – 3) c)** En déduire les variations de la fonction $f$ sur l'intervalle $I$.   **[0,25 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,25 pt"
+  },
+  "correction": "Pour $x\\in I\\setminus\\{0\\}$, $x^2(1+2x)>0$ et $g(x)<0$, donc $f'(x)<0$. De plus $f'(0)=-2<0$. Donc $f$ est strictement décroissante sur $I$."
+ },
+ {
+  "id": "2008R-E4-I-4a",
+  "n": 12,
+  "year": 2008,
+  "session": "rattrapage",
+  "question": "I – 4) a)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Limites",
+   "Asymptotes"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**I – 4) a)** Calculer les deux limites $\\lim\\limits_{\\substack{x\\to-\\frac12\\\\ x>-\\frac12}}f(x)$ et $\\lim\\limits_{x\\to+\\infty}f(x)$, puis interpréter géométriquement les deux résultats obtenus.   **[0,5 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,5 pt"
+  },
+  "correction": "Quand $x\\to-\\frac12^+$ : $1+2x\\to0^+$, donc $\\ln(1+2x)\\to-\\infty$, et $\\dfrac1x\\to-2$. Donc $\\lim f(x)=+\\infty$ : la droite $x=-\\dfrac12$ est asymptote verticale.\n\nEn $+\\infty$ : $f(x)=\\dfrac{\\ln(1+2x)}{1+2x}\\cdot\\dfrac{1+2x}{x}\\to0\\times2=0$ : la droite $y=0$ est asymptote horizontale."
+ },
+ {
+  "id": "2008R-E4-I-4b",
+  "n": 13,
+  "year": 2008,
+  "session": "rattrapage",
+  "question": "I – 4) b)",
+  "page": 4,
+  "points": 0.5,
+  "themes": [
+   "Continuité (TVI)"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**I – 4) b)** Montrer qu'il existe un unique réel $\\alpha$ de l'intervalle $\\left[1,2\\right]$ tel que : $f(\\alpha)=1$   **[0,5 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,5 pt"
+  },
+  "correction": "$f$ est continue et strictement décroissante sur $[1,2]$. $f(1)=\\ln3\\approx1{,}10>1$ et $f(2)=\\dfrac{\\ln5}{2}\\approx0{,}80<1$. D'après le théorème des valeurs intermédiaires et la stricte monotonie, il existe un unique $\\alpha\\in[1,2]$ tel que $f(\\alpha)=1$. Comme $f(1)\\neq1$, on a même $\\alpha>1$."
+ },
+ {
+  "id": "2008R-E4-I-4c",
+  "n": 14,
+  "year": 2008,
+  "session": "rattrapage",
+  "question": "I – 4) c)",
+  "page": 4,
+  "points": 0.5,
+  "themes": [
+   "Courbe"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**I – 4) c)** Construire la courbe $(C)$. (On prend : $\\alpha\\approx1{,}3$)   **[0,5 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,5 pt"
+  },
+  "correction": "Éléments du tracé : asymptotes $x=-\\frac12$ et $y=0$, point $(0,2)$ avec tangente de pente $-2$, point $(\\alpha,1)$.\n\n![Courbe 2008 R](figures/2008R.svg)"
+ },
+ {
+  "id": "2008R-E4-II-1a",
+  "n": 15,
+  "year": 2008,
+  "session": "rattrapage",
+  "question": "II – 1) a)",
+  "page": 4,
+  "points": 0.5,
+  "themes": [
+   "Dérivation"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**II – 1) a)** Montrer que la fonction $\\varphi$ est dérivable sur l'intervalle $I$ et que : $\\left(\\forall x\\geq1\\right)\\quad;\\quad0<\\varphi'(x)\\leq\\dfrac23$   **[0,5 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,5 pt"
+  },
+  "correction": "$x\\mapsto1+2x$ est dérivable et strictement positive sur $I$, donc $\\varphi$ est dérivable sur $I$ et $\\varphi'(x)=\\dfrac{2}{1+2x}$.\n\nPour $x\\geq1$ : $1+2x\\geq3$, donc $0<\\varphi'(x)\\leq\\dfrac23$."
+ },
+ {
+  "id": "2008R-E4-II-1b",
+  "n": 16,
+  "year": 2008,
+  "session": "rattrapage",
+  "question": "II – 1) b)",
+  "page": 4,
+  "points": 0.75,
+  "themes": [
+   "Étude de fonction",
+   "Point fixe"
+  ],
+  "needs": "ln",
+  "level": 2,
+  "stem": "**II – 1) b)** Vérifier que : $\\varphi(\\alpha)=\\alpha$ et que : $\\varphi(J)\\subset J$   **[0,75 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,75 pt"
+  },
+  "correction": "$f(\\alpha)=1\\iff\\ln(1+2\\alpha)=\\alpha\\iff\\varphi(\\alpha)=\\alpha$.\n\n$\\varphi$ est continue et strictement croissante sur $J=[1,\\alpha]$, donc $\\varphi(J)=[\\varphi(1),\\varphi(\\alpha)]=[\\ln3,\\alpha]$. Comme $\\ln3>1$ (car $3>e$), $\\varphi(J)\\subset[1,\\alpha]=J$."
+ },
+ {
+  "id": "2008R-E4-II-2a",
+  "n": 17,
+  "year": 2008,
+  "session": "rattrapage",
+  "question": "II – 2) a)",
+  "page": 4,
+  "points": 0.5,
+  "themes": [
+   "Suites (récurrence)"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**II – 2) a)** Montrer que : $\\left(\\forall n\\geq0\\right)\\ ;\\ u_n\\in J$   **[0,5 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,5 pt"
+  },
+  "correction": "Par récurrence. $u_0=1\\in J$. Si $u_n\\in J$, alors $u_{n+1}=\\varphi(u_n)\\in\\varphi(J)\\subset J$. Donc $u_n\\in J$ pour tout $n\\geq0$."
+ },
+ {
+  "id": "2008R-E4-II-2b",
+  "n": 18,
+  "year": 2008,
+  "session": "rattrapage",
+  "question": "II – 2) b)",
+  "page": 4,
+  "points": 0.5,
+  "themes": [
+   "TAF",
+   "Suites"
+  ],
+  "needs": "ln",
+  "level": 3,
+  "stem": "**II – 2) b)** Montrer que : $\\left(\\forall n\\geq0\\right)\\ ;\\ \\left|u_n-\\alpha\\right|\\leq\\left(\\dfrac23\\right)^n$   **[0,5 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,5 pt"
+  },
+  "correction": "Si $u_n=\\alpha$, l'inégalité $|u_{n+1}-\\alpha|\\leq\\frac23|u_n-\\alpha|$ est évidente. Sinon, le **théorème des accroissements finis** appliqué à $\\varphi$ sur $[u_n,\\alpha]\\subset J$ donne $c\\in\\left]u_n,\\alpha\\right[$ tel que $\\varphi(u_n)-\\varphi(\\alpha)=\\varphi'(c)(u_n-\\alpha)$. Comme $c\\geq1$, $0<\\varphi'(c)\\leq\\frac23$, donc\n\n$$|u_{n+1}-\\alpha|\\leq\\frac23\\,|u_n-\\alpha|.$$\n\nPar récurrence, $|u_n-\\alpha|\\leq\\left(\\frac23\\right)^n|u_0-\\alpha|$. Or $|u_0-\\alpha|=\\alpha-1\\leq1$ car $\\alpha\\in[1,2]$. D'où $|u_n-\\alpha|\\leq\\left(\\frac23\\right)^n$."
+ },
+ {
+  "id": "2008R-E4-II-2c",
+  "n": 19,
+  "year": 2008,
+  "session": "rattrapage",
+  "question": "II – 2) c)",
+  "page": 4,
+  "points": 0.5,
+  "themes": [
+   "Suites (convergence)"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**II – 2) c)** En déduire que la suite $\\left(u_n\\right)_{n\\in\\mathbb{N}}$ est convergente et déterminer sa limite.   **[0,5 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,5 pt"
+  },
+  "correction": "$0<\\frac23<1$, donc $\\left(\\frac23\\right)^n\\to0$. Par encadrement $|u_n-\\alpha|\\to0$ : la suite converge et $\\lim\\limits_{n\\to+\\infty}u_n=\\alpha$."
+ },
+ {
+  "id": "2009N-P-I-1a",
+  "n": 20,
+  "year": 2009,
+  "session": "normale",
+  "question": "Partie 1 – 1- a)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Continuité",
+   "Limites"
+  ],
+  "needs": "ln",
+  "level": 2,
+  "stem": "**Partie 1 – 1- a)** Montrer que la fonction $f_n$ est continue à droite en $0$. (On pourra poser $x=t^n$)   **[0,5 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,5 pt"
+  },
+  "correction": "Pour $x>0$, posons $x=t^n$ avec $t>0$ ; alors $x\\to0^+\\iff t\\to0^+$ et $\\ln x=n\\ln t$.\n\n$f_n(x)=t^n(1-n\\ln t)^n=\\left(t-n\\,t\\ln t\\right)^n$. Comme $\\lim\\limits_{t\\to0^+}t\\ln t=0$, on obtient $\\lim\\limits_{x\\to0^+}f_n(x)=0=f_n(0)$. Donc $f_n$ est continue à droite en $0$."
+ },
+ {
+  "id": "2009N-P-I-1b",
+  "n": 21,
+  "year": 2009,
+  "session": "normale",
+  "question": "Partie 1 – 1- b)",
+  "page": 3,
+  "points": 0.25,
+  "themes": [
+   "Dérivabilité"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**Partie 1 – 1- b)** Étudier la dérivabilité de la fonction $f_n$ à droite en $0$.   **[0,25 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,25 pt"
+  },
+  "correction": "$\\dfrac{f_n(x)-f_n(0)}{x}=(1-\\ln x)^n\\to+\\infty$ quand $x\\to0^+$ (car $n\\geq1$ et $-\\ln x\\to+\\infty$).\n\nDonc $f_n$ n'est pas dérivable à droite en $0$ ; $(C_n)$ y admet une demi-tangente verticale dirigée vers le haut."
+ },
+ {
+  "id": "2009N-P-I-1c",
+  "n": 22,
+  "year": 2009,
+  "session": "normale",
+  "question": "Partie 1 – 1- c)",
+  "page": 3,
+  "points": 1,
+  "themes": [
+   "Limites",
+   "Branches infinies"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**Partie 1 – 1- c)** Déterminer les limites : $\\lim\\limits_{x\\to+\\infty}f_1(x)$, $\\lim\\limits_{x\\to+\\infty}\\dfrac{f_1(x)}{x}$, $\\lim\\limits_{x\\to+\\infty}f_2(x)$ et $\\lim\\limits_{x\\to+\\infty}\\dfrac{f_2(x)}{x}$   **[1 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 1 pt"
+  },
+  "correction": "$\\dfrac{f_1(x)}{x}=1-\\ln x\\to-\\infty$ et $f_1(x)=x(1-\\ln x)\\to-\\infty$.\n\n$\\dfrac{f_2(x)}{x}=(1-\\ln x)^2\\to+\\infty$ et $f_2(x)=x(1-\\ln x)^2\\to+\\infty$.\n\n(Conséquence : $(C_1)$ et $(C_2)$ ont une branche parabolique de direction $(Oy)$.)"
+ },
+ {
+  "id": "2009N-P-I-2a",
+  "n": 23,
+  "year": 2009,
+  "session": "normale",
+  "question": "Partie 1 – 2- a)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Étude de fonction"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**Partie 1 – 2- a)** Étudier les variations de la fonction $f_1$.   **[0,5 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,5 pt"
+  },
+  "correction": "Pour $x>0$ : $f_1'(x)=1-\\ln x-1=-\\ln x$. Donc $f_1$ est strictement croissante sur $[0,1]$ et strictement décroissante sur $\\left[1,+\\infty\\right[$, de maximum $f_1(1)=1$.\n\n$$\\begin{array}{c|lcccr}x&0&&1&&+\\infty\\\\\\hline f_1'(x)&&+&0&-&\\\\\\hline f_1(x)&0&\\nearrow&1&\\searrow&-\\infty\\end{array}$$"
+ },
+ {
+  "id": "2009N-P-I-2b",
+  "n": 24,
+  "year": 2009,
+  "session": "normale",
+  "question": "Partie 1 – 2- b)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Étude de fonction"
+  ],
+  "needs": "ln",
+  "level": 2,
+  "stem": "**Partie 1 – 2- b)** Étudier les variations de la fonction $f_2$.   **[0,5 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,5 pt"
+  },
+  "correction": "Pour $x>0$ : $f_2'(x)=(1-\\ln x)^2-2(1-\\ln x)=(\\ln x-1)(\\ln x+1)$, qui s'annule en $\\dfrac1e$ et en $e$.\n\n$f_2\\!\\left(\\dfrac1e\\right)=\\dfrac{4}{e}$ et $f_2(e)=0$.\n\n$$\\begin{array}{c|lcccccr}x&0&&\\frac1e&&e&&+\\infty\\\\\\hline f_2'(x)&&+&0&-&0&+&\\\\\\hline f_2(x)&0&\\nearrow&\\frac4e&\\searrow&0&\\nearrow&+\\infty\\end{array}$$"
+ },
+ {
+  "id": "2009N-P-I-3a",
+  "n": 25,
+  "year": 2009,
+  "session": "normale",
+  "question": "Partie 1 – 3- a)",
+  "page": 3,
+  "points": 0.25,
+  "themes": [
+   "Étude de fonction (position relative)"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**Partie 1 – 3- a)** Étudier la position relative des deux courbes $(C_1)$ et $(C_2)$.   **[0,25 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,25 pt"
+  },
+  "correction": "Pour $x>0$ : $f_2(x)-f_1(x)=x(1-\\ln x)\\left[(1-\\ln x)-1\\right]=x\\ln x\\,(\\ln x-1)$.\n\n* Sur $\\left]0,1\\right[$ et sur $\\left]e,+\\infty\\right[$ : différence positive, $(C_2)$ est au-dessus de $(C_1)$.\n* Sur $\\left]1,e\\right[$ : différence négative, $(C_2)$ est au-dessous de $(C_1)$.\n* Les courbes se coupent en $O(0,0)$, $A(1,1)$ et $(e,0)$."
+ },
+ {
+  "id": "2009N-P-I-3b",
+  "n": 26,
+  "year": 2009,
+  "session": "normale",
+  "question": "Partie 1 – 3- b)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Courbe"
+  ],
+  "needs": "ln",
+  "level": 2,
+  "stem": "**Partie 1 – 3- b)** Construire les courbes $(C_1)$ et $(C_2)$. (On admet que $A(1,1)$ est un point d'inflexion de la courbe $(C_2)$)\n\n(On prend : $\\|\\vec{i}\\|=\\|\\vec{j}\\|=2cm$)   **[0,5 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,5 pt"
+  },
+  "correction": "Éléments du tracé : demi-tangentes verticales en $O$, maximum $(1,1)$ pour $(C_1)$, maximum $\\left(\\frac1e,\\frac4e\\right)$ et tangente horizontale en $(e,0)$ pour $(C_2)$, inflexion de $(C_2)$ en $A(1,1)$.\n\n![Courbes 2009 N](figures/2009N.svg)"
+ },
+ {
+  "id": "2009N-P-III-1b",
+  "n": 27,
+  "year": 2009,
+  "session": "normale",
+  "question": "Partie 3 – 1- b)",
+  "page": 4,
+  "points": 0.5,
+  "themes": [
+   "Étude de fonction (signe)"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**Partie 3 – 1- b)** Déterminer le signe de $f_{n+1}(x)-f_n(x)$ sur l'intervalle $\\left[1,e\\right]$.   **[0,5 pt]**",
+  "official": {
+   "kind": "absent",
+   "text": "*Corrigé officiel non retrouvé.* Barème porté sur le sujet : 0,5 pt"
+  },
+  "correction": "$f_{n+1}(x)-f_n(x)=x(1-\\ln x)^n\\left[(1-\\ln x)-1\\right]=-x\\ln x\\,(1-\\ln x)^n$.\n\nPour $x\\in[1,e]$ : $0\\leq\\ln x\\leq1$, donc $x\\ln x\\geq0$ et $(1-\\ln x)^n\\geq0$. Ainsi $f_{n+1}(x)-f_n(x)\\leq0$ sur $[1,e]$, avec égalité seulement en $1$ et en $e$."
+ },
+ {
+  "id": "2009R-P-I-1a",
+  "n": 28,
+  "year": 2009,
+  "session": "rattrapage",
+  "question": "I – 1) a)",
+  "page": 2,
+  "points": 0.5,
+  "themes": [
+   "Étude de fonction"
+  ],
+  "needs": "exp",
+  "level": 1,
+  "stem": "**I – 1) a)** Étudier les variations de la fonction $g$.   **[0,5 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "0,5 pt\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "$g'(x)=2e^{-x}-1$. $g'(x)=0\\iff e^{-x}=\\frac12\\iff x=\\ln2$. $g'(x)>0$ sur $\\left[0,\\ln2\\right[$ et $g'(x)<0$ sur $\\left]\\ln2,+\\infty\\right[$.\n\nDonc $g$ est strictement croissante sur $[0,\\ln2]$ et strictement décroissante sur $\\left[\\ln2,+\\infty\\right[$."
+ },
+ {
+  "id": "2009R-P-I-1b",
+  "n": 29,
+  "year": 2009,
+  "session": "rattrapage",
+  "question": "I – 1) b)",
+  "page": 2,
+  "points": 0.5,
+  "themes": [
+   "Étude de fonction",
+   "Limites"
+  ],
+  "needs": "exp",
+  "level": 1,
+  "stem": "**I – 1) b)** Dresser le tableau de variations de la fonction $g$.   **[0,5 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "0,5 pt\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "$g(0)=0$, $g(\\ln2)=1-\\ln2$, $\\lim\\limits_{x\\to+\\infty}g(x)=-\\infty$.\n\n$$\\begin{array}{c|lcccr}x&0&&\\ln2&&+\\infty\\\\\\hline g'(x)&&+&0&-&\\\\\\hline g(x)&0&\\nearrow&1-\\ln2&\\searrow&-\\infty\\end{array}$$"
+ },
+ {
+  "id": "2009R-P-I-2a",
+  "n": 30,
+  "year": 2009,
+  "session": "rattrapage",
+  "question": "I – 2) a)",
+  "page": 2,
+  "points": 0.5,
+  "themes": [
+   "Continuité (TVI)"
+  ],
+  "needs": "exp",
+  "level": 2,
+  "stem": "**I – 2) a)** Montrer que l'équation $g(x)=0$ admet une solution unique $\\alpha$ dans l'intervalle $\\left]\\ln4,\\ln6\\right[$.\n\n(On prend $\\ln2\\approx0{,}7$ et $\\ln3\\approx1{,}1$)   **[0,5 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "0,5 pt\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "$g$ est continue et strictement décroissante sur $[\\ln4,\\ln6]\\subset\\left[\\ln2,+\\infty\\right[$.\n\n$g(\\ln4)=2\\left(1-\\frac14\\right)-2\\ln2=\\frac32-2\\ln2\\approx0{,}1>0$ et $g(\\ln6)=2\\left(1-\\frac16\\right)-\\ln6=\\frac53-\\ln2-\\ln3\\approx-0{,}13<0$.\n\nDonc $g(x)=0$ admet une solution unique $\\alpha$ dans $\\left]\\ln4,\\ln6\\right[$."
+ },
+ {
+  "id": "2009R-P-I-2b",
+  "n": 31,
+  "year": 2009,
+  "session": "rattrapage",
+  "question": "I – 2) b)",
+  "page": 2,
+  "points": 0.5,
+  "themes": [
+   "Étude de fonction (signe)"
+  ],
+  "needs": "exp",
+  "level": 2,
+  "stem": "**I – 2) b)** Étudier le signe de $g(x)$ sur $\\mathbb{R}^+$.   **[0,5 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "0,5 pt\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "Sur $[0,\\ln2]$, $g$ est strictement croissante avec $g(0)=0$, donc $g(x)>0$ sur $\\left]0,\\ln2\\right]$. Sur $\\left[\\ln2,+\\infty\\right[$, $g$ est strictement décroissante et s'annule en $\\alpha$.\n\nBilan : $g(0)=g(\\alpha)=0$ ; $g(x)>0$ sur $\\left]0,\\alpha\\right[$ ; $g(x)<0$ sur $\\left]\\alpha,+\\infty\\right[$."
+ },
+ {
+  "id": "2009R-P-I-3a",
+  "n": 32,
+  "year": 2009,
+  "session": "rattrapage",
+  "question": "I – 3) a)",
+  "page": 2,
+  "points": 0.5,
+  "themes": [
+   "Suites (récurrence)"
+  ],
+  "needs": "exp",
+  "level": 2,
+  "stem": "**I – 3) a)** Montrer que $1\\leq u_n<\\alpha$ pour tout $n$ de $\\mathbb{N}$.   **[0,5 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "0,5 pt\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "Soit $h(x)=2(1-e^{-x})$ ; $h'(x)=2e^{-x}>0$, donc $h$ est strictement croissante, et $g(\\alpha)=0$ donne $h(\\alpha)=\\alpha$.\n\nRécurrence. $u_0=1$ et $\\alpha>\\ln4>1$ (car $4>e$) : $1\\leq u_0<\\alpha$. Si $1\\leq u_n<\\alpha$, alors $h(1)\\leq u_{n+1}<h(\\alpha)=\\alpha$, et $h(1)=2-\\frac2e\\geq1$ car $e\\geq2$. Donc $1\\leq u_{n+1}<\\alpha$."
+ },
+ {
+  "id": "2009R-P-I-3b",
+  "n": 33,
+  "year": 2009,
+  "session": "rattrapage",
+  "question": "I – 3) b)",
+  "page": 2,
+  "points": 0.25,
+  "themes": [
+   "Suites"
+  ],
+  "needs": "exp",
+  "level": 1,
+  "stem": "**I – 3) b)** Montrer que $u_{n+1}-u_n=g\\left(u_n\\right)$ pour tout $n$ de $\\mathbb{N}$.   **[0,25 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "0,25 pt\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "$u_{n+1}-u_n=2\\left(1-e^{-u_n}\\right)-u_n=g(u_n)$."
+ },
+ {
+  "id": "2009R-P-I-3c",
+  "n": 34,
+  "year": 2009,
+  "session": "rattrapage",
+  "question": "I – 3) c)",
+  "page": 3,
+  "points": 0.25,
+  "themes": [
+   "Suites (monotonie)"
+  ],
+  "needs": "exp",
+  "level": 1,
+  "stem": "**I – 3) c)** Montrer que la suite $\\left(u_n\\right)_{n\\geq0}$ est strictement croissante.   **[0,25 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "0,25 pt\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "D'après 3) a), $u_n\\in\\left[1,\\alpha\\right[\\subset\\left]0,\\alpha\\right[$ ; d'après 2) b), $g(u_n)>0$. Donc $u_{n+1}-u_n>0$ : la suite est strictement croissante."
+ },
+ {
+  "id": "2009R-P-I-3d",
+  "n": 35,
+  "year": 2009,
+  "session": "rattrapage",
+  "question": "I – 3) d)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Suites (convergence)",
+   "Point fixe"
+  ],
+  "needs": "exp",
+  "level": 2,
+  "stem": "**I – 3) d)** Montrer que la suite $\\left(u_n\\right)_{n\\geq0}$ est convergente, puis calculer $\\lim\\limits_{n\\to+\\infty}u_n$.   **[0,5 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "0,5 pt\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "$(u_n)$ est croissante et majorée par $\\alpha$, donc convergente vers un réel $\\ell\\in[1,\\alpha]$. $h$ est continue et $u_{n+1}=h(u_n)$, donc $h(\\ell)=\\ell$, c'est-à-dire $g(\\ell)=0$. Sur $\\left]0,+\\infty\\right[$, $g$ ne s'annule qu'en $\\alpha$, donc $\\lim\\limits_{n\\to+\\infty}u_n=\\alpha$."
+ },
+ {
+  "id": "2009R-P-II-1",
+  "n": 36,
+  "year": 2009,
+  "session": "rattrapage",
+  "question": "II – 1)",
+  "page": 3,
+  "points": 1,
+  "themes": [
+   "Limites",
+   "Branches infinies"
+  ],
+  "needs": "exp",
+  "level": 1,
+  "stem": "**II – 1)** Calculer $\\lim\\limits_{x\\to+\\infty}f(x)$, $\\lim\\limits_{\\substack{x\\to0\\\\ x>0}}f(x)$ et $\\lim\\limits_{x\\to+\\infty}\\dfrac{f(x)}{x}$   **[1 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "1 pt\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "$f(x)=\\dfrac1{x^2}-\\dfrac{e^x}{x^2}\\to-\\infty$ quand $x\\to+\\infty$ (croissances comparées).\n\n$f(x)=-\\dfrac{e^x-1}{x}\\cdot\\dfrac1x\\to-\\infty$ quand $x\\to0^+$, car $\\dfrac{e^x-1}{x}\\to1$ : la droite $x=0$ est asymptote verticale.\n\n$\\dfrac{f(x)}{x}=\\dfrac1{x^3}-\\dfrac{e^x}{x^3}\\to-\\infty$ : branche parabolique de direction $(Oy)$ en $+\\infty$."
+ },
+ {
+  "id": "2009R-P-II-2a",
+  "n": 37,
+  "year": 2009,
+  "session": "rattrapage",
+  "question": "II – 2) a)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Calcul sur une fonction"
+  ],
+  "needs": "exp",
+  "level": 2,
+  "stem": "**II – 2) a)** Vérifier que : $f(\\alpha)=\\dfrac{1}{\\alpha(\\alpha-2)}$   **[0,5 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "0,5 pt\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "$g(\\alpha)=0$ donne $e^{-\\alpha}=1-\\dfrac\\alpha2=\\dfrac{2-\\alpha}{2}$. Cette quantité est strictement positive, donc $\\alpha\\neq2$ et $e^{\\alpha}=\\dfrac{2}{2-\\alpha}$. Alors $1-e^\\alpha=\\dfrac{-\\alpha}{2-\\alpha}=\\dfrac{\\alpha}{\\alpha-2}$ et $f(\\alpha)=\\dfrac{1}{\\alpha(\\alpha-2)}$."
+ },
+ {
+  "id": "2009R-P-II-2b",
+  "n": 38,
+  "year": 2009,
+  "session": "rattrapage",
+  "question": "II – 2) b)",
+  "page": 3,
+  "points": 0.75,
+  "themes": [
+   "Dérivation",
+   "Étude de fonction"
+  ],
+  "needs": "exp",
+  "level": 2,
+  "stem": "**II – 2) b)** Montrer que $f'(x)=\\dfrac{e^x g(x)}{x^3}$ pour tout $x$ de $\\mathbb{R}_+^{\\ast}$, puis dresser le tableau de variations de la fonction $f$.   **[0,75 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "0,75 pt\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "$f'(x)=\\dfrac{-x^2e^x-2x(1-e^x)}{x^4}=\\dfrac{2e^x-2-xe^x}{x^3}=\\dfrac{e^x\\left(2-2e^{-x}-x\\right)}{x^3}=\\dfrac{e^x g(x)}{x^3}$.\n\n$f'(x)$ a le signe de $g(x)$ :\n\n$$\\begin{array}{c|lcccr}x&0&&\\alpha&&+\\infty\\\\\\hline f'(x)&\\|&+&0&-&\\\\\\hline f(x)&\\|\\,-\\infty&\\nearrow&\\frac{1}{\\alpha(\\alpha-2)}&\\searrow&-\\infty\\end{array}$$"
+ },
+ {
+  "id": "2009R-P-II-3",
+  "n": 39,
+  "year": 2009,
+  "session": "rattrapage",
+  "question": "II – 3)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Courbe"
+  ],
+  "needs": "exp",
+  "level": 1,
+  "stem": "**II – 3)** Construire $(C)$. (On prend $\\alpha\\approx1{,}5$)   **[0,5 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "0,5 pt\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "Avec $\\alpha\\approx1{,}5$ (valeur de l'énoncé), $f(\\alpha)=\\dfrac1{\\alpha(\\alpha-2)}\\approx-1{,}3$. Avec la valeur plus précise $\\alpha\\approx1{,}594$, on trouve $f(\\alpha)\\approx-1{,}54$ : c'est cette dernière qui sert au tracé ci-dessous. Asymptote verticale $x=0$, branche parabolique de direction $(Oy)$ en $+\\infty$, $(C)$ entièrement au-dessous de l'axe des abscisses.\n\n![Courbe 2009 R](figures/2009R.svg)"
+ },
+ {
+  "id": "2010N-E4-I-1",
+  "n": 40,
+  "year": 2010,
+  "session": "normale",
+  "question": "I – 1)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Limites"
+  ],
+  "needs": "exp",
+  "level": 1,
+  "stem": "**I – 1)** Calculer la limite de la fonction $f$ en $+\\infty$.   **[0,5 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "$\\lim\\limits_{x\\to+\\infty}f(x)=0$ — 0,5 pt"
+  },
+  "correction": "Pour $x>0$ : $f(x)=\\dfrac4x\\cdot x^2e^{-x^2}$. Avec $X=x^2\\to+\\infty$, $Xe^{-X}\\to0$, donc $\\lim\\limits_{x\\to+\\infty}f(x)=0$ (asymptote horizontale $y=0$)."
+ },
+ {
+  "id": "2010N-E4-I-2",
+  "n": 41,
+  "year": 2010,
+  "session": "normale",
+  "question": "I – 2)",
+  "page": 3,
+  "points": 0.75,
+  "themes": [
+   "Étude de fonction"
+  ],
+  "needs": "exp",
+  "level": 1,
+  "stem": "**I – 2)** Étudier les variations de la fonction $f$ sur l'intervalle $\\left[0;+\\infty\\right[$, puis dresser son tableau de variations.   **[0,75 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "$f$ est croissante sur l'intervalle $\\left[0,\\dfrac{\\sqrt2}{2}\\right]$ et décroissante sur l'intervalle $\\left[\\dfrac{\\sqrt2}{2},+\\infty\\right[$ — 0,5 pt\n\nTableau de variations de $f$ — 0,25 pt"
+  },
+  "correction": "$f'(x)=4e^{-x^2}-8x^2e^{-x^2}=4(1-2x^2)e^{-x^2}$, du signe de $1-2x^2$ sur $\\left[0;+\\infty\\right[$, nul en $\\dfrac{\\sqrt2}{2}$. $f\\!\\left(\\dfrac{\\sqrt2}2\\right)=2\\sqrt2\\,e^{-1/2}\\approx1{,}72$.\n\n$$\\begin{array}{c|lcccr}x&0&&\\frac{\\sqrt2}{2}&&+\\infty\\\\\\hline f'(x)&4&+&0&-&\\\\\\hline f(x)&0&\\nearrow&2\\sqrt2\\,e^{-1/2}&\\searrow&0\\end{array}$$"
+ },
+ {
+  "id": "2010N-E4-I-3",
+  "n": 42,
+  "year": 2010,
+  "session": "normale",
+  "question": "I – 3)",
+  "page": 3,
+  "points": 0.75,
+  "themes": [
+   "Dérivation (tangente)",
+   "Courbe"
+  ],
+  "needs": "exp",
+  "level": 1,
+  "stem": "**I – 3)** Déterminer une équation de la demi-tangente à la courbe $(C)$ à l'origine du repère, puis construire $(C)$.\n\n(On prend $\\|\\vec{i}\\|=\\|\\vec{j}\\|=2cm$ et on admet que le point d'abscisse $\\sqrt{\\dfrac32}$ est un point d'inflexion de la courbe $(C)$)   **[0,75 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "Équation de la demi-tangente — 0,25 pt\n\nConstruction de $(C)$ — 0,5 pt"
+  },
+  "correction": "$f(0)=0$ et $f'(0)=4$ : la demi-tangente à l'origine a pour équation $y=4x$, $x\\geq0$.\n\n![Courbe 2010 N](figures/2010N.svg)"
+ },
+ {
+  "id": "2010N-E4-II-1a",
+  "n": 43,
+  "year": 2010,
+  "session": "normale",
+  "question": "II – 1) a)",
+  "page": 3,
+  "points": 0.25,
+  "themes": [
+   "Étude de fonction (inégalité)"
+  ],
+  "needs": "exp",
+  "level": 1,
+  "stem": "**II – 1) a)** Montrer que : $\\left(\\forall x>1\\right)\\quad e^{-x^2}<e^{-x}$   **[0,25 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "Aucun élément de réponse, barème seul — 0,25 pt"
+  },
+  "correction": "Pour $x>1$ : $x^2>x$, donc $-x^2<-x$. La fonction exponentielle est strictement croissante, d'où $e^{-x^2}<e^{-x}$."
+ },
+ {
+  "id": "2010N-E4-II-1b",
+  "n": 44,
+  "year": 2010,
+  "session": "normale",
+  "question": "II – 1) b)",
+  "page": 3,
+  "points": 0.25,
+  "themes": [
+   "Limites (encadrement)"
+  ],
+  "needs": "exp",
+  "level": 1,
+  "stem": "**II – 1) b)** En déduire la limite de la fonction $f_n$ quand $x$ tend vers $+\\infty$.   **[0,25 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "On a : $\\left(\\forall x>1\\right)\\quad0<x^ne^{-x^2}<x^ne^{-x}$ et on obtient $\\lim\\limits_{x\\to+\\infty}f_n(x)=0$ — 0,25 pt"
+  },
+  "correction": "Pour $x>1$ : $0<f_n(x)<4x^ne^{-x}$, et $\\lim\\limits_{x\\to+\\infty}x^ne^{-x}=0$. Par encadrement, $\\lim\\limits_{x\\to+\\infty}f_n(x)=0$."
+ },
+ {
+  "id": "2010N-E4-II-2",
+  "n": 45,
+  "year": 2010,
+  "session": "normale",
+  "question": "II – 2)",
+  "page": 3,
+  "points": 0.75,
+  "themes": [
+   "Étude de fonction"
+  ],
+  "needs": "exp",
+  "level": 2,
+  "stem": "**II – 2)** Étudier les variations de la fonction $f_n$ sur l'intervalle $\\left[0;+\\infty\\right[$, puis dresser son tableau de variations.   **[0,75 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "$f_n$ est croissante sur l'intervalle $\\left[0,\\sqrt{\\dfrac n2}\\right]$ et décroissante sur l'intervalle $\\left[\\sqrt{\\dfrac n2},+\\infty\\right[$ — 0,5 pt\n\nTableau de variations de $f_n$ — 0,25 pt"
+  },
+  "correction": "$f_n'(x)=4x^{n-1}\\left(n-2x^2\\right)e^{-x^2}$, du signe de $n-2x^2$ pour $x>0$, nul en $\\sqrt{\\dfrac n2}$.\n\n$$\\begin{array}{c|lcccr}x&0&&\\sqrt{\\frac n2}&&+\\infty\\\\\\hline f_n'(x)&0&+&0&-&\\\\\\hline f_n(x)&0&\\nearrow&4\\left(\\frac n2\\right)^{n/2}e^{-n/2}&\\searrow&0\\end{array}$$"
+ },
+ {
+  "id": "2010N-E4-II-3",
+  "n": 46,
+  "year": 2010,
+  "session": "normale",
+  "question": "II – 3)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Continuité (TVI)"
+  ],
+  "needs": "exp",
+  "level": 2,
+  "stem": "**II – 3)** Montrer qu'il existe un unique réel $u_n$ de l'intervalle $\\left]0,1\\right[$ tel que : $f_n\\left(u_n\\right)=1$   **[0,5 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "On a : $f_n(0)=0<1$ et $f_n(1)=\\dfrac4e>1$, et $f_n$ est continue et strictement monotone sur l'intervalle $\\left[0,1\\right]$ — 0,5 pt"
+  },
+  "correction": "Comme $n\\geq2$, $\\sqrt{\\dfrac n2}\\geq1$ : $f_n$ est continue et strictement croissante sur $[0,1]$. $f_n(0)=0<1$ et $f_n(1)=\\dfrac4e>1$ (car $e<4$). Donc il existe un unique $u_n\\in\\left]0,1\\right[$ tel que $f_n(u_n)=1$."
+ },
+ {
+  "id": "2010N-E4-II-4a",
+  "n": 47,
+  "year": 2010,
+  "session": "normale",
+  "question": "II – 4) a)",
+  "page": 3,
+  "points": 0.25,
+  "themes": [
+   "Suites implicites"
+  ],
+  "needs": "exp",
+  "level": 1,
+  "stem": "**II – 4) a)** Vérifier que : $\\left(\\forall n\\geq2\\right)\\quad f_{n+1}\\left(u_n\\right)=u_n$   **[0,25 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "On a : $f_{n+1}\\left(u_n\\right)=4u_n^{n+1}e^{-u_n^2}=u_n$ — 0,25 pt"
+  },
+  "correction": "$f_{n+1}(u_n)=4u_n^{n+1}e^{-u_n^2}=u_n\\cdot f_n(u_n)=u_n\\cdot1=u_n$."
+ },
+ {
+  "id": "2010N-E4-II-4b",
+  "n": 48,
+  "year": 2010,
+  "session": "normale",
+  "question": "II – 4) b)",
+  "page": 3,
+  "points": 0.75,
+  "themes": [
+   "Suites implicites (monotonie, convergence)"
+  ],
+  "needs": "exp",
+  "level": 2,
+  "stem": "**II – 4) b)** Montrer que la suite $\\left(u_n\\right)_{n\\geq2}$ est strictement croissante, puis en déduire qu'elle est convergente.   **[0,75 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "On a : $f_{n+1}\\left(u_n\\right)=u_n<1=f_{n+1}\\left(u_{n+1}\\right)$, et $f_{n+1}$ est strictement croissante sur l'intervalle $\\left[0,1\\right]$\n\ndonc la suite $\\left(u_n\\right)_{n\\geq2}$ est strictement croissante — 0,5 pt\n\nLa suite $\\left(u_n\\right)_{n\\geq2}$ est strictement croissante et majorée par $1$, donc convergente — 0,25 pt"
+  },
+  "correction": "$f_{n+1}(u_n)=u_n<1=f_{n+1}(u_{n+1})$. Comme $f_{n+1}$ est strictement croissante sur $[0,1]$ et que $u_n,u_{n+1}\\in\\left]0,1\\right[$, on a $u_n<u_{n+1}$. La suite est strictement croissante et majorée par $1$, donc convergente."
+ },
+ {
+  "id": "2010N-E4-II-5a",
+  "n": 49,
+  "year": 2010,
+  "session": "normale",
+  "question": "II – 5) a)",
+  "page": 4,
+  "points": 0.25,
+  "themes": [
+   "Suites (limite et ordre)"
+  ],
+  "needs": "exp",
+  "level": 1,
+  "stem": "**II – 5) a)** Montrer que : $0<\\ell\\leq1$   **[0,25 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "On a : $0\\leq\\ell\\leq1$ et $\\left(u_n\\right)_{n\\geq2}$ est strictement croissante, donc $u_n>u_2>0\\quad\\left(\\forall n>2\\right)$ — 0,25 pt"
+  },
+  "correction": "Pour $n\\geq2$ : $0<u_2\\leq u_n<1$. Par passage à la limite, $0<u_2\\leq\\ell\\leq1$."
+ },
+ {
+  "id": "2010N-E4-II-5b",
+  "n": 50,
+  "year": 2010,
+  "session": "normale",
+  "question": "II – 5) b)",
+  "page": 4,
+  "points": 0.25,
+  "themes": [
+   "Suites implicites (encadrement)"
+  ],
+  "needs": "ln + exp",
+  "level": 2,
+  "stem": "**II – 5) b)** Montrer que : $\\left(\\forall n\\geq2\\right)\\quad-\\dfrac{\\ln(4)}{n}<\\ln\\left(u_n\\right)<\\dfrac1n-\\dfrac{\\ln(4)}{n}$   **[0,25 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "On a : $f_n\\left(u_n\\right)=1$ équivaut à $\\ln(4)+n\\ln\\left(u_n\\right)=u_n^2$, et comme : $0<u_n<1$ — 0,25 pt"
+  },
+  "correction": "$4u_n^ne^{-u_n^2}=1\\iff\\ln4+n\\ln u_n-u_n^2=0\\iff\\ln u_n=\\dfrac{u_n^2-\\ln4}{n}$. Comme $0<u_n^2<1$, on obtient $-\\dfrac{\\ln4}{n}<\\ln u_n<\\dfrac1n-\\dfrac{\\ln4}{n}$."
+ },
+ {
+  "id": "2010N-E4-II-5c",
+  "n": 51,
+  "year": 2010,
+  "session": "normale",
+  "question": "II – 5) c)",
+  "page": 4,
+  "points": 0.5,
+  "themes": [
+   "Suites (limite par encadrement)",
+   "Continuité"
+  ],
+  "needs": "ln + exp",
+  "level": 1,
+  "stem": "**II – 5) c)** En déduire que : $\\ell=1$   **[0,5 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "On a : $\\left(\\forall n\\geq2\\right)\\quad-\\dfrac{\\ln(4)}{n}<\\ln\\left(u_n\\right)<\\dfrac1n-\\dfrac{\\ln(4)}{n}$\n\net la fonction $x\\to\\ln(x)$ est continue sur $\\left]0,1\\right]$, et $\\lim\\limits_{n\\to+\\infty}u_n=\\ell$\n\nQuand $n$ tend vers $+\\infty$, on obtient $\\ln(\\ell)=0$ — 0,5 pt\n\nToute autre méthode correcte est acceptée."
+  },
+  "correction": "Les deux bornes tendent vers $0$, donc $\\ln u_n\\to0$. Comme $\\ell>0$ et que $\\ln$ est continue en $\\ell$, $\\ln\\ell=0$, d'où $\\ell=1$."
+ },
+ {
+  "id": "2010R-P-I-1",
+  "n": 52,
+  "year": 2010,
+  "session": "rattrapage",
+  "question": "I – 1)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Continuité",
+   "Limites"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**I – 1)** Montrer que la fonction $f$ est continue à gauche en $1$.   **[0,5 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "0,5 pt\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "Quand $x\\to1^-$ : $1-x\\to0^+$, $\\ln(1-x)\\to-\\infty$, donc $1-\\ln(1-x)\\to+\\infty$ et $f(x)\\to0=f(1)$. Donc $f$ est continue à gauche en $1$."
+ },
+ {
+  "id": "2010R-P-I-2",
+  "n": 53,
+  "year": 2010,
+  "session": "rattrapage",
+  "question": "I – 2)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Dérivabilité"
+  ],
+  "needs": "ln",
+  "level": 2,
+  "stem": "**I – 2)** Étudier la dérivabilité de la fonction $f$ à gauche en $1$.   **[0,5 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "0,5 pt\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "Avec $X=1-x\\to0^+$ : $\\dfrac{f(x)-f(1)}{x-1}=\\dfrac{-1}{X(1-\\ln X)}=\\dfrac{-1}{X-X\\ln X}$. Or $X-X\\ln X\\to0$ en restant strictement positif, donc le rapport tend vers $-\\infty$.\n\n$f$ n'est pas dérivable à gauche en $1$ ; $(C)$ admet au point $(1,0)$ une demi-tangente verticale."
+ },
+ {
+  "id": "2010R-P-I-3",
+  "n": 54,
+  "year": 2010,
+  "session": "rattrapage",
+  "question": "I – 3)",
+  "page": 3,
+  "points": 0.75,
+  "themes": [
+   "Étude de fonction"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**I – 3)** Étudier les variations de la fonction $f$ sur l'intervalle $I$, puis donner son tableau de variations.   **[0,75 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "0,5 pt pour les variations et 0,25 pt pour le tableau\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "Pour $x\\in\\left[0,1\\right[$, la dérivée de $1-\\ln(1-x)$ est $\\dfrac1{1-x}$, donc $f'(x)=\\dfrac{-1}{(1-x)\\left(1-\\ln(1-x)\\right)^2}<0$. Avec la continuité en $1$, $f$ est strictement décroissante sur $I$.\n\n$$\\begin{array}{c|lcr}x&0&&1\\\\\\hline f'(x)&-1&-&\\|\\\\\\hline f(x)&1&\\searrow&0\\end{array}$$"
+ },
+ {
+  "id": "2010R-P-I-4a",
+  "n": 55,
+  "year": 2010,
+  "session": "rattrapage",
+  "question": "I – 4) a)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Dérivée seconde",
+   "Point d'inflexion"
+  ],
+  "needs": "ln",
+  "level": 3,
+  "stem": "**I – 4) a)** Montrer que la courbe admet un unique point d'inflexion, d'abscisse $\\dfrac{e-1}{e}$.   **[0,5 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "0,5 pt\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "Posons $u=1-\\ln(1-x)$ et $D(x)=(1-x)u^2$, de sorte que $f'=-\\dfrac1D$. Comme $u'=\\dfrac1{1-x}$, $D'(x)=-u^2+2u=u(2-u)$. Donc\n\n$$f''(x)=\\frac{D'(x)}{D(x)^2}=\\frac{u(2-u)}{(1-x)^2u^4}=\\frac{1+\\ln(1-x)}{(1-x)^2\\left(1-\\ln(1-x)\\right)^3}.$$\n\nPour $x\\in\\left[0,1\\right[$, $u\\geq1>0$, donc $f''(x)$ a le signe de $1+\\ln(1-x)$, qui s'annule en changeant de signe uniquement pour $1-x=\\dfrac1e$, soit $x=\\dfrac{e-1}{e}$. C'est l'unique point d'inflexion ; son ordonnée est $f\\!\\left(\\dfrac{e-1}e\\right)=\\dfrac12$."
+ },
+ {
+  "id": "2010R-P-I-4b",
+  "n": 56,
+  "year": 2010,
+  "session": "rattrapage",
+  "question": "I – 4) b)",
+  "page": 3,
+  "points": 0.75,
+  "themes": [
+   "Courbe",
+   "Tangente"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**I – 4) b)** Construire la courbe $(C)$ en faisant apparaître sa demi-tangente au point d'abscisse $0$. (On prend $\\|\\vec{i}\\|=\\|\\vec{j}\\|=2cm$)   **[0,75 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "0,25 pt pour la demi-tangente et 0,5 pt pour la courbe\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "$f(0)=1$ et $f'(0)=-1$ : demi-tangente $y=-x+1$, $x\\geq0$. Demi-tangente verticale en $(1,0)$, inflexion en $\\left(\\frac{e-1}e,\\frac12\\right)$.\n\n![Courbe 2010 R](figures/2010R.svg)"
+ },
+ {
+  "id": "2010R-P-I-5",
+  "n": 57,
+  "year": 2010,
+  "session": "rattrapage",
+  "question": "I – 5)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Continuité (TVI)",
+   "Point fixe"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**I – 5)** Montrer qu'il existe un unique réel $\\alpha$ de l'intervalle $I$ vérifiant : $f(\\alpha)=\\alpha$   **[0,5 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "0,5 pt\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "$k(x)=f(x)-x$ est continue et strictement décroissante sur $[0,1]$ (somme de deux fonctions strictement décroissantes). $k(0)=1>0$ et $k(1)=-1<0$. Donc il existe un unique $\\alpha\\in I$ tel que $f(\\alpha)=\\alpha$."
+ },
+ {
+  "id": "2010R-P-I-6a",
+  "n": 58,
+  "year": 2010,
+  "session": "rattrapage",
+  "question": "I – 6) a)",
+  "page": 3,
+  "points": 0.25,
+  "themes": [
+   "Continuité",
+   "Bijection"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**I – 6) a)** Montrer que la fonction $f$ est une bijection de l'intervalle $I$ vers $I$.   **[0,25 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "0,25 pt\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "$f$ est continue et strictement décroissante sur $I=[0,1]$, donc c'est une bijection de $I$ sur $f(I)=[f(1),f(0)]=[0,1]=I$."
+ },
+ {
+  "id": "2010R-P-I-6b",
+  "n": 59,
+  "year": 2010,
+  "session": "rattrapage",
+  "question": "I – 6) b)",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Fonction réciproque"
+  ],
+  "needs": "ln + exp",
+  "level": 2,
+  "stem": "**I – 6) b)** Déterminer $f^{-1}(x)$ pour tout élément $x$ de l'intervalle $I$.   **[0,5 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "0,5 pt\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "$f(1)=0$ donne $f^{-1}(0)=1$. Pour $x\\in\\left]0,1\\right]$ et $y=f^{-1}(x)\\in\\left[0,1\\right[$ :\n\n$x=\\dfrac1{1-\\ln(1-y)}\\iff\\ln(1-y)=1-\\dfrac1x\\iff y=1-e^{1-\\frac1x}$.\n\n$$f^{-1}(0)=1\\qquad\\text{et}\\qquad f^{-1}(x)=1-e^{\\,1-\\frac1x}=1-e^{\\frac{x-1}{x}}\\quad(0<x\\leq1).$$"
+ },
+ {
+  "id": "2010R-P-III-2a",
+  "n": 60,
+  "year": 2010,
+  "session": "rattrapage",
+  "question": "III – 2) a)",
+  "page": 4,
+  "points": 0.5,
+  "themes": [
+   "Étude de fonction"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**III – 2) a)** Montrer que la fonction : $x\\to(1-x)\\left(1-\\ln(1-x)\\right)$ est strictement décroissante sur l'intervalle $J$.   **[0,5 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "0,5 pt\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "Soit $p(x)=(1-x)\\left(1-\\ln(1-x)\\right)$. $p'(x)=-\\left(1-\\ln(1-x)\\right)+(1-x)\\cdot\\dfrac1{1-x}=\\ln(1-x)$. Donc $p'(x)<0$ sur $\\left]0,1\\right[$ et $p'(0)=0$ : $p$ est strictement décroissante sur $J$."
+ },
+ {
+  "id": "2010R-P-III-2b",
+  "n": 61,
+  "year": 2010,
+  "session": "rattrapage",
+  "question": "III – 2) b)",
+  "page": 4,
+  "points": 0.5,
+  "themes": [
+   "Étude de fonction (monotonie)"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**III – 2) b)** En déduire que la fonction : $t\\to\\dfrac{f(t)}{1-t}$ est strictement croissante sur l'intervalle $\\left[0,x\\right]$, quel que soit $x$ dans l'intervalle $J$.   **[0,5 pt]**",
+  "official": {
+   "kind": "bareme",
+   "text": "0,5 pt\n\n*Le document officiel ne donne que ces points, sans solution.*"
+  },
+  "correction": "Pour $t\\in J$ : $\\dfrac{f(t)}{1-t}=\\dfrac1{(1-t)\\left(1-\\ln(1-t)\\right)}=\\dfrac1{p(t)}$. Sur $J$, $1-t>0$ et $1-\\ln(1-t)\\geq1$, donc $p(t)>0$. Comme $p$ est strictement positive et strictement décroissante sur $[0,x]\\subset J$, $\\dfrac1p$ y est strictement croissante."
+ },
+ {
+  "id": "2011N-E4-1-1",
+  "n": 62,
+  "year": 2011,
+  "session": "normale",
+  "question": "Partie 1 – 1-",
+  "page": 3,
+  "points": 0.25,
+  "themes": [
+   "Équation et fonction"
+  ],
+  "needs": "ln + exp",
+  "level": 1,
+  "stem": "**Partie 1 – 1-** Vérifier que pour tout $x$ de l'ensemble $\\left]0,1\\right[\\cup\\left]1,+\\infty\\right[$ on a : $e^x=x^n\\iff n=f(x)$   **[0,25 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "$e^x=x^n\\iff n=f(x)$ — 0,25 pt"
+  },
+  "correction": "Pour $x>0$, $x\\neq1$ : les deux membres sont strictement positifs, donc $e^x=x^n\\iff x=n\\ln x\\iff n=\\dfrac{x}{\\ln x}=f(x)$ (car $\\ln x\\neq0$)."
+ },
+ {
+  "id": "2011N-E4-1-2",
+  "n": 63,
+  "year": 2011,
+  "session": "normale",
+  "question": "Partie 1 – 2-",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Dérivabilité"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**Partie 1 – 2-** Montrer que la fonction $f$ est dérivable à droite en $0$.   **[0,5 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "Dérivabilité de la fonction $f$ à droite en $0$ — 0,5 pt"
+  },
+  "correction": "$\\dfrac{f(x)-f(0)}{x}=\\dfrac1{\\ln x}\\to0$ quand $x\\to0^+$. Donc $f$ est dérivable à droite en $0$ et $f_d'(0)=0$ (demi-tangente horizontale)."
+ },
+ {
+  "id": "2011N-E4-1-3",
+  "n": 64,
+  "year": 2011,
+  "session": "normale",
+  "question": "Partie 1 – 3-",
+  "page": 3,
+  "points": 1.5,
+  "themes": [
+   "Limites",
+   "Branches infinies"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**Partie 1 – 3-** Calculer les limites : $\\lim\\limits_{x\\to1^-}f(x)$, $\\lim\\limits_{x\\to1^+}f(x)$, $\\lim\\limits_{x\\to+\\infty}f(x)$ et $\\lim\\limits_{x\\to+\\infty}\\dfrac{f(x)}{x}$, puis interpréter géométriquement les résultats obtenus.   **[1,5 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "Chacune des quatre limites — 0,25 pt\n\nChacune des deux interprétations — 0,25 pt"
+  },
+  "correction": "$\\lim\\limits_{x\\to1^-}f(x)=-\\infty$ et $\\lim\\limits_{x\\to1^+}f(x)=+\\infty$ (car $\\ln x\\to0^-$, resp. $0^+$) : la droite $x=1$ est asymptote verticale.\n\n$\\lim\\limits_{x\\to+\\infty}f(x)=+\\infty$ (car $\\frac{\\ln x}{x}\\to0^+$) et $\\lim\\limits_{x\\to+\\infty}\\dfrac{f(x)}x=\\lim\\limits_{x\\to+\\infty}\\dfrac1{\\ln x}=0$ : branche parabolique de direction $(Ox)$."
+ },
+ {
+  "id": "2011N-E4-1-4",
+  "n": 65,
+  "year": 2011,
+  "session": "normale",
+  "question": "Partie 1 – 4-",
+  "page": 3,
+  "points": 0.75,
+  "themes": [
+   "Étude de fonction"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**Partie 1 – 4-** Étudier les variations de la fonction $f$ sur chacun des intervalles $\\left[0,1\\right[$ et $\\left]1,+\\infty\\right[$, puis donner son tableau de variations.   **[0,75 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "Calcul de $f'(x)$ — 0,25 pt\n\nVariations de $f$ — 0,25 pt\n\nTableau de variations de $f$ — 0,25 pt"
+  },
+  "correction": "Pour $x\\in\\left]0,1\\right[\\cup\\left]1,+\\infty\\right[$ : $f'(x)=\\dfrac{\\ln x-1}{(\\ln x)^2}$, du signe de $\\ln x-1$.\n\n$$\\begin{array}{c|lcr||lcccr}x&0&&1&&&e&&+\\infty\\\\\\hline f'(x)&0&-&&&-&0&+&\\\\\\hline f(x)&0&\\searrow&-\\infty&+\\infty&\\searrow&e&\\nearrow&+\\infty\\end{array}$$\n\n$f$ est strictement décroissante sur $\\left[0,1\\right[$ et sur $\\left]1,e\\right]$, strictement croissante sur $\\left[e,+\\infty\\right[$."
+ },
+ {
+  "id": "2011N-E4-1-5",
+  "n": 66,
+  "year": 2011,
+  "session": "normale",
+  "question": "Partie 1 – 5-",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Dérivée seconde",
+   "Point d'inflexion"
+  ],
+  "needs": "ln",
+  "level": 2,
+  "stem": "**Partie 1 – 5-** Montrer que la courbe $(C)$ admet un point d'inflexion dont on déterminera le couple de coordonnées.   **[0,5 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "Couple de coordonnées du point d'inflexion $\\left(e^2;\\dfrac{e^2}{2}\\right)$ — 0,5 pt"
+  },
+  "correction": "$f'(x)=\\dfrac1{\\ln x}-\\dfrac1{(\\ln x)^2}$, donc $f''(x)=\\dfrac1x\\left(-\\dfrac1{(\\ln x)^2}+\\dfrac2{(\\ln x)^3}\\right)=\\dfrac{2-\\ln x}{x(\\ln x)^3}$.\n\nSur $\\left]0,1\\right[$ : $f''<0$. Sur $\\left]1,e^2\\right[$ : $f''>0$. Sur $\\left]e^2,+\\infty\\right[$ : $f''<0$. $f''$ s'annule en changeant de signe en $e^2$ seulement ; le point d'inflexion est $\\left(e^2,\\dfrac{e^2}2\\right)$."
+ },
+ {
+  "id": "2011N-E4-1-6",
+  "n": 67,
+  "year": 2011,
+  "session": "normale",
+  "question": "Partie 1 – 6-",
+  "page": 3,
+  "points": 0.5,
+  "themes": [
+   "Courbe"
+  ],
+  "needs": "ln",
+  "level": 2,
+  "stem": "**Partie 1 – 6-** Construire la courbe $(C)$.   **[0,5 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "Construction de la courbe — 0,5 pt"
+  },
+  "correction": "Demi-tangente horizontale en $O$, asymptote $x=1$, minimum $(e,e)$ sur $\\left]1,+\\infty\\right[$, inflexion $\\left(e^2,\\frac{e^2}2\\right)\\approx(7{,}4\\,;\\,3{,}7)$, branche parabolique de direction $(Ox)$.\n\n![Courbe 2011 N](figures/2011N.svg)"
+ },
+ {
+  "id": "2011N-E4-1-7",
+  "n": 68,
+  "year": 2011,
+  "session": "normale",
+  "question": "Partie 1 – 7-",
+  "page": 4,
+  "points": 0.5,
+  "themes": [
+   "Continuité (TVI)",
+   "Équation"
+  ],
+  "needs": "ln + exp",
+  "level": 2,
+  "stem": "**Partie 1 – 7-** Montrer que si $n\\geq3$, alors l'équation $(E)$ admet exactement deux solutions $a_n$ et $b_n$ telles que : $1<a_n<e<b_n$   **[0,5 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "Existence et unicité de $a_n$, et $1<a_n<e$ — 0,25 pt\n\nExistence et unicité de $b_n$, et $b_n>e$ — 0,25 pt"
+  },
+  "correction": "On cherche les solutions positives. $0$ et $1$ ne sont pas solutions ($e^0=1\\neq0$ et $e\\neq1$). Pour les autres, $(E)\\iff f(x)=n$.\n\n* Sur $\\left]0,1\\right[$ : $f(x)<0<n$, aucune solution.\n* Sur $\\left]1,e\\right]$ : $f$ est continue, strictement décroissante, d'image $\\left[e,+\\infty\\right[$. Comme $n\\geq3>e$, il existe un unique $a_n$, et $a_n\\neq e$ car $f(e)=e\\neq n$. Donc $1<a_n<e$.\n* Sur $\\left[e,+\\infty\\right[$ : $f$ est continue, strictement croissante, d'image $\\left[e,+\\infty\\right[$, d'où un unique $b_n>e$.\n\n$(E)$ a donc exactement deux solutions positives, et $1<a_n<e<b_n$."
+ },
+ {
+  "id": "2011N-E4-2-1",
+  "n": 69,
+  "year": 2011,
+  "session": "normale",
+  "question": "Partie 2 – 1-",
+  "page": 4,
+  "points": 0.5,
+  "themes": [
+   "Suites implicites (comparaison)"
+  ],
+  "needs": "ln + exp",
+  "level": 1,
+  "stem": "**Partie 2 – 1-** Montrer que : $\\left(\\forall n\\geq3\\right)\\ b_n\\geq n$, puis en déduire la limite de la suite $\\left(b_n\\right)_{n\\geq3}$.   **[0,5 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "$\\left(\\forall n\\geq3\\right)\\ b_n\\geq n$ — 0,25 pt\n\n$\\lim\\limits_{n\\to+\\infty}b_n=+\\infty$ — 0,25 pt"
+  },
+  "correction": "$f(b_n)=n$ donne $b_n=n\\ln b_n$. Comme $b_n>e$, $\\ln b_n>1$, donc $b_n>n$, et a fortiori $b_n\\geq n$. Par comparaison, $\\lim\\limits_{n\\to+\\infty}b_n=+\\infty$."
+ },
+ {
+  "id": "2011N-E4-2-2a",
+  "n": 70,
+  "year": 2011,
+  "session": "normale",
+  "question": "Partie 2 – 2- a)",
+  "page": 4,
+  "points": 0.5,
+  "themes": [
+   "Suites implicites (monotonie, convergence)"
+  ],
+  "needs": "ln + exp",
+  "level": 2,
+  "stem": "**Partie 2 – 2- a)** Montrer que la suite $\\left(a_n\\right)_{n\\geq3}$ est décroissante, puis en déduire qu'elle est convergente.   **[0,5 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "La suite $\\left(a_n\\right)_{n\\geq3}$ est décroissante — 0,25 pt\n\nDéduction de la convergence de $\\left(a_n\\right)_{n\\geq3}$ — 0,25 pt"
+  },
+  "correction": "$f(a_{n+1})=n+1>n=f(a_n)$ et $f$ est strictement décroissante sur $\\left]1,e\\right]$, donc $a_{n+1}<a_n$. La suite est (strictement) décroissante et minorée par $1$, donc convergente."
+ },
+ {
+  "id": "2011N-E4-2-2b",
+  "n": 71,
+  "year": 2011,
+  "session": "normale",
+  "question": "Partie 2 – 2- b)",
+  "page": 4,
+  "points": 0.5,
+  "themes": [
+   "Suites (encadrement)"
+  ],
+  "needs": "ln + exp",
+  "level": 1,
+  "stem": "**Partie 2 – 2- b)** Montrer que : $\\left(\\forall n\\geq3\\right)\\ \\dfrac1n<\\ln\\left(a_n\\right)<\\dfrac en$, puis en déduire la limite de la suite $\\left(a_n\\right)_{n\\geq3}$.   **[0,5 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "Encadrement de $\\ln\\left(a_n\\right)$ — 0,25 pt\n\nDéduction : $\\lim\\limits_{n\\to+\\infty}a_n=1$ — 0,25 pt"
+  },
+  "correction": "$f(a_n)=n$ donne $\\ln a_n=\\dfrac{a_n}n$. Comme $1<a_n<e$, $\\dfrac1n<\\ln a_n<\\dfrac en$. Par encadrement $\\ln a_n\\to0$, donc, par continuité de l'exponentielle, $a_n=e^{\\ln a_n}\\to e^0=1$."
+ },
+ {
+  "id": "2011N-E4-2-2c",
+  "n": 72,
+  "year": 2011,
+  "session": "normale",
+  "question": "Partie 2 – 2- c)",
+  "page": 4,
+  "points": 0.5,
+  "themes": [
+   "Suites (limite)"
+  ],
+  "needs": "ln + exp",
+  "level": 2,
+  "stem": "**Partie 2 – 2- c)** Montrer que : $\\lim\\limits_{n\\to+\\infty}a_n^n=e$   **[0,5 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "Déduction : $\\lim\\limits_{n\\to+\\infty}a_n^n=e$ — 0,5 pt"
+  },
+  "correction": "$a_n$ est solution de $(E)$, donc $a_n^n=e^{a_n}$. Or $a_n\\to1$ et l'exponentielle est continue, donc $a_n^n\\to e^1=e$."
+ },
+ {
+  "id": "2011R-E4-1",
+  "n": 73,
+  "year": 2011,
+  "session": "rattrapage",
+  "question": "Ex. 4 – 1-",
+  "page": 3,
+  "points": 1,
+  "themes": [
+   "Limites",
+   "Branches infinies"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**Ex. 4 – 1-** Calculer les limites suivantes : $\\lim\\limits_{x\\to+\\infty}f(x)$, $\\lim\\limits_{x\\to0^+}f(x)$, $\\lim\\limits_{x\\to+\\infty}\\dfrac{f(x)}{x}$ et $\\lim\\limits_{x\\to+\\infty}\\left(f(x)-x\\right)$   **[1 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "Chaque limite — 0,25 pt"
+  },
+  "correction": "$\\lim\\limits_{x\\to+\\infty}f(x)=+\\infty$ ; $\\lim\\limits_{x\\to0^+}f(x)=-\\infty$ ; $\\dfrac{f(x)}x=1+\\dfrac{\\ln x}x\\to1$ ; $f(x)-x=\\ln x\\to+\\infty$.\n\n(Conséquences : asymptote verticale $x=0$ ; branche parabolique de direction la droite $y=x$ en $+\\infty$.)"
+ },
+ {
+  "id": "2011R-E4-2a",
+  "n": 74,
+  "year": 2011,
+  "session": "rattrapage",
+  "question": "Ex. 4 – 2- a)",
+  "page": 3,
+  "points": 0.25,
+  "themes": [
+   "Étude de fonction"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**Ex. 4 – 2- a)** Dresser le tableau de variations de la fonction $f$.   **[0,25 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "Tableau de variations — 0,25 pt"
+  },
+  "correction": "$f'(x)=1+\\dfrac1x>0$ sur $\\left]0,+\\infty\\right[$.\n\n$$\\begin{array}{c|lcr}x&0&&+\\infty\\\\\\hline f'(x)&\\|&+&\\\\\\hline f(x)&\\|\\,-\\infty&\\nearrow&+\\infty\\end{array}$$"
+ },
+ {
+  "id": "2011R-E4-2b",
+  "n": 75,
+  "year": 2011,
+  "session": "rattrapage",
+  "question": "Ex. 4 – 2- b)",
+  "page": 3,
+  "points": 0.75,
+  "themes": [
+   "Bijection",
+   "Fonction réciproque"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**Ex. 4 – 2- b)** Montrer que la fonction $f$ est une bijection de l'intervalle $\\left]0,+\\infty\\right[$ vers un intervalle $J$ à déterminer, puis dresser le tableau de variations de la bijection réciproque $f^{-1}$.   **[0,75 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "La fonction $f$ est une bijection de $\\mathbb{R}_+^{\\ast}$ vers $\\mathbb{R}$ — 0,5 pt\n\nTableau de variations de la bijection réciproque — 0,25 pt"
+  },
+  "correction": "$f$ est continue et strictement croissante sur $\\left]0,+\\infty\\right[$, donc c'est une bijection sur $J=\\left]\\lim\\limits_{0^+}f,\\lim\\limits_{+\\infty}f\\right[=\\mathbb{R}$. $f^{-1}$ a le même sens de variation que $f$ :\n\n$$\\begin{array}{c|lcr}x&-\\infty&&+\\infty\\\\\\hline f^{-1}(x)&0&\\nearrow&+\\infty\\end{array}$$"
+ },
+ {
+  "id": "2011R-E4-3",
+  "n": 76,
+  "year": 2011,
+  "session": "rattrapage",
+  "question": "Ex. 4 – 3-",
+  "page": 3,
+  "points": 0.75,
+  "themes": [
+   "Courbe",
+   "Fonction réciproque"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**Ex. 4 – 3-** Calculer $f(1)$ et $f(e)$, puis construire $(C)$ et $(C')$, courbe de la fonction $f^{-1}$, dans le même repère $\\left(O,\\vec{i},\\vec{j}\\right)$.   **[0,75 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "Construction de $(C)$ — 0,25 pt\n\nConstruction de $(C')$ — 0,5 pt"
+  },
+  "correction": "$f(1)=1$ et $f(e)=e+1$. $(C')$ est le symétrique de $(C)$ par rapport à la droite $y=x$ ; les deux courbes se coupent en $(1,1)$.\n\n![Courbes 2011 R](figures/2011R.svg)"
+ },
+ {
+  "id": "2011R-E4-5a",
+  "n": 77,
+  "year": 2011,
+  "session": "rattrapage",
+  "question": "Ex. 4 – 5- a)",
+  "page": 4,
+  "points": 0.25,
+  "themes": [
+   "Continuité",
+   "Bijection"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**Ex. 4 – 5- a)** Montrer que l'équation $\\left(E_n\\right)$ admet une solution unique $x_n$.   **[0,25 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "Existence et unicité de la solution — 0,25 pt"
+  },
+  "correction": "$(E_n)\\iff f(x)=n$. $f$ est une bijection de $\\left]0,+\\infty\\right[$ sur $\\mathbb{R}$ et $n\\in\\mathbb{R}$, donc il existe une solution unique $x_n=f^{-1}(n)$."
+ },
+ {
+  "id": "2011R-E4-5b",
+  "n": 78,
+  "year": 2011,
+  "session": "rattrapage",
+  "question": "Ex. 4 – 5- b)",
+  "page": 4,
+  "points": 0.5,
+  "themes": [
+   "Suites implicites",
+   "Fonction réciproque"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**Ex. 4 – 5- b)** Déterminer la valeur de $x_1$, puis montrer que : $\\lim\\limits_{n\\to+\\infty}x_n=+\\infty$   **[0,5 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "Détermination de la valeur de $x_1$ — 0,25 pt\n\nCalcul de la limite — 0,25 pt"
+  },
+  "correction": "$f(1)=1$, donc $x_1=1$. $x_n=f^{-1}(n)$ et $\\lim\\limits_{x\\to+\\infty}f^{-1}(x)=+\\infty$, donc $\\lim\\limits_{n\\to+\\infty}x_n=+\\infty$."
+ },
+ {
+  "id": "2011R-E4-6a",
+  "n": 79,
+  "year": 2011,
+  "session": "rattrapage",
+  "question": "Ex. 4 – 6- a)",
+  "page": 4,
+  "points": 0.5,
+  "themes": [
+   "Suites implicites (encadrement)"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**Ex. 4 – 6- a)** Montrer que : $\\left(\\forall n\\in\\mathbb{N}^{\\ast}\\right)\\quad f\\left(x_n\\right)\\leq f(n)$, puis en déduire que : $\\left(\\forall n\\in\\mathbb{N}^{\\ast}\\right)\\quad x_n\\leq n$   **[0,5 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "L'inégalité — 0,25 pt\n\nLa déduction — 0,25 pt"
+  },
+  "correction": "$f(n)=n+\\ln n\\geq n=f(x_n)$, car $\\ln n\\geq0$ pour $n\\geq1$. Comme $f$ est strictement croissante, $x_n\\leq n$."
+ },
+ {
+  "id": "2011R-E4-6b",
+  "n": 80,
+  "year": 2011,
+  "session": "rattrapage",
+  "question": "Ex. 4 – 6- b)",
+  "page": 4,
+  "points": 0.5,
+  "themes": [
+   "Suites implicites (encadrement)"
+  ],
+  "needs": "ln",
+  "level": 1,
+  "stem": "**Ex. 4 – 6- b)** Montrer que : $\\left(\\forall n\\in\\mathbb{N}^{\\ast}\\right)\\quad n-\\ln(n)\\leq x_n$   **[0,5 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "L'inégalité — 0,5 pt"
+  },
+  "correction": "$x_n+\\ln x_n=n$ donne $x_n=n-\\ln x_n$. Or $0<x_n\\leq n$, donc $\\ln x_n\\leq\\ln n$, d'où $x_n\\geq n-\\ln n$."
+ },
+ {
+  "id": "2011R-E4-6c",
+  "n": 81,
+  "year": 2011,
+  "session": "rattrapage",
+  "question": "Ex. 4 – 6- c)",
+  "page": 4,
+  "points": 0.5,
+  "themes": [
+   "Suites (limite par encadrement)"
+  ],
+  "needs": "ln",
+  "level": 2,
+  "stem": "**Ex. 4 – 6- c)** Calculer les deux limites : $\\lim\\limits_{n\\to+\\infty}\\dfrac{x_n-n}{n}$ et $\\lim\\limits_{n\\to+\\infty}\\dfrac{x_n}{n-\\ln(n)}$   **[0,5 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "Chaque limite — 0,25 pt"
+  },
+  "correction": "De $n-\\ln n\\leq x_n\\leq n$ on tire $-\\dfrac{\\ln n}n\\leq\\dfrac{x_n-n}n\\leq0$, donc $\\lim\\limits_{n\\to+\\infty}\\dfrac{x_n-n}n=0$.\n\nComme $n-\\ln n>0$ : $1\\leq\\dfrac{x_n}{n-\\ln n}\\leq\\dfrac n{n-\\ln n}=\\dfrac1{1-\\frac{\\ln n}n}\\to1$, donc $\\lim\\limits_{n\\to+\\infty}\\dfrac{x_n}{n-\\ln n}=1$."
+ },
+ {
+  "id": "2011R-E5-1",
+  "n": 82,
+  "year": 2011,
+  "session": "rattrapage",
+  "question": "Ex. 5 – 1-",
+  "page": 4,
+  "points": 0.5,
+  "themes": [
+   "Continuité (TVI)",
+   "Dérivation"
+  ],
+  "needs": "non",
+  "level": 2,
+  "stem": "**Ex. 5 – 1-** Montrer que pour $n\\geq2$, il existe un unique réel $\\alpha_n$ de l'intervalle $\\left]0,1\\right[$ tel que : $f_n\\left(\\alpha_n\\right)=0$   **[0,5 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "Existence et unicité de $\\alpha_n$ — 0,5 pt"
+  },
+  "correction": "$f_n$ est un polynôme, donc dérivable sur $\\mathbb{R}$, et $f_n'(x)=1+x+\\dots+x^{n-1}>0$ sur $[0,1]$. Donc $f_n$ est continue et strictement croissante sur $[0,1]$.\n\n$f_n(0)=-1<0$ et, pour $n\\geq2$, $f_n(1)=\\dfrac12+\\dots+\\dfrac1n>0$. Donc il existe un unique $\\alpha_n\\in\\left]0,1\\right[$ tel que $f_n(\\alpha_n)=0$."
+ },
+ {
+  "id": "2011R-E5-2",
+  "n": 83,
+  "year": 2011,
+  "session": "rattrapage",
+  "question": "Ex. 5 – 2-",
+  "page": 4,
+  "points": 0.75,
+  "themes": [
+   "Suites implicites (monotonie, convergence)"
+  ],
+  "needs": "non",
+  "level": 2,
+  "stem": "**Ex. 5 – 2-** Montrer que la suite $\\left(\\alpha_n\\right)_{n\\geq2}$ est strictement décroissante, puis en déduire qu'elle est convergente. (On pose $\\ell=\\lim\\limits_{n\\to+\\infty}\\alpha_n$)   **[0,75 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "La suite est strictement décroissante — 0,5 pt\n\nLa suite est minorée — 0,25 pt"
+  },
+  "correction": "$f_{n+1}(x)=f_n(x)+\\dfrac{x^{n+1}}{n+1}$, donc $f_{n+1}(\\alpha_n)=0+\\dfrac{\\alpha_n^{\\,n+1}}{n+1}>0=f_{n+1}(\\alpha_{n+1})$. Comme $f_{n+1}$ est strictement croissante sur $[0,1]$, $\\alpha_n>\\alpha_{n+1}$.\n\nLa suite est strictement décroissante et minorée par $0$, donc convergente."
+ },
+ {
+  "id": "2011R-E5-3a",
+  "n": 84,
+  "year": 2011,
+  "session": "rattrapage",
+  "question": "Ex. 5 – 3- a)",
+  "page": 4,
+  "points": 0.5,
+  "themes": [
+   "Suites (somme géométrique)"
+  ],
+  "needs": "non",
+  "level": 1,
+  "stem": "**Ex. 5 – 3- a)** Vérifier que pour $t\\neq1$ on a : $1+t+t^2...........+t^{n-1}=\\dfrac{1}{1-t}-\\dfrac{t^n}{1-t}$   **[0,5 pt]**",
+  "official": {
+   "kind": "elements",
+   "text": "Vérification — 0,5 pt"
+  },
+  "correction": "C'est la somme de $n$ termes d'une suite géométrique de premier terme $1$ et de raison $t\\neq1$ : $1+t+\\dots+t^{n-1}=\\dfrac{1-t^n}{1-t}=\\dfrac1{1-t}-\\dfrac{t^n}{1-t}$."
+ }
+]

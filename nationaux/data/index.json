@@ -1,0 +1,37 @@
+[
+ {
+  "id": "2008R-E4-II",
+  "year": 2008,
+  "session": "rattrapage",
+  "exercise": "Exercice 4, partie II",
+  "title": "Une suite, un point fixe et le TAF",
+  "questions": [
+   {
+    "id": "2008R-E4-II-1a",
+    "num": "II – 1) a)",
+    "short": "Encadrer $\\varphi'$"
+   },
+   {
+    "id": "2008R-E4-II-1b",
+    "num": "II – 1) b)",
+    "short": "$J$ est stable par $\\varphi$"
+   },
+   {
+    "id": "2008R-E4-II-2a",
+    "num": "II – 2) a)",
+    "short": "$u_n$ reste dans $J$"
+   },
+   {
+    "id": "2008R-E4-II-2b",
+    "num": "II – 2) b)",
+    "short": "Majorer l’écart avec le TAF"
+   },
+   {
+    "id": "2008R-E4-II-2c",
+    "num": "II – 2) c)",
+    "short": "Convergence et limite"
+   }
+  ],
+  "points": 2.75
+ }
+]

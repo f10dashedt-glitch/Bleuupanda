@@ -1,0 +1,1717 @@
+{
+ "v": 1,
+ "id": "2008R-E4-II",
+ "year": 2008,
+ "session": "rattrapage",
+ "exercise": "Exercice 4, partie II",
+ "code": "C: RS24",
+ "track": "2 Bac Sciences Mathématiques A et B",
+ "title": "Une suite, un point fixe et le TAF",
+ "sources": {
+  "subject": "Sujet officiel en arabe, page 4. Traduction française non officielle, comparée au sujet.",
+  "correction": "Aucun corrigé officiel de cette session n’a été retrouvé. La correction affichée est rédigée par BleuPanda et vérifiée par le calcul."
+ },
+ "context": [
+  "$I=\\left]-\\dfrac12,+\\infty\\right[$ et $f$ est définie sur $I$ par $f(x)=\\dfrac{\\ln(1+2x)}{x}$ si $x\\neq0$, et $f(0)=2$.",
+  "Déjà démontré dans la partie I : il existe un unique réel $\\alpha$ de $[1,2]$ tel que $f(\\alpha)=1$.",
+  "On pose $J=[1,\\alpha]$ et $\\varphi(x)=\\ln(1+2x)$ pour tout $x$ de $I$."
+ ],
+ "skills": {
+  "compo": {
+   "title": "Dériver $\\ln(u)$",
+   "course": "logarithme",
+   "c": "n9",
+   "rappel": "Si $u$ est dérivable et strictement positive sur $I$, alors $\\ln(u)$ est dérivable sur $I$ et $\\left(\\ln u\\right)'=\\dfrac{u'}{u}$. Deux choses à écrire : la condition $u\\gt0$, puis le facteur $u'$.",
+   "fix": {
+    "q": "Soit $h(x)=\\ln(1+5x)$. Calcule $h'(1)$.",
+    "v": 0.8333333333333334,
+    "traps": [
+     [
+      0.16666666666666666,
+      "Tu as oublié $u'=5$ au numérateur."
+     ]
+    ],
+    "sol": "$h'(x)=\\dfrac{5}{1+5x}$, donc $h'(1)=\\dfrac56$."
+   }
+  },
+  "ineg": {
+   "title": "Démontrer une inégalité",
+   "course": "logarithme",
+   "c": "n10",
+   "rappel": "Passer à l'inverse change le sens d'une inégalité, et seulement entre nombres de même signe : si $0\\lt a\\leq b$, alors $0\\lt\\dfrac1b\\leq\\dfrac1a$. Une valeur approchée aide à deviner, elle ne démontre pas.",
+   "fix": {
+    "q": "On sait que $x\\geq3$. Quel encadrement est exact pour $\\dfrac{6}{x}$ ?",
+    "o": [
+     {
+      "t": "$0\\lt\\dfrac6x\\leq2$",
+      "ok": true
+     },
+     {
+      "t": "$\\dfrac6x\\geq2$",
+      "err": 1
+     },
+     {
+      "t": "$0\\lt\\dfrac6x\\leq18$ et on ne peut pas faire mieux",
+      "err": 1
+     }
+    ],
+    "sol": "$x\\geq3\\gt0$ donne $0\\lt\\dfrac1x\\leq\\dfrac13$, puis $0\\lt\\dfrac6x\\leq2$. La valeur $2$ est atteinte pour $x=3$."
+   }
+  },
+  "lncomp": {
+   "title": "Comparer avec $\\ln$",
+   "course": "logarithme",
+   "c": "n3",
+   "rappel": "$\\ln$ est strictement croissante sur $\\left]0,+\\infty\\right[$, avec $\\ln1=0$ et $\\ln e=1$. Donc $\\ln a\\gt1\\iff a\\gt e$.",
+   "fix": {
+    "q": "Quelle comparaison démontre que $\\ln5\\gt1$ ?",
+    "o": [
+     {
+      "t": "$5\\gt e$",
+      "ok": true
+     },
+     {
+      "t": "$5\\gt1$",
+      "err": 1
+     },
+     {
+      "t": "$5\\gt0$",
+      "err": 1
+     }
+    ],
+    "sol": "$\\ln$ est strictement croissante : $5\\gt e$ donne $\\ln5\\gt\\ln e=1$. Avec $5\\gt1$, on obtient seulement $\\ln5\\gt0$."
+   }
+  },
+  "image": {
+   "title": "Image d’un segment par une fonction monotone",
+   "course": "continuite",
+   "c": "k9",
+   "rappel": "Si $g$ est <strong>continue et croissante</strong> sur $[a,b]$, alors $g([a,b])=[g(a),g(b)]$. La continuité garantit qu'il n'y a pas de trou, la croissance que les bornes sont bien $g(a)$ et $g(b)$.",
+   "fix": {
+    "q": "Soit $g(x)=x^2$ sur $[-1,2]$. Que vaut $g([-1,2])$ ?",
+    "o": [
+     {
+      "t": "$[0,4]$",
+      "ok": true
+     },
+     {
+      "t": "$[1,4]$",
+      "err": 1
+     },
+     {
+      "t": "$\\{1,4\\}$",
+      "err": 1
+     }
+    ],
+    "sol": "$g$ n'est pas monotone sur $[-1,2]$ : elle descend jusqu'à $g(0)=0$ puis monte jusqu'à $g(2)=4$. Calculer $g(-1)$ et $g(2)$ ne suffit donc pas."
+   }
+  },
+  "inclusion": {
+   "title": "Intervalle stable",
+   "course": "suites",
+   "c": "c12",
+   "rappel": "$\\varphi(J)\\subset J$ veut dire : pour <strong>tout</strong> $x$ de $J$, $\\varphi(x)$ est encore dans $J$. On n'a besoin ni de l'égalité $\\varphi(J)=J$, ni seulement de quelques valeurs.",
+   "fix": {
+    "q": "On sait que $g([0,2])=\\left[\\frac12,1\\right]$. L'intervalle $[0,2]$ est-il stable par $g$ ?",
+    "o": [
+     {
+      "t": "Oui, car $\\left[\\frac12,1\\right]\\subset[0,2]$",
+      "ok": true
+     },
+     {
+      "t": "Non, car $g([0,2])\\neq[0,2]$",
+      "err": 1
+     },
+     {
+      "t": "On ne peut pas savoir sans connaître $g(1)$",
+      "err": 1
+     }
+    ],
+    "sol": "Seule l'inclusion compte : toutes les images sont dans $\\left[\\frac12,1\\right]$, donc dans $[0,2]$."
+   }
+  },
+  "rec": {
+   "title": "Raisonnement par récurrence",
+   "course": "suites",
+   "c": "c4",
+   "rappel": "Trois temps : on vérifie le premier rang ; on <strong>fixe un</strong> entier $n$ et on suppose la propriété vraie à ce rang ; on la démontre au rang $n+1$. Supposer « pour tout $n$ », c'est supposer ce qu'on cherche.",
+   "fix": {
+    "q": "Quelle phrase ouvre correctement l'hérédité ?",
+    "o": [
+     {
+      "t": "Soit $n\\in\\mathbb N$. Supposons que $P(n)$ est vraie.",
+      "ok": true
+     },
+     {
+      "t": "Supposons que $P(n)$ est vraie pour tout $n\\in\\mathbb N$.",
+      "err": 1
+     },
+     {
+      "t": "Supposons que $P(n+1)$ est vraie.",
+      "err": 1
+     }
+    ],
+    "sol": "On fixe un seul rang $n$. Avec « pour tout $n$ », il n'y a plus rien à démontrer ; avec $P(n+1)$, on suppose la conclusion."
+   }
+  },
+  "taf": {
+   "title": "Accroissements finis",
+   "course": "derivabilite",
+   "c": "d10",
+   "rappel": "Si $g$ est continue sur $[a,b]$ et dérivable sur $\\left]a,b\\right[$, il existe <strong>au moins un</strong> $c$ de $\\left]a,b\\right[$ tel que $g(b)-g(a)=g'(c)(b-a)$. On ne choisit pas $c$ : on sait seulement où il se trouve. C'est assez pour majorer $|g'(c)|$.",
+   "fix": {
+    "q": "$g$ est dérivable sur $\\mathbb R$ et $|g'(x)|\\leq3$ sur $[1,5]$. Que peut-on affirmer ?",
+    "o": [
+     {
+      "t": "$|g(5)-g(1)|\\leq12$",
+      "ok": true
+     },
+     {
+      "t": "$|g(5)-g(1)|\\leq3$",
+      "err": 1
+     },
+     {
+      "t": "$g(5)-g(1)=12$",
+      "err": 1
+     }
+    ],
+    "sol": "$g(5)-g(1)=g'(c)\\times4$ avec $c\\in\\left]1,5\\right[$, donc $|g(5)-g(1)|\\leq3\\times4=12$. On majore l'accroissement, on ne le calcule pas."
+   }
+  },
+  "hyp": {
+   "title": "Continuité et dérivabilité",
+   "course": "derivabilite",
+   "c": "d4",
+   "rappel": "Dérivable $\\Rightarrow$ continue. La réciproque est fausse : $x\\mapsto|x|$ est continue en $0$ et non dérivable en $0$. Le TAF demande la continuité sur l'intervalle <strong>fermé</strong> et la dérivabilité sur l'intervalle <strong>ouvert</strong>.",
+   "fix": {
+    "q": "Pour $g(x)=\\sqrt x$ sur $[0,4]$, peut-on appliquer le TAF ?",
+    "o": [
+     {
+      "t": "Oui : $g$ est continue sur $[0,4]$ et dérivable sur $\\left]0,4\\right[$",
+      "ok": true
+     },
+     {
+      "t": "Non : $g$ n'est pas dérivable en $0$",
+      "err": 1
+     },
+     {
+      "t": "Oui : toute fonction continue sur $[0,4]$ convient",
+      "err": 1
+     }
+    ],
+    "sol": "La dérivabilité n'est demandée que sur $\\left]0,4\\right[$. Le défaut en $0$ ne gêne pas, mais la continuité seule ne suffirait pas."
+   }
+  },
+  "rolle": {
+   "title": "Théorème de Rolle",
+   "course": "derivabilite",
+   "c": "d9",
+   "rappel": "Rolle demande une hypothèse de plus, $g(a)=g(b)$, et donne $g'(c)=0$. Le TAF n'a pas besoin de cette égalité et relie $g(b)-g(a)$ à $b-a$.",
+   "fix": {
+    "q": "Soit $g(x)=x^2$ sur $[0,2]$. Quel théorème s'applique ?",
+    "o": [
+     {
+      "t": "Le TAF, mais pas Rolle",
+      "ok": true
+     },
+     {
+      "t": "Rolle, mais pas le TAF",
+      "err": 1
+     },
+     {
+      "t": "Aucun des deux",
+      "err": 1
+     }
+    ],
+    "sol": "$g$ est continue et dérivable, mais $g(0)=0\\neq4=g(2)$. Le TAF s'applique, Rolle non."
+   }
+  },
+  "tvi": {
+   "title": "Valeurs intermédiaires",
+   "course": "continuite",
+   "c": "k10",
+   "rappel": "Le TVI prouve qu'une valeur est <strong>atteinte</strong> : il donne l'existence d'une solution. Il ne compare pas deux images et ne parle pas de la dérivée.",
+   "fix": {
+    "q": "Quelle question se traite avec le TVI ?",
+    "o": [
+     {
+      "t": "Montrer que $g(x)=0$ a une solution dans $[1,2]$",
+      "ok": true
+     },
+     {
+      "t": "Montrer que $|g(a)-g(b)|\\leq\\frac12|a-b|$",
+      "err": 1
+     },
+     {
+      "t": "Montrer que $g$ est dérivable en $1$",
+      "err": 1
+     }
+    ],
+    "sol": "Existence d'une solution : TVI. Majoration d'un écart d'images : accroissements finis."
+   }
+  },
+  "geom": {
+   "title": "Limite de $q^n$",
+   "course": "suites",
+   "c": "c8",
+   "rappel": "Si $-1\\lt q\\lt1$, alors $\\lim q^n=0$. Être décroissante et positive prouve la convergence, pas que la limite est $0$ : $1+\\frac1{n+1}$ décroît vers $1$.",
+   "fix": {
+    "q": "Laquelle de ces suites tend vers $0$ ?",
+    "o": [
+     {
+      "t": "$\\left(-\\frac45\\right)^n$",
+      "ok": true
+     },
+     {
+      "t": "$\\left(\\frac54\\right)^n$",
+      "err": 1
+     },
+     {
+      "t": "$(-1)^n$",
+      "err": 1
+     }
+    ],
+    "sol": "$-1\\lt-\\frac45\\lt1$. Pour $\\frac54\\gt1$, la limite est $+\\infty$ ; $(-1)^n$ n'a pas de limite."
+   }
+  },
+  "squeeze": {
+   "title": "Limite par encadrement",
+   "course": "suites",
+   "c": "c9",
+   "rappel": "Si $0\\leq|u_n-\\ell|\\leq v_n$ et $\\lim v_n=0$, alors $(u_n)$ converge et $\\lim u_n=\\ell$. La convergence <strong>et</strong> la limite arrivent ensemble.",
+   "fix": {
+    "q": "On sait que $|w_n-3|\\leq\\dfrac{1}{n+1}$ pour tout $n$. Que peut-on conclure ?",
+    "o": [
+     {
+      "t": "$(w_n)$ converge vers $3$",
+      "ok": true
+     },
+     {
+      "t": "$(w_n)$ converge vers $0$",
+      "err": 1
+     },
+     {
+      "t": "$(w_n)$ est bornée, on ne sait rien de sa limite",
+      "err": 1
+     }
+    ],
+    "sol": "C'est l'écart $|w_n-3|$ qui tend vers $0$, donc $w_n\\to3$."
+   }
+  },
+  "conv": {
+   "title": "Convergence monotone",
+   "course": "suites",
+   "c": "c10",
+   "rappel": "Croissante <strong>et</strong> majorée $\\Rightarrow$ convergente. Bornée seule ne suffit pas : $(-1)^n$. Et un majorant n'est pas forcément la limite : $1-\\frac1{n+1}$ est majorée par $5$.",
+   "fix": {
+    "q": "$(v_n)$ est croissante et majorée par $4$. Que sait-on ?",
+    "o": [
+     {
+      "t": "$(v_n)$ converge vers une limite $\\ell\\leq4$",
+      "ok": true
+     },
+     {
+      "t": "$(v_n)$ converge vers $4$",
+      "err": 1
+     },
+     {
+      "t": "$(v_n)$ peut diverger",
+      "err": 1
+     }
+    ],
+    "sol": "La convergence est acquise. La limite est au plus $4$, mais rien ne dit qu'elle vaut $4$."
+   }
+  }
+ },
+ "errors": {
+  "cont": {
+   "type": "Continuité prise pour dérivabilité",
+   "skill": "hyp",
+   "cause": "Tu as peut-être utilisé la réciproque de « dérivable donc continue ».",
+   "diag": {
+    "q": "$g$ est continue sur $I$. Est-elle forcément dérivable sur $I$ ?",
+    "o": [
+     {
+      "t": "Non, par exemple $x\\mapsto|x|$ en $0$",
+      "ok": true
+     },
+     {
+      "t": "Oui, toujours",
+      "skill": "hyp"
+     },
+     {
+      "t": "Oui, si $I$ est ouvert",
+      "skill": "hyp"
+     }
+    ]
+   }
+  },
+  "domaine": {
+   "type": "Condition de définition incomplète",
+   "skill": "compo",
+   "cause": "Tu as peut-être retenu la condition d'un quotient à la place de celle de $\\ln$.",
+   "diag": {
+    "q": "À quelle condition $\\ln(u(x))$ existe-t-il ?",
+    "o": [
+     {
+      "t": "$u(x)\\gt0$",
+      "ok": true
+     },
+     {
+      "t": "$u(x)\\neq0$",
+      "skill": "compo"
+     },
+     {
+      "t": "$u(x)\\geq0$",
+      "skill": "compo"
+     }
+    ]
+   }
+  },
+  "intervalle": {
+   "type": "Mauvais intervalle",
+   "skill": "taf",
+   "cause": "Tu as peut-être mélangé l'intervalle $I$ et la partie $x\\geq1$, où la majoration de $\\varphi'$ est vraie.",
+   "diag": {
+    "q": "Sur quel ensemble a-t-on démontré $\\varphi'(x)\\leq\\frac23$ ?",
+    "o": [
+     {
+      "t": "Sur $[1,+\\infty[$",
+      "ok": true
+     },
+     {
+      "t": "Sur $I$ entier",
+      "skill": "ineg"
+     },
+     {
+      "t": "Seulement en $x=1$",
+      "skill": "ineg"
+     }
+    ]
+   }
+  },
+  "derivee": {
+   "type": "Facteur oublié dans une dérivée composée",
+   "skill": "compo",
+   "cause": "Tu as peut-être dérivé $\\ln$ sans multiplier par la dérivée de l'intérieur.",
+   "diag": {
+    "q": "Quelle est la dérivée de $x\\mapsto1+2x$ ?",
+    "o": [
+     {
+      "t": "$2$",
+      "ok": true
+     },
+     {
+      "t": "$1$",
+      "skill": "compo"
+     },
+     {
+      "t": "$2x$",
+      "skill": "compo"
+     }
+    ]
+   }
+  },
+  "inverse": {
+   "type": "Sens d’une inégalité",
+   "skill": "ineg",
+   "cause": "L’ordre des étapes ou le passage à l’inverse a posé problème.",
+   "diag": {
+    "q": "Si $a\\geq3$, que peut-on dire de $\\dfrac1a$ ?",
+    "o": [
+     {
+      "t": "$0\\lt\\dfrac1a\\leq\\dfrac13$",
+      "ok": true
+     },
+     {
+      "t": "$\\dfrac1a\\geq\\dfrac13$",
+      "skill": "ineg"
+     },
+     {
+      "t": "Rien, sans connaître $a$",
+      "skill": "ineg"
+     }
+    ]
+   }
+  },
+  "bornes": {
+   "type": "Seulement les bornes",
+   "skill": "inclusion",
+   "cause": "Tu as peut-être contrôlé $1$ et $\\alpha$, sans t'occuper des autres points de $J$.",
+   "diag": {
+    "q": "$g(0)$ et $g(2)$ sont dans $[0,2]$. A-t-on forcément $g([0,2])\\subset[0,2]$ ?",
+    "o": [
+     {
+      "t": "Non, il peut y avoir une image hors de l’intervalle entre les deux",
+      "ok": true
+     },
+     {
+      "t": "Oui, les bornes suffisent toujours",
+      "skill": "image"
+     },
+     {
+      "t": "Oui, si $g$ est continue",
+      "skill": "image"
+     }
+    ]
+   }
+  },
+  "egalite": {
+   "type": "Inclusion prise pour une égalité",
+   "skill": "inclusion",
+   "cause": "Tu as peut-être lu $\\subset$ comme $=$.",
+   "diag": {
+    "q": "A-t-on $[2,3]\\subset[1,4]$ ?",
+    "o": [
+     {
+      "t": "Oui",
+      "ok": true
+     },
+     {
+      "t": "Non, les intervalles sont différents",
+      "skill": "inclusion"
+     },
+     {
+      "t": "Non, il faut les mêmes bornes",
+      "skill": "inclusion"
+     }
+    ]
+   }
+  },
+  "continuite": {
+   "type": "Hypothèse oubliée : la continuité",
+   "skill": "hyp",
+   "cause": "Tu as peut-être pensé que la continuité allait sans dire. Elle se vérifie et s’écrit.",
+   "diag": {
+    "q": "Pourquoi peut-on écrire que $\\varphi$ est continue sur $J$ ?",
+    "o": [
+     {
+      "t": "Parce que $\\varphi$ est dérivable sur $I$ et $J\\subset I$",
+      "ok": true
+     },
+     {
+      "t": "Parce que $\\varphi$ est croissante",
+      "skill": "hyp"
+     },
+     {
+      "t": "Parce que $J$ est un segment",
+      "skill": "image"
+     }
+    ]
+   }
+  },
+  "sens": {
+   "type": "Hypothèse oubliée : la monotonie",
+   "skill": "image",
+   "cause": "Tu as peut-être écrit les bornes de l'image sans dire d'où vient leur ordre.",
+   "diag": {
+    "q": "Qu'est-ce qui prouve que $\\varphi$ est croissante sur $J$ ?",
+    "o": [
+     {
+      "t": "$\\varphi'(x)\\gt0$ sur $J$",
+      "ok": true
+     },
+     {
+      "t": "$\\varphi'(x)\\leq\\frac23$ sur $J$",
+      "skill": "image"
+     },
+     {
+      "t": "$\\varphi(\\alpha)=\\alpha$",
+      "skill": "image"
+     }
+    ]
+   }
+  },
+  "superflu": {
+   "type": "Hypothèse en trop",
+   "skill": "image",
+   "cause": "Tu as peut-être coché un résultat vrai, mais que le théorème ne demande pas.",
+   "diag": {
+    "q": "$g$ est continue et croissante sur $[a,b]$. Que faut-il de plus pour écrire $g([a,b])=[g(a),g(b)]$ ?",
+    "o": [
+     {
+      "t": "Rien de plus",
+      "ok": true
+     },
+     {
+      "t": "$g(b)=b$",
+      "skill": "image"
+     },
+     {
+      "t": "$g'(x)\\lt1$",
+      "skill": "image"
+     }
+    ]
+   }
+  },
+  "comparaison": {
+   "type": "Comparaison insuffisante",
+   "skill": "lncomp",
+   "cause": "Tu as peut-être comparé $\\ln3$ au mauvais nombre.",
+   "diag": {
+    "q": "Quel nombre a pour logarithme $1$ ?",
+    "o": [
+     {
+      "t": "$e$",
+      "ok": true
+     },
+     {
+      "t": "$1$",
+      "skill": "lncomp"
+     },
+     {
+      "t": "$0$",
+      "skill": "lncomp"
+     }
+    ]
+   }
+  },
+  "heredite": {
+   "type": "Hérédité mal posée",
+   "skill": "rec",
+   "cause": "Tu as peut-être vérifié les calculs sans regarder les mots « pour tout ».",
+   "diag": {
+    "q": "Dans l'hérédité, pour combien de valeurs de $n$ suppose-t-on la propriété ?",
+    "o": [
+     {
+      "t": "Pour un seul $n$, fixé",
+      "ok": true
+     },
+     {
+      "t": "Pour tous les $n$",
+      "skill": "rec"
+     },
+     {
+      "t": "Pour $n=0$ seulement",
+      "skill": "rec"
+     }
+    ]
+   }
+  },
+  "stable": {
+   "type": "Passage de l’ensemble à l’élément",
+   "skill": "inclusion",
+   "cause": "Le passage $u_n\\in J\\Rightarrow\\varphi(u_n)\\in\\varphi(J)$ t'a peut-être arrêté.",
+   "diag": {
+    "q": "Si $x\\in J$ et $\\varphi(J)\\subset J$, où est $\\varphi(x)$ ?",
+    "o": [
+     {
+      "t": "Dans $J$",
+      "ok": true
+     },
+     {
+      "t": "Dans $I$, on ne sait pas mieux",
+      "skill": "inclusion"
+     },
+     {
+      "t": "En $\\alpha$",
+      "skill": "inclusion"
+     }
+    ]
+   }
+  },
+  "tvitaf": {
+   "type": "Mauvais théorème : TVI au lieu du TAF",
+   "skill": "tvi",
+   "cause": "Tu as peut-être reconnu une fonction continue et pensé au TVI. Regarde ce que chaque théorème donne à la fin.",
+   "diag": {
+    "q": "Que donne le TVI comme conclusion ?",
+    "o": [
+     {
+      "t": "L’existence d’un antécédent",
+      "ok": true
+     },
+     {
+      "t": "Une majoration de l’écart entre deux images",
+      "skill": "taf"
+     },
+     {
+      "t": "La valeur de la dérivée",
+      "skill": "taf"
+     }
+    ]
+   }
+  },
+  "rolle": {
+   "type": "Rolle et TAF confondus",
+   "skill": "rolle",
+   "cause": "Tu as peut-être ajouté la condition $g(a)=g(b)$, qui n'appartient qu'à Rolle.",
+   "diag": {
+    "q": "Quelle est la conclusion du théorème de Rolle ?",
+    "o": [
+     {
+      "t": "Il existe $c$ tel que $g'(c)=0$",
+      "ok": true
+     },
+     {
+      "t": "Il existe $c$ tel que $g(c)=0$",
+      "skill": "tvi"
+     },
+     {
+      "t": "Il existe $c$ tel que $g(b)-g(a)=g'(c)(b-a)$",
+      "skill": "rolle"
+     }
+    ]
+   }
+  },
+  "objectif": {
+   "type": "Objectif mal lu",
+   "skill": "conv",
+   "cause": "On demande ici une vitesse, $\\left(\\frac23\\right)^n$, pas seulement une convergence.",
+   "diag": {
+    "q": "Que donne le théorème de la convergence monotone ?",
+    "o": [
+     {
+      "t": "La convergence, sans la vitesse",
+      "ok": true
+     },
+     {
+      "t": "Une majoration de $|u_n-\\ell|$",
+      "skill": "conv"
+     },
+     {
+      "t": "La valeur de la limite",
+      "skill": "conv"
+     }
+    ]
+   }
+  },
+  "derivable": {
+   "type": "Hypothèse oubliée : la dérivabilité",
+   "skill": "hyp",
+   "cause": "Tu as peut-être gardé la continuité seule. Sans dérivabilité, $\\varphi'(c)$ n'a pas de sens.",
+   "diag": {
+    "q": "$g(x)=|x|$ sur $[-1,1]$ : existe-t-il $c$ avec $g(1)-g(-1)=g'(c)\\times2$ ?",
+    "o": [
+     {
+      "t": "Non : il faudrait $g'(c)=0$, et $g'$ vaut $-1$ ou $1$",
+      "ok": true
+     },
+     {
+      "t": "Oui, $c=0$",
+      "skill": "hyp"
+     },
+     {
+      "t": "Oui, car $g$ est continue",
+      "skill": "hyp"
+     }
+    ]
+   }
+  },
+  "bords": {
+   "type": "Trop demander aux bornes",
+   "skill": "hyp",
+   "cause": "Tu as peut-être voulu la dérivabilité sur l'intervalle fermé. Ici elle est vraie, mais le théorème ne la demande pas.",
+   "diag": {
+    "q": "Dans le TAF sur $[a,b]$, où demande-t-on la dérivabilité ?",
+    "o": [
+     {
+      "t": "Sur $\\left]a,b\\right[$",
+      "ok": true
+     },
+     {
+      "t": "Sur $[a,b]$",
+      "skill": "hyp"
+     },
+     {
+      "t": "En $a$ et en $b$ seulement",
+      "skill": "hyp"
+     }
+    ]
+   }
+  },
+  "quelconque": {
+   "type": "Statut du nombre c",
+   "skill": "taf",
+   "cause": "Tu as peut-être cru qu'on pouvait choisir $c$, ou que l'égalité était vraie pour tout $c$.",
+   "diag": {
+    "q": "Dans le TAF, que sait-on de $c$ ?",
+    "o": [
+     {
+      "t": "Il existe et il est strictement entre $a$ et $b$",
+      "ok": true
+     },
+     {
+      "t": "C'est le milieu de $[a,b]$",
+      "skill": "taf"
+     },
+     {
+      "t": "On peut prendre n'importe quel point de $\\left]a,b\\right[$",
+      "skill": "taf"
+     }
+    ]
+   }
+  },
+  "chaine": {
+   "type": "Enchaînement des majorations",
+   "skill": "taf",
+   "cause": "Tu as peut-être utilisé la majoration avant d’avoir l’égalité, ou la récurrence avant l’inégalité d’un rang au suivant.",
+   "diag": {
+    "q": "On a $|u_{n+1}-\\alpha|\\leq\\frac23|u_n-\\alpha|$ pour tout $n$. Que donne cette inégalité pour $n=0$, puis $n=1$ ?",
+    "o": [
+     {
+      "t": "$|u_2-\\alpha|\\leq\\left(\\frac23\\right)^2|u_0-\\alpha|$",
+      "ok": true
+     },
+     {
+      "t": "$|u_2-\\alpha|\\leq\\frac23|u_0-\\alpha|$",
+      "skill": "rec"
+     },
+     {
+      "t": "$|u_2-\\alpha|\\leq\\frac43|u_0-\\alpha|$",
+      "skill": "rec"
+     }
+    ]
+   }
+  },
+  "arrondi": {
+   "type": "Arrondi dans le mauvais sens",
+   "skill": "geom",
+   "cause": "Tu as peut-être arrondi à l'entier le plus proche. Il faut que la condition soit vraie.",
+   "diag": {
+    "q": "On cherche le plus petit entier $n$ tel que $n\\geq4{,}2$. Lequel ?",
+    "o": [
+     {
+      "t": "$5$",
+      "ok": true
+     },
+     {
+      "t": "$4$",
+      "skill": "ineg"
+     },
+     {
+      "t": "$4{,}2$",
+      "skill": "ineg"
+     }
+    ]
+   }
+  },
+  "bornee": {
+   "type": "Bornée prise pour convergente",
+   "skill": "conv",
+   "cause": "Tu as peut-être oublié la monotonie.",
+   "diag": {
+    "q": "La suite $(-1)^n$ est bornée. Converge-t-elle ?",
+    "o": [
+     {
+      "t": "Non",
+      "ok": true
+     },
+     {
+      "t": "Oui, vers $0$",
+      "skill": "geom"
+     },
+     {
+      "t": "Oui, car elle est bornée",
+      "skill": "conv"
+     }
+    ]
+   }
+  },
+  "pointfixe": {
+   "type": "Point fixe pris pour une limite",
+   "skill": "squeeze",
+   "cause": "Tu as peut-être conclu trop vite : $\\varphi(\\alpha)=\\alpha$ dit où la limite peut être, pas que la suite converge.",
+   "diag": {
+    "q": "$v_{n+1}=2v_n$ et $v_0=1$. La fonction $x\\mapsto2x$ a pour point fixe $0$. $(v_n)$ tend-elle vers $0$ ?",
+    "o": [
+     {
+      "t": "Non, $v_n=2^n$ tend vers $+\\infty$",
+      "ok": true
+     },
+     {
+      "t": "Oui, car $0$ est le seul point fixe",
+      "skill": "squeeze"
+     },
+     {
+      "t": "Oui, car $x\\mapsto2x$ est continue",
+      "skill": "squeeze"
+     }
+    ]
+   }
+  },
+  "transfert": {
+   "type": "Propriété du majorant donnée à la suite",
+   "skill": "squeeze",
+   "cause": "Tu as peut-être prêté à $(u_n)$ une propriété de $\\left(\\frac23\\right)^n$.",
+   "diag": {
+    "q": "$0\\leq|w_n|\\leq\\frac1{n+1}$. La suite $(w_n)$ est-elle forcément décroissante ?",
+    "o": [
+     {
+      "t": "Non, par exemple $w_n=\\dfrac{(-1)^n}{n+1}$",
+      "ok": true
+     },
+     {
+      "t": "Oui, comme son majorant",
+      "skill": "squeeze"
+     },
+     {
+      "t": "Oui, car elle est positive",
+      "skill": "squeeze"
+     }
+    ]
+   }
+  },
+  "puissance": {
+   "type": "Limite de $q^n$ mal justifiée",
+   "skill": "geom",
+   "cause": "Tu as peut-être utilisé un argument vrai qui ne suffit pas à trouver la limite.",
+   "diag": {
+    "q": "$1+\\frac1{n+1}$ est décroissante et positive. Quelle est sa limite ?",
+    "o": [
+     {
+      "t": "$1$",
+      "ok": true
+     },
+     {
+      "t": "$0$, comme toute suite décroissante positive",
+      "skill": "geom"
+     },
+     {
+      "t": "Elle n'en a pas",
+      "skill": "conv"
+     }
+    ]
+   }
+  },
+  "majorant": {
+   "type": "Majorant pris pour la limite",
+   "skill": "conv",
+   "cause": "Tu as peut-être pensé que la limite d'une suite croissante est n'importe quel majorant.",
+   "diag": {
+    "q": "$1-\\frac1{n+1}$ est croissante et majorée par $5$. Quelle est sa limite ?",
+    "o": [
+     {
+      "t": "$1$",
+      "ok": true
+     },
+     {
+      "t": "$5$",
+      "skill": "conv"
+     },
+     {
+      "t": "On ne peut pas la trouver",
+      "skill": "conv"
+     }
+    ]
+   }
+  }
+ },
+ "ai": {
+  "beforeTry": "indice",
+  "afterTry": "explication",
+  "afterCorrection": "complet",
+  "never": [
+   "donner la réponse d’une question suivante",
+   "donner la réponse finale avant l’essai de l’élève"
+  ]
+ },
+ "questions": [
+  {
+   "id": "2008R-E4-II-1a",
+   "num": "II – 1) a)",
+   "points": 0.5,
+   "page": 4,
+   "stem": "Montrer que la fonction $\\varphi$ est dérivable sur l'intervalle $I$ et que : $\\left(\\forall x\\geq1\\right)\\quad;\\quad0\\lt \\varphi'(x)\\leq\\dfrac23$",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Dérivation"
+   ],
+   "short": "Encadrer $\\varphi'$",
+   "think": "Il y a deux demandes. Laquelle se traite sur $I$, laquelle seulement pour $x\\geq1$ ?",
+   "help": {
+    "hints": [
+     "$\\varphi$ est de la forme $\\ln(u)$. Qui est $u$ ?",
+     "Pour encadrer, pars de $x\\geq1$ et construis $\\varphi'(x)$ pas à pas."
+    ],
+    "steps": [
+     [
+      "Écris la condition qui permet de dériver $\\ln(u)$.",
+      "Que vérifies-tu sur $u$ ?",
+      "$u$ est dérivable et $u\\gt0$ sur l'intervalle."
+     ],
+     [
+      "Calcule $\\varphi'(x)$, puis encadre d'abord son dénominateur.",
+      "Quand on passe à l'inverse, que devient le sens de l'inégalité ?",
+      "Il change, à condition que les nombres soient de même signe."
+     ]
+    ],
+    "skill": "compo"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Justifier la dérivabilité",
+     "q": "Pour affirmer que $\\varphi$ est dérivable sur $I$, quel argument suffit ?",
+     "o": [
+      {
+       "t": "$x\\mapsto1+2x$ est dérivable et strictement positive sur $I$",
+       "ok": true
+      },
+      {
+       "t": "$\\varphi$ est continue sur $I$",
+       "err": "cont"
+      },
+      {
+       "t": "$1+2x\\neq0$ pour tout $x$ de $I$",
+       "err": "domaine"
+      },
+      {
+       "t": "$x\\geq1$, donc $1+2x\\geq3$",
+       "err": "intervalle"
+      }
+     ],
+     "ok": "C'est la composée $\\ln(u)$ avec $u\\gt0$. Sur $I$, $x\\gt-\\frac12$ donne bien $1+2x\\gt0$."
+    },
+    {
+     "id": "s2",
+     "type": "valeur",
+     "goal": "Calculer la dérivée",
+     "q": "Calcule $\\varphi'(x)$ sur ta feuille, puis donne $\\varphi'(1)$.",
+     "v": 0.6666666666666666,
+     "show": "$\\frac23$",
+     "traps": [
+      [
+       0.3333333333333333,
+       "derivee"
+      ],
+      [
+       2,
+       "derivee"
+      ]
+     ],
+     "err": "derivee",
+     "ok": "$\\varphi'(x)=\\dfrac{2}{1+2x}$, donc $\\varphi'(1)=\\dfrac23$."
+    },
+    {
+     "id": "s3",
+     "type": "ordre",
+     "goal": "Construire l’encadrement",
+     "q": "Remets l'encadrement dans l'ordre, pour $x\\geq1$.",
+     "items": [
+      "$x\\geq1$",
+      "$1+2x\\geq3\\gt0$",
+      "$0\\lt\\dfrac1{1+2x}\\leq\\dfrac13$",
+      "$0\\lt\\dfrac2{1+2x}\\leq\\dfrac23$"
+     ],
+     "err": "inverse",
+     "ok": "Chaque ligne se déduit de la précédente. Le « $\\gt0$ » de la deuxième ligne autorise le passage à l'inverse."
+    }
+   ],
+   "final": {
+    "q": "Refais le même raisonnement pour $x\\geq4$ : $0\\lt\\varphi'(x)\\leq M$. Quelle est la plus petite valeur de $M$ ?",
+    "v": 0.2222222222222222,
+    "show": "$\\frac29$",
+    "traps": [
+     [
+      0.1111111111111111,
+      "derivee"
+     ],
+     [
+      0.6666666666666666,
+      "inverse"
+     ],
+     [
+      0.25,
+      "inverse"
+     ]
+    ],
+    "err": "inverse",
+    "ok": "$1+2x\\geq9$, donc $0\\lt\\varphi'(x)\\leq\\frac29$, atteint en $x=4$."
+   },
+   "crit": [
+    "J'ai écrit que $1+2x$ est dérivable et strictement positive sur $I$.",
+    "J'ai calculé $\\varphi'(x)$ avec le facteur $2$.",
+    "J'ai justifié le passage à l'inverse."
+   ],
+   "correction": {
+    "idea": "Reconnaître $\\ln(u)$, dériver, puis encadrer le dénominateur avant l'expression entière.",
+    "lines": [
+     [
+      "justification",
+      "$x\\mapsto1+2x$ est dérivable et strictement positive sur $I$, donc $\\varphi$ est dérivable sur $I$.",
+      "Composée $\\ln(u)$ avec $u\\gt0$."
+     ],
+     [
+      "calcul",
+      "$\\varphi'(x)=\\dfrac{2}{1+2x}$",
+      "$(\\ln u)'=\\dfrac{u'}u$ avec $u'=2$."
+     ],
+     [
+      "calcul",
+      "Pour $x\\geq1$ : $1+2x\\geq3\\gt0$, donc $0\\lt\\dfrac{2}{1+2x}\\leq\\dfrac23$.",
+      "L'inverse change le sens entre nombres strictement positifs."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2008R-E4-II-1b",
+   "num": "II – 1) b)",
+   "points": 0.75,
+   "page": 4,
+   "stem": "Vérifier que : $\\varphi(\\alpha)=\\alpha$ et que : $\\varphi(J)\\subset J$",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Étude de fonction",
+    "Point fixe"
+   ],
+   "short": "$J$ est stable par $\\varphi$",
+   "think": "Traduis $\\varphi(J)\\subset J$ par une phrase avec « pour tout $x$ de $J$ ».",
+   "help": {
+    "hints": [
+     "$f(\\alpha)=1$ est une égalité avec un quotient. Multiplie par $\\alpha$.",
+     "Quelle est l'image d'un segment par une fonction continue et croissante ?"
+    ],
+    "steps": [
+     [
+      "Réécris $f(\\alpha)=1$ sans quotient.",
+      "Pourquoi peut-on multiplier par $\\alpha$ ?",
+      "$\\alpha\\geq1$, donc $\\alpha\\neq0$."
+     ],
+     [
+      "Cherche $\\varphi(J)$ à l'aide des variations de $\\varphi$, puis compare ses bornes à celles de $J$.",
+      "Que faut-il savoir sur la borne de gauche ?",
+      "Qu'elle est supérieure ou égale à $1$."
+     ]
+    ],
+    "skill": "image"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Comprendre la demande",
+     "q": "Que faut-il établir pour avoir $\\varphi(J)\\subset J$ ?",
+     "o": [
+      {
+       "t": "Pour tout $x$ de $J$ : $1\\leq\\varphi(x)\\leq\\alpha$",
+       "ok": true
+      },
+      {
+       "t": "$\\varphi(1)\\in J$ et $\\varphi(\\alpha)\\in J$, rien d'autre",
+       "err": "bornes"
+      },
+      {
+       "t": "$\\varphi(J)=J$",
+       "err": "egalite"
+      },
+      {
+       "t": "Il existe $x$ de $J$ tel que $\\varphi(x)\\in J$",
+       "err": "bornes"
+      }
+     ],
+     "ok": "L'inclusion concerne tous les éléments de $J$."
+    },
+    {
+     "id": "s2",
+     "type": "hypotheses",
+     "goal": "Choisir les hypothèses",
+     "q": "Tu veux écrire $\\varphi([1,\\alpha])=[\\varphi(1),\\varphi(\\alpha)]$. Coche ce que le théorème demande, et seulement cela.",
+     "o": [
+      {
+       "t": "$\\varphi$ est continue sur $J$",
+       "need": true,
+       "err": "continuite"
+      },
+      {
+       "t": "$\\varphi$ est croissante sur $J$",
+       "need": true,
+       "err": "sens"
+      },
+      {
+       "t": "$\\varphi(\\alpha)=\\alpha$",
+       "err": "superflu"
+      },
+      {
+       "t": "$\\varphi'(x)\\leq\\frac23$ sur $J$",
+       "err": "superflu"
+      }
+     ],
+     "ok": "Continue et croissante : l'image du segment est le segment des images des bornes. $\\varphi(\\alpha)=\\alpha$ servira juste après."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Conclure",
+     "q": "On obtient $\\varphi(J)=[\\ln3,\\alpha]$. Quel argument termine la preuve ?",
+     "o": [
+      {
+       "t": "$\\ln3\\gt1$, car $3\\gt e$",
+       "ok": true
+      },
+      {
+       "t": "$\\ln3\\gt0$, car $3\\gt1$",
+       "err": "comparaison"
+      },
+      {
+       "t": "$\\ln3\\lt\\alpha$, car $\\varphi$ est croissante",
+       "err": "comparaison"
+      }
+     ],
+     "ok": "$1\\lt\\ln3$ donne $[\\ln3,\\alpha]\\subset[1,\\alpha]$."
+    }
+   ],
+   "final": {
+    "q": "Sur ta feuille, tu as trouvé la borne inférieure de $\\varphi(J)$. Donne sa valeur approchée à $10^{-2}$ près.",
+    "v": 1.0986122886681096,
+    "tol": 0.011,
+    "show": "$\\ln3\\approx1{,}10$",
+    "traps": [
+     [
+      0.47712125471966244,
+      "comparaison"
+     ],
+     [
+      1,
+      "egalite"
+     ]
+    ],
+    "err": "comparaison",
+    "ok": "$\\ln3\\approx1{,}10$. L'image commence un peu après $1$ : c'est bien une inclusion, pas une égalité."
+   },
+   "crit": [
+    "J'ai obtenu $\\varphi(\\alpha)=\\alpha$ à partir de $f(\\alpha)=1$.",
+    "J’ai écrit « continue » et « croissante ».",
+    "J'ai comparé $\\ln3$ à $1$ avec $3\\gt e$."
+   ],
+   "correction": {
+    "idea": "Transformer $f(\\alpha)=1$, puis calculer l'image du segment $J$ grâce aux variations.",
+    "lines": [
+     [
+      "calcul",
+      "$f(\\alpha)=1\\iff\\dfrac{\\ln(1+2\\alpha)}{\\alpha}=1\\iff\\varphi(\\alpha)=\\alpha$",
+      "$\\alpha\\geq1$, donc $\\alpha\\neq0$."
+     ],
+     [
+      "justification",
+      "$\\varphi$ est dérivable, donc continue sur $J$, et $\\varphi'\\gt0$, donc $\\varphi$ est strictement croissante sur $J$.",
+      "Résultat de la question 1) a)."
+     ],
+     [
+      "calcul",
+      "$\\varphi(J)=[\\varphi(1),\\varphi(\\alpha)]=[\\ln3,\\alpha]$",
+      "Image d’un segment par une fonction continue et croissante."
+     ],
+     [
+      "justification",
+      "$3\\gt e$ donne $\\ln3\\gt1$, donc $\\varphi(J)\\subset[1,\\alpha]=J$.",
+      "$\\ln$ est strictement croissante."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2008R-E4-II-2a",
+   "num": "II – 2) a)",
+   "points": 0.5,
+   "page": 4,
+   "stem": "Montrer que : $\\left(\\forall n\\geq0\\right)\\ ;\\ u_n\\in J$",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Suites (récurrence)"
+   ],
+   "short": "$u_n$ reste dans $J$",
+   "before": "On considère la suite $(u_n)_{n\\in\\mathbb N}$ définie par $u_0=1$ et $u_{n+1}=\\ln(1+2u_n)$ pour tout $n\\geq0$.",
+   "think": "Quel lien y a-t-il entre $u_{n+1}$ et $\\varphi$ ? Quel type de preuve convient à « pour tout $n$ » ?",
+   "help": {
+    "hints": [
+     "$u_{n+1}=\\varphi(u_n)$.",
+     "La question précédente est faite pour l'hérédité."
+    ],
+    "steps": [
+     [
+      "Vérifie la propriété pour $u_0$.",
+      "Pourquoi $1\\in J$ ?",
+      "$J=[1,\\alpha]$ contient sa borne $1$."
+     ],
+     [
+      "Fixe $n$, suppose $u_n\\in J$, puis applique $\\varphi$.",
+      "Dans quel ensemble se trouve alors $\\varphi(u_n)$ ?",
+      "Dans $\\varphi(J)$. Relie-le à $J$."
+     ]
+    ],
+    "skill": "rec"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "ordre",
+     "goal": "Reconstruire la preuve",
+     "q": "Remets la démonstration dans l’ordre.",
+     "items": [
+      "$u_0=1$ et $1\\in[1,\\alpha]$, donc $u_0\\in J$.",
+      "Soit $n\\in\\mathbb N$. On suppose que $u_n\\in J$.",
+      "$u_{n+1}=\\varphi(u_n)$, donc $u_{n+1}\\in\\varphi(J)$.",
+      "Or $\\varphi(J)\\subset J$, donc $u_{n+1}\\in J$.",
+      "Par récurrence, $u_n\\in J$ pour tout $n\\geq0$."
+     ],
+     "err": "heredite",
+     "ok": "Premier rang, hypothèse à un rang fixé, passage au rang suivant, conclusion."
+    },
+    {
+     "id": "s2",
+     "type": "ligne",
+     "goal": "Trouver l’erreur",
+     "q": "Un élève a écrit cette preuve. Quelle ligne contient une erreur de logique ?",
+     "lines": [
+      {
+       "t": "$u_0=1$, donc $u_0\\in J$.",
+       "err": "egalite"
+      },
+      {
+       "t": "Supposons que $u_n\\in J$ pour tout $n\\in\\mathbb N$.",
+       "ok": true
+      },
+      {
+       "t": "Alors $u_{n+1}=\\varphi(u_n)\\in\\varphi(J)\\subset J$.",
+       "err": "stable"
+      },
+      {
+       "t": "Par récurrence, $u_n\\in J$ pour tout $n\\in\\mathbb N$.",
+       "err": "heredite"
+      }
+     ],
+     "ok": "Cette phrase suppose déjà le résultat à démontrer.",
+     "why": {
+      "q": "Qu’est-ce qui ne va pas dans cette ligne ?",
+      "o": [
+       {
+        "t": "Elle suppose ce que l’on veut démontrer",
+        "ok": true
+       },
+       {
+        "t": "Il faudrait aussi vérifier $n=1$",
+        "err": "heredite"
+       },
+       {
+        "t": "Il faudrait supposer $u_{n+1}\\in J$",
+        "err": "heredite"
+       }
+      ],
+      "ok": "On écrit : « Soit $n\\in\\mathbb N$ tel que $u_n\\in J$ »."
+     }
+    }
+   ],
+   "final": {
+    "q": "Calcule $u_2$ et donne sa valeur approchée à $10^{-2}$ près.",
+    "v": 1.1622831138840004,
+    "tol": 0.006,
+    "show": "$u_2\\approx1{,}16$",
+    "traps": [
+     [
+      1.0986122886681096,
+      "stable",
+      "C'est $u_1$. Il faut appliquer $\\varphi$ encore une fois."
+     ],
+     [
+      1.6094379124341003,
+      "stable"
+     ]
+    ],
+    "err": "stable",
+    "ok": "$u_1=\\ln3\\approx1{,}10$ et $u_2=\\ln(1+2\\ln3)\\approx1{,}16$. Les deux sont bien entre $1$ et $\\alpha$."
+   },
+   "crit": [
+    "J’ai vérifié le premier rang.",
+    "J'ai fixé $n$ avant de supposer $u_n\\in J$.",
+    "J'ai cité $\\varphi(J)\\subset J$."
+   ],
+   "correction": {
+    "idea": "$J$ est stable par $\\varphi$ : une fois dedans, la suite n'en sort plus.",
+    "lines": [
+     [
+      "justification",
+      "$u_0=1\\in[1,\\alpha]=J$.",
+      "Premier rang."
+     ],
+     [
+      "justification",
+      "Soit $n\\in\\mathbb N$ tel que $u_n\\in J$. Alors $u_{n+1}=\\varphi(u_n)\\in\\varphi(J)$.",
+      "Un seul rang fixé."
+     ],
+     [
+      "justification",
+      "$\\varphi(J)\\subset J$, donc $u_{n+1}\\in J$.",
+      "Question 1) b)."
+     ],
+     [
+      "justification",
+      "Donc $u_n\\in J$ pour tout $n\\geq0$.",
+      "Principe de récurrence."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2008R-E4-II-2b",
+   "num": "II – 2) b)",
+   "points": 0.5,
+   "page": 4,
+   "stem": "Montrer que : $\\left(\\forall n\\geq0\\right)\\ ;\\ \\left|u_n-\\alpha\\right|\\leq\\left(\\dfrac23\\right)^n$",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "TAF",
+    "Suites"
+   ],
+   "short": "Majorer l’écart avec le TAF",
+   "before": "Rappel : $u_0=1$ et $u_{n+1}=\\ln(1+2u_n)$.",
+   "think": "Compare d'abord $|u_{n+1}-\\alpha|$ et $|u_n-\\alpha|$. Que sais-tu de $\\varphi'$ sur $J$ ?",
+   "help": {
+    "hints": [
+     "Écris $u_{n+1}-\\alpha$ avec $\\varphi$ seulement, grâce à $\\varphi(\\alpha)=\\alpha$.",
+     "Tu as une différence $\\varphi(a)-\\varphi(b)$ et une majoration de $\\varphi'$."
+    ],
+    "steps": [
+     [
+      "Traite à part le cas $u_n=\\alpha$. Sinon, cherche le théorème qui relie $\\varphi(u_n)-\\varphi(\\alpha)$ à $u_n-\\alpha$.",
+      "Quelles hypothèses vas-tu écrire ?",
+      "Continuité sur le segment fermé, dérivabilité sur l'intervalle ouvert."
+     ],
+     [
+      "Situe $c$, puis majore $|\\varphi'(c)|$.",
+      "Pourquoi a-t-on besoin de $u_n\\in J$ ?",
+      "Pour que $c$ soit dans la zone où la majoration de $\\varphi'$ est vraie."
+     ],
+     [
+      "Passe d'un rang au suivant, jusqu'à $u_0$.",
+      "Que sais-tu de $\\alpha-1$ ?",
+      "$\\alpha\\in[1,2]$. À toi d'en déduire une majoration."
+     ]
+    ],
+    "skill": "taf"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Choisir le théorème",
+     "q": "On veut comparer $|u_{n+1}-\\alpha|$ à $|u_n-\\alpha|$. Quel outil choisis-tu ?",
+     "o": [
+      {
+       "t": "Le théorème des accroissements finis appliqué à $\\varphi$",
+       "ok": true
+      },
+      {
+       "t": "Le théorème des valeurs intermédiaires appliqué à $\\varphi$",
+       "err": "tvitaf"
+      },
+      {
+       "t": "Le théorème de Rolle appliqué à $\\varphi$",
+       "err": "rolle"
+      },
+      {
+       "t": "Le théorème de la convergence monotone",
+       "err": "objectif"
+      }
+     ],
+     "ok": "Le TAF transforme une information sur la dérivée en information sur un écart.",
+     "why": {
+      "q": "Qu’est-ce qui te conduit à ce théorème ?",
+      "o": [
+       {
+        "t": "Une différence $\\varphi(u_n)-\\varphi(\\alpha)$ et une majoration de $\\varphi'$",
+        "ok": true
+       },
+       {
+        "t": "$\\varphi(u_n)=\\varphi(\\alpha)$",
+        "err": "rolle"
+       },
+       {
+        "t": "On cherche un antécédent de $\\alpha$ par $\\varphi$",
+        "err": "tvitaf"
+       }
+      ],
+      "ok": "$u_{n+1}-\\alpha=\\varphi(u_n)-\\varphi(\\alpha)$ : voilà la différence d'images."
+     }
+    },
+    {
+     "id": "s2",
+     "type": "hypotheses",
+     "goal": "Vérifier les hypothèses",
+     "q": "On suppose $u_n\\neq\\alpha$. Coche les hypothèses du TAF sur $[u_n,\\alpha]$, et seulement elles.",
+     "o": [
+      {
+       "t": "$\\varphi$ est continue sur $[u_n,\\alpha]$",
+       "need": true,
+       "err": "continuite"
+      },
+      {
+       "t": "$\\varphi$ est dérivable sur $\\left]u_n,\\alpha\\right[$",
+       "need": true,
+       "err": "derivable"
+      },
+      {
+       "t": "$\\varphi(u_n)=\\varphi(\\alpha)$",
+       "err": "rolle"
+      },
+      {
+       "t": "$\\varphi$ est dérivable en $u_n$ et en $\\alpha$",
+       "err": "bords"
+      }
+     ],
+     "ok": "$\\varphi$ est dérivable sur $I$, donc continue sur $I$ : les deux hypothèses sont vraies sur $[u_n,\\alpha]\\subset I$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Situer $c$",
+     "q": "Le TAF donne $\\varphi(u_n)-\\varphi(\\alpha)=\\varphi'(c)(u_n-\\alpha)$. Pourquoi a-t-on $0\\lt\\varphi'(c)\\leq\\frac23$ ?",
+     "o": [
+      {
+       "t": "$u_n\\lt c\\lt\\alpha$ et $u_n\\geq1$, donc $c\\geq1$",
+       "ok": true
+      },
+      {
+       "t": "$c$ est le milieu de $[u_n,\\alpha]$",
+       "err": "quelconque"
+      },
+      {
+       "t": "$c\\in I$ et $\\varphi'\\leq\\frac23$ sur $I$",
+       "err": "intervalle"
+      },
+      {
+       "t": "On peut choisir $c=1$",
+       "err": "quelconque"
+      }
+     ],
+     "ok": "C'est ici que sert la question précédente : $u_n\\in J$ garantit $c\\geq1$."
+    },
+    {
+     "id": "s4",
+     "type": "ordre",
+     "goal": "Enchaîner jusqu’à la conclusion",
+     "q": "Remets les étapes dans l’ordre.",
+     "items": [
+      "$|u_{n+1}-\\alpha|=|\\varphi(u_n)-\\varphi(\\alpha)|$",
+      "$=|\\varphi'(c)|\\,|u_n-\\alpha|$",
+      "$\\leq\\dfrac23\\,|u_n-\\alpha|$",
+      "Par récurrence : $|u_n-\\alpha|\\leq\\left(\\dfrac23\\right)^n|u_0-\\alpha|$",
+      "$|u_0-\\alpha|=\\alpha-1\\leq1$, d'où $|u_n-\\alpha|\\leq\\left(\\dfrac23\\right)^n$"
+     ],
+     "err": "chaine",
+     "ok": "Égalité du TAF, majoration de $\\varphi'(c)$, puis récurrence jusqu'à $u_0$."
+    }
+   ],
+   "final": {
+    "q": "Avec cette inégalité, quel est le plus petit entier $n$ qui garantit $|u_n-\\alpha|\\leq10^{-2}$ ?",
+    "v": 12,
+    "show": "$12$",
+    "traps": [
+     [
+      11,
+      "arrondi"
+     ],
+     [
+      11.357747174535143,
+      "arrondi"
+     ]
+    ],
+    "err": "arrondi",
+    "ok": "$\\left(\\frac23\\right)^{11}\\approx0{,}0116$ et $\\left(\\frac23\\right)^{12}\\approx0{,}0077$. À partir de $n=12$, l'écart est garanti."
+   },
+   "crit": [
+    "J'ai traité le cas $u_n=\\alpha$.",
+    "J’ai écrit les deux hypothèses du TAF.",
+    "J'ai dit pourquoi $c\\geq1$.",
+    "J'ai majoré $|u_0-\\alpha|$ par $1$."
+   ],
+   "correction": {
+    "idea": "Une dérivée plus petite que $\\frac23$ rapproche les images : à chaque étape, l'écart à $\\alpha$ est multiplié par $\\frac23$ au plus.",
+    "lines": [
+     [
+      "justification",
+      "Si $u_n=\\alpha$, alors $u_{n+1}=\\alpha$ et l'inégalité $|u_{n+1}-\\alpha|\\leq\\frac23|u_n-\\alpha|$ est vraie.",
+      "$\\varphi(\\alpha)=\\alpha$."
+     ],
+     [
+      "justification",
+      "Sinon $u_n\\lt\\alpha$. $\\varphi$ est continue sur $[u_n,\\alpha]$ et dérivable sur $\\left]u_n,\\alpha\\right[$ : il existe $c\\in\\left]u_n,\\alpha\\right[$ tel que $\\varphi(u_n)-\\varphi(\\alpha)=\\varphi'(c)(u_n-\\alpha)$.",
+      "Théorème des accroissements finis."
+     ],
+     [
+      "justification",
+      "$c\\gt u_n\\geq1$, donc $0\\lt\\varphi'(c)\\leq\\frac23$.",
+      "$u_n\\in J$ et question 1) a)."
+     ],
+     [
+      "calcul",
+      "$|u_{n+1}-\\alpha|\\leq\\dfrac23\\,|u_n-\\alpha|$",
+      "On prend les valeurs absolues, avec $\\varphi(u_n)=u_{n+1}$ et $\\varphi(\\alpha)=\\alpha$."
+     ],
+     [
+      "calcul",
+      "Par récurrence, $|u_n-\\alpha|\\leq\\left(\\dfrac23\\right)^n|u_0-\\alpha|$.",
+      "Au rang $0$, c'est une égalité ; puis on multiplie par $\\frac23$ à chaque rang."
+     ],
+     [
+      "calcul",
+      "$|u_0-\\alpha|=\\alpha-1\\leq1$, donc $|u_n-\\alpha|\\leq\\left(\\dfrac23\\right)^n$.",
+      "$\\alpha\\in[1,2]$."
+     ]
+    ],
+    "other": "L'inégalité des accroissements finis raccourcit la rédaction : $|\\varphi'|\\leq\\frac23$ sur $J$ donne directement $|\\varphi(u_n)-\\varphi(\\alpha)|\\leq\\frac23|u_n-\\alpha|$, sans parler de $c$ ni du cas $u_n=\\alpha$."
+   }
+  },
+  {
+   "id": "2008R-E4-II-2c",
+   "num": "II – 2) c)",
+   "points": 0.5,
+   "page": 4,
+   "stem": "En déduire que la suite $\\left(u_n\\right)_{n\\in\\mathbb{N}}$ est convergente et déterminer sa limite.",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Suites (convergence)"
+   ],
+   "short": "Convergence et limite",
+   "before": "On vient de montrer que $|u_n-\\alpha|\\leq\\left(\\dfrac23\\right)^n$ pour tout $n\\geq0$.",
+   "think": "« En déduire » : quel résultat précédent vas-tu utiliser, et quel théorème ?",
+   "help": {
+    "hints": [
+     "Encadre $|u_n-\\alpha|$ entre deux suites.",
+     "Que vaut $\\lim\\left(\\frac23\\right)^n$ ?"
+    ],
+    "steps": [
+     [
+      "Écris un encadrement complet, avec la borne de gauche.",
+      "Quelle est la borne de gauche ?",
+      "$0$, car une valeur absolue est positive."
+     ],
+     [
+      "Justifie la limite de la borne de droite, puis conclus.",
+      "Sur quel nombre porte la condition ?",
+      "Sur la raison $\\frac23$."
+     ]
+    ],
+    "skill": "squeeze"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Choisir l’argument",
+     "q": "Quel raisonnement prouve que $(u_n)$ converge vers $\\alpha$ ?",
+     "o": [
+      {
+       "t": "$0\\leq|u_n-\\alpha|\\leq\\left(\\frac23\\right)^n$ et $\\left(\\frac23\\right)^n\\to0$",
+       "ok": true
+      },
+      {
+       "t": "$u_n\\in[1,\\alpha]$ : la suite est bornée, donc elle converge",
+       "err": "bornee"
+      },
+      {
+       "t": "$\\varphi$ est continue et $\\varphi(\\alpha)=\\alpha$, donc la limite est $\\alpha$",
+       "err": "pointfixe"
+      },
+      {
+       "t": "$\\left(\\frac23\\right)^n$ décroît, donc $(u_n)$ décroît vers $\\alpha$",
+       "err": "transfert"
+      }
+     ],
+     "ok": "L’encadrement donne la convergence et la limite en même temps.",
+     "why": {
+      "q": "Pourquoi $\\left(\\frac23\\right)^n$ tend-elle vers $0$ ?",
+      "o": [
+       {
+        "t": "Car $-1\\lt\\frac23\\lt1$",
+        "ok": true
+       },
+       {
+        "t": "Car elle est décroissante et positive",
+        "err": "puissance"
+       },
+       {
+        "t": "Car $n$ tend vers $+\\infty$",
+        "err": "puissance"
+       }
+      ],
+      "ok": "C'est la condition du cours pour $\\lim q^n=0$."
+     }
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Comparer deux méthodes",
+     "q": "Autre chemin : on montre que $(u_n)$ est croissante et majorée par $\\alpha$. Que faut-il ajouter pour trouver la limite ?",
+     "o": [
+      {
+       "t": "$\\varphi$ est continue, donc la limite $\\ell$ vérifie $\\varphi(\\ell)=\\ell$, et $\\alpha$ est la seule solution dans $J$",
+       "ok": true
+      },
+      {
+       "t": "Rien : elle est majorée par $\\alpha$, donc sa limite est $\\alpha$",
+       "err": "majorant"
+      },
+      {
+       "t": "Rien : $\\varphi(\\alpha)=\\alpha$ suffit",
+       "err": "pointfixe"
+      }
+     ],
+     "ok": "Cette méthode est juste, mais elle ne donne pas la vitesse. L'inégalité de la question précédente fait tout d'un coup."
+    }
+   ],
+   "final": {
+    "q": "D'après la question précédente, $u_{12}$ approche $\\alpha$ à $10^{-2}$ près. Calcule $u_{12}$ et arrondis à $10^{-2}$.",
+    "v": 1.2564,
+    "tol": 0.006,
+    "show": "$u_{12}\\approx1{,}26$",
+    "traps": [
+     [
+      1.3,
+      "arrondi",
+      "$1{,}3$ est la valeur donnée dans la partie I pour tracer la courbe. Ici, on demande deux décimales."
+     ],
+     [
+      1,
+      "pointfixe",
+      "C'est $u_0$. Applique $\\varphi$ douze fois avec la touche « réponse » de ta calculatrice."
+     ]
+    ],
+    "err": "arrondi",
+    "ok": "$\\alpha\\approx1{,}26$. Le sujet arrondit à $1{,}3$ pour tracer la courbe."
+   },
+   "crit": [
+    "J'ai écrit l'encadrement avec $0$ à gauche.",
+    "J'ai justifié $\\left(\\frac23\\right)^n\\to0$ par $-1\\lt\\frac23\\lt1$.",
+    "J’ai conclu sur la convergence et sur la limite."
+   ],
+   "correction": {
+    "idea": "L'écart à $\\alpha$ est coincé entre $0$ et une suite qui tend vers $0$.",
+    "lines": [
+     [
+      "justification",
+      "$-1\\lt\\dfrac23\\lt1$, donc $\\lim\\limits_{n\\to+\\infty}\\left(\\dfrac23\\right)^n=0$.",
+      "Limite de $q^n$."
+     ],
+     [
+      "justification",
+      "$0\\leq|u_n-\\alpha|\\leq\\left(\\dfrac23\\right)^n$, donc $\\lim\\limits_{n\\to+\\infty}|u_n-\\alpha|=0$.",
+      "Limite par encadrement."
+     ],
+     [
+      "calcul",
+      "$(u_n)$ est convergente et $\\lim\\limits_{n\\to+\\infty}u_n=\\alpha$.",
+      "$u_n\\to\\alpha\\iff|u_n-\\alpha|\\to0$."
+     ]
+    ]
+   }
+  }
+ ]
+}
