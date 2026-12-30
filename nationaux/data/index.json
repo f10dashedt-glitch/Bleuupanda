@@ -243,5 +243,85 @@
    }
   ],
   "points": 2
+ },
+ {
+  "id": "2011R-E4",
+  "year": 2011,
+  "session": "rattrapage",
+  "exercise": "Exercice 4, sans la question 4 (intégrale)",
+  "title": "$x+\\ln x$ : bijection et suite de solutions",
+  "questions": [
+   {
+    "id": "2011R-E4-1",
+    "num": "Ex. 4 – 1-",
+    "short": "Quatre limites"
+   },
+   {
+    "id": "2011R-E4-2a",
+    "num": "Ex. 4 – 2- a)",
+    "short": "Tableau de variations de $f$"
+   },
+   {
+    "id": "2011R-E4-2b",
+    "num": "Ex. 4 – 2- b)",
+    "short": "$f$ est une bijection"
+   },
+   {
+    "id": "2011R-E4-3",
+    "num": "Ex. 4 – 3-",
+    "short": "Construire $(C)$ et $(C')$"
+   },
+   {
+    "id": "2011R-E4-5a",
+    "num": "Ex. 4 – 5- a)",
+    "short": "Existence et unicité de $x_n$"
+   },
+   {
+    "id": "2011R-E4-5b",
+    "num": "Ex. 4 – 5- b)",
+    "short": "$x_1$ et limite de $(x_n)$"
+   },
+   {
+    "id": "2011R-E4-6a",
+    "num": "Ex. 4 – 6- a)",
+    "short": "Montrer que $x_n\\leq n$"
+   },
+   {
+    "id": "2011R-E4-6b",
+    "num": "Ex. 4 – 6- b)",
+    "short": "Montrer que $n-\\ln n\\leq x_n$"
+   },
+   {
+    "id": "2011R-E4-6c",
+    "num": "Ex. 4 – 6- c)",
+    "short": "Deux limites"
+   }
+  ],
+  "points": 5
+ },
+ {
+  "id": "2011R-E5",
+  "year": 2011,
+  "session": "rattrapage",
+  "exercise": "Exercice 5, questions 1, 2 et 3) a)",
+  "title": "Une suite de racines de polynômes",
+  "questions": [
+   {
+    "id": "2011R-E5-1",
+    "num": "Ex. 5 – 1-",
+    "short": "Existence et unicité de $\\alpha_n$"
+   },
+   {
+    "id": "2011R-E5-2",
+    "num": "Ex. 5 – 2-",
+    "short": "Monotonie et convergence de $(\\alpha_n)$"
+   },
+   {
+    "id": "2011R-E5-3a",
+    "num": "Ex. 5 – 3- a)",
+    "short": "Une somme géométrique"
+   }
+  ],
+  "points": 1.75
  }
 ]

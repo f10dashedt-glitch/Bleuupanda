@@ -1,0 +1,685 @@
+{
+ "v": 1,
+ "id": "2011R-E5",
+ "year": 2011,
+ "session": "rattrapage",
+ "exercise": "Exercice 5, questions 1, 2 et 3) a)",
+ "code": "RS24",
+ "track": "2 Bac Sciences Mathématiques A et B",
+ "title": "Une suite de racines de polynômes",
+ "sources": {
+  "subject": "Sujet officiel en arabe, page 4. Traduction française non officielle, comparée au sujet. Les symboles ℝ et ℕ*, absents du fichier officiel, ont été rétablis d’après une autre copie du sujet.",
+  "correction": "Éléments de réponse officiels (RR24, page 2), traduits et comparés à l’original : ils donnent surtout le barème. Les explications détaillées sont rédigées par BleuPanda et vérifiées par le calcul."
+ },
+ "context": [
+  "$n$ est un entier naturel non nul et $f_n$ est la fonction définie sur $\\mathbb R$ par : $f_n(x)=-1+x+\\dfrac{x^2}2+\\dots+\\dfrac{x^n}n$."
+ ],
+ "skills": {},
+ "errors": {
+  "derpoly": {
+   "type": "Dérivée du polynôme",
+   "skill": "oper",
+   "cause": "Tu as peut-être oublié de simplifier $\\left(\\dfrac{x^k}k\\right)'$, ou perdu le dernier terme.",
+   "diag": {
+    "q": "Que vaut $\\left(\\dfrac{x^5}5\\right)'$ ?",
+    "o": [
+     {
+      "t": "$x^4$",
+      "ok": true
+     },
+     {
+      "t": "$5x^4$",
+      "skill": "oper"
+     },
+     {
+      "t": "$\\dfrac{x^4}5$",
+      "skill": "oper"
+     }
+    ]
+   }
+  },
+  "horsint": {
+   "type": "Monotonie sur un intervalle trop grand",
+   "skill": "mono",
+   "cause": "Tu as peut-être étendu à $\\mathbb R$ un signe vrai seulement pour $x\\geq0$.",
+   "diag": {
+    "q": "$f_2'(x)=1+x$. Quel est son signe en $x=-3$ ?",
+    "o": [
+     {
+      "t": "Négatif",
+      "ok": true
+     },
+     {
+      "t": "Positif",
+      "skill": "mono"
+     },
+     {
+      "t": "Nul",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "casun": {
+   "type": "Rôle de $n\\geq2$",
+   "skill": "tvi",
+   "cause": "Tu as peut-être oublié de tester $n=1$ : $f_1(x)=-1+x$.",
+   "diag": {
+    "q": "Quelle est la solution de $f_1(x)=0$ ?",
+    "o": [
+     {
+      "t": "$1$, qui n'est pas dans $\\left]0,1\\right[$",
+      "ok": true
+     },
+     {
+      "t": "$0$",
+      "skill": "tvi"
+     },
+     {
+      "t": "Il n’y en a pas",
+      "skill": "tvi"
+     }
+    ]
+   }
+  },
+  "quadra": {
+   "type": "Équation du second degré",
+   "skill": "ineg",
+   "cause": "Tu as peut-être gardé la mauvaise solution, ou fait une erreur dans le discriminant.",
+   "diag": {
+    "q": "$\\alpha_2$ est dans $\\left]0,1\\right[$. Laquelle peut convenir ?",
+    "o": [
+     {
+      "t": "$-1+\\sqrt3$",
+      "ok": true
+     },
+     {
+      "t": "$-1-\\sqrt3$",
+      "skill": "ineg"
+     },
+     {
+      "t": "$1+\\sqrt3$",
+      "skill": "ineg"
+     }
+    ]
+   }
+  },
+  "terme": {
+   "type": "De $f_n$ à $f_{n+1}$",
+   "skill": "rang",
+   "cause": "Tu as peut-être oublié ce qu'on ajoute quand $n$ devient $n+1$.",
+   "diag": {
+    "q": "$S_n=1+2+\\dots+n$. Que vaut $S_{n+1}$ ?",
+    "o": [
+     {
+      "t": "$S_n+(n+1)$",
+      "ok": true
+     },
+     {
+      "t": "$S_n+n$",
+      "skill": "rang"
+     },
+     {
+      "t": "$S_n+1$",
+      "skill": "rang"
+     }
+    ]
+   }
+  },
+  "valeurs": {
+   "type": "Valeur de $f_{n+1}(\\alpha_n)$",
+   "skill": "rang",
+   "cause": "Tu as peut-être cru que $\\alpha_n$ annule aussi $f_{n+1}$.",
+   "diag": {
+    "q": "$\\alpha_n$ annule quelle fonction ?",
+    "o": [
+     {
+      "t": "$f_n$ seulement",
+      "ok": true
+     },
+     {
+      "t": "$f_n$ et $f_{n+1}$",
+      "skill": "rang"
+     },
+     {
+      "t": "Toutes les fonctions $f_k$",
+      "skill": "rang"
+     }
+    ]
+   }
+  },
+  "compte": {
+   "type": "Nombre de termes",
+   "skill": "somme",
+   "cause": "Tu as peut-être compté les termes avec le dernier exposant, en oubliant que le premier est $t^0$.",
+   "diag": {
+    "q": "Combien de termes dans $1+t+t^2+t^3$ ?",
+    "o": [
+     {
+      "t": "$4$",
+      "ok": true
+     },
+     {
+      "t": "$3$",
+      "skill": "somme"
+     },
+     {
+      "t": "$5$",
+      "skill": "somme"
+     }
+    ]
+   }
+  },
+  "raison": {
+   "type": "Condition sur la raison",
+   "skill": "somme",
+   "cause": "Tu as peut-être oublié pourquoi l'énoncé demande $t\\neq1$.",
+   "diag": {
+    "q": "Quel dénominateur apparaît dans la formule ?",
+    "o": [
+     {
+      "t": "$1-t$",
+      "ok": true
+     },
+     {
+      "t": "$t$",
+      "skill": "somme"
+     },
+     {
+      "t": "$1-t^n$",
+      "skill": "somme"
+     }
+    ]
+   }
+  }
+ },
+ "ai": {
+  "beforeTry": "indice",
+  "afterTry": "explication",
+  "afterCorrection": "complet",
+  "never": [
+   "donner la réponse d’une question suivante",
+   "donner la réponse finale avant l’essai de l’élève"
+  ]
+ },
+ "questions": [
+  {
+   "id": "2011R-E5-1",
+   "num": "Ex. 5 – 1-",
+   "points": 0.5,
+   "page": 4,
+   "stem": "Montrer que pour $n\\geq2$, il existe un unique réel $\\alpha_n$ de l'intervalle $\\left]0,1\\right[$ tel que : $f_n\\left(\\alpha_n\\right)=0$",
+   "official": {
+    "kind": "elements",
+    "text": "Existence et unicité de $\\alpha_n$ — 0,5 pt"
+   },
+   "themes": [
+    "Continuité (TVI)",
+    "Dérivation"
+   ],
+   "short": "Existence et unicité de $\\alpha_n$",
+   "think": "On cherche un zéro dans un intervalle ouvert. Quelles valeurs calculer ? Où sert $n\\geq2$ ?",
+   "help": {
+    "hints": [
+     "Calcule $f_n(0)$ et $f_n(1)$.",
+     "Pour l'unicité, dérive $f_n$ terme à terme."
+    ],
+    "steps": [
+     [
+      "Dérive et donne le signe de $f_n'$ sur $[0,1]$.",
+      "Que devient $\\dfrac{x^k}k$ ?",
+      "Le dénominateur se simplifie."
+     ],
+     [
+      "Compare $f_n(1)$ à $0$.",
+      "Que se passe-t-il pour $n=1$ ?",
+      "Teste-le : cela explique l'hypothèse sur $n$."
+     ]
+    ],
+    "skill": "tvi"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Dériver",
+     "q": "Quelle est la dérivée de $f_n$ ?",
+     "o": [
+      {
+       "t": "$f_n'(x)=1+x+x^2+\\dots+x^{n-1}$",
+       "ok": true
+      },
+      {
+       "t": "$f_n'(x)=1+x+x^2+\\dots+x^n$",
+       "err": "derpoly"
+      },
+      {
+       "t": "$f_n'(x)=1+\\dfrac x2+\\dots+\\dfrac{x^{n-1}}n$",
+       "err": "derpoly"
+      },
+      {
+       "t": "$f_n'(x)=1+2x+\\dots+nx^{n-1}$",
+       "err": "derpoly"
+      }
+     ],
+     "ok": "Sur $[0,1]$, $f_n'(x)\\geq1\\gt0$."
+    },
+    {
+     "id": "s2",
+     "type": "hypotheses",
+     "goal": "Réunir les hypothèses",
+     "q": "Coche ce qui donne un unique zéro dans $\\left]0,1\\right[$, et seulement cela.",
+     "o": [
+      {
+       "t": "$f_n$ est continue sur $[0,1]$",
+       "need": true,
+       "err": "oublicont"
+      },
+      {
+       "t": "$f_n$ est strictement croissante sur $[0,1]$",
+       "need": true,
+       "err": "unicite"
+      },
+      {
+       "t": "$f_n(0)\\lt0\\lt f_n(1)$",
+       "need": true,
+       "err": "encadre"
+      },
+      {
+       "t": "$f_n$ est strictement croissante sur $\\mathbb R$",
+       "err": "horsint"
+      }
+     ],
+     "ok": "$f_n(0)=-1$ et $f_n(1)=\\dfrac12+\\dots+\\dfrac1n$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Utiliser $n\\geq2$",
+     "q": "Où sert l'hypothèse $n\\geq2$ ?",
+     "o": [
+      {
+       "t": "À avoir $f_n(1)\\gt0$, donc $\\alpha_n\\neq1$",
+       "ok": true
+      },
+      {
+       "t": "À rendre $f_n$ continue",
+       "err": "casun"
+      },
+      {
+       "t": "À avoir $f_n(0)\\lt0$",
+       "err": "casun"
+      }
+     ],
+     "ok": "Pour $n=1$, $f_1(1)=0$ : le zéro serait la borne $1$."
+    }
+   ],
+   "final": {
+    "q": "Calcule $\\alpha_2$ à $10^{-2}$ près : c'est la solution de $-1+x+\\dfrac{x^2}2=0$ dans $\\left]0,1\\right[$.",
+    "v": 0.7320508075688772,
+    "show": "$\\sqrt3-1\\approx0{,}73$",
+    "traps": [
+     [
+      -2.732050807568877,
+      "quadra"
+     ],
+     [
+      2.732050807568877,
+      "quadra"
+     ],
+     [
+      0.5,
+      "quadra"
+     ],
+     [
+      0.6180339887498949,
+      "quadra"
+     ]
+    ],
+    "err": "quadra",
+    "ok": "$x^2+2x-2=0$ donne $x=-1\\pm\\sqrt3$, et seule $-1+\\sqrt3$ est dans $\\left]0,1\\right[$."
+   },
+   "crit": [
+    "J'ai calculé $f_n'$ et son signe sur $[0,1]$.",
+    "J'ai justifié $f_n(1)\\gt0$ avec $n\\geq2$.",
+    "J’ai cité la continuité."
+   ],
+   "correction": {
+    "idea": "TVI et stricte monotonie sur $[0,1]$.",
+    "lines": [
+     [
+      "calcul",
+      "$f_n'(x)=1+x+\\dots+x^{n-1}\\gt0$ sur $[0,1]$",
+      "$\\left(\\dfrac{x^k}k\\right)'=x^{k-1}$, et $x\\geq0$."
+     ],
+     [
+      "justification",
+      "$f_n$ est continue et strictement croissante sur $[0,1]$.",
+      "Fonction polynôme et signe de la dérivée."
+     ],
+     [
+      "calcul",
+      "$f_n(0)=-1\\lt0$ et $f_n(1)=\\dfrac12+\\dots+\\dfrac1n\\gt0$",
+      "$n\\geq2$ ; les termes $-1$ et $1$ se compensent."
+     ],
+     [
+      "justification",
+      "Il existe un unique $\\alpha_n\\in\\left]0,1\\right[$ tel que $f_n(\\alpha_n)=0$.",
+      "Théorème des valeurs intermédiaires et stricte monotonie."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2011R-E5-2",
+   "num": "Ex. 5 – 2-",
+   "points": 0.75,
+   "page": 4,
+   "stem": "Montrer que la suite $\\left(\\alpha_n\\right)_{n\\geq2}$ est strictement décroissante, puis en déduire qu'elle est convergente. (On pose $\\ell=\\lim\\limits_{n\\to+\\infty}\\alpha_n$)",
+   "official": {
+    "kind": "elements",
+    "text": "La suite est strictement décroissante — 0,5 pt<br>La suite est minorée — 0,25 pt"
+   },
+   "themes": [
+    "Suites implicites (monotonie, convergence)"
+   ],
+   "short": "Monotonie et convergence de $(\\alpha_n)$",
+   "before": "Pour $n\\geq2$, $\\alpha_n$ est l'unique réel de $\\left]0,1\\right[$ tel que $f_n(\\alpha_n)=0$.",
+   "think": "Compare les images de $\\alpha_n$ et $\\alpha_{n+1}$ par la même fonction. Laquelle choisir ?",
+   "help": {
+    "hints": [
+     "Écris $f_{n+1}$ à partir de $f_n$.",
+     "Calcule $f_{n+1}(\\alpha_n)$."
+    ],
+    "steps": [
+     [
+      "Trouve le terme ajouté quand on passe de $n$ à $n+1$.",
+      "Est-il positif en $\\alpha_n$ ?",
+      "Oui, car $\\alpha_n\\gt0$."
+     ],
+     [
+      "Compare $f_{n+1}(\\alpha_n)$ à $f_{n+1}(\\alpha_{n+1})$ et reviens aux antécédents.",
+      "Que faut-il encore pour la convergence ?",
+      "Un minorant."
+     ]
+    ],
+    "skill": "mono"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Relier $f_{n+1}$ et $f_n$",
+     "q": "Quelle relation est vraie ?",
+     "o": [
+      {
+       "t": "$f_{n+1}(x)=f_n(x)+\\dfrac{x^{n+1}}{n+1}$",
+       "ok": true
+      },
+      {
+       "t": "$f_{n+1}(x)=f_n(x)+\\dfrac{x^n}n$",
+       "err": "terme"
+      },
+      {
+       "t": "$f_{n+1}(x)=x\\,f_n(x)$",
+       "err": "terme"
+      },
+      {
+       "t": "$f_{n+1}(x)=f_n(x)+x^{n+1}$",
+       "err": "terme"
+      }
+     ],
+     "ok": "On ajoute un seul terme."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Comparer",
+     "q": "Que peut-on dire de $f_{n+1}(\\alpha_n)$ ?",
+     "o": [
+      {
+       "t": "$f_{n+1}(\\alpha_n)=\\dfrac{\\alpha_n^{\\,n+1}}{n+1}\\gt0$",
+       "ok": true
+      },
+      {
+       "t": "$f_{n+1}(\\alpha_n)=0$",
+       "err": "valeurs"
+      },
+      {
+       "t": "$f_{n+1}(\\alpha_n)\\lt0$",
+       "err": "valeurs"
+      }
+     ],
+     "ok": "Et $f_{n+1}(\\alpha_{n+1})=0$, donc $f_{n+1}(\\alpha_n)\\gt f_{n+1}(\\alpha_{n+1})$.",
+     "why": {
+      "q": "Qu'en déduit-on ?",
+      "o": [
+       {
+        "t": "$\\alpha_n\\gt\\alpha_{n+1}$, car $f_{n+1}$ est strictement croissante sur $[0,1]$",
+        "ok": true
+       },
+       {
+        "t": "$\\alpha_n\\lt\\alpha_{n+1}$, car $f_{n+1}$ est strictement croissante sur $[0,1]$",
+        "err": "antecedents"
+       },
+       {
+        "t": "$\\alpha_n\\gt\\alpha_{n+1}$, car $f_{n+1}$ est continue",
+        "err": "antecedents"
+       }
+      ],
+      "ok": "La suite est strictement décroissante."
+     }
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Conclure",
+     "q": "Pourquoi $(\\alpha_n)$ converge-t-elle ?",
+     "o": [
+      {
+       "t": "Elle est décroissante et minorée par $0$",
+       "ok": true
+      },
+      {
+       "t": "Elle est décroissante et majorée par $1$",
+       "err": "minorant"
+      },
+      {
+       "t": "Elle est bornée",
+       "err": "bornee"
+      }
+     ],
+     "ok": "On sait seulement que $0\\leq\\ell\\lt1$ ; sa valeur vient plus loin dans le sujet."
+    }
+   ],
+   "final": {
+    "q": "Sachant que $\\alpha_2=\\sqrt3-1$, calcule $f_3(\\alpha_2)$ à $10^{-2}$ près.",
+    "v": 0.1307682818044212,
+    "show": "$\\dfrac{\\alpha_2^3}3\\approx0{,}13$",
+    "traps": [
+     [
+      0,
+      "valeurs"
+     ],
+     [
+      0.3923048454132636,
+      "terme"
+     ],
+     [
+      0.26794919243112264,
+      "terme"
+     ]
+    ],
+    "err": "terme",
+    "ok": "$f_3(\\alpha_2)=f_2(\\alpha_2)+\\dfrac{\\alpha_2^3}3=\\dfrac{\\alpha_2^3}3\\gt0$, donc $\\alpha_3\\lt\\alpha_2$."
+   },
+   "crit": [
+    "J'ai écrit $f_{n+1}(x)=f_n(x)+\\dfrac{x^{n+1}}{n+1}$.",
+    "J'ai cité la stricte croissance de $f_{n+1}$ sur $[0,1]$.",
+    "J’ai écrit « décroissante et minorée »."
+   ],
+   "correction": {
+    "idea": "Comparer les images de $\\alpha_n$ et $\\alpha_{n+1}$ par $f_{n+1}$.",
+    "lines": [
+     [
+      "calcul",
+      "$f_{n+1}(\\alpha_n)=f_n(\\alpha_n)+\\dfrac{\\alpha_n^{\\,n+1}}{n+1}=\\dfrac{\\alpha_n^{\\,n+1}}{n+1}\\gt0$",
+      "$f_n(\\alpha_n)=0$ et $\\alpha_n\\gt0$."
+     ],
+     [
+      "justification",
+      "$f_{n+1}(\\alpha_n)\\gt f_{n+1}(\\alpha_{n+1})$, donc $\\alpha_n\\gt\\alpha_{n+1}$.",
+      "$f_{n+1}(\\alpha_{n+1})=0$ et $f_{n+1}$ est strictement croissante sur $[0,1]$."
+     ],
+     [
+      "justification",
+      "$(\\alpha_n)$ est strictement décroissante et minorée par $0$, donc convergente.",
+      "Théorème de la convergence monotone."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2011R-E5-3a",
+   "num": "Ex. 5 – 3- a)",
+   "points": 0.5,
+   "page": 4,
+   "stem": "Vérifier que pour $t\\neq1$ on a : $1+t+t^2...........+t^{n-1}=\\dfrac{1}{1-t}-\\dfrac{t^n}{1-t}$",
+   "official": {
+    "kind": "elements",
+    "text": "Vérification — 0,5 pt"
+   },
+   "themes": [
+    "Suites (somme géométrique)"
+   ],
+   "short": "Une somme géométrique",
+   "think": "Reconnais la somme : quel est son premier terme, sa raison, son nombre de termes ?",
+   "help": {
+    "hints": [
+     "Le premier terme est $1=t^0$.",
+     "Sépare ensuite la fraction en deux."
+    ],
+    "steps": [
+     [
+      "Compte les termes de $t^0$ à $t^{n-1}$.",
+      "Commences-tu à compter à zéro ou à un ?",
+      "L'exposant commence à $0$."
+     ],
+     [
+      "Applique la formule, puis coupe le quotient en deux.",
+      "Que devient $\\dfrac{a-b}c$ ?",
+      "$\\dfrac ac-\\dfrac bc$."
+     ]
+    ],
+    "skill": "somme"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Reconnaître la somme",
+     "q": "Combien y a-t-il de termes dans $1+t+t^2+\\dots+t^{n-1}$ ?",
+     "o": [
+      {
+       "t": "$n$",
+       "ok": true
+      },
+      {
+       "t": "$n-1$",
+       "err": "compte"
+      },
+      {
+       "t": "$n+1$",
+       "err": "compte"
+      }
+     ],
+     "ok": "Les exposants vont de $0$ à $n-1$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Appliquer la formule",
+     "q": "Que vaut cette somme pour $t\\neq1$ ?",
+     "o": [
+      {
+       "t": "$\\dfrac{1-t^n}{1-t}$",
+       "ok": true
+      },
+      {
+       "t": "$\\dfrac{1-t^{n-1}}{1-t}$",
+       "err": "compte"
+      },
+      {
+       "t": "$\\dfrac{1-t^{n+1}}{1-t}$",
+       "err": "compte"
+      },
+      {
+       "t": "$\\dfrac{1-t}{1-t^n}$",
+       "err": "raison"
+      }
+     ],
+     "ok": "On sépare : $\\dfrac{1-t^n}{1-t}=\\dfrac1{1-t}-\\dfrac{t^n}{1-t}$.",
+     "why": {
+      "q": "Où sert $t\\neq1$ ?",
+      "o": [
+       {
+        "t": "À avoir $1-t\\neq0$",
+        "ok": true
+       },
+       {
+        "t": "À avoir $t^n\\neq0$",
+        "err": "raison"
+       },
+       {
+        "t": "À avoir une somme positive",
+        "err": "raison"
+       }
+      ],
+      "ok": "Pour $t=1$, la somme vaut simplement $n$."
+     }
+    }
+   ],
+   "final": {
+    "q": "Avec la formule, calcule $1+\\dfrac12+\\dfrac1{2^2}+\\dfrac1{2^3}+\\dfrac1{2^4}$ à $10^{-2}$ près.",
+    "v": 1.9375,
+    "show": "$\\dfrac{31}{16}\\approx1{,}94$",
+    "traps": [
+     [
+      1.875,
+      "compte"
+     ],
+     [
+      1.96875,
+      "compte"
+     ],
+     [
+      2,
+      "compte"
+     ]
+    ],
+    "err": "compte",
+    "ok": "Cinq termes : $\\dfrac{1-\\frac1{2^5}}{1-\\frac12}=\\dfrac{31}{16}$."
+   },
+   "crit": [
+    "J'ai compté $n$ termes.",
+    "J'ai utilisé $t\\neq1$."
+   ],
+   "correction": {
+    "idea": "Somme de $n$ termes d'une suite géométrique de raison $t$.",
+    "lines": [
+     [
+      "justification",
+      "Le premier terme est $1$, la raison est $t\\neq1$ et il y a $n$ termes.",
+      "Les exposants vont de $0$ à $n-1$."
+     ],
+     [
+      "calcul",
+      "$1+t+\\dots+t^{n-1}=\\dfrac{1-t^n}{1-t}=\\dfrac1{1-t}-\\dfrac{t^n}{1-t}$",
+      "Formule de la somme, puis séparation du quotient."
+     ]
+    ],
+    "other": "On peut développer : $(1-t)\\left(1+t+\\dots+t^{n-1}\\right)=1-t^n$, car les autres termes s'annulent deux à deux. On divise ensuite par $1-t\\neq0$."
+   }
+  }
+ ]
+}

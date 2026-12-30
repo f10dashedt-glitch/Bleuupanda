@@ -1,0 +1,1582 @@
+{
+ "v": 1,
+ "id": "2011R-E4",
+ "year": 2011,
+ "session": "rattrapage",
+ "exercise": "Exercice 4, sans la question 4 (intégrale)",
+ "code": "RS24",
+ "track": "2 Bac Sciences Mathématiques A et B",
+ "title": "$x+\\ln x$ : bijection et suite de solutions",
+ "sources": {
+  "subject": "Sujet officiel en arabe, pages 3 et 4. Traduction française non officielle, comparée au sujet. Les symboles ℝ et ℕ*, absents du fichier officiel, ont été rétablis d’après une autre copie du sujet.",
+  "correction": "Éléments de réponse officiels (RR24, page 2), traduits et comparés à l’original : ils donnent surtout le barème. Les explications détaillées sont rédigées par BleuPanda et vérifiées par le calcul."
+ },
+ "context": [
+  "$f$ est la fonction définie sur $\\left]0,+\\infty\\right[$ par : $f(x)=x+\\ln x$.",
+  "$(C)$ est la courbe de $f$ dans un repère orthonormé $\\left(O,\\vec i,\\vec j\\right)$, avec $\\|\\vec i\\|=\\|\\vec j\\|=1$ cm."
+ ],
+ "skills": {},
+ "errors": {
+  "lnbord": {
+   "type": "$\\ln$ en $0$ et en $+\\infty$",
+   "skill": "limln",
+   "cause": "Tu as peut-être oublié ce que fait $\\ln x$ quand $x\\to0^+$.",
+   "diag": {
+    "q": "Que vaut $\\lim\\limits_{x\\to0^+}\\ln x$ ?",
+    "o": [
+     {
+      "t": "$-\\infty$",
+      "ok": true
+     },
+     {
+      "t": "$0$",
+      "skill": "limln"
+     },
+     {
+      "t": "$+\\infty$",
+      "skill": "limln"
+     }
+    ]
+   }
+  },
+  "oblique": {
+   "type": "Direction prise pour une asymptote",
+   "skill": "branche",
+   "cause": "Tu as peut-être conclu avec $\\dfrac{f(x)}x\\to1$ seulement. Il faut aussi regarder $f(x)-x$.",
+   "diag": {
+    "q": "$\\dfrac{g(x)}x\\to2$ et $g(x)-2x\\to+\\infty$. La droite $y=2x$ est-elle asymptote ?",
+    "o": [
+     {
+      "t": "Non, l'écart avec la droite devient infini",
+      "ok": true
+     },
+     {
+      "t": "Oui, car $\\dfrac{g(x)}x\\to2$",
+      "skill": "branche"
+     },
+     {
+      "t": "Oui, car $g(x)\\to+\\infty$",
+      "skill": "asym"
+     }
+    ]
+   }
+  },
+  "derln": {
+   "type": "Dérivée de $x+\\ln x$",
+   "skill": "oper",
+   "cause": "Tu as peut-être oublié un des deux termes, ou mal résolu $1+\\dfrac1x=m$.",
+   "diag": {
+    "q": "Que vaut $(\\ln x)'$ pour $x\\gt0$ ?",
+    "o": [
+     {
+      "t": "$\\dfrac1x$",
+      "ok": true
+     },
+     {
+      "t": "$x$",
+      "skill": "oper"
+     },
+     {
+      "t": "$\\ln x$",
+      "skill": "oper"
+     }
+    ]
+   }
+  },
+  "imagej": {
+   "type": "Image mal déterminée",
+   "skill": "image",
+   "cause": "Tu as peut-être confondu l'ensemble de départ et l'ensemble des valeurs prises. On lit $J$ avec les limites aux bornes.",
+   "diag": {
+    "q": "$g$ est continue, strictement croissante sur $\\left]0,+\\infty\\right[$, de limites $3$ et $5$ aux bornes. Quelle est l'image ?",
+    "o": [
+     {
+      "t": "$\\left]3,5\\right[$",
+      "ok": true
+     },
+     {
+      "t": "$\\left]0,+\\infty\\right[$",
+      "skill": "image"
+     },
+     {
+      "t": "$[3,5]$",
+      "skill": "image"
+     }
+    ]
+   }
+  },
+  "inversef": {
+   "type": "$f^{-1}$ mal comprise",
+   "skill": "recip",
+   "cause": "Tu as peut-être pris $f^{-1}$ pour $\\dfrac1f$, ou oublié d'échanger départ et arrivée.",
+   "diag": {
+    "q": "$g(4)=9$. Que peut-on écrire ?",
+    "o": [
+     {
+      "t": "$g^{-1}(9)=4$",
+      "ok": true
+     },
+     {
+      "t": "$g^{-1}(4)=\\dfrac19$",
+      "skill": "recip"
+     },
+     {
+      "t": "$g^{-1}(4)=9$",
+      "skill": "recip"
+     }
+    ]
+   }
+  },
+  "symetrie": {
+   "type": "Mauvaise symétrie",
+   "skill": "recip",
+   "cause": "Tu as peut-être choisi un axe du repère. Échanger $x$ et $y$ correspond à une autre droite.",
+   "diag": {
+    "q": "Quel est le symétrique du point $(2,5)$ par rapport à la droite $y=x$ ?",
+    "o": [
+     {
+      "t": "$(5,2)$",
+      "ok": true
+     },
+     {
+      "t": "$(-2,5)$",
+      "skill": "recip"
+     },
+     {
+      "t": "$(2,-5)$",
+      "skill": "recip"
+     }
+    ]
+   }
+  },
+  "derrecip": {
+   "type": "Pente de la courbe réciproque",
+   "skill": "recip",
+   "cause": "Tu as peut-être gardé la pente de $(C)$. La symétrie transforme une pente $m$ en $\\dfrac1m$.",
+   "diag": {
+    "q": "Une droite de pente $4$ est transformée par la symétrie d'axe $y=x$. Quelle est la nouvelle pente ?",
+    "o": [
+     {
+      "t": "$\\dfrac14$",
+      "ok": true
+     },
+     {
+      "t": "$4$",
+      "skill": "recip"
+     },
+     {
+      "t": "$-4$",
+      "skill": "recip"
+     }
+    ]
+   }
+  },
+  "xnfn": {
+   "type": "$x_n$ et $f(n)$ confondus",
+   "skill": "recip",
+   "cause": "Tu as peut-être calculé l'image de $n$ au lieu de son antécédent.",
+   "diag": {
+    "q": "$x_n$ est la solution de $f(x)=n$. Quelle égalité est vraie ?",
+    "o": [
+     {
+      "t": "$f(x_n)=n$",
+      "ok": true
+     },
+     {
+      "t": "$x_n=f(n)$",
+      "skill": "recip"
+     },
+     {
+      "t": "$f(n)=n$",
+      "skill": "recip"
+     }
+    ]
+   }
+  },
+  "croitinf": {
+   "type": "Croissante prise pour non bornée",
+   "skill": "conv",
+   "cause": "Tu as peut-être pensé qu'une suite croissante tend toujours vers $+\\infty$.",
+   "diag": {
+    "q": "$w_n=1-\\dfrac1n$ est croissante. Quelle est sa limite ?",
+    "o": [
+     {
+      "t": "$1$",
+      "ok": true
+     },
+     {
+      "t": "$+\\infty$",
+      "skill": "conv"
+     },
+     {
+      "t": "Elle n’en a pas",
+      "skill": "conv"
+     }
+    ]
+   }
+  },
+  "signelnn": {
+   "type": "Signe de $\\ln n$",
+   "skill": "lncomp",
+   "cause": "Tu as peut-être oublié que $n\\geq1$ donne $\\ln n\\geq0$.",
+   "diag": {
+    "q": "$n\\geq1$. Que peut-on dire de $\\ln n$ ?",
+    "o": [
+     {
+      "t": "$\\ln n\\geq0$",
+      "ok": true
+     },
+     {
+      "t": "$\\ln n\\leq0$",
+      "skill": "lncomp"
+     },
+     {
+      "t": "$\\ln n\\geq1$",
+      "skill": "lncomp"
+     }
+    ]
+   }
+  },
+  "isoler": {
+   "type": "Égalité mal transformée",
+   "skill": "lnalg",
+   "cause": "Tu as peut-être changé un signe en isolant $x_n$ dans $x_n+\\ln(x_n)=n$.",
+   "diag": {
+    "q": "$a+b=n$. Que vaut $a$ ?",
+    "o": [
+     {
+      "t": "$n-b$",
+      "ok": true
+     },
+     {
+      "t": "$n+b$",
+      "skill": "lnalg"
+     },
+     {
+      "t": "$b-n$",
+      "skill": "lnalg"
+     }
+    ]
+   }
+  },
+  "bornesuite": {
+   "type": "Bornes mal calculées",
+   "skill": "squeeze",
+   "cause": "Tu as peut-être mal divisé l'encadrement, ou oublié que $\\dfrac{\\ln n}n\\to0$.",
+   "diag": {
+    "q": "$n\\geq1$. En divisant $n-\\ln n\\leq x_n\\leq n$ par $n$, on obtient :",
+    "o": [
+     {
+      "t": "$1-\\dfrac{\\ln n}n\\leq\\dfrac{x_n}n\\leq1$",
+      "ok": true
+     },
+     {
+      "t": "$1-\\ln n\\leq\\dfrac{x_n}n\\leq1$",
+      "skill": "squeeze"
+     },
+     {
+      "t": "$-\\dfrac{\\ln n}n\\leq\\dfrac{x_n}n\\leq0$",
+      "skill": "squeeze"
+     }
+    ]
+   }
+  },
+  "gvarln": {
+   "type": "Signe et variations confondus",
+   "skill": "mono",
+   "cause": "Tu as peut-être regardé le signe de $\\ln x$. Pour les variations, c'est le signe de la dérivée qui compte.",
+   "diag": {
+    "q": "$g(x)=\\ln x$ change de signe en $1$. Change-t-elle de sens de variation ?",
+    "o": [
+     {
+      "t": "Non, elle est toujours croissante",
+      "ok": true
+     },
+     {
+      "t": "Oui, en $1$",
+      "skill": "mono"
+     },
+     {
+      "t": "Oui, en $0$",
+      "skill": "mono"
+     }
+    ]
+   }
+  }
+ },
+ "ai": {
+  "beforeTry": "indice",
+  "afterTry": "explication",
+  "afterCorrection": "complet",
+  "never": [
+   "donner la réponse d’une question suivante",
+   "donner la réponse finale avant l’essai de l’élève"
+  ]
+ },
+ "questions": [
+  {
+   "id": "2011R-E4-1",
+   "num": "Ex. 4 – 1-",
+   "points": 1,
+   "page": 3,
+   "stem": "Calculer les limites suivantes : $\\lim\\limits_{x\\to+\\infty}f(x)$, $\\lim\\limits_{x\\to0^+}f(x)$, $\\lim\\limits_{x\\to+\\infty}\\dfrac{f(x)}{x}$ et $\\lim\\limits_{x\\to+\\infty}\\left(f(x)-x\\right)$",
+   "official": {
+    "kind": "elements",
+    "text": "Chaque limite — 0,25 pt"
+   },
+   "themes": [
+    "Limites",
+    "Branches infinies"
+   ],
+   "short": "Quatre limites",
+   "think": "Traite séparément $x$ et $\\ln x$. Laquelle des quatre limites demande une transformation ?",
+   "help": {
+    "hints": [
+     "Pour $\\dfrac{f(x)}x$, sépare en deux quotients.",
+     "$f(x)-x$ se simplifie."
+    ],
+    "steps": [
+     [
+      "Écris la limite de $x$ et celle de $\\ln x$ à chaque borne.",
+      "Y a-t-il une forme indéterminée dans la somme ?",
+      "Non, dans aucun des deux cas."
+     ],
+     [
+      "Divise chaque terme de $f(x)$ par $x$.",
+      "Quelle limite usuelle reconnais-tu ?",
+      "Celle de $\\dfrac{\\ln x}x$ en $+\\infty$."
+     ]
+    ],
+    "skill": "limln"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Limites aux bornes",
+     "q": "Que valent $\\lim\\limits_{x\\to0^+}f(x)$ et $\\lim\\limits_{x\\to+\\infty}f(x)$ ?",
+     "o": [
+      {
+       "t": "$-\\infty$ et $+\\infty$",
+       "ok": true
+      },
+      {
+       "t": "$0$ et $+\\infty$",
+       "err": "lnbord"
+      },
+      {
+       "t": "$+\\infty$ et $+\\infty$",
+       "err": "lnbord"
+      },
+      {
+       "t": "$1$ et $+\\infty$",
+       "err": "lnbord"
+      }
+     ],
+     "ok": "En $0^+$ : $x\\to0$ et $\\ln x\\to-\\infty$. En $+\\infty$, les deux termes tendent vers $+\\infty$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Limite de $\\dfrac{f(x)}x$",
+     "q": "Quel raisonnement est correct en $+\\infty$ ?",
+     "o": [
+      {
+       "t": "$\\dfrac{f(x)}x=1+\\dfrac{\\ln x}x\\to1$",
+       "ok": true
+      },
+      {
+       "t": "$\\dfrac{+\\infty}{+\\infty}=1$",
+       "err": "indet"
+      },
+      {
+       "t": "$\\dfrac{f(x)}x=1+\\ln x\\to+\\infty$",
+       "err": "indet"
+      }
+     ],
+     "ok": "$\\dfrac{\\ln x}x\\to0$. Trouver $1$ par « $\\frac\\infty\\infty=1$ » serait un hasard, pas une preuve."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Préparer la courbe",
+     "q": "$\\dfrac{f(x)}x\\to1$ et $f(x)-x=\\ln x\\to+\\infty$. Que fait $(C)$ en $+\\infty$ ?",
+     "o": [
+      {
+       "t": "Branche parabolique de direction la droite $y=x$",
+       "ok": true
+      },
+      {
+       "t": "Asymptote $y=x$",
+       "err": "oblique"
+      },
+      {
+       "t": "Asymptote horizontale $y=1$",
+       "err": "oblique"
+      }
+     ],
+     "ok": "L'écart avec la droite $y=x$ devient infini : ce n'est pas une asymptote."
+    }
+   ],
+   "final": {
+    "q": "Calcule $\\lim\\limits_{x\\to+\\infty}\\dfrac{3x+2\\ln x}{x}$.",
+    "v": 3,
+    "show": "$3$",
+    "traps": [
+     [
+      5,
+      "indet"
+     ],
+     [
+      1,
+      "indet"
+     ],
+     [
+      2,
+      "indet"
+     ]
+    ],
+    "err": "indet",
+    "ok": "$3+2\\cdot\\dfrac{\\ln x}x\\to3$."
+   },
+   "crit": [
+    "J’ai calculé les quatre limites.",
+    "J'ai cité $\\lim\\limits_{x\\to+\\infty}\\dfrac{\\ln x}x=0$."
+   ],
+   "correction": {
+    "idea": "Séparer $x$ et $\\ln x$ dans chaque expression.",
+    "lines": [
+     [
+      "calcul",
+      "$\\lim\\limits_{x\\to+\\infty}f(x)=+\\infty$ et $\\lim\\limits_{x\\to0^+}f(x)=-\\infty$",
+      "Sommes sans forme indéterminée, avec $\\ln x\\to-\\infty$ en $0^+$."
+     ],
+     [
+      "calcul",
+      "$\\dfrac{f(x)}x=1+\\dfrac{\\ln x}x\\to1$ en $+\\infty$",
+      "$\\dfrac{\\ln x}x\\to0$."
+     ],
+     [
+      "calcul",
+      "$f(x)-x=\\ln x\\to+\\infty$ en $+\\infty$",
+      "Limite usuelle."
+     ],
+     [
+      "justification",
+      "Pour la courbe : asymptote $x=0$, et branche parabolique de direction $y=x$.",
+      "Interprétation utile à la question 3, non demandée ici."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2011R-E4-2a",
+   "num": "Ex. 4 – 2- a)",
+   "points": 0.25,
+   "page": 3,
+   "stem": "Dresser le tableau de variations de la fonction $f$.",
+   "official": {
+    "kind": "elements",
+    "text": "Tableau de variations — 0,25 pt"
+   },
+   "themes": [
+    "Étude de fonction"
+   ],
+   "short": "Tableau de variations de $f$",
+   "think": "De quoi as-tu besoin pour un tableau complet ? Tu as déjà les limites.",
+   "help": {
+    "hints": [
+     "Dérive chaque terme de la somme.",
+     "$x$ est strictement positif : que dire du signe ?"
+    ],
+    "steps": [
+     [
+      "Calcule $f'(x)$.",
+      "Combien de termes ?",
+      "Deux."
+     ],
+     [
+      "Donne le signe de $f'(x)$ sur $\\left]0,+\\infty\\right[$, puis reporte les limites.",
+      "$f'$ s'annule-t-elle ?",
+      "Regarde le signe de chaque terme."
+     ]
+    ],
+    "skill": "oper"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "valeur",
+     "goal": "Dériver",
+     "q": "Calcule $f'(x)$, puis donne $f'(2)$.",
+     "v": 1.5,
+     "show": "$\\dfrac32$",
+     "traps": [
+      [
+       0.5,
+       "derln"
+      ],
+      [
+       3,
+       "derln"
+      ],
+      [
+       1.6931471805599454,
+       "derln"
+      ]
+     ],
+     "err": "derln",
+     "ok": "$f'(x)=1+\\dfrac1x$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Conclure",
+     "q": "Quelles sont les variations de $f$ sur $\\left]0,+\\infty\\right[$ ?",
+     "o": [
+      {
+       "t": "Strictement croissante, de $-\\infty$ à $+\\infty$",
+       "ok": true
+      },
+      {
+       "t": "Décroissante puis croissante, car $\\ln x$ change de signe en $1$",
+       "err": "gvarln"
+      },
+      {
+       "t": "Strictement croissante, de $0$ à $+\\infty$",
+       "err": "lnbord"
+      }
+     ],
+     "ok": "$1+\\dfrac1x\\gt0$ pour tout $x\\gt0$."
+    }
+   ],
+   "final": {
+    "q": "En quelle abscisse la tangente à $(C)$ a-t-elle la pente $3$ ?",
+    "v": 0.5,
+    "show": "$x=\\dfrac12$",
+    "traps": [
+     [
+      2,
+      "derln"
+     ],
+     [
+      0.3333333333333333,
+      "derln"
+     ],
+     [
+      1.3333333333333333,
+      "derln"
+     ]
+    ],
+    "err": "derln",
+    "ok": "$1+\\dfrac1x=3$ donne $\\dfrac1x=2$."
+   },
+   "crit": [
+    "J'ai calculé $f'(x)$ et donné son signe.",
+    "Mon tableau contient les deux limites."
+   ],
+   "correction": {
+    "idea": "La dérivée est une somme de deux termes positifs.",
+    "lines": [
+     [
+      "calcul",
+      "$f'(x)=1+\\dfrac1x$ sur $\\left]0,+\\infty\\right[$",
+      "$(\\ln x)'=\\dfrac1x$."
+     ],
+     [
+      "justification",
+      "$f'(x)\\gt0$, donc $f$ est strictement croissante sur $\\left]0,+\\infty\\right[$.",
+      "$x\\gt0$."
+     ],
+     [
+      "calcul",
+      "Tableau : $-\\infty$ en $0^+$, flèche montante, $+\\infty$ en $+\\infty$.",
+      "Limites de la question 1."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2011R-E4-2b",
+   "num": "Ex. 4 – 2- b)",
+   "points": 0.75,
+   "page": 3,
+   "stem": "Montrer que la fonction $f$ est une bijection de l'intervalle $\\left]0,+\\infty\\right[$ vers un intervalle $J$ à déterminer, puis dresser le tableau de variations de la bijection réciproque $f^{-1}$.",
+   "official": {
+    "kind": "elements",
+    "text": "La fonction $f$ est une bijection de $\\mathbb{R}_+^{\\ast}$ vers $\\mathbb{R}$ — 0,5 pt<br>Tableau de variations de la bijection réciproque — 0,25 pt"
+   },
+   "themes": [
+    "Bijection",
+    "Fonction réciproque"
+   ],
+   "short": "$f$ est une bijection",
+   "think": "Quel théorème donne une bijection à partir des variations ? Comment trouver $J$ ?",
+   "help": {
+    "hints": [
+     "Deux propriétés de $f$ suffisent.",
+     "$J$ se lit sur le tableau de variations."
+    ],
+    "steps": [
+     [
+      "Écris les hypothèses du théorème de la bijection.",
+      "Où trouves-tu la monotonie ?",
+      "À la question 2) a)."
+     ],
+     [
+      "Donne $J$, puis échange les deux lignes du tableau pour $f^{-1}$.",
+      "$f^{-1}$ change-t-elle de sens de variation ?",
+      "Non, elle garde celui de $f$."
+     ]
+    ],
+    "skill": "image"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "hypotheses",
+     "goal": "Écrire les hypothèses",
+     "q": "Coche les hypothèses du théorème de la bijection, et seulement elles.",
+     "o": [
+      {
+       "t": "$f$ est continue sur $\\left]0,+\\infty\\right[$",
+       "need": true,
+       "err": "oublicont"
+      },
+      {
+       "t": "$f$ est strictement croissante sur $\\left]0,+\\infty\\right[$",
+       "need": true,
+       "err": "unicite"
+      },
+      {
+       "t": "$f$ change de signe sur $\\left]0,+\\infty\\right[$",
+       "err": "superflu"
+      },
+      {
+       "t": "$f$ tend vers $+\\infty$ en $+\\infty$",
+       "err": "superflu"
+      }
+     ],
+     "ok": "Continue et strictement monotone sur un intervalle : cela suffit."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Trouver $J$",
+     "q": "Quel est l'intervalle $J$ ?",
+     "o": [
+      {
+       "t": "$\\mathbb R$",
+       "ok": true
+      },
+      {
+       "t": "$\\left]0,+\\infty\\right[$",
+       "err": "imagej"
+      },
+      {
+       "t": "$\\left]1,+\\infty\\right[$",
+       "err": "imagej"
+      }
+     ],
+     "ok": "$J=\\left]\\lim\\limits_{0^+}f,\\lim\\limits_{+\\infty}f\\right[=\\left]-\\infty,+\\infty\\right[$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Tableau de $f^{-1}$",
+     "q": "Que met-on dans le tableau de $f^{-1}$ ?",
+     "o": [
+      {
+       "t": "Croissante sur $\\mathbb R$, de $0$ à $+\\infty$",
+       "ok": true
+      },
+      {
+       "t": "Décroissante sur $\\mathbb R$, de $+\\infty$ à $0$",
+       "err": "inversef"
+      },
+      {
+       "t": "Croissante sur $\\left]0,+\\infty\\right[$, de $-\\infty$ à $+\\infty$",
+       "err": "inversef"
+      }
+     ],
+     "ok": "On échange départ et arrivée, et le sens de variation reste le même."
+    }
+   ],
+   "final": {
+    "q": "Calcule $f^{-1}\\left(2+\\ln2\\right)$.",
+    "v": 2,
+    "show": "$2$",
+    "traps": [
+     [
+      0.37131279241563214,
+      "inversef"
+     ],
+     [
+      3.683857645907477,
+      "inversef"
+     ],
+     [
+      2.6931471805599454,
+      "inversef"
+     ]
+    ],
+    "err": "inversef",
+    "ok": "$f(2)=2+\\ln2$, donc $f^{-1}(2+\\ln2)=2$."
+   },
+   "crit": [
+    "J’ai écrit « continue et strictement croissante ».",
+    "J'ai donné $J=\\mathbb R$ avec les limites.",
+    "J'ai dressé le tableau de $f^{-1}$ sur $\\mathbb R$."
+   ],
+   "correction": {
+    "idea": "Le théorème de la bijection s’applique directement au tableau.",
+    "lines": [
+     [
+      "justification",
+      "$f$ est continue et strictement croissante sur $\\left]0,+\\infty\\right[$ : c'est une bijection de $\\left]0,+\\infty\\right[$ vers $J$.",
+      "Dérivable, donc continue ; question 2) a)."
+     ],
+     [
+      "calcul",
+      "$J=\\left]\\lim\\limits_{x\\to0^+}f(x),\\lim\\limits_{x\\to+\\infty}f(x)\\right[=\\mathbb R$",
+      "Question 1."
+     ],
+     [
+      "justification",
+      "$f^{-1}$ est strictement croissante sur $\\mathbb R$, de limite $0$ en $-\\infty$ et $+\\infty$ en $+\\infty$.",
+      "Elle a le même sens de variation que $f$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2011R-E4-3",
+   "num": "Ex. 4 – 3-",
+   "points": 0.75,
+   "page": 3,
+   "stem": "Calculer $f(1)$ et $f(e)$, puis construire $(C)$ et $(C')$, courbe de la fonction $f^{-1}$, dans le même repère $\\left(O,\\vec{i},\\vec{j}\\right)$.",
+   "official": {
+    "kind": "elements",
+    "text": "Construction de $(C)$ — 0,25 pt<br>Construction de $(C')$ — 0,5 pt"
+   },
+   "themes": [
+    "Courbe",
+    "Fonction réciproque"
+   ],
+   "short": "Construire $(C)$ et $(C')$",
+   "think": "Quelle transformation du plan échange l'abscisse et l'ordonnée ?",
+   "help": {
+    "hints": [
+     "Trace d'abord la droite $y=x$.",
+     "Chaque point de $(C)$ donne un point de $(C')$."
+    ],
+    "steps": [
+     [
+      "Calcule les deux images et place les points de $(C)$.",
+      "Que vaut $\\ln e$ ?",
+      "Un nombre entier."
+     ],
+     [
+      "Échange les coordonnées pour obtenir des points de $(C')$.",
+      "Que devient l'asymptote verticale de $(C)$ ?",
+      "Une asymptote horizontale de $(C')$."
+     ]
+    ],
+    "skill": "recip"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "valeur",
+     "goal": "Calculer",
+     "q": "$f(1)=1$. Donne $f(e)$ à $10^{-2}$ près.",
+     "v": 3.718281828459045,
+     "show": "$f(e)=e+1\\approx3{,}72$",
+     "traps": [
+      [
+       2.718281828459045,
+       "evaluer"
+      ],
+      [
+       5.43656365691809,
+       "evaluer"
+      ],
+      [
+       1.718281828459045,
+       "evaluer"
+      ]
+     ],
+     "err": "evaluer",
+     "ok": "$\\ln e=1$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Obtenir $(C')$",
+     "q": "Comment passe-t-on de $(C)$ à $(C')$ ?",
+     "o": [
+      {
+       "t": "Par la symétrie d'axe la droite $y=x$",
+       "ok": true
+      },
+      {
+       "t": "Par la symétrie d'axe $(Ox)$",
+       "err": "symetrie"
+      },
+      {
+       "t": "Par la symétrie de centre $O$",
+       "err": "symetrie"
+      }
+     ],
+     "ok": "Le repère est orthonormé : c'est nécessaire pour cette symétrie."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Placer les points",
+     "q": "Quels points de $(C')$ peut-on placer tout de suite ?",
+     "o": [
+      {
+       "t": "$(1,1)$ et $(e+1,e)$",
+       "ok": true
+      },
+      {
+       "t": "$(1,1)$ et $(e,e+1)$",
+       "err": "symetrie"
+      },
+      {
+       "t": "$(1,-1)$ et $(e,-e-1)$",
+       "err": "symetrie"
+      }
+     ],
+     "ok": "$f(e)=e+1$ s'écrit $f^{-1}(e+1)=e$."
+    }
+   ],
+   "final": {
+    "q": "Pour tracer $(C')$ avec soin : quelle est la pente de sa tangente au point $(1,1)$ ?",
+    "v": 0.5,
+    "show": "$\\dfrac12$",
+    "traps": [
+     [
+      2,
+      "derrecip"
+     ],
+     [
+      -2,
+      "derrecip"
+     ],
+     [
+      -0.5,
+      "derrecip"
+     ],
+     [
+      1,
+      "derrecip"
+     ]
+    ],
+    "err": "derrecip",
+    "ok": "$f'(1)=2$, donc $\\left(f^{-1}\\right)'(1)=\\dfrac1{f'(1)}=\\dfrac12$."
+   },
+   "crit": [
+    "J'ai tracé la droite $y=x$.",
+    "J'ai placé $(1,1)$, $(e,e+1)$ et $(e+1,e)$.",
+    "$(C)$ longe l'axe des ordonnées et $(C')$ longe l'axe des abscisses."
+   ],
+   "correction": {
+    "idea": "Tracer $(C)$, puis la symétrique par rapport à $y=x$.",
+    "figure": {
+     "src": "data/fig/2011R.svg",
+     "alt": "Courbes de f et de sa réciproque, symétriques par rapport à la droite y = x, avec les points (1, 1), (e, e+1) et (e+1, e)",
+     "w": 420,
+     "h": 420
+    },
+    "lines": [
+     [
+      "calcul",
+      "$f(1)=1+\\ln1=1$ et $f(e)=e+1$",
+      "$\\ln1=0$ et $\\ln e=1$."
+     ],
+     [
+      "justification",
+      "$(C)$ : asymptote $x=0$, points $(1,1)$ et $(e,e+1)$, branche parabolique de direction $y=x$.",
+      "Questions 1 et 2."
+     ],
+     [
+      "justification",
+      "$(C')$ est la symétrique de $(C)$ par rapport à la droite $y=x$. Elle passe par $(1,1)$ et $(e+1,e)$, et a pour asymptote $y=0$ en $-\\infty$.",
+      "Courbe d’une fonction réciproque dans un repère orthonormé."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2011R-E4-5a",
+   "num": "Ex. 4 – 5- a)",
+   "points": 0.25,
+   "page": 4,
+   "stem": "Montrer que l'équation $\\left(E_n\\right)$ admet une solution unique $x_n$.",
+   "official": {
+    "kind": "elements",
+    "text": "Existence et unicité de la solution — 0,25 pt"
+   },
+   "themes": [
+    "Continuité",
+    "Bijection"
+   ],
+   "short": "Existence et unicité de $x_n$",
+   "before": "Pour tout entier naturel non nul $n$, on considère l'équation : $\\left(E_n\\right)\\ :\\ x+\\ln x=n$.",
+   "think": "Réécris $(E_n)$ avec $f$. Quelle question précédente donne la réponse ?",
+   "help": {
+    "hints": [
+     "Le membre de gauche de $(E_n)$ est une fonction connue.",
+     "Utilise le résultat de 2) b)."
+    ],
+    "steps": [
+     [
+      "Écris $(E_n)$ sous la forme $f(x)=\\dots$",
+      "$n$ est-il dans l'ensemble d'arrivée ?",
+      "Regarde $J$ à la question 2) b)."
+     ],
+     [
+      "Exprime la solution avec la fonction réciproque.",
+      "Combien d’antécédents a un nombre par une bijection ?",
+      "Exactement un."
+     ]
+    ],
+    "skill": "recip"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Choisir l’argument",
+     "q": "Pourquoi $(E_n)$ a-t-elle exactement une solution ?",
+     "o": [
+      {
+       "t": "$f$ est une bijection de $\\left]0,+\\infty\\right[$ vers $\\mathbb R$, et $n\\in\\mathbb R$",
+       "ok": true
+      },
+      {
+       "t": "$f$ est continue",
+       "err": "unicite"
+      },
+      {
+       "t": "$f$ est croissante, donc elle prend la valeur $n$",
+       "err": "encadre"
+      },
+      {
+       "t": "$f(n)\\gt0$",
+       "err": "xnfn"
+      }
+     ],
+     "ok": "$(E_n)$ s'écrit $f(x)=n$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Nommer la solution",
+     "q": "Comment s'écrit $x_n$ ?",
+     "o": [
+      {
+       "t": "$x_n=f^{-1}(n)$",
+       "ok": true
+      },
+      {
+       "t": "$x_n=f(n)$",
+       "err": "xnfn"
+      },
+      {
+       "t": "$x_n=\\dfrac1{f(n)}$",
+       "err": "inversef"
+      }
+     ],
+     "ok": "C'est l'antécédent de $n$.",
+     "why": {
+      "q": "Quel est le signe de $x_n$ ?",
+      "o": [
+       {
+        "t": "$x_n\\gt0$, car $f$ est définie sur $\\left]0,+\\infty\\right[$",
+        "ok": true
+       },
+       {
+        "t": "On ne sait pas, car $f$ prend des valeurs négatives",
+        "err": "imagej"
+       },
+       {
+        "t": "$x_n\\lt0$ pour les petites valeurs de $n$",
+        "err": "imagej"
+       }
+      ],
+      "ok": "Les solutions sont dans l'ensemble de départ de $f$."
+     }
+    }
+   ],
+   "final": {
+    "q": "Résous $x+\\ln x=3+\\ln3$ dans $\\left]0,+\\infty\\right[$.",
+    "v": 3,
+    "show": "$x=3$",
+    "traps": [
+     [
+      4.098612288668109,
+      "xnfn"
+     ],
+     [
+      1,
+      "xnfn"
+     ]
+    ],
+    "err": "xnfn",
+    "ok": "$f(x)=f(3)$ et $f$ est une bijection, donc $x=3$ est la seule solution."
+   },
+   "crit": [
+    "J'ai écrit $(E_n)\\iff f(x)=n$.",
+    "J'ai utilisé $J=\\mathbb R$."
+   ],
+   "correction": {
+    "idea": "Une solution de $(E_n)$ est un antécédent de $n$ par $f$.",
+    "lines": [
+     [
+      "justification",
+      "$(E_n)\\iff f(x)=n$, avec $x\\gt0$.",
+      "Définition de $f$."
+     ],
+     [
+      "justification",
+      "$f$ est une bijection de $\\left]0,+\\infty\\right[$ vers $\\mathbb R$ et $n\\in\\mathbb R$ : il existe une unique solution $x_n=f^{-1}(n)$.",
+      "Question 2) b)."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2011R-E4-5b",
+   "num": "Ex. 4 – 5- b)",
+   "points": 0.5,
+   "page": 4,
+   "stem": "Déterminer la valeur de $x_1$, puis montrer que : $\\lim\\limits_{n\\to+\\infty}x_n=+\\infty$",
+   "official": {
+    "kind": "elements",
+    "text": "Détermination de la valeur de $x_1$ — 0,25 pt<br>Calcul de la limite — 0,25 pt"
+   },
+   "themes": [
+    "Suites implicites",
+    "Fonction réciproque"
+   ],
+   "short": "$x_1$ et limite de $(x_n)$",
+   "before": "$x_n$ est l'unique solution de $\\left(E_n\\right)\\ :\\ x+\\ln x=n$, donc $x_n=f^{-1}(n)$.",
+   "think": "$x_1$ se trouve dans un calcul déjà fait. Pour la limite, regarde le tableau de $f^{-1}$.",
+   "help": {
+    "hints": [
+     "Cherche le nombre dont l'image par $f$ est $1$.",
+     "Lis la limite de $f^{-1}$ en $+\\infty$."
+    ],
+    "steps": [
+     [
+      "Relis la question 3.",
+      "Quelle image vaut $1$ ?",
+      "Elle y est calculée."
+     ],
+     [
+      "Écris $x_n$ avec $f^{-1}$, puis fais tendre $n$ vers $+\\infty$.",
+      "Quel tableau utilises-tu ?",
+      "Celui de la question 2) b)."
+     ]
+    ],
+    "skill": "recip"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "valeur",
+     "goal": "Trouver $x_1$",
+     "q": "Que vaut $x_1$ ?",
+     "v": 1,
+     "show": "$x_1=1$",
+     "traps": [
+      [
+       0,
+       "xnfn"
+      ],
+      [
+       2.718281828459045,
+       "xnfn"
+      ]
+     ],
+     "err": "xnfn",
+     "ok": "$f(1)=1$, et la solution est unique."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Justifier la limite",
+     "q": "Pourquoi $x_n\\to+\\infty$ ?",
+     "o": [
+      {
+       "t": "$x_n=f^{-1}(n)$ et $\\lim\\limits_{x\\to+\\infty}f^{-1}(x)=+\\infty$",
+       "ok": true
+      },
+      {
+       "t": "$(x_n)$ est croissante",
+       "err": "croitinf"
+      },
+      {
+       "t": "$x_n=f(n)$ et $\\lim\\limits_{x\\to+\\infty}f(x)=+\\infty$",
+       "err": "xnfn"
+      }
+     ],
+     "ok": "La limite de $f^{-1}$ est dans son tableau de variations."
+    }
+   ],
+   "final": {
+    "q": "Situe $x_2$ : calcule $f(1{,}5)$, $f(1{,}6)$ et $f(1{,}7)$. Quel est le plus petit de $1{,}5$, $1{,}6$, $1{,}7$ qui dépasse $x_2$ ?",
+    "v": 1.6,
+    "show": "$1{,}6$",
+    "traps": [
+     [
+      1.5,
+      "encadre"
+     ],
+     [
+      1.7,
+      "encadre"
+     ]
+    ],
+    "err": "encadre",
+    "ok": "$f(1{,}5)\\approx1{,}91\\lt2$ et $f(1{,}6)\\approx2{,}07\\gt2$, donc $1{,}5\\lt x_2\\lt1{,}6$."
+   },
+   "crit": [
+    "J'ai justifié $x_1=1$ par $f(1)=1$.",
+    "J'ai utilisé la limite de $f^{-1}$ en $+\\infty$."
+   ],
+   "correction": {
+    "idea": "Tout passe par $x_n=f^{-1}(n)$.",
+    "lines": [
+     [
+      "justification",
+      "$f(1)=1$, donc $x_1=1$.",
+      "Unicité de la solution de $(E_1)$."
+     ],
+     [
+      "justification",
+      "$x_n=f^{-1}(n)$ et $\\lim\\limits_{x\\to+\\infty}f^{-1}(x)=+\\infty$, donc $\\lim\\limits_{n\\to+\\infty}x_n=+\\infty$.",
+      "Tableau de la question 2) b)."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2011R-E4-6a",
+   "num": "Ex. 4 – 6- a)",
+   "points": 0.5,
+   "page": 4,
+   "stem": "Montrer que : $\\left(\\forall n\\in\\mathbb{N}^{\\ast}\\right)\\quad f\\left(x_n\\right)\\leq f(n)$, puis en déduire que : $\\left(\\forall n\\in\\mathbb{N}^{\\ast}\\right)\\quad x_n\\leq n$",
+   "official": {
+    "kind": "elements",
+    "text": "L'inégalité — 0,25 pt<br>La déduction — 0,25 pt"
+   },
+   "themes": [
+    "Suites implicites (encadrement)"
+   ],
+   "short": "Montrer que $x_n\\leq n$",
+   "before": "$x_n$ est l'unique solution de $\\left(E_n\\right)\\ :\\ x+\\ln x=n$.",
+   "think": "Calcule les deux images séparément. Que sais-tu de $\\ln n$ quand $n\\geq1$ ?",
+   "help": {
+    "hints": [
+     "Une des deux images est donnée par la définition de $x_n$.",
+     "Pour passer des images aux nombres, utilise les variations de $f$."
+    ],
+    "steps": [
+     [
+      "Écris $f(x_n)$ et $f(n)$, puis leur différence.",
+      "Quel est son signe ?",
+      "Il dépend de $\\ln n$, avec $n\\geq1$."
+     ],
+     [
+      "Reviens aux antécédents.",
+      "Quelle propriété de $f$ utilises-tu ?",
+      "Sa stricte croissance."
+     ]
+    ],
+    "skill": "mono"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Calculer les images",
+     "q": "Que valent $f(x_n)$ et $f(n)$ ?",
+     "o": [
+      {
+       "t": "$n$ et $n+\\ln n$",
+       "ok": true
+      },
+      {
+       "t": "$n+\\ln n$ et $n$",
+       "err": "xnfn"
+      },
+      {
+       "t": "$x_n$ et $n$",
+       "err": "xnfn"
+      },
+      {
+       "t": "$n$ et $n\\ln n$",
+       "err": "xnfn"
+      }
+     ],
+     "ok": "$f(x_n)=n$ par définition de $x_n$.",
+     "why": {
+      "q": "Pourquoi $n\\leq n+\\ln n$ ?",
+      "o": [
+       {
+        "t": "Car $n\\geq1$, donc $\\ln n\\geq0$",
+        "ok": true
+       },
+       {
+        "t": "Car $\\ln n\\geq1$",
+        "err": "signelnn"
+       },
+       {
+        "t": "Car $\\ln$ est toujours positif",
+        "err": "signelnn"
+       }
+      ],
+      "ok": "Il y a égalité pour $n=1$ : c'est pourquoi l'inégalité est large."
+     }
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Revenir aux nombres",
+     "q": "$f(x_n)\\leq f(n)$. Pourquoi a-t-on $x_n\\leq n$ ?",
+     "o": [
+      {
+       "t": "$f$ est strictement croissante",
+       "ok": true
+      },
+      {
+       "t": "$f$ est continue",
+       "err": "antecedents"
+      },
+      {
+       "t": "$f$ est positive",
+       "err": "antecedents"
+      }
+     ],
+     "ok": "Si on avait $x_n\\gt n$, on aurait $f(x_n)\\gt f(n)$."
+    }
+   ],
+   "final": {
+    "q": "Pour $n=5$, calcule $f(5)-f(x_5)$ à $10^{-2}$ près.",
+    "v": 1.6094379124341003,
+    "show": "$\\ln5\\approx1{,}61$",
+    "traps": [
+     [
+      0,
+      "xnfn"
+     ],
+     [
+      5,
+      "xnfn"
+     ],
+     [
+      6.6094379124341005,
+      "xnfn"
+     ]
+    ],
+    "err": "xnfn",
+    "ok": "$5+\\ln5-5=\\ln5$."
+   },
+   "crit": [
+    "J'ai écrit $f(x_n)=n$.",
+    "J'ai justifié $\\ln n\\geq0$.",
+    "J'ai cité la stricte croissance de $f$."
+   ],
+   "correction": {
+    "idea": "Comparer les images, puis revenir aux antécédents.",
+    "lines": [
+     [
+      "calcul",
+      "$f(n)=n+\\ln n\\geq n=f(x_n)$",
+      "$n\\geq1$, donc $\\ln n\\geq0$."
+     ],
+     [
+      "justification",
+      "$x_n\\leq n$",
+      "$f$ est strictement croissante sur $\\left]0,+\\infty\\right[$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2011R-E4-6b",
+   "num": "Ex. 4 – 6- b)",
+   "points": 0.5,
+   "page": 4,
+   "stem": "Montrer que : $\\left(\\forall n\\in\\mathbb{N}^{\\ast}\\right)\\quad n-\\ln(n)\\leq x_n$",
+   "official": {
+    "kind": "elements",
+    "text": "L'inégalité — 0,5 pt"
+   },
+   "themes": [
+    "Suites implicites (encadrement)"
+   ],
+   "short": "Montrer que $n-\\ln n\\leq x_n$",
+   "before": "On vient de montrer : $x_n\\leq n$, où $x_n+\\ln(x_n)=n$.",
+   "think": "Isole $x_n$ dans l'équation. Comment la question précédente encadre-t-elle ce qui reste ?",
+   "help": {
+    "hints": [
+     "Pars de $x_n\\leq n$ et applique $\\ln$.",
+     "Attention au signe $-$ devant le logarithme."
+    ],
+    "steps": [
+     [
+      "Écris $x_n$ en fonction de $\\ln(x_n)$.",
+      "Que faut-il comparer ?",
+      "$\\ln(x_n)$ et $\\ln n$."
+     ],
+     [
+      "Passe aux opposés, puis ajoute $n$.",
+      "Quelle étape change le sens ?",
+      "Le passage aux opposés."
+     ]
+    ],
+    "skill": "ineg"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Isoler $x_n$",
+     "q": "Quelle égalité vérifie $x_n$ ?",
+     "o": [
+      {
+       "t": "$x_n=n-\\ln(x_n)$",
+       "ok": true
+      },
+      {
+       "t": "$x_n=n+\\ln(x_n)$",
+       "err": "isoler"
+      },
+      {
+       "t": "$x_n=n-\\ln n$",
+       "err": "xnfn"
+      }
+     ],
+     "ok": "C'est $(E_n)$ avec $x=x_n$."
+    },
+    {
+     "id": "s2",
+     "type": "ordre",
+     "goal": "Enchaîner les inégalités",
+     "q": "Remets les étapes dans l’ordre.",
+     "items": [
+      "$0\\lt x_n\\leq n$",
+      "$\\ln(x_n)\\leq\\ln n$",
+      "$-\\ln(x_n)\\geq-\\ln n$",
+      "$n-\\ln(x_n)\\geq n-\\ln n$"
+     ],
+     "err": "inverse",
+     "ok": "Le membre de gauche est $x_n$."
+    }
+   ],
+   "final": {
+    "q": "Pour $n=10$, quel minorant de $x_{10}$ obtiens-tu ? (à $10^{-2}$ près)",
+    "v": 7.697414907005954,
+    "show": "$10-\\ln10\\approx7{,}70$",
+    "traps": [
+     [
+      12.302585092994047,
+      "isoler"
+     ],
+     [
+      2.302585092994046,
+      "isoler"
+     ]
+    ],
+    "err": "isoler",
+    "ok": "Donc $7{,}69\\lt x_{10}\\leq10$. La calculatrice donne $x_{10}\\approx7{,}93$."
+   },
+   "crit": [
+    "J'ai écrit $x_n=n-\\ln(x_n)$.",
+    "J'ai rappelé $x_n\\gt0$ avant d'appliquer $\\ln$.",
+    "J’ai changé le sens au bon moment."
+   ],
+   "correction": {
+    "idea": "$x_n=n-\\ln(x_n)$, et $\\ln(x_n)$ est majoré grâce à 6) a).",
+    "lines": [
+     [
+      "calcul",
+      "$x_n=n-\\ln(x_n)$",
+      "$x_n$ est solution de $(E_n)$."
+     ],
+     [
+      "justification",
+      "$0\\lt x_n\\leq n$, donc $\\ln(x_n)\\leq\\ln n$.",
+      "Question 6) a), et $\\ln$ est croissante."
+     ],
+     [
+      "justification",
+      "$x_n=n-\\ln(x_n)\\geq n-\\ln n$",
+      "Le passage aux opposés change le sens."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2011R-E4-6c",
+   "num": "Ex. 4 – 6- c)",
+   "points": 0.5,
+   "page": 4,
+   "stem": "Calculer les deux limites : $\\lim\\limits_{n\\to+\\infty}\\dfrac{x_n-n}{n}$ et $\\lim\\limits_{n\\to+\\infty}\\dfrac{x_n}{n-\\ln(n)}$",
+   "official": {
+    "kind": "elements",
+    "text": "Chaque limite — 0,25 pt"
+   },
+   "themes": [
+    "Suites (limite par encadrement)"
+   ],
+   "short": "Deux limites",
+   "before": "On a montré : $\\left(\\forall n\\in\\mathbb N^*\\right)\\quad n-\\ln n\\leq x_n\\leq n$.",
+   "think": "Quel encadrement vient d'être démontré ? Transforme-le pour faire apparaître chaque quotient.",
+   "help": {
+    "hints": [
+     "Pour la première limite, retranche $n$ puis divise par $n$.",
+     "Pour la seconde, divise par $n-\\ln n$."
+    ],
+    "steps": [
+     [
+      "Construis l'encadrement du premier quotient.",
+      "Quelle limite usuelle apparaît ?",
+      "Celle de $\\dfrac{\\ln n}n$."
+     ],
+     [
+      "Construis l'encadrement du second quotient.",
+      "Le diviseur est-il positif ?",
+      "Oui, car $\\ln n\\lt n$."
+     ]
+    ],
+    "skill": "squeeze"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Premier encadrement",
+     "q": "Quel encadrement obtient-on pour $\\dfrac{x_n-n}n$ ?",
+     "o": [
+      {
+       "t": "$-\\dfrac{\\ln n}n\\leq\\dfrac{x_n-n}n\\leq0$",
+       "ok": true
+      },
+      {
+       "t": "$1-\\dfrac{\\ln n}n\\leq\\dfrac{x_n-n}n\\leq1$",
+       "err": "bornesuite"
+      },
+      {
+       "t": "$-\\ln n\\leq\\dfrac{x_n-n}n\\leq0$",
+       "err": "bornesuite"
+      },
+      {
+       "t": "$0\\leq\\dfrac{x_n-n}n\\leq\\dfrac{\\ln n}n$",
+       "err": "inverse"
+      }
+     ],
+     "ok": "Comme $\\dfrac{\\ln n}n\\to0$, la première limite est $0$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Second encadrement",
+     "q": "Quel encadrement obtient-on pour $\\dfrac{x_n}{n-\\ln n}$ ?",
+     "o": [
+      {
+       "t": "$1\\leq\\dfrac{x_n}{n-\\ln n}\\leq\\dfrac n{n-\\ln n}$",
+       "ok": true
+      },
+      {
+       "t": "$0\\leq\\dfrac{x_n}{n-\\ln n}\\leq1$",
+       "err": "bornesuite"
+      },
+      {
+       "t": "$1\\leq\\dfrac{x_n}{n-\\ln n}\\leq n$",
+       "err": "bornesuite"
+      }
+     ],
+     "ok": "On a divisé par $n-\\ln n\\gt0$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Limite de la borne",
+     "q": "Comment calcule-t-on $\\lim\\dfrac n{n-\\ln n}$ ?",
+     "o": [
+      {
+       "t": "$\\dfrac n{n-\\ln n}=\\dfrac1{1-\\frac{\\ln n}n}\\to1$",
+       "ok": true
+      },
+      {
+       "t": "$\\dfrac n{n-\\ln n}=1-\\dfrac n{\\ln n}\\to-\\infty$",
+       "err": "indet"
+      },
+      {
+       "t": "$\\dfrac{+\\infty}{+\\infty-\\infty}=0$",
+       "err": "indet"
+      }
+     ],
+     "ok": "On divise en haut et en bas par $n$. La seconde limite est donc $1$."
+    }
+   ],
+   "final": {
+    "q": "Calcule $\\lim\\limits_{n\\to+\\infty}\\dfrac{3x_n+\\ln n}{n}$.",
+    "v": 3,
+    "show": "$3$",
+    "traps": [
+     [
+      4,
+      "indet"
+     ],
+     [
+      0,
+      "bornesuite"
+     ],
+     [
+      1,
+      "indet"
+     ]
+    ],
+    "err": "bornesuite",
+    "ok": "$\\dfrac{x_n}n\\to1$ et $\\dfrac{\\ln n}n\\to0$."
+   },
+   "crit": [
+    "J’ai écrit les deux encadrements.",
+    "J'ai justifié $n-\\ln n\\gt0$.",
+    "J’ai cité le théorème des gendarmes."
+   ],
+   "correction": {
+    "idea": "Transformer $n-\\ln n\\leq x_n\\leq n$ de deux façons.",
+    "lines": [
+     [
+      "calcul",
+      "$-\\dfrac{\\ln n}n\\leq\\dfrac{x_n-n}n\\leq0$",
+      "On retranche $n$, puis on divise par $n\\gt0$."
+     ],
+     [
+      "justification",
+      "$\\lim\\limits_{n\\to+\\infty}\\dfrac{x_n-n}n=0$",
+      "$\\dfrac{\\ln n}n\\to0$ et théorème des gendarmes."
+     ],
+     [
+      "calcul",
+      "$1\\leq\\dfrac{x_n}{n-\\ln n}\\leq\\dfrac n{n-\\ln n}=\\dfrac1{1-\\frac{\\ln n}n}$",
+      "$n-\\ln n\\gt0$, car $\\ln n\\lt n$."
+     ],
+     [
+      "justification",
+      "$\\lim\\limits_{n\\to+\\infty}\\dfrac{x_n}{n-\\ln n}=1$",
+      "Les deux bornes tendent vers $1$."
+     ]
+    ]
+   }
+  }
+ ]
+}

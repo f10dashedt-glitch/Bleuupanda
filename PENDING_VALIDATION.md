@@ -40,7 +40,7 @@ Quand un passage est illisible, l'ajouter ici : question, information à vérifi
 | P27 | 2008 (deux sessions), 2009 normale | Corrigé officiel non retrouvé : 27 questions | correction de BleuPanda, signalée comme non officielle | `nationaux/data` | ajouter le corrigé officiel |
 | P28 | 2009 et 2010 rattrapage, une question de 2010 normale | Le document officiel ne donne que les points : 23 questions | même règle | `nationaux/data` | aucune |
 | P29 | 2009 rattrapage, II-3 | Le sujet prend α ≈ 1,5 ; le calcul donne environ 1,594 | énoncé non modifié, question pas encore convertie | `inventaire.json` | aucune |
-| P30 | 2011 rattrapage | Symboles ℝ et ℕ* absents du PDF, rétablis d'après une autre copie | rétablis, questions pas encore converties | `inventaire.json` | corriger l'énoncé |
+| P30 | 2011 rattrapage | Symboles ℝ et ℕ* absents du PDF, rétablis d'après une autre copie | rétablis dans les énoncés affichés, et signalés dans « Sources » | `inventaire.json` | corriger l'énoncé |
 
 ## Points validés
 
