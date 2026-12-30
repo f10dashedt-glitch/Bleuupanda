@@ -83,50 +83,6 @@
     ]
    }
   },
-  "xlnx": {
-   "type": "Limite de $X\\ln X$",
-   "skill": "limln",
-   "cause": "Tu as peut-être traité $X\\ln X$ en $0^+$ comme un produit infini.",
-   "diag": {
-    "q": "Que vaut $\\lim\\limits_{X\\to0^+}X\\ln X$ ?",
-    "o": [
-     {
-      "t": "$0$",
-      "ok": true
-     },
-     {
-      "t": "$-\\infty$",
-      "skill": "limln"
-     },
-     {
-      "t": "$1$",
-      "skill": "limln"
-     }
-    ]
-   }
-  },
-  "vertic": {
-   "type": "Taux infini mal lu",
-   "skill": "demi",
-   "cause": "Tu as peut-être lu une limite infinie comme une dérivée. Une dérivée est un nombre réel.",
-   "diag": {
-    "q": "Le taux d'accroissement tend vers $-\\infty$. Que peut-on dire ?",
-    "o": [
-     {
-      "t": "Pas dérivable, demi-tangente verticale",
-      "ok": true
-     },
-     {
-      "t": "Dérivable, demi-tangente horizontale",
-      "skill": "demi"
-     },
-     {
-      "t": "Pas dérivable, et aucune demi-tangente",
-      "skill": "demi"
-     }
-    ]
-   }
-  },
   "derf": {
    "type": "Dérivée de $\\dfrac1u$",
    "skill": "oper",

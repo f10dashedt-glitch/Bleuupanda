@@ -1,0 +1,252 @@
+{
+ "v": 1,
+ "id": "2009N-P-III",
+ "year": 2009,
+ "session": "normale",
+ "exercise": "Problème, troisième partie, question 1- b)",
+ "code": "C:NS24",
+ "track": "2 Bac Sciences Mathématiques A et B",
+ "title": "Comparer $f_{n+1}$ et $f_n$ sur $[1,e]$",
+ "sources": {
+  "subject": "Sujet officiel en arabe, page 4 (définitions page 3). Traduction française non officielle, comparée au sujet.",
+  "correction": "Aucun corrigé officiel de cette session n’a été retrouvé. La correction affichée est rédigée par BleuPanda et vérifiée par le calcul."
+ },
+ "context": [
+  "$n$ est un entier naturel non nul.",
+  "$f_n$ est la fonction définie sur $[0,+\\infty[$ par : $f_n(0)=0$ et $f_n(x)=x(1-\\ln x)^n$ pour $x\\gt0$."
+ ],
+ "skills": {},
+ "errors": {
+  "facgen": {
+   "type": "Factoriser avec un exposant",
+   "skill": "ineg",
+   "cause": "Tu as peut-être oublié que $a^{n+1}=a^n\\times a$ : le facteur commun est $x(1-\\ln x)^n$.",
+   "diag": {
+    "q": "Que vaut $a^{n+1}-a^n$ ?",
+    "o": [
+     {
+      "t": "$a^n(a-1)$",
+      "ok": true
+     },
+     {
+      "t": "$a$",
+      "skill": "ineg"
+     },
+     {
+      "t": "$a^n(1-a)$",
+      "skill": "ineg"
+     }
+    ]
+   }
+  },
+  "basepos": {
+   "type": "Signe d’une puissance",
+   "skill": "lncomp",
+   "cause": "Tu as peut-être pensé que le signe dépend de $n$. Si le nombre élevé à la puissance $n$ est positif, le résultat l'est toujours.",
+   "diag": {
+    "q": "$0\\leq a\\leq1$. Quel est le signe de $a^n$ ?",
+    "o": [
+     {
+      "t": "Positif ou nul",
+      "ok": true
+     },
+     {
+      "t": "Il dépend de $n$",
+      "skill": "lncomp"
+     },
+     {
+      "t": "Négatif ou nul",
+      "skill": "lncomp"
+     }
+    ]
+   }
+  },
+  "egalbord": {
+   "type": "Cas d’égalité",
+   "skill": "lncomp",
+   "cause": "Tu as peut-être oublié que la différence est nulle aux deux bornes de $[1,e]$.",
+   "diag": {
+    "q": "Que vaut $x\\ln x$ en $x=1$ ?",
+    "o": [
+     {
+      "t": "$0$",
+      "ok": true
+     },
+     {
+      "t": "$1$",
+      "skill": "lncomp"
+     },
+     {
+      "t": "$e$",
+      "skill": "lncomp"
+     }
+    ]
+   }
+  }
+ },
+ "ai": {
+  "beforeTry": "indice",
+  "afterTry": "explication",
+  "afterCorrection": "complet",
+  "never": [
+   "donner la réponse d’une question suivante",
+   "donner la réponse finale avant l’essai de l’élève"
+  ]
+ },
+ "questions": [
+  {
+   "id": "2009N-P-III-1b",
+   "num": "Partie 3 – 1- b)",
+   "points": 0.5,
+   "page": 4,
+   "stem": "Déterminer le signe de $f_{n+1}(x)-f_n(x)$ sur l'intervalle $\\left[1,e\\right]$.",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Étude de fonction (signe)"
+   ],
+   "short": "Signe de $f_{n+1}(x)-f_n(x)$",
+   "think": "C'est la même idée que la position de $(C_1)$ et $(C_2)$, pour un $n$ quelconque. Que vaut $\\ln x$ sur $[1,e]$ ?",
+   "help": {
+    "hints": [
+     "Factorise d'abord, sans remplacer $n$.",
+     "Encadre $\\ln x$ pour $x\\in[1,e]$."
+    ],
+    "steps": [
+     [
+      "Mets $x(1-\\ln x)^n$ en facteur.",
+      "Que reste-t-il ?",
+      "$(1-\\ln x)-1$."
+     ],
+     [
+      "Donne le signe de chaque facteur.",
+      "Entre quels nombres est $1-\\ln x$ ?",
+      "Entre $0$ et $1$."
+     ]
+    ],
+    "skill": "lncomp"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Factoriser",
+     "q": "À quoi est égal $f_{n+1}(x)-f_n(x)$ ?",
+     "o": [
+      {
+       "t": "$-x\\ln x\\,(1-\\ln x)^n$",
+       "ok": true
+      },
+      {
+       "t": "$x\\ln x\\,(1-\\ln x)^n$",
+       "err": "facgen"
+      },
+      {
+       "t": "$x(1-\\ln x)$",
+       "err": "facgen"
+      },
+      {
+       "t": "$-\\ln x\\,(1-\\ln x)^n$",
+       "err": "facgen"
+      }
+     ],
+     "ok": "$x(1-\\ln x)^n\\left[(1-\\ln x)-1\\right]$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Étudier la puissance",
+     "q": "Quel est le signe de $(1-\\ln x)^n$ sur $[1,e]$ ?",
+     "o": [
+      {
+       "t": "Positif ou nul, car $1-\\ln x\\geq0$",
+       "ok": true
+      },
+      {
+       "t": "Il dépend de la parité de $n$",
+       "err": "basepos"
+      },
+      {
+       "t": "Négatif ou nul, car $\\ln x\\geq0$",
+       "err": "basepos"
+      }
+     ],
+     "ok": "$0\\leq\\ln x\\leq1$ sur $[1,e]$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Conclure",
+     "q": "Quelle conclusion est complète et exacte sur $[1,e]$ ?",
+     "o": [
+      {
+       "t": "$f_{n+1}(x)-f_n(x)\\leq0$, avec égalité seulement en $1$ et en $e$",
+       "ok": true
+      },
+      {
+       "t": "$f_{n+1}(x)-f_n(x)\\lt0$ pour tout $x$",
+       "err": "egalbord"
+      },
+      {
+       "t": "$f_{n+1}(x)-f_n(x)\\geq0$, avec égalité seulement en $1$ et en $e$",
+       "err": "facgen"
+      }
+     ],
+     "ok": "$\\ln1=0$ et $1-\\ln e=0$."
+    }
+   ],
+   "final": {
+    "q": "Calcule $f_3\\left(\\sqrt e\\right)-f_2\\left(\\sqrt e\\right)$ à $10^{-2}$ près.",
+    "v": -0.20609015883751602,
+    "show": "$-\\dfrac{\\sqrt e}8\\approx-0{,}21$",
+    "traps": [
+     [
+      0.20609015883751602,
+      "facgen"
+     ],
+     [
+      -0.125,
+      "facgen"
+     ],
+     [
+      0.8243606353500641,
+      "facgen"
+     ],
+     [
+      -0.41218031767503205,
+      "facgen"
+     ]
+    ],
+    "err": "facgen",
+    "ok": "$\\ln\\sqrt e=\\dfrac12$, donc $\\sqrt e\\left(\\dfrac18-\\dfrac14\\right)$. C'est négatif, comme prévu."
+   },
+   "crit": [
+    "J'ai mis $x(1-\\ln x)^n$ en facteur.",
+    "J'ai écrit $0\\leq\\ln x\\leq1$.",
+    "J'ai conclu avec $\\leq$ et non $\\lt$."
+   ],
+   "correction": {
+    "idea": "Factoriser, puis utiliser $0\\leq\\ln x\\leq1$ sur $[1,e]$.",
+    "lines": [
+     [
+      "calcul",
+      "$f_{n+1}(x)-f_n(x)=x(1-\\ln x)^n\\left[(1-\\ln x)-1\\right]=-x\\ln x\\,(1-\\ln x)^n$",
+      "$(1-\\ln x)^{n+1}=(1-\\ln x)^n(1-\\ln x)$."
+     ],
+     [
+      "justification",
+      "Pour $x\\in[1,e]$ : $x\\ln x\\geq0$ et $(1-\\ln x)^n\\geq0$.",
+      "$0\\leq\\ln x\\leq1$ car $\\ln$ est croissante."
+     ],
+     [
+      "justification",
+      "$f_{n+1}(x)-f_n(x)\\leq0$ sur $[1,e]$, avec égalité seulement en $1$ et en $e$.",
+      "Produit de deux facteurs positifs, précédé du signe $-$."
+     ]
+    ]
+   }
+  }
+ ]
+}

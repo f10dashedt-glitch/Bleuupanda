@@ -301,28 +301,6 @@
      }
     ]
    }
-  },
-  "fonctionmax": {
-   "type": "Maximum et abscisse du maximum",
-   "skill": "mono",
-   "cause": "Tu as peut-être donné l'abscisse $\\ln2$ au lieu de la valeur $g(\\ln2)$.",
-   "diag": {
-    "q": "$k(3)=8$ est le plus grand nombre pris par $k$. Quel est son maximum ?",
-    "o": [
-     {
-      "t": "$8$",
-      "ok": true
-     },
-     {
-      "t": "$3$",
-      "skill": "mono"
-     },
-     {
-      "t": "$(3,8)$",
-      "skill": "mono"
-     }
-    ]
-   }
   }
  },
  "ai": {

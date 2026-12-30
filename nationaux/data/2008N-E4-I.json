@@ -1,0 +1,871 @@
+{
+ "v": 1,
+ "id": "2008N-E4-I",
+ "year": 2008,
+ "session": "normale",
+ "exercise": "Exercice 4, partie I",
+ "code": "C: NS24",
+ "track": "2 Bac Sciences Mathématiques A et B",
+ "title": "$2x-e^{-x^2}$ : asymptote, zéro et courbe",
+ "sources": {
+  "subject": "Sujet officiel en arabe, page 3. Traduction française non officielle, comparée au sujet.",
+  "correction": "Aucun corrigé officiel de cette session n’a été retrouvé. La correction affichée est rédigée par BleuPanda et vérifiée par le calcul."
+ },
+ "context": [
+  "$f$ est la fonction définie sur $\\mathbb R_+$ par : $f(x)=2x-e^{-x^2}$.",
+  "$(C)$ est la courbe de $f$ dans un repère orthonormé $\\left(O,\\vec i,\\vec j\\right)$."
+ ],
+ "skills": {},
+ "errors": {
+  "expcarre": {
+   "type": "Limite de $e^{-x^2}$",
+   "skill": "expo",
+   "cause": "Tu as peut-être oublié que l'exposant $-x^2$ tend vers $-\\infty$.",
+   "diag": {
+    "q": "$u\\to-\\infty$. Que fait $e^u$ ?",
+    "o": [
+     {
+      "t": "Il tend vers $0$",
+      "ok": true
+     },
+     {
+      "t": "Il tend vers $-\\infty$",
+      "skill": "expo"
+     },
+     {
+      "t": "Il tend vers $1$",
+      "skill": "expo"
+     }
+    ]
+   }
+  },
+  "position": {
+   "type": "Position par rapport à une droite",
+   "skill": "ineg",
+   "cause": "Tu as peut-être oublié que le signe de $f(x)-2x$ donne la position.",
+   "diag": {
+    "q": "$k(x)-3x\\gt0$ pour tout $x$. Où est la courbe de $k$ ?",
+    "o": [
+     {
+      "t": "Au-dessus de la droite $y=3x$",
+      "ok": true
+     },
+     {
+      "t": "Au-dessous de la droite $y=3x$",
+      "skill": "ineg"
+     },
+     {
+      "t": "On ne peut pas savoir",
+      "skill": "ineg"
+     }
+    ]
+   }
+  },
+  "depart": {
+   "type": "Valeur ou limite aux bornes",
+   "skill": "limop",
+   "cause": "Tu as peut-être oublié que $e^0=1$, ou que $2x$ tend vers $+\\infty$.",
+   "diag": {
+    "q": "$k(x)=x-e^{-x}$. Que vaut $k(0)$ ?",
+    "o": [
+     {
+      "t": "$-1$",
+      "ok": true
+     },
+     {
+      "t": "$0$",
+      "skill": "limop"
+     },
+     {
+      "t": "$1$",
+      "skill": "limop"
+     }
+    ]
+   }
+  },
+  "avantzero": {
+   "type": "Signe autour du zéro",
+   "skill": "mono",
+   "cause": "Tu as peut-être inversé les deux côtés de $\\alpha$. $f$ est croissante : avant son zéro, elle est plus petite que $0$.",
+   "diag": {
+    "q": "$k$ est strictement croissante et $k(2)=0$. Quel est le signe de $k(1)$ ?",
+    "o": [
+     {
+      "t": "Négatif",
+      "ok": true
+     },
+     {
+      "t": "Positif",
+      "skill": "mono"
+     },
+     {
+      "t": "On ne peut pas savoir",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "ordonnee": {
+   "type": "Demi-tangente au point de départ",
+   "skill": "demi",
+   "cause": "Tu as peut-être oublié la pente $f'(0)=2$ ou l'ordonnée $f(0)=-1$.",
+   "diag": {
+    "q": "Quelle droite passe par $(0,3)$ avec la pente $5$ ?",
+    "o": [
+     {
+      "t": "$y=5x+3$",
+      "ok": true
+     },
+     {
+      "t": "$y=5x$",
+      "skill": "demi"
+     },
+     {
+      "t": "$y=3x+5$",
+      "skill": "demi"
+     }
+    ]
+   }
+  }
+ },
+ "ai": {
+  "beforeTry": "indice",
+  "afterTry": "explication",
+  "afterCorrection": "complet",
+  "never": [
+   "donner la réponse d’une question suivante",
+   "donner la réponse finale avant l’essai de l’élève"
+  ]
+ },
+ "questions": [
+  {
+   "id": "2008N-E4-I-1a",
+   "num": "I – 1) a)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Calculer la limite $\\lim\\limits_{x\\to+\\infty}\\left(f(x)-2x\\right)$ puis interpréter géométriquement le résultat obtenu.",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Limites",
+    "Asymptotes"
+   ],
+   "short": "Limite de $f(x)-2x$",
+   "think": "Que reste-t-il après la soustraction ? Que dit ce résultat sur la courbe et une droite ?",
+   "help": {
+    "hints": [
+     "Simplifie d'abord $f(x)-2x$.",
+     "L'exposant tend vers $-\\infty$."
+    ],
+    "steps": [
+     [
+      "Écris la différence sans $2x$.",
+      "Que fait $-x^2$ ?",
+      "Il tend vers $-\\infty$."
+     ],
+     [
+      "Traduis la limite avec la distance entre la courbe et une droite.",
+      "Quelle droite apparaît dans la différence ?",
+      "Celle de pente $2$ qui passe par $O$."
+     ]
+    ],
+    "skill": "branche"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Calculer la limite",
+     "q": "Que vaut $\\lim\\limits_{x\\to+\\infty}\\left(f(x)-2x\\right)$ ?",
+     "o": [
+      {
+       "t": "$0$, car $f(x)-2x=-e^{-x^2}$",
+       "ok": true
+      },
+      {
+       "t": "$-\\infty$, car $-x^2\\to-\\infty$",
+       "err": "expcarre"
+      },
+      {
+       "t": "$-1$, car $e^{-x^2}\\to1$",
+       "err": "expcarre"
+      }
+     ],
+     "ok": "$-x^2\\to-\\infty$, donc $e^{-x^2}\\to0$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Interpréter",
+     "q": "Que peut-on dire de $(C)$ en $+\\infty$ ?",
+     "o": [
+      {
+       "t": "La droite $y=2x$ est asymptote oblique",
+       "ok": true
+      },
+      {
+       "t": "La droite $y=0$ est asymptote horizontale",
+       "err": "asymdef"
+      },
+      {
+       "t": "$(C)$ a une branche parabolique de direction $y=2x$",
+       "err": "asymdef"
+      }
+     ],
+     "ok": "La distance verticale entre la courbe et la droite tend vers $0$.",
+     "why": {
+      "q": "Où est $(C)$ par rapport à cette droite ?",
+      "o": [
+       {
+        "t": "Au-dessous, car $-e^{-x^2}\\lt0$",
+        "ok": true
+       },
+       {
+        "t": "Au-dessus, car $e^{-x^2}\\gt0$",
+        "err": "position"
+       },
+       {
+        "t": "Elle la coupe une infinité de fois",
+        "err": "position"
+       }
+      ],
+      "ok": "Utile pour la construction."
+     }
+    }
+   ],
+   "final": {
+    "q": "$k(x)=3x+4-5e^{-x^2}$. En $+\\infty$, sa courbe a pour asymptote $y=3x+p$. Que vaut $p$ ?",
+    "v": 4,
+    "show": "$p=4$",
+    "traps": [
+     [
+      -1,
+      "expcarre"
+     ],
+     [
+      0,
+      "asymdef"
+     ],
+     [
+      3,
+      "asymdef"
+     ]
+    ],
+    "err": "asymdef",
+    "ok": "$k(x)-(3x+4)=-5e^{-x^2}\\to0$."
+   },
+   "crit": [
+    "J'ai écrit $f(x)-2x=-e^{-x^2}$.",
+    "J'ai justifié la limite avec l'exposant.",
+    "J'ai donné l'équation de l'asymptote."
+   ],
+   "correction": {
+    "idea": "La différence se réduit à une exponentielle qui tend vers $0$.",
+    "lines": [
+     [
+      "calcul",
+      "$f(x)-2x=-e^{-x^2}$, donc $\\lim\\limits_{x\\to+\\infty}\\left(f(x)-2x\\right)=0$",
+      "$-x^2\\to-\\infty$ et $\\lim\\limits_{u\\to-\\infty}e^u=0$."
+     ],
+     [
+      "justification",
+      "La droite $y=2x$ est asymptote oblique à $(C)$ en $+\\infty$.",
+      "$f(x)-2x\\to0$."
+     ],
+     [
+      "justification",
+      "De plus, $(C)$ est au-dessous de cette droite.",
+      "$-e^{-x^2}\\lt0$ pour tout $x$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2008N-E4-I-1b",
+   "num": "I – 1) b)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Calculer $f'(x)$ pour tout $x$ de $\\mathbb{R}_+$, puis dresser le tableau de variations de la fonction $f$.",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Dérivation",
+    "Étude de fonction"
+   ],
+   "short": "Dérivée et tableau de $f$",
+   "think": "Quelle est la dérivée de l'exposant ? Quel est le signe du résultat sur $\\mathbb R_+$ ?",
+   "help": {
+    "hints": [
+     "Utilise $\\left(e^u\\right)'=u'e^u$.",
+     "Pose $u(x)=-x^2$."
+    ],
+    "steps": [
+     [
+      "Dérive $2x$, puis $-e^{-x^2}$.",
+      "Que vaut $u'(x)$ ?",
+      "$-2x$."
+     ],
+     [
+      "Étudie le signe de chaque terme, puis complète les bornes.",
+      "Que vaut $e^0$ ?",
+      "$1$."
+     ]
+    ],
+    "skill": "derexp"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Dériver",
+     "q": "Que vaut $f'(x)$ ?",
+     "o": [
+      {
+       "t": "$2+2xe^{-x^2}$",
+       "ok": true
+      },
+      {
+       "t": "$2-2xe^{-x^2}$",
+       "err": "derexpo"
+      },
+      {
+       "t": "$2-e^{-x^2}$",
+       "err": "derexpo"
+      },
+      {
+       "t": "$2+x^2e^{-x^2-1}$",
+       "err": "derexpo"
+      }
+     ],
+     "ok": "$\\left(-e^{-x^2}\\right)'=-(-2x)e^{-x^2}$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Lire le signe",
+     "q": "Pourquoi $f$ est-elle strictement croissante sur $\\mathbb R_+$ ?",
+     "o": [
+      {
+       "t": "Car $f'(x)\\geq2\\gt0$ pour tout $x\\geq0$",
+       "ok": true
+      },
+      {
+       "t": "Car $f'(0)=2$",
+       "err": "exemple"
+      },
+      {
+       "t": "Car $f(0)\\lt f(1)$",
+       "err": "exemple"
+      }
+     ],
+     "ok": "$x\\geq0$ et $e^{-x^2}\\gt0$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Compléter le tableau",
+     "q": "Que faut-il écrire aux deux bouts du tableau ?",
+     "o": [
+      {
+       "t": "$-1$ en $0$ et $+\\infty$ en $+\\infty$",
+       "ok": true
+      },
+      {
+       "t": "$0$ en $0$ et $+\\infty$ en $+\\infty$",
+       "err": "depart"
+      },
+      {
+       "t": "$-1$ en $0$ et $0$ en $+\\infty$",
+       "err": "depart"
+      }
+     ],
+     "ok": "$f(0)=0-e^0=-1$."
+    }
+   ],
+   "final": {
+    "q": "Calcule $f'(1)$ à $10^{-2}$ près.",
+    "v": 2.7357588823428847,
+    "show": "$2+\\dfrac2e\\approx2{,}74$",
+    "traps": [
+     [
+      1.2642411176571153,
+      "derexpo"
+     ],
+     [
+      1.6321205588285577,
+      "derexpo"
+     ],
+     [
+      2.3678794411714423,
+      "derexpo"
+     ],
+     [
+      7.43656365691809,
+      "evaluer"
+     ]
+    ],
+    "err": "derexpo",
+    "ok": "$2+2\\times1\\times e^{-1}$."
+   },
+   "crit": [
+    "J'ai dérivé l'exposant.",
+    "J'ai justifié $f'(x)\\gt0$ sur tout $\\mathbb R_+$.",
+    "Mon tableau contient la valeur de départ et la limite."
+   ],
+   "correction": {
+    "idea": "Dériver $e^u$ avec $u(x)=-x^2$ ; tous les termes sont positifs.",
+    "lines": [
+     [
+      "calcul",
+      "$f'(x)=2+2xe^{-x^2}$ pour tout $x\\in\\mathbb R_+$",
+      "$\\left(e^{-x^2}\\right)'=-2xe^{-x^2}$."
+     ],
+     [
+      "justification",
+      "$f'(x)\\gt0$ : $f$ est strictement croissante sur $\\mathbb R_+$.",
+      "$x\\geq0$ et $e^{-x^2}\\gt0$."
+     ],
+     [
+      "calcul",
+      "Tableau : $f(0)=-1$, flèche montante, $\\lim\\limits_{x\\to+\\infty}f(x)=+\\infty$.",
+      "$2x\\to+\\infty$ et $e^{-x^2}\\to0$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2008N-E4-I-1c",
+   "num": "I – 1) c)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Montrer que l'équation $f(x)=0$ admet une solution unique $\\alpha$ dans $\\mathbb{R}_+$ et que $0\\lt \\alpha\\lt 1$.",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Continuité (TVI)"
+   ],
+   "short": "Un zéro unique $\\alpha$, avec $0\\lt\\alpha\\lt1$",
+   "before": "$f$ est strictement croissante sur $\\mathbb R_+$, avec $f(0)=-1$ et $\\lim\\limits_{x\\to+\\infty}f(x)=+\\infty$.",
+   "think": "Deux choses à montrer : le zéro est unique dans $\\mathbb R_+$, puis il est entre $0$ et $1$.",
+   "help": {
+    "hints": [
+     "Utilise d'abord le théorème de la bijection sur $\\mathbb R_+$ entier.",
+     "Ensuite, compare avec les images de deux nombres."
+    ],
+    "steps": [
+     [
+      "Trouve l'image de $\\mathbb R_+$ par $f$.",
+      "Le nombre $0$ est-il dans cette image ?",
+      "Oui, car l'image commence sous zéro et n'a pas de fin."
+     ],
+     [
+      "Calcule l'image de $1$ et son signe.",
+      "$\\dfrac1e$ est-il plus petit que $2$ ?",
+      "Oui."
+     ]
+    ],
+    "skill": "tvi"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "hypotheses",
+     "goal": "Existence et unicité dans $\\mathbb R_+$",
+     "q": "Coche ce qui sert à prouver que $f(x)=0$ a une solution unique dans $\\mathbb R_+$, et seulement cela.",
+     "o": [
+      {
+       "t": "$f$ est continue sur $\\mathbb R_+$",
+       "need": true,
+       "err": "oublicont"
+      },
+      {
+       "t": "$f$ est strictement croissante sur $\\mathbb R_+$",
+       "need": true,
+       "err": "unicite"
+      },
+      {
+       "t": "$0\\in f(\\mathbb R_+)=[-1,+\\infty[$",
+       "need": true,
+       "err": "encadre"
+      },
+      {
+       "t": "La droite $y=2x$ est asymptote à $(C)$",
+       "err": "superflu"
+      }
+     ],
+     "ok": "$f$ est une bijection de $\\mathbb R_+$ vers $[-1,+\\infty[$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Placer $\\alpha$",
+     "q": "Pourquoi a-t-on $0\\lt\\alpha\\lt1$ ?",
+     "o": [
+      {
+       "t": "Car $f(0)=-1\\lt0$ et $f(1)=2-\\dfrac1e\\gt0$",
+       "ok": true
+      },
+      {
+       "t": "Car $f(0)=0$ et $f(1)=1$",
+       "err": "depart"
+      },
+      {
+       "t": "Car $f$ est continue sur $[0,1]$",
+       "err": "encadre"
+      }
+     ],
+     "ok": "$f(0)\\lt f(\\alpha)\\lt f(1)$ et $f$ est strictement croissante."
+    }
+   ],
+   "final": {
+    "q": "Calcule $f(0{,}3)$, $f(0{,}4)$ et $f(0{,}5)$. Lequel des trois nombres $0{,}3$, $0{,}4$, $0{,}5$ est le premier à dépasser $\\alpha$ ?",
+    "v": 0.5,
+    "show": "$0{,}5$",
+    "traps": [
+     [
+      0.4,
+      "encadre"
+     ],
+     [
+      0.3,
+      "encadre"
+     ]
+    ],
+    "err": "encadre",
+    "ok": "$f(0{,}4)\\approx-0{,}05\\lt0$ et $f(0{,}5)\\approx0{,}22\\gt0$, donc $0{,}4\\lt\\alpha\\lt0{,}5$."
+   },
+   "crit": [
+    "J'ai cité la continuité et la stricte croissance.",
+    "J'ai donné l'image de $\\mathbb R_+$.",
+    "J'ai comparé $f(0)$ et $f(1)$ à $0$."
+   ],
+   "correction": {
+    "idea": "Bijection de $\\mathbb R_+$ vers $[-1,+\\infty[$, puis signes de $f(0)$ et $f(1)$.",
+    "lines": [
+     [
+      "justification",
+      "$f$ est continue et strictement croissante sur $\\mathbb R_+$ : c'est une bijection de $\\mathbb R_+$ vers $[-1,+\\infty[$.",
+      "Question 1) b)."
+     ],
+     [
+      "justification",
+      "$0\\in[-1,+\\infty[$, donc $f(x)=0$ admet une solution unique $\\alpha$ dans $\\mathbb R_+$.",
+      "Théorème de la bijection."
+     ],
+     [
+      "calcul",
+      "$f(0)=-1\\lt0$ et $f(1)=2-\\dfrac1e\\gt0$, donc $0\\lt\\alpha\\lt1$.",
+      "$f$ est strictement croissante et $\\dfrac1e\\lt1$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2008N-E4-I-1d",
+   "num": "I – 1) d)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Étudier le signe de $f(x)$ sur l'intervalle $\\left[0,1\\right]$.",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Étude de fonction (signe)"
+   ],
+   "short": "Signe de $f$ sur $[0,1]$",
+   "before": "$f$ est strictement croissante sur $\\mathbb R_+$ et $f(\\alpha)=0$ avec $0\\lt\\alpha\\lt1$.",
+   "think": "Aucun calcul long : que dit la croissance de $f$ avant et après $\\alpha$ ?",
+   "help": {
+    "hints": [
+     "Compare $x$ à $\\alpha$.",
+     "Une fonction strictement croissante conserve l'ordre."
+    ],
+    "steps": [
+     [
+      "Prends $x$ avant $\\alpha$ et compare les images.",
+      "Que vaut $f(\\alpha)$ ?",
+      "Zéro."
+     ],
+     [
+      "Fais de même après $\\alpha$, sans oublier $\\alpha$ lui-même.",
+      "Jusqu'où va l'intervalle ?",
+      "Jusqu'à $1$."
+     ]
+    ],
+    "skill": "mono"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "valeur",
+     "goal": "Contrôler au départ",
+     "q": "Que vaut $f(0)$ ?",
+     "v": -1,
+     "show": "$-1$",
+     "traps": [
+      [
+       0,
+       "depart"
+      ],
+      [
+       1,
+       "depart"
+      ]
+     ],
+     "err": "depart",
+     "ok": "Le signe au départ est négatif."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Avant $\\alpha$",
+     "q": "Si $0\\leq x\\lt\\alpha$, que peut-on écrire ?",
+     "o": [
+      {
+       "t": "$f(x)\\lt f(\\alpha)=0$",
+       "ok": true
+      },
+      {
+       "t": "$f(x)\\gt f(\\alpha)=0$",
+       "err": "avantzero"
+      },
+      {
+       "t": "Rien, il faut calculer $f(x)$",
+       "err": "avantzero"
+      }
+     ],
+     "ok": "$f$ est strictement croissante."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Conclure",
+     "q": "Quel est le signe de $f$ sur $[0,1]$ ?",
+     "o": [
+      {
+       "t": "Négatif sur $[0,\\alpha[$, nul en $\\alpha$, positif sur $]\\alpha,1]$",
+       "ok": true
+      },
+      {
+       "t": "Positif sur $[0,\\alpha[$, nul en $\\alpha$, négatif sur $]\\alpha,1]$",
+       "err": "avantzero"
+      },
+      {
+       "t": "Positif sur tout $[0,1]$, car $f$ est croissante",
+       "err": "gvar"
+      }
+     ],
+     "ok": "Le signe change une seule fois."
+    }
+   ],
+   "final": {
+    "q": "On prend $\\alpha\\approx0{,}42$. Parmi $0$ ; $0{,}2$ ; $0{,}4$ ; $0{,}5$ ; $1$, combien vérifient $f(x)\\lt0$ ?",
+    "v": 3,
+    "show": "$3$",
+    "traps": [
+     [
+      2,
+      "avantzero"
+     ],
+     [
+      4,
+      "encadre"
+     ],
+     [
+      5,
+      "gvar"
+     ]
+    ],
+    "err": "avantzero",
+    "ok": "$0$, $0{,}2$ et $0{,}4$ sont avant $\\alpha$."
+   },
+   "crit": [
+    "J'ai utilisé la stricte croissance.",
+    "J'ai donné les trois cas : avant $\\alpha$, en $\\alpha$, après $\\alpha$."
+   ],
+   "correction": {
+    "idea": "Comparer $f(x)$ à $f(\\alpha)=0$ grâce à la croissance.",
+    "lines": [
+     [
+      "justification",
+      "Si $0\\leq x\\lt\\alpha$, alors $f(x)\\lt f(\\alpha)=0$.",
+      "$f$ est strictement croissante."
+     ],
+     [
+      "justification",
+      "Si $\\alpha\\lt x\\leq1$, alors $f(x)\\gt f(\\alpha)=0$.",
+      "Même argument."
+     ],
+     [
+      "justification",
+      "$f\\lt0$ sur $[0,\\alpha[$, $f(\\alpha)=0$ et $f\\gt0$ sur $]\\alpha,1]$.",
+      "On réunit les cas."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2008N-E4-I-2",
+   "num": "I – 2)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Construire la courbe $(C)$. (On prend : $\\alpha\\approx0{,}4$)",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Courbe"
+   ],
+   "short": "Construire $(C)$",
+   "think": "Fais la liste : point de départ, demi-tangente, zéro, asymptote et position.",
+   "help": {
+    "hints": [
+     "La courbe commence sur l'axe des ordonnées.",
+     "Trace l'asymptote avant la courbe."
+    ],
+    "steps": [
+     [
+      "Calcule la pente au point d'abscisse $0$.",
+      "Que devient $2xe^{-x^2}$ en $0$ ?",
+      "Zéro."
+     ],
+     [
+      "Place le zéro, puis approche l'asymptote du bon côté.",
+      "De quel côté ?",
+      "Relis la question 1) a)."
+     ]
+    ],
+    "skill": "demi"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Commencer le tracé",
+     "q": "Quelle demi-tangente tracer au point d'abscisse $0$ ?",
+     "o": [
+      {
+       "t": "$y=2x-1$ avec $x\\geq0$",
+       "ok": true
+      },
+      {
+       "t": "$y=2x$ avec $x\\geq0$",
+       "err": "ordonnee"
+      },
+      {
+       "t": "$y=-1$ avec $x\\geq0$",
+       "err": "ordonnee"
+      }
+     ],
+     "ok": "$f(0)=-1$ et $f'(0)=2$. Elle est parallèle à l'asymptote."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Couper $(Ox)$",
+     "q": "En quel point $(C)$ coupe-t-elle l'axe des abscisses ?",
+     "o": [
+      {
+       "t": "$(\\alpha,0)$, avec $\\alpha\\approx0{,}4$",
+       "ok": true
+      },
+      {
+       "t": "$(0,\\alpha)$, avec $\\alpha\\approx0{,}4$",
+       "err": "axes"
+      },
+      {
+       "t": "$(0,0)$",
+       "err": "depart"
+      }
+     ],
+     "ok": "$f(\\alpha)=0$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Finir en $+\\infty$",
+     "q": "Comment $(C)$ s'approche-t-elle de la droite $y=2x$ ?",
+     "o": [
+      {
+       "t": "Par-dessous, sans la toucher",
+       "ok": true
+      },
+      {
+       "t": "Par-dessus, sans la toucher",
+       "err": "position"
+      },
+      {
+       "t": "En la coupant une fois",
+       "err": "position"
+      }
+     ],
+     "ok": "$f(x)-2x=-e^{-x^2}\\lt0$."
+    }
+   ],
+   "final": {
+    "q": "Contrôle un point : calcule $f(1)$ à $10^{-2}$ près.",
+    "v": 1.6321205588285577,
+    "show": "$2-\\dfrac1e\\approx1{,}63$",
+    "traps": [
+     [
+      2.3678794411714423,
+      "evaluer"
+     ],
+     [
+      -0.7182818284590451,
+      "evaluer"
+     ],
+     [
+      1,
+      "evaluer"
+     ],
+     [
+      2,
+      "evaluer"
+     ]
+    ],
+    "err": "evaluer",
+    "ok": "C'est un peu moins que $2$ : la courbe est bien sous l'asymptote."
+   },
+   "crit": [
+    "Ma courbe part de $(0,-1)$ avec une demi-tangente de pente $2$.",
+    "Elle coupe $(Ox)$ vers $0{,}4$.",
+    "J'ai tracé $y=2x$ et ma courbe reste au-dessous."
+   ],
+   "correction": {
+    "idea": "Placer le départ, le zéro et l'asymptote, puis relier en montant.",
+    "figure": {
+     "src": "data/fig/2008N.svg",
+     "alt": "Courbe de f : départ en (0, -1), passage par (alpha, 0), puis approche par-dessous de la droite y = 2x",
+     "w": 340,
+     "h": 468
+    },
+    "lines": [
+     [
+      "calcul",
+      "Départ en $(0,-1)$, demi-tangente $y=2x-1$, $x\\geq0$.",
+      "$f'(0)=2+0=2$."
+     ],
+     [
+      "justification",
+      "$(C)$ coupe $(Ox)$ au point $(\\alpha,0)$, avec $\\alpha\\approx0{,}4$.",
+      "Valeur donnée dans l’énoncé."
+     ],
+     [
+      "justification",
+      "La droite $y=2x$ est asymptote, et $(C)$ reste au-dessous.",
+      "Question 1) a)."
+     ]
+    ]
+   }
+  }
+ ]
+}

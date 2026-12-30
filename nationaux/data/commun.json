@@ -620,7 +620,7 @@
    }
   },
   "demi": {
-   "title": "Dérivabilité à droite",
+   "title": "Dérivabilité à droite ou à gauche",
    "course": "derivabilite",
    "c": "d3",
    "rappel": "$g$ est dérivable à droite en $a$ si $\\lim\\limits_{x\\to a^+}\\dfrac{g(x)-g(a)}{x-a}$ est un réel. Ce réel est la pente de la demi-tangente, qui part du point d'abscisse $a$.",
@@ -1579,6 +1579,138 @@
      },
      {
       "t": "Rien",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "xlnx": {
+   "type": "Limite de $X\\ln X$",
+   "skill": "limln",
+   "cause": "Tu as peut-être traité $X\\ln X$ en $0^+$ comme un produit infini.",
+   "diag": {
+    "q": "Que vaut $\\lim\\limits_{X\\to0^+}X\\ln X$ ?",
+    "o": [
+     {
+      "t": "$0$",
+      "ok": true
+     },
+     {
+      "t": "$-\\infty$",
+      "skill": "limln"
+     },
+     {
+      "t": "$1$",
+      "skill": "limln"
+     }
+    ]
+   }
+  },
+  "vertic": {
+   "type": "Taux infini mal lu",
+   "skill": "demi",
+   "cause": "Tu as peut-être lu une limite infinie comme une dérivée. Une dérivée est un nombre réel.",
+   "diag": {
+    "q": "Le taux d'accroissement tend vers $-\\infty$. Que peut-on dire ?",
+    "o": [
+     {
+      "t": "Pas dérivable, demi-tangente verticale",
+      "ok": true
+     },
+     {
+      "t": "Dérivable, demi-tangente horizontale",
+      "skill": "demi"
+     },
+     {
+      "t": "Pas dérivable, et aucune demi-tangente",
+      "skill": "demi"
+     }
+    ]
+   }
+  },
+  "dirasym": {
+   "type": "Direction de la branche infinie",
+   "skill": "branche",
+   "cause": "Tu as peut-être échangé $(Ox)$ et $(Oy)$. Un rapport $\\frac{f(x)}x$ infini veut dire que la courbe devient de plus en plus raide.",
+   "diag": {
+    "q": "$\\dfrac{k(x)}x\\to+\\infty$ en $+\\infty$. Quelle direction ?",
+    "o": [
+     {
+      "t": "$(Oy)$",
+      "ok": true
+     },
+     {
+      "t": "$(Ox)$",
+      "skill": "branche"
+     },
+     {
+      "t": "La droite $y=x$",
+      "skill": "branche"
+     }
+    ]
+   }
+  },
+  "asymdef": {
+   "type": "Lire une asymptote oblique",
+   "skill": "branche",
+   "cause": "Tu as peut-être mal traduit $f(x)-(ax+b)\\to0$. Cela veut dire que la courbe se rapproche de la droite $y=ax+b$.",
+   "diag": {
+    "q": "$k(x)-(3x+1)\\to0$ en $+\\infty$. Quelle droite est asymptote ?",
+    "o": [
+     {
+      "t": "$y=3x+1$",
+      "ok": true
+     },
+     {
+      "t": "$y=0$",
+      "skill": "branche"
+     },
+     {
+      "t": "$y=3$",
+      "skill": "branche"
+     }
+    ]
+   }
+  },
+  "signeln": {
+   "type": "Signe de $\\ln$",
+   "skill": "lncomp",
+   "cause": "Tu as peut-être oublié que $\\ln t$ est négatif quand $0\\lt t\\lt1$, et positif quand $t\\gt1$.",
+   "diag": {
+    "q": "Quel est le signe de $\\ln(0{,}5)$ ?",
+    "o": [
+     {
+      "t": "Négatif",
+      "ok": true
+     },
+     {
+      "t": "Positif",
+      "skill": "lncomp"
+     },
+     {
+      "t": "Ce nombre n’existe pas",
+      "skill": "lncomp"
+     }
+    ]
+   }
+  },
+  "fonctionmax": {
+   "type": "Maximum et abscisse du maximum",
+   "skill": "mono",
+   "cause": "Tu as peut-être donné l'abscisse où le maximum est atteint, au lieu de la valeur de la fonction.",
+   "diag": {
+    "q": "$k(3)=8$ est le plus grand nombre pris par $k$. Quel est son maximum ?",
+    "o": [
+     {
+      "t": "$8$",
+      "ok": true
+     },
+     {
+      "t": "$3$",
+      "skill": "mono"
+     },
+     {
+      "t": "$(3,8)$",
       "skill": "mono"
      }
     ]

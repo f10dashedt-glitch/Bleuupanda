@@ -62,28 +62,6 @@
     ]
    }
   },
-  "dirasym": {
-   "type": "Direction de la branche infinie",
-   "skill": "branche",
-   "cause": "Tu as peut-être échangé $(Ox)$ et $(Oy)$. Un rapport $\\frac{f(x)}x$ infini veut dire que la courbe devient de plus en plus raide.",
-   "diag": {
-    "q": "$\\dfrac{k(x)}x\\to+\\infty$ en $+\\infty$. Quelle direction ?",
-    "o": [
-     {
-      "t": "$(Oy)$",
-      "ok": true
-     },
-     {
-      "t": "$(Ox)$",
-      "skill": "branche"
-     },
-     {
-      "t": "La droite $y=x$",
-      "skill": "branche"
-     }
-    ]
-   }
-  },
   "isolexp": {
    "type": "Isoler $e^{-\\alpha}$",
    "skill": "expo",

@@ -1,5 +1,40 @@
 [
  {
+  "id": "2008N-E4-I",
+  "year": 2008,
+  "session": "normale",
+  "exercise": "Exercice 4, partie I",
+  "title": "$2x-e^{-x^2}$ : asymptote, zéro et courbe",
+  "questions": [
+   {
+    "id": "2008N-E4-I-1a",
+    "num": "I – 1) a)",
+    "short": "Limite de $f(x)-2x$"
+   },
+   {
+    "id": "2008N-E4-I-1b",
+    "num": "I – 1) b)",
+    "short": "Dérivée et tableau de $f$"
+   },
+   {
+    "id": "2008N-E4-I-1c",
+    "num": "I – 1) c)",
+    "short": "Un zéro unique $\\alpha$, avec $0\\lt\\alpha\\lt1$"
+   },
+   {
+    "id": "2008N-E4-I-1d",
+    "num": "I – 1) d)",
+    "short": "Signe de $f$ sur $[0,1]$"
+   },
+   {
+    "id": "2008N-E4-I-2",
+    "num": "I – 2)",
+    "short": "Construire $(C)$"
+   }
+  ],
+  "points": 2.5
+ },
+ {
   "id": "2008R-E4-I",
   "year": 2008,
   "session": "rattrapage",
@@ -88,6 +123,66 @@
    }
   ],
   "points": 2.75
+ },
+ {
+  "id": "2009N-P-I",
+  "year": 2009,
+  "session": "normale",
+  "exercise": "Problème, première partie",
+  "title": "La famille $x(1-\\ln x)^n$ : deux courbes à comparer",
+  "questions": [
+   {
+    "id": "2009N-P-I-1a",
+    "num": "Partie 1 – 1- a)",
+    "short": "Continuité à droite en $0$"
+   },
+   {
+    "id": "2009N-P-I-1b",
+    "num": "Partie 1 – 1- b)",
+    "short": "Dérivabilité à droite en $0$"
+   },
+   {
+    "id": "2009N-P-I-1c",
+    "num": "Partie 1 – 1- c)",
+    "short": "Quatre limites en $+\\infty$"
+   },
+   {
+    "id": "2009N-P-I-2a",
+    "num": "Partie 1 – 2- a)",
+    "short": "Variations de $f_1$"
+   },
+   {
+    "id": "2009N-P-I-2b",
+    "num": "Partie 1 – 2- b)",
+    "short": "Variations de $f_2$"
+   },
+   {
+    "id": "2009N-P-I-3a",
+    "num": "Partie 1 – 3- a)",
+    "short": "Position de $(C_1)$ et $(C_2)$"
+   },
+   {
+    "id": "2009N-P-I-3b",
+    "num": "Partie 1 – 3- b)",
+    "short": "Construire $(C_1)$ et $(C_2)$"
+   }
+  ],
+  "points": 3.5
+ },
+ {
+  "id": "2009N-P-III",
+  "year": 2009,
+  "session": "normale",
+  "exercise": "Problème, troisième partie, question 1- b)",
+  "title": "Comparer $f_{n+1}$ et $f_n$ sur $[1,e]$",
+  "questions": [
+   {
+    "id": "2009N-P-III-1b",
+    "num": "Partie 3 – 1- b)",
+    "short": "Signe de $f_{n+1}(x)-f_n(x)$"
+   }
+  ],
+  "points": 0.5
  },
  {
   "id": "2009R-P-I",

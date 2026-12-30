@@ -1,0 +1,1350 @@
+{
+ "v": 1,
+ "id": "2009N-P-I",
+ "year": 2009,
+ "session": "normale",
+ "exercise": "Problème, première partie",
+ "code": "C:NS24",
+ "track": "2 Bac Sciences Mathématiques A et B",
+ "title": "La famille $x(1-\\ln x)^n$ : deux courbes à comparer",
+ "sources": {
+  "subject": "Sujet officiel en arabe, page 3. Traduction française non officielle, comparée au sujet.",
+  "correction": "Aucun corrigé officiel de cette session n’a été retrouvé. La correction affichée est rédigée par BleuPanda et vérifiée par le calcul."
+ },
+ "context": [
+  "$n$ est un entier naturel non nul.",
+  "$f_n$ est la fonction définie sur $[0,+\\infty[$ par : $f_n(0)=0$ et $f_n(x)=x(1-\\ln x)^n$ pour $x\\gt0$.",
+  "$(C_n)$ est la courbe de $f_n$ dans un repère orthonormé $\\left(O;\\vec i,\\vec j\\right)$."
+ ],
+ "skills": {},
+ "errors": {
+  "drval": {
+   "type": "Définition de la continuité à droite",
+   "skill": "contg",
+   "cause": "Tu as peut-être oublié de comparer la limite à droite à $f_n(0)=0$.",
+   "diag": {
+    "q": "$g(0)=2$ et $\\lim\\limits_{x\\to0^+}g(x)=3$. $g$ est-elle continue à droite en $0$ ?",
+    "o": [
+     {
+      "t": "Non, car $3\\neq2$",
+      "ok": true
+     },
+     {
+      "t": "Oui, car la limite est un réel",
+      "skill": "contg"
+     },
+     {
+      "t": "Oui, car $g(0)$ existe",
+      "skill": "contg"
+     }
+    ]
+   }
+  },
+  "chgvar": {
+   "type": "Changement de variable",
+   "skill": "lnalg",
+   "cause": "Tu as peut-être oublié que $\\ln(t^n)=n\\ln t$, ou que $x=t^n$ entre dans la puissance sous la forme $t$.",
+   "diag": {
+    "q": "$t\\gt0$. Que vaut $\\ln(t^4)$ ?",
+    "o": [
+     {
+      "t": "$4\\ln t$",
+      "ok": true
+     },
+     {
+      "t": "$(\\ln t)^4$",
+      "skill": "lnalg"
+     },
+     {
+      "t": "$\\ln(4t)$",
+      "skill": "lnalg"
+     }
+    ]
+   }
+  },
+  "tauxn": {
+   "type": "Taux d’accroissement à droite",
+   "skill": "demi",
+   "cause": "Tu as peut-être étudié $f_n(x)$ au lieu de $\\dfrac{f_n(x)-f_n(0)}x$, ou oublié la simplification par $x$.",
+   "diag": {
+    "q": "$k(0)=0$ et $k(x)=x\\,v(x)$. Que vaut $\\dfrac{k(x)-k(0)}x$ ?",
+    "o": [
+     {
+      "t": "$v(x)$",
+      "ok": true
+     },
+     {
+      "t": "$x\\,v(x)$",
+      "skill": "demi"
+     },
+     {
+      "t": "$\\dfrac{v(x)}x$",
+      "skill": "demi"
+     }
+    ]
+   }
+  },
+  "moinsln": {
+   "type": "Limite de $1-\\ln x$",
+   "skill": "limln",
+   "cause": "Tu as peut-être oublié le signe $-$ devant $\\ln x$.",
+   "diag": {
+    "q": "Que fait $1-\\ln x$ quand $x\\to0^+$ ?",
+    "o": [
+     {
+      "t": "Il tend vers $+\\infty$",
+      "ok": true
+     },
+     {
+      "t": "Il tend vers $-\\infty$",
+      "skill": "limln"
+     },
+     {
+      "t": "Il tend vers $1$",
+      "skill": "limln"
+     }
+    ]
+   }
+  },
+  "carresigne": {
+   "type": "Effet du carré",
+   "skill": "limop",
+   "cause": "Tu as peut-être oublié qu'un carré est toujours positif : le carré d'une quantité qui tend vers $-\\infty$ tend vers $+\\infty$.",
+   "diag": {
+    "q": "$u\\to-\\infty$. Que fait $u^2$ ?",
+    "o": [
+     {
+      "t": "Il tend vers $+\\infty$",
+      "ok": true
+     },
+     {
+      "t": "Il tend vers $-\\infty$",
+      "skill": "limop"
+     },
+     {
+      "t": "Il tend vers $0$",
+      "skill": "limop"
+     }
+    ]
+   }
+  },
+  "diffln": {
+   "type": "Dérivée de $x(1-\\ln x)$",
+   "skill": "oper",
+   "cause": "Tu as peut-être oublié un des deux termes de $(uv)'$, ou le signe de $(1-\\ln x)'=-\\dfrac1x$.",
+   "diag": {
+    "q": "Que vaut $x\\times\\left(-\\dfrac1x\\right)$ ?",
+    "o": [
+     {
+      "t": "$-1$",
+      "ok": true
+     },
+     {
+      "t": "$1$",
+      "skill": "oper"
+     },
+     {
+      "t": "$-x$",
+      "skill": "oper"
+     }
+    ]
+   }
+  },
+  "derpuis": {
+   "type": "Dérivée de $(1-\\ln x)^2$",
+   "skill": "oper",
+   "cause": "Tu as peut-être oublié la dérivée de l'intérieur : $\\left(u^2\\right)'=2u'u$ avec $u=1-\\ln x$.",
+   "diag": {
+    "q": "$u=1-\\ln x$. Que vaut $\\left(u^2\\right)'$ ?",
+    "o": [
+     {
+      "t": "$-\\dfrac2x(1-\\ln x)$",
+      "ok": true
+     },
+     {
+      "t": "$2(1-\\ln x)$",
+      "skill": "oper"
+     },
+     {
+      "t": "$\\dfrac2x(1-\\ln x)$",
+      "skill": "oper"
+     }
+    ]
+   }
+  },
+  "signedeux": {
+   "type": "Signe d’un produit de deux facteurs",
+   "skill": "lncomp",
+   "cause": "Tu as peut-être étudié un seul facteur. Les deux changent de signe, en des points différents.",
+   "diag": {
+    "q": "$-1\\lt t\\lt1$. Quel est le signe de $(t-1)(t+1)$ ?",
+    "o": [
+     {
+      "t": "Négatif",
+      "ok": true
+     },
+     {
+      "t": "Positif",
+      "skill": "lncomp"
+     },
+     {
+      "t": "Il change",
+      "skill": "lncomp"
+     }
+    ]
+   }
+  },
+  "facdiff": {
+   "type": "Factoriser la différence",
+   "skill": "ineg",
+   "cause": "Tu as peut-être mal mis $x(1-\\ln x)$ en facteur : il reste $(1-\\ln x)-1$ dans la parenthèse.",
+   "diag": {
+    "q": "Que vaut $a^2-a$ ?",
+    "o": [
+     {
+      "t": "$a(a-1)$",
+      "ok": true
+     },
+     {
+      "t": "$a$",
+      "skill": "ineg"
+     },
+     {
+      "t": "$a(1-a)$",
+      "skill": "ineg"
+     }
+    ]
+   }
+  },
+  "pointzero": {
+   "type": "Points communs oubliés",
+   "skill": "lncomp",
+   "cause": "Tu as peut-être oublié l'origine : $f_1(0)=f_2(0)=0$. Ou bien une des solutions $x=1$ et $x=e$.",
+   "diag": {
+    "q": "$x\\gt0$. Combien de solutions a $\\ln x\\,(\\ln x-1)=0$ ?",
+    "o": [
+     {
+      "t": "Deux",
+      "ok": true
+     },
+     {
+      "t": "Une",
+      "skill": "lncomp"
+     },
+     {
+      "t": "Trois",
+      "skill": "lncomp"
+     }
+    ]
+   }
+  },
+  "deuxcourbes": {
+   "type": "Confondre les deux courbes",
+   "skill": "nombre",
+   "cause": "Tu as peut-être échangé $(C_1)$ et $(C_2)$ : le carré change la pente au point d'abscisse $e$.",
+   "diag": {
+    "q": "$k'(e)=0$. Comment est la tangente au point d'abscisse $e$ ?",
+    "o": [
+     {
+      "t": "Horizontale",
+      "ok": true
+     },
+     {
+      "t": "Verticale",
+      "skill": "nombre"
+     },
+     {
+      "t": "De pente $-1$",
+      "skill": "nombre"
+     }
+    ]
+   }
+  }
+ },
+ "ai": {
+  "beforeTry": "indice",
+  "afterTry": "explication",
+  "afterCorrection": "complet",
+  "never": [
+   "donner la réponse d’une question suivante",
+   "donner la réponse finale avant l’essai de l’élève"
+  ]
+ },
+ "questions": [
+  {
+   "id": "2009N-P-I-1a",
+   "num": "Partie 1 – 1- a)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Montrer que la fonction $f_n$ est continue à droite en $0$. (On pourra poser $x=t^n$)",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Continuité",
+    "Limites"
+   ],
+   "short": "Continuité à droite en $0$",
+   "think": "Quel nombre faut-il trouver comme limite ? L'énoncé te propose une nouvelle variable : que devient $\\ln x$ ?",
+   "help": {
+    "hints": [
+     "Pose $x=t^n$ avec $t\\gt0$.",
+     "Fais entrer $t$ dans la puissance."
+    ],
+    "steps": [
+     [
+      "Remplace $x$ par $t^n$ partout.",
+      "Vers quoi tend $t$ quand $x\\to0^+$ ?",
+      "Vers $0^+$ aussi."
+     ],
+     [
+      "Écris le résultat comme une seule puissance $n$.",
+      "Quelle limite usuelle apparaît ?",
+      "Celle de $t\\ln t$ en $0^+$."
+     ]
+    ],
+    "skill": "limln"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Traduire la question",
+     "q": "Que faut-il démontrer ?",
+     "o": [
+      {
+       "t": "$\\lim\\limits_{x\\to0^+}f_n(x)=f_n(0)=0$",
+       "ok": true
+      },
+      {
+       "t": "$\\lim\\limits_{x\\to0^+}f_n(x)$ est un réel quelconque",
+       "err": "drval"
+      },
+      {
+       "t": "$\\lim\\limits_{x\\to0^+}\\dfrac{f_n(x)}x=0$",
+       "err": "drval"
+      }
+     ],
+     "ok": "La limite doit être égale à la valeur en $0$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Changer de variable",
+     "q": "Avec $x=t^n$ et $t\\gt0$, que devient $f_n(x)$ ?",
+     "o": [
+      {
+       "t": "$(t-nt\\ln t)^n$",
+       "ok": true
+      },
+      {
+       "t": "$(t-t\\ln t)^n$",
+       "err": "chgvar"
+      },
+      {
+       "t": "$\\left(t^n-n\\ln t\\right)^n$",
+       "err": "chgvar"
+      },
+      {
+       "t": "$t\\,(1-n\\ln t)^n$",
+       "err": "chgvar"
+      }
+     ],
+     "ok": "$t^n(1-n\\ln t)^n=\\left(t(1-n\\ln t)\\right)^n$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Conclure",
+     "q": "Que fait $t-nt\\ln t$ quand $t\\to0^+$ ?",
+     "o": [
+      {
+       "t": "Il tend vers $0$, car $t\\ln t\\to0$",
+       "ok": true
+      },
+      {
+       "t": "Il tend vers $+\\infty$, car $\\ln t\\to-\\infty$",
+       "err": "xlnx"
+      },
+      {
+       "t": "Il tend vers $-n$",
+       "err": "xlnx"
+      }
+     ],
+     "ok": "Donc $f_n(x)\\to0^n=0$."
+    }
+   ],
+   "final": {
+    "q": "Calcule $\\lim\\limits_{x\\to0^+}\\left(2+x-3x\\ln x\\right)^3$.",
+    "v": 8,
+    "show": "$8$",
+    "traps": [
+     [
+      2,
+      "xlnx"
+     ],
+     [
+      0,
+      "xlnx"
+     ],
+     [
+      -1,
+      "xlnx"
+     ]
+    ],
+    "err": "xlnx",
+    "ok": "$x\\ln x\\to0$, donc l'expression tend vers $2^3$."
+   },
+   "crit": [
+    "J'ai écrit $\\ln(t^n)=n\\ln t$.",
+    "J'ai cité $\\lim\\limits_{t\\to0^+}t\\ln t=0$.",
+    "J'ai comparé la limite à $f_n(0)$."
+   ],
+   "correction": {
+    "idea": "Poser $x=t^n$ pour faire apparaître $t\\ln t$.",
+    "lines": [
+     [
+      "calcul",
+      "Pour $x\\gt0$, $x=t^n$ avec $t\\gt0$ : $f_n(x)=t^n(1-n\\ln t)^n=(t-nt\\ln t)^n$",
+      "$\\ln(t^n)=n\\ln t$ et $a^nb^n=(ab)^n$."
+     ],
+     [
+      "calcul",
+      "$\\lim\\limits_{x\\to0^+}f_n(x)=\\lim\\limits_{t\\to0^+}(t-nt\\ln t)^n=0$",
+      "$x\\to0^+\\iff t\\to0^+$, et $t\\ln t\\to0$."
+     ],
+     [
+      "justification",
+      "$\\lim\\limits_{x\\to0^+}f_n(x)=f_n(0)$ : $f_n$ est continue à droite en $0$.",
+      "Définition."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2009N-P-I-1b",
+   "num": "Partie 1 – 1- b)",
+   "points": 0.25,
+   "page": 3,
+   "stem": "Étudier la dérivabilité de la fonction $f_n$ à droite en $0$.",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Dérivabilité"
+   ],
+   "short": "Dérivabilité à droite en $0$",
+   "think": "Écris le taux d'accroissement en $0$. Se simplifie-t-il ?",
+   "help": {
+    "hints": [
+     "Utilise $f_n(0)=0$.",
+     "Le facteur $x$ disparaît."
+    ],
+    "steps": [
+     [
+      "Écris le taux et simplifie.",
+      "Quel facteur est commun ?",
+      "$x$."
+     ],
+     [
+      "Cherche la limite de $1-\\ln x$, puis de sa puissance.",
+      "Que fait $\\ln x$ en $0^+$ ?",
+      "Il tend vers $-\\infty$."
+     ]
+    ],
+    "skill": "demi"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Écrire le taux",
+     "q": "Pour $x\\gt0$, que vaut $\\dfrac{f_n(x)-f_n(0)}x$ ?",
+     "o": [
+      {
+       "t": "$(1-\\ln x)^n$",
+       "ok": true
+      },
+      {
+       "t": "$x(1-\\ln x)^n$",
+       "err": "tauxn"
+      },
+      {
+       "t": "$\\dfrac{(1-\\ln x)^n}x$",
+       "err": "tauxn"
+      }
+     ],
+     "ok": "$f_n(0)=0$ et on simplifie par $x$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Trouver la limite",
+     "q": "Que fait ce taux quand $x\\to0^+$ ?",
+     "o": [
+      {
+       "t": "Il tend vers $+\\infty$",
+       "ok": true
+      },
+      {
+       "t": "Il tend vers $+\\infty$ ou $-\\infty$ selon $n$",
+       "err": "moinsln"
+      },
+      {
+       "t": "Il tend vers $1$",
+       "err": "moinsln"
+      }
+     ],
+     "ok": "$1-\\ln x\\to+\\infty$ et $n\\geq1$.",
+     "why": {
+      "q": "Que peut-on conclure ?",
+      "o": [
+       {
+        "t": "$f_n$ n'est pas dérivable à droite en $0$, et $(C_n)$ a une demi-tangente verticale en $O$",
+        "ok": true
+       },
+       {
+        "t": "$f_n$ est dérivable à droite en $0$, et sa dérivée est $+\\infty$",
+        "err": "vertic"
+       },
+       {
+        "t": "$f_n$ est dérivable à droite en $0$, car elle y est continue",
+        "err": "cont"
+       }
+      ],
+      "ok": "La limite n'est pas un réel."
+     }
+    }
+   ],
+   "final": {
+    "q": "Pour $n=2$, calcule le taux $\\dfrac{f_2(x)-f_2(0)}x$ en $x=e^{-9}$.",
+    "v": 100,
+    "show": "$100$",
+    "traps": [
+     [
+      64,
+      "moinsln"
+     ],
+     [
+      10,
+      "tauxn"
+     ],
+     [
+      81,
+      "moinsln"
+     ],
+     [
+      -80,
+      "moinsln"
+     ]
+    ],
+    "err": "moinsln",
+    "ok": "$(1+9)^2=100$ : le taux devient très grand près de $0$."
+   },
+   "crit": [
+    "J'ai simplifié le taux par $x$.",
+    "J'ai écrit $1-\\ln x\\to+\\infty$.",
+    "J’ai conclu : pas dérivable, demi-tangente verticale."
+   ],
+   "correction": {
+    "idea": "Le taux d'accroissement se simplifie en $(1-\\ln x)^n$.",
+    "lines": [
+     [
+      "calcul",
+      "$\\dfrac{f_n(x)-f_n(0)}x=(1-\\ln x)^n$",
+      "$f_n(0)=0$."
+     ],
+     [
+      "calcul",
+      "$\\lim\\limits_{x\\to0^+}(1-\\ln x)^n=+\\infty$",
+      "$\\ln x\\to-\\infty$ et $n\\geq1$."
+     ],
+     [
+      "justification",
+      "$f_n$ n'est pas dérivable à droite en $0$ ; $(C_n)$ a en $O$ une demi-tangente verticale dirigée vers le haut.",
+      "La limite du taux est infinie."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2009N-P-I-1c",
+   "num": "Partie 1 – 1- c)",
+   "points": 1,
+   "page": 3,
+   "stem": "Déterminer les limites : $\\lim\\limits_{x\\to+\\infty}f_1(x)$, $\\lim\\limits_{x\\to+\\infty}\\dfrac{f_1(x)}{x}$, $\\lim\\limits_{x\\to+\\infty}f_2(x)$ et $\\lim\\limits_{x\\to+\\infty}\\dfrac{f_2(x)}{x}$",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Limites",
+    "Branches infinies"
+   ],
+   "short": "Quatre limites en $+\\infty$",
+   "think": "Dans quel ordre calculer pour aller vite ? Quel est l'effet du carré ?",
+   "help": {
+    "hints": [
+     "Commence par les deux rapports : le facteur $x$ y disparaît.",
+     "Tout dépend de $1-\\ln x$."
+    ],
+    "steps": [
+     [
+      "Cherche la limite de $1-\\ln x$ en $+\\infty$.",
+      "Que fait $\\ln x$ ?",
+      "Il tend vers $+\\infty$."
+     ],
+     [
+      "Passe au carré pour $f_2$, puis multiplie par $x$.",
+      "Y a-t-il une forme indéterminée ?",
+      "Non, ce sont des produits de quantités infinies."
+     ]
+    ],
+    "skill": "limop"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Étudier $f_1$",
+     "q": "Quelles sont les limites de $\\dfrac{f_1(x)}x$ et de $f_1(x)$ en $+\\infty$ ?",
+     "o": [
+      {
+       "t": "$-\\infty$ et $-\\infty$",
+       "ok": true
+      },
+      {
+       "t": "$+\\infty$ et $+\\infty$",
+       "err": "moinsln"
+      },
+      {
+       "t": "$-\\infty$ et $0$",
+       "err": "indet"
+      },
+      {
+       "t": "$1$ et $+\\infty$",
+       "err": "moinsln"
+      }
+     ],
+     "ok": "$1-\\ln x\\to-\\infty$, puis on multiplie par $x\\to+\\infty$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Étudier $f_2$",
+     "q": "Et celles de $\\dfrac{f_2(x)}x$ et de $f_2(x)$ ?",
+     "o": [
+      {
+       "t": "$+\\infty$ et $+\\infty$",
+       "ok": true
+      },
+      {
+       "t": "$-\\infty$ et $-\\infty$",
+       "err": "carresigne"
+      },
+      {
+       "t": "$+\\infty$ et $-\\infty$",
+       "err": "carresigne"
+      }
+     ],
+     "ok": "$(1-\\ln x)^2\\to+\\infty$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Interpréter",
+     "q": "Quelle branche infinie ont $(C_1)$ et $(C_2)$ ?",
+     "o": [
+      {
+       "t": "Une branche parabolique de direction $(Oy)$",
+       "ok": true
+      },
+      {
+       "t": "Une branche parabolique de direction $(Ox)$",
+       "err": "dirasym"
+      },
+      {
+       "t": "Une asymptote oblique",
+       "err": "asymdef"
+      }
+     ],
+     "ok": "Les deux rapports sont infinis."
+    }
+   ],
+   "final": {
+    "q": "Calcule $\\lim\\limits_{x\\to+\\infty}\\dfrac{3\\ln x}{1-\\ln x}$.",
+    "v": -3,
+    "show": "$-3$",
+    "traps": [
+     [
+      3,
+      "moinsln"
+     ],
+     [
+      0,
+      "indet"
+     ],
+     [
+      1,
+      "indet"
+     ],
+     [
+      -1,
+      "indet"
+     ]
+    ],
+    "err": "indet",
+    "ok": "On divise par $\\ln x$ : $\\dfrac3{\\frac1{\\ln x}-1}\\to-3$."
+   },
+   "crit": [
+    "J'ai écrit $1-\\ln x\\to-\\infty$.",
+    "J'ai tenu compte du carré pour $f_2$.",
+    "J’ai donné les quatre limites."
+   ],
+   "correction": {
+    "idea": "Les quatre limites viennent de $1-\\ln x\\to-\\infty$.",
+    "lines": [
+     [
+      "calcul",
+      "$\\lim\\limits_{x\\to+\\infty}\\dfrac{f_1(x)}x=\\lim\\limits_{x\\to+\\infty}(1-\\ln x)=-\\infty$",
+      "$\\ln x\\to+\\infty$."
+     ],
+     [
+      "calcul",
+      "$\\lim\\limits_{x\\to+\\infty}f_1(x)=\\lim\\limits_{x\\to+\\infty}x(1-\\ln x)=-\\infty$",
+      "Produit de $+\\infty$ et de $-\\infty$."
+     ],
+     [
+      "calcul",
+      "$\\lim\\limits_{x\\to+\\infty}\\dfrac{f_2(x)}x=\\lim\\limits_{x\\to+\\infty}(1-\\ln x)^2=+\\infty$",
+      "Carré d'une quantité infinie."
+     ],
+     [
+      "calcul",
+      "$\\lim\\limits_{x\\to+\\infty}f_2(x)=+\\infty$",
+      "Produit de $+\\infty$ et de $+\\infty$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2009N-P-I-2a",
+   "num": "Partie 1 – 2- a)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Étudier les variations de la fonction $f_1$.",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Étude de fonction"
+   ],
+   "short": "Variations de $f_1$",
+   "think": "$f_1$ est un produit. Le résultat est très simple après réduction.",
+   "help": {
+    "hints": [
+     "Dérive $x(1-\\ln x)$ comme un produit.",
+     "Compare ensuite $x$ à $1$."
+    ],
+    "steps": [
+     [
+      "Écris $u=x$ et $v=1-\\ln x$ avec leurs dérivées.",
+      "Que vaut $v'$ ?",
+      "$-\\dfrac1x$."
+     ],
+     [
+      "Réduis, puis étudie le signe.",
+      "Où $\\ln x$ change-t-il de signe ?",
+      "En $1$."
+     ]
+    ],
+    "skill": "oper"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Dériver",
+     "q": "Pour $x\\gt0$, que vaut $f_1'(x)$ ?",
+     "o": [
+      {
+       "t": "$-\\ln x$",
+       "ok": true
+      },
+      {
+       "t": "$-\\dfrac1x$",
+       "err": "diffln"
+      },
+      {
+       "t": "$2-\\ln x$",
+       "err": "diffln"
+      },
+      {
+       "t": "$1-\\ln x$",
+       "err": "diffln"
+      }
+     ],
+     "ok": "$(1-\\ln x)+x\\left(-\\dfrac1x\\right)=-\\ln x$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Lire les variations",
+     "q": "Comment varie $f_1$ sur $[0,+\\infty[$ ?",
+     "o": [
+      {
+       "t": "Elle croît sur $[0,1]$, puis décroît sur $[1,+\\infty[$",
+       "ok": true
+      },
+      {
+       "t": "Elle décroît sur $[0,1]$, puis croît sur $[1,+\\infty[$",
+       "err": "signeln"
+      },
+      {
+       "t": "Elle croît sur $[0,e]$, puis décroît sur $[e,+\\infty[$",
+       "err": "gvar"
+      }
+     ],
+     "ok": "$-\\ln x\\gt0$ pour $0\\lt x\\lt1$.",
+     "why": {
+      "q": "Pourquoi peut-on inclure $0$ dans $[0,1]$ ?",
+      "o": [
+       {
+        "t": "Car $f_1$ est continue à droite en $0$",
+        "ok": true
+       },
+       {
+        "t": "Car $f_1$ est dérivable à droite en $0$",
+        "err": "vertic"
+       },
+       {
+        "t": "Car $f_1'(0)=0$",
+        "err": "vertic"
+       }
+      ],
+      "ok": "La continuité suffit pour ajouter une borne."
+     }
+    }
+   ],
+   "final": {
+    "q": "Calcule $f_1'(e^2)$.",
+    "v": -2,
+    "show": "$-2$",
+    "traps": [
+     [
+      2,
+      "signeln"
+     ],
+     [
+      -1,
+      "diffln"
+     ],
+     [
+      0,
+      "diffln"
+     ],
+     [
+      -0.1353352832366127,
+      "diffln"
+     ]
+    ],
+    "err": "diffln",
+    "ok": "$-\\ln(e^2)=-2$ : $f_1$ décroît en ce point."
+   },
+   "crit": [
+    "J'ai trouvé $f_1'(x)=-\\ln x$.",
+    "J'ai donné le maximum $f_1(1)=1$.",
+    "J'ai utilisé la continuité en $0$."
+   ],
+   "correction": {
+    "idea": "$f_1'(x)=-\\ln x$ change de signe en $1$.",
+    "lines": [
+     [
+      "calcul",
+      "Pour $x\\gt0$ : $f_1'(x)=(1-\\ln x)+x\\left(-\\dfrac1x\\right)=-\\ln x$",
+      "$(uv)'=u'v+uv'$."
+     ],
+     [
+      "justification",
+      "$f_1'(x)\\gt0$ sur $]0,1[$ et $f_1'(x)\\lt0$ sur $]1,+\\infty[$.",
+      "Signe de $\\ln x$."
+     ],
+     [
+      "justification",
+      "$f_1$ est strictement croissante sur $[0,1]$ et strictement décroissante sur $[1,+\\infty[$, avec un maximum $f_1(1)=1$.",
+      "$f_1$ est continue à droite en $0$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2009N-P-I-2b",
+   "num": "Partie 1 – 2- b)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Étudier les variations de la fonction $f_2$.",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Étude de fonction"
+   ],
+   "short": "Variations de $f_2$",
+   "think": "Même méthode, avec un carré. Quel facteur commun apparaît ?",
+   "help": {
+    "hints": [
+     "Utilise $\\left(u^2\\right)'=2u'u$ avec $u=1-\\ln x$.",
+     "Ne développe pas : factorise."
+    ],
+    "steps": [
+     [
+      "Dérive le produit $x\\times u^2$.",
+      "Que vaut $x\\times2u'u$ ?",
+      "$-2u$, car $xu'=-1$."
+     ],
+     [
+      "Factorise par $u$, puis étudie les deux facteurs.",
+      "Combien de valeurs annulent la dérivée ?",
+      "Deux."
+     ]
+    ],
+    "skill": "oper"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Dériver",
+     "q": "Pour $x\\gt0$, que vaut $f_2'(x)$ ?",
+     "o": [
+      {
+       "t": "$(\\ln x-1)(\\ln x+1)$",
+       "ok": true
+      },
+      {
+       "t": "$(1-\\ln x)^2$",
+       "err": "derpuis"
+      },
+      {
+       "t": "$(1-\\ln x)(3-\\ln x)$",
+       "err": "derpuis"
+      },
+      {
+       "t": "$2(1-\\ln x)$",
+       "err": "derpuis"
+      }
+     ],
+     "ok": "$(1-\\ln x)^2-2(1-\\ln x)=(1-\\ln x)(-1-\\ln x)$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Annuler la dérivée",
+     "q": "Où $f_2'$ s'annule-t-elle ?",
+     "o": [
+      {
+       "t": "En $\\dfrac1e$ et en $e$",
+       "ok": true
+      },
+      {
+       "t": "En $-1$ et en $1$",
+       "err": "lnresol"
+      },
+      {
+       "t": "En $e$ seulement",
+       "err": "signedeux"
+      }
+     ],
+     "ok": "$\\ln x=-1$ ou $\\ln x=1$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Lire les variations",
+     "q": "Comment varie $f_2$ entre ces deux valeurs ?",
+     "o": [
+      {
+       "t": "Elle décroît strictement",
+       "ok": true
+      },
+      {
+       "t": "Elle croît strictement",
+       "err": "signedeux"
+      },
+      {
+       "t": "Elle est constante",
+       "err": "signedeux"
+      }
+     ],
+     "ok": "$-1\\lt\\ln x\\lt1$ : les deux facteurs sont de signes contraires. Avant et après, $f_2$ croît."
+    }
+   ],
+   "final": {
+    "q": "Calcule $f_2\\left(\\dfrac1e\\right)$ à $10^{-2}$ près.",
+    "v": 1.4715177646857693,
+    "show": "$\\dfrac4e\\approx1{,}47$",
+    "traps": [
+     [
+      0.36787944117144233,
+      "fonctionmax"
+     ],
+     [
+      0,
+      "evaluer"
+     ],
+     [
+      0.7357588823428847,
+      "evaluer"
+     ],
+     [
+      10.87312731383618,
+      "evaluer"
+     ]
+    ],
+    "err": "evaluer",
+    "ok": "$\\dfrac1e\\left(1+1\\right)^2$. C'est un maximum local ; $f_2(e)=0$ est un minimum."
+   },
+   "crit": [
+    "J'ai factorisé la dérivée.",
+    "J'ai trouvé $\\dfrac1e$ et $e$.",
+    "J'ai donné le sens sur les trois intervalles.",
+    "J'ai calculé $f_2\\left(\\frac1e\\right)$ et $f_2(e)$."
+   ],
+   "correction": {
+    "idea": "Factoriser la dérivée par $1-\\ln x$.",
+    "lines": [
+     [
+      "calcul",
+      "Pour $x\\gt0$ : $f_2'(x)=(1-\\ln x)^2-2(1-\\ln x)=(\\ln x-1)(\\ln x+1)$",
+      "$x\\times2\\left(-\\dfrac1x\\right)(1-\\ln x)=-2(1-\\ln x)$."
+     ],
+     [
+      "justification",
+      "$f_2'(x)\\gt0$ sur $\\left]0,\\dfrac1e\\right[$ et sur $]e,+\\infty[$ ; $f_2'(x)\\lt0$ sur $\\left]\\dfrac1e,e\\right[$.",
+      "On compare $\\ln x$ à $-1$ et à $1$."
+     ],
+     [
+      "justification",
+      "$f_2$ croît strictement sur $\\left[0,\\dfrac1e\\right]$, décroît strictement sur $\\left[\\dfrac1e,e\\right]$, puis croît strictement sur $[e,+\\infty[$.",
+      "$f_2$ est continue à droite en $0$."
+     ],
+     [
+      "calcul",
+      "$f_2(0)=0$, $f_2\\left(\\dfrac1e\\right)=\\dfrac4e$ et $f_2(e)=0$",
+      "$\\ln\\dfrac1e=-1$ et $\\ln e=1$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2009N-P-I-3a",
+   "num": "Partie 1 – 3- a)",
+   "points": 0.25,
+   "page": 3,
+   "stem": "Étudier la position relative des deux courbes $(C_1)$ et $(C_2)$.",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Étude de fonction (position relative)"
+   ],
+   "short": "Position de $(C_1)$ et $(C_2)$",
+   "think": "Quelle quantité donne la position de deux courbes ? Factorise avant d'étudier le signe.",
+   "help": {
+    "hints": [
+     "Étudie le signe de $f_2(x)-f_1(x)$.",
+     "Il y a un facteur commun."
+    ],
+    "steps": [
+     [
+      "Mets $x(1-\\ln x)$ en facteur.",
+      "Que reste-t-il dans la parenthèse ?",
+      "$(1-\\ln x)-1$."
+     ],
+     [
+      "Fais un tableau de signes avec deux facteurs.",
+      "Pour quels $x$ s'annulent-ils ?",
+      "Compare $\\ln x$ à $0$ et à $1$."
+     ]
+    ],
+    "skill": "lncomp"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Factoriser",
+     "q": "Pour $x\\gt0$, à quoi est égal $f_2(x)-f_1(x)$ ?",
+     "o": [
+      {
+       "t": "$x\\ln x\\,(\\ln x-1)$",
+       "ok": true
+      },
+      {
+       "t": "$x\\ln x\\,(1-\\ln x)$",
+       "err": "facdiff"
+      },
+      {
+       "t": "$x(1-\\ln x)$",
+       "err": "facdiff"
+      },
+      {
+       "t": "$-x\\ln x$",
+       "err": "facdiff"
+      }
+     ],
+     "ok": "$x(1-\\ln x)\\times(-\\ln x)$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Étudier le signe",
+     "q": "Sur quel intervalle $(C_2)$ est-elle au-dessous de $(C_1)$ ?",
+     "o": [
+      {
+       "t": "$]1,e[$",
+       "ok": true
+      },
+      {
+       "t": "$]0,1[$",
+       "err": "signedeux"
+      },
+      {
+       "t": "$]e,+\\infty[$",
+       "err": "signedeux"
+      }
+     ],
+     "ok": "Là, $\\ln x\\gt0$ et $\\ln x-1\\lt0$.",
+     "why": {
+      "q": "Et ailleurs, pour $x\\gt0$ ?",
+      "o": [
+       {
+        "t": "$(C_2)$ est au-dessus sur $]0,1[$ et sur $]e,+\\infty[$",
+        "ok": true
+       },
+       {
+        "t": "$(C_2)$ est au-dessus sur $]0,1[$ seulement",
+        "err": "signedeux"
+       },
+       {
+        "t": "$(C_2)$ est au-dessous partout",
+        "err": "signedeux"
+       }
+      ],
+      "ok": "Les deux facteurs ont alors le même signe."
+     }
+    }
+   ],
+   "final": {
+    "q": "En combien de points $(C_1)$ et $(C_2)$ se coupent-elles ?",
+    "v": 3,
+    "show": "$3$",
+    "traps": [
+     [
+      2,
+      "pointzero"
+     ],
+     [
+      1,
+      "pointzero"
+     ],
+     [
+      4,
+      "pointzero"
+     ]
+    ],
+    "err": "pointzero",
+    "ok": "$O(0,0)$, $A(1,1)$ et le point $(e,0)$."
+   },
+   "crit": [
+    "J'ai factorisé la différence.",
+    "J'ai donné la position sur les trois intervalles.",
+    "J'ai trouvé tous les points communs, même l'origine."
+   ],
+   "correction": {
+    "idea": "Le signe de $f_2(x)-f_1(x)$ donne la position.",
+    "lines": [
+     [
+      "calcul",
+      "Pour $x\\gt0$ : $f_2(x)-f_1(x)=x(1-\\ln x)\\left[(1-\\ln x)-1\\right]=x\\ln x\\,(\\ln x-1)$",
+      "$x(1-\\ln x)$ est un facteur commun."
+     ],
+     [
+      "justification",
+      "$(C_2)$ est au-dessus de $(C_1)$ sur $]0,1[$ et sur $]e,+\\infty[$, au-dessous sur $]1,e[$.",
+      "Signes de $\\ln x$ et de $\\ln x-1$."
+     ],
+     [
+      "justification",
+      "Elles se coupent en $O(0,0)$, $A(1,1)$ et $(e,0)$.",
+      "$f_1(0)=f_2(0)=0$, puis $\\ln x=0$ ou $\\ln x=1$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2009N-P-I-3b",
+   "num": "Partie 1 – 3- b)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Construire les courbes $(C_1)$ et $(C_2)$. (On admet que $A(1,1)$ est un point d'inflexion de la courbe $(C_2)$) (On prend : $\\|\\vec{i}\\|=\\|\\vec{j}\\|=2cm$)",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Courbe"
+   ],
+   "short": "Construire $(C_1)$ et $(C_2)$",
+   "think": "Prépare une liste par courbe : départ, sommets, points communs, fin.",
+   "help": {
+    "hints": [
+     "Place d'abord les points communs.",
+     "Respecte la position trouvée en 3- a)."
+    ],
+    "steps": [
+     [
+      "Au point $O$, utilise la question 1- b).",
+      "Vaut-elle pour les deux courbes ?",
+      "Oui, pour tout $n\\geq1$."
+     ],
+     [
+      "Au point d'abscisse $e$, calcule les deux dérivées.",
+      "Laquelle est nulle ?",
+      "Regarde les zéros trouvés en 2- b)."
+     ]
+    ],
+    "skill": "asym"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Partir de $O$",
+     "q": "Comment les deux courbes partent-elles du point $O$ ?",
+     "o": [
+      {
+       "t": "Avec une demi-tangente verticale toutes les deux",
+       "ok": true
+      },
+      {
+       "t": "Avec une demi-tangente horizontale toutes les deux",
+       "err": "vertic"
+      },
+      {
+       "t": "Verticale pour $(C_1)$, horizontale pour $(C_2)$",
+       "err": "vertic"
+      }
+     ],
+     "ok": "Question 1- b), avec $n=1$ et $n=2$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Passer au point $(e,0)$",
+     "q": "Que font les courbes au point $(e,0)$ ?",
+     "o": [
+      {
+       "t": "$(C_1)$ traverse l'axe, $(C_2)$ y a une tangente horizontale",
+       "ok": true
+      },
+      {
+       "t": "$(C_2)$ traverse l'axe, $(C_1)$ y a une tangente horizontale",
+       "err": "deuxcourbes"
+      },
+      {
+       "t": "Les deux traversent l’axe",
+       "err": "deuxcourbes"
+      }
+     ],
+     "ok": "$f_1'(e)=-1$ et $f_2'(e)=0$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Terminer le tracé",
+     "q": "Que font-elles après $e$ ?",
+     "o": [
+      {
+       "t": "$(C_1)$ descend et $(C_2)$ monte",
+       "ok": true
+      },
+      {
+       "t": "Les deux montent",
+       "err": "moinsln"
+      },
+      {
+       "t": "Les deux descendent",
+       "err": "carresigne"
+      }
+     ],
+     "ok": "Limites de la question 1- c)."
+    }
+   ],
+   "final": {
+    "q": "Contrôle un point de $(C_1)$ : calcule $f_1(2)$ à $10^{-2}$ près.",
+    "v": 0.6137056388801094,
+    "show": "$2(1-\\ln2)\\approx0{,}61$",
+    "traps": [
+     [
+      0.18831730559662163,
+      "deuxcourbes"
+     ],
+     [
+      3.386294361119891,
+      "evaluer"
+     ],
+     [
+      1.3068528194400546,
+      "evaluer"
+     ]
+    ],
+    "err": "evaluer",
+    "ok": "$f_2(2)\\approx0{,}19$ : $(C_2)$ est bien au-dessous entre $1$ et $e$."
+   },
+   "crit": [
+    "Les deux courbes partent de $O$ avec une demi-tangente verticale.",
+    "$(C_1)$ a son maximum en $(1,1)$.",
+    "$(C_2)$ a son maximum local en $\\left(\\frac1e,\\frac4e\\right)$ et touche $(Ox)$ en $(e,0)$.",
+    "J'ai montré l'inflexion de $(C_2)$ en $A(1,1)$.",
+    "J'ai pris $2$ cm comme unité."
+   ],
+   "correction": {
+    "idea": "Placer les points communs et les sommets, puis respecter les variations et la position.",
+    "figure": {
+     "src": "data/fig/2009N.svg",
+     "alt": "Les courbes C1 et C2 : elles partent de O, se coupent en A(1, 1) et en (e, 0) ; ensuite C1 descend et C2 remonte",
+     "w": 460,
+     "h": 412
+    },
+    "lines": [
+     [
+      "justification",
+      "En $O$ : demi-tangente verticale pour les deux courbes.",
+      "Question 1- b)."
+     ],
+     [
+      "justification",
+      "$(C_1)$ : maximum en $(1,1)$, passage par $(e,0)$, puis descente vers $-\\infty$.",
+      "Questions 1- c) et 2- a)."
+     ],
+     [
+      "justification",
+      "$(C_2)$ : maximum local en $\\left(\\dfrac1e,\\dfrac4e\\right)\\approx(0{,}37\\,;\\,1{,}47)$, inflexion en $A(1,1)$, tangente horizontale en $(e,0)$, puis montée vers $+\\infty$.",
+      "Question 2- b), et inflexion admise par l’énoncé."
+     ],
+     [
+      "justification",
+      "$(C_2)$ est au-dessous de $(C_1)$ seulement entre $1$ et $e$.",
+      "Question 3- a)."
+     ]
+    ]
+   }
+  }
+ ]
+}

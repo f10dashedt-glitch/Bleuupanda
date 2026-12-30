@@ -281,28 +281,6 @@
     ]
    }
   },
-  "signeln": {
-   "type": "Signe de $\\ln$",
-   "skill": "lncomp",
-   "cause": "Tu as peut-être oublié que $\\ln(1+2x)$ est négatif quand $x\\lt0$.",
-   "diag": {
-    "q": "Quel est le signe de $\\ln(0{,}5)$ ?",
-    "o": [
-     {
-      "t": "Négatif",
-      "ok": true
-     },
-     {
-      "t": "Positif",
-      "skill": "lncomp"
-     },
-     {
-      "t": "Ce nombre n’existe pas",
-      "skill": "lncomp"
-     }
-    ]
-   }
-  },
   "signex2": {
    "type": "Signe d’un produit de facteurs",
    "skill": "mono",
