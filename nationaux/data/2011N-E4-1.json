@@ -150,28 +150,6 @@
     ]
    }
   },
-  "inflsigne": {
-   "type": "Condition d’inflexion incomplète",
-   "skill": "inflexion",
-   "cause": "Tu as peut-être gardé $f''(x)=0$ sans vérifier le changement de signe.",
-   "diag": {
-    "q": "$g''(x)=x^2$ s'annule en $0$. La courbe y a-t-elle un point d'inflexion ?",
-    "o": [
-     {
-      "t": "Non, $g''$ ne change pas de signe",
-      "ok": true
-     },
-     {
-      "t": "Oui, car $g''(0)=0$",
-      "skill": "inflexion"
-     },
-     {
-      "t": "Oui, car $g'(0)=0$",
-      "skill": "mono"
-     }
-    ]
-   }
-  },
   "second": {
    "type": "Dérivée seconde",
    "skill": "oper",

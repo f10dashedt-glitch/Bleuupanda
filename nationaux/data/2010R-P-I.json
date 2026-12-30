@@ -1,0 +1,1541 @@
+{
+ "v": 1,
+ "id": "2010R-P-I",
+ "year": 2010,
+ "session": "rattrapage",
+ "exercise": "Problème, partie I",
+ "code": "RS24",
+ "track": "2 Bac Sciences Mathématiques A et B",
+ "title": "$\\dfrac1{1-\\ln(1-x)}$ : de la continuité à la réciproque",
+ "sources": {
+  "subject": "Sujet officiel en arabe, page 3. Traduction française non officielle, comparée au sujet.",
+  "correction": "Le document officiel (RR24, page 2) ne donne que les points, sans solution. La correction affichée est rédigée par BleuPanda et vérifiée par le calcul."
+ },
+ "context": [
+  "$f$ est la fonction définie sur $I=\\left[0,1\\right]$ par : $f(x)=\\dfrac1{1-\\ln(1-x)}$ si $0\\leq x\\lt1$, et $f(1)=0$.",
+  "$(C)$ est la courbe de $f$ dans un repère orthonormé $\\left(O;\\vec i,\\vec j\\right)$."
+ ],
+ "skills": {},
+ "errors": {
+  "gaucheval": {
+   "type": "Définition de la continuité à gauche",
+   "skill": "contg",
+   "cause": "Tu as peut-être oublié de comparer la limite à gauche à $f(1)=0$.",
+   "diag": {
+    "q": "$g(2)=5$ et $\\lim\\limits_{x\\to2^-}g(x)=5$. Que peut-on dire ?",
+    "o": [
+     {
+      "t": "$g$ est continue à gauche en $2$",
+      "ok": true
+     },
+     {
+      "t": "$g$ est continue en $2$",
+      "skill": "contpt"
+     },
+     {
+      "t": "$g$ est dérivable à gauche en $2$",
+      "skill": "hyp"
+     }
+    ]
+   }
+  },
+  "chainlim": {
+   "type": "Limites enchaînées",
+   "skill": "limln",
+   "cause": "Tu as peut-être sauté une étape : $1-x$, puis $\\ln(1-x)$, puis le dénominateur.",
+   "diag": {
+    "q": "$x\\to1^-$. Que fait $\\ln(1-x)$ ?",
+    "o": [
+     {
+      "t": "Il tend vers $-\\infty$",
+      "ok": true
+     },
+     {
+      "t": "Il tend vers $0$",
+      "skill": "limln"
+     },
+     {
+      "t": "Il tend vers $+\\infty$",
+      "skill": "limln"
+     }
+    ]
+   }
+  },
+  "tauxg": {
+   "type": "Taux d’accroissement à gauche",
+   "skill": "demi",
+   "cause": "Tu as peut-être changé un signe : $x-1=-(1-x)$.",
+   "diag": {
+    "q": "On pose $X=1-x$. Que vaut $x-1$ ?",
+    "o": [
+     {
+      "t": "$-X$",
+      "ok": true
+     },
+     {
+      "t": "$X$",
+      "skill": "demi"
+     },
+     {
+      "t": "$X-2$",
+      "skill": "demi"
+     }
+    ]
+   }
+  },
+  "xlnx": {
+   "type": "Limite de $X\\ln X$",
+   "skill": "limln",
+   "cause": "Tu as peut-être traité $X\\ln X$ en $0^+$ comme un produit infini.",
+   "diag": {
+    "q": "Que vaut $\\lim\\limits_{X\\to0^+}X\\ln X$ ?",
+    "o": [
+     {
+      "t": "$0$",
+      "ok": true
+     },
+     {
+      "t": "$-\\infty$",
+      "skill": "limln"
+     },
+     {
+      "t": "$1$",
+      "skill": "limln"
+     }
+    ]
+   }
+  },
+  "vertic": {
+   "type": "Taux infini mal lu",
+   "skill": "demi",
+   "cause": "Tu as peut-être lu une limite infinie comme une dérivée. Une dérivée est un nombre réel.",
+   "diag": {
+    "q": "Le taux d'accroissement tend vers $-\\infty$. Que peut-on dire ?",
+    "o": [
+     {
+      "t": "Pas dérivable, demi-tangente verticale",
+      "ok": true
+     },
+     {
+      "t": "Dérivable, demi-tangente horizontale",
+      "skill": "demi"
+     },
+     {
+      "t": "Pas dérivable, et aucune demi-tangente",
+      "skill": "demi"
+     }
+    ]
+   }
+  },
+  "derf": {
+   "type": "Dérivée de $\\dfrac1u$",
+   "skill": "oper",
+   "cause": "Tu as peut-être oublié le signe $-$ de $\\left(\\frac1u\\right)'$, ou la dérivée de $1-\\ln(1-x)$.",
+   "diag": {
+    "q": "Que vaut $\\left(1-\\ln(1-x)\\right)'$ ?",
+    "o": [
+     {
+      "t": "$\\dfrac1{1-x}$",
+      "ok": true
+     },
+     {
+      "t": "$-\\dfrac1{1-x}$",
+      "skill": "compo"
+     },
+     {
+      "t": "$\\dfrac1x$",
+      "skill": "compo"
+     }
+    ]
+   }
+  },
+  "bornin": {
+   "type": "Borne oubliée",
+   "skill": "mono",
+   "cause": "Tu as peut-être oublié que $f$ n'est pas dérivable en $1$. C'est la continuité qui permet d'inclure cette borne.",
+   "diag": {
+    "q": "$g'\\lt0$ sur $[0,1[$. Que faut-il de plus pour dire que $g$ décroît sur $[0,1]$ ?",
+    "o": [
+     {
+      "t": "$g$ continue à gauche en $1$",
+      "ok": true
+     },
+     {
+      "t": "$g$ dérivable en $1$",
+      "skill": "mono"
+     },
+     {
+      "t": "Rien de plus",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "secondu": {
+   "type": "Dérivée d’un produit avec un carré",
+   "skill": "oper",
+   "cause": "Tu as peut-être oublié un terme en dérivant $(1-x)u^2$, ou le facteur $2$ de $\\left(u^2\\right)'=2u'u$.",
+   "diag": {
+    "q": "$u'(x)=\\dfrac1{1-x}$. Que vaut $(1-x)\\times2u'(x)u(x)$ ?",
+    "o": [
+     {
+      "t": "$2u(x)$",
+      "ok": true
+     },
+     {
+      "t": "$2(1-x)u(x)$",
+      "skill": "oper"
+     },
+     {
+      "t": "$u(x)^2$",
+      "skill": "oper"
+     }
+    ]
+   }
+  },
+  "tang1": {
+   "type": "Équation de la demi-tangente",
+   "skill": "demi",
+   "cause": "Tu as peut-être oublié $f(0)=1$, ou le signe de $f'(0)=-1$.",
+   "diag": {
+    "q": "Quelle est la droite de pente $-1$ qui passe par $(0,1)$ ?",
+    "o": [
+     {
+      "t": "$y=1-x$",
+      "ok": true
+     },
+     {
+      "t": "$y=-x$",
+      "skill": "demi"
+     },
+     {
+      "t": "$y=1+x$",
+      "skill": "demi"
+     }
+    ]
+   }
+  },
+  "auxil": {
+   "type": "Mauvaise fonction étudiée",
+   "skill": "tvi",
+   "cause": "Tu as peut-être cherché un zéro de $f$, alors qu'on cherche $f(\\alpha)=\\alpha$.",
+   "diag": {
+    "q": "Quelle fonction s'annule quand $g(x)=x$ ?",
+    "o": [
+     {
+      "t": "$x\\mapsto g(x)-x$",
+      "ok": true
+     },
+     {
+      "t": "$x\\mapsto g(x)$",
+      "skill": "tvi"
+     },
+     {
+      "t": "$x\\mapsto g(x)-1$",
+      "skill": "tvi"
+     }
+    ]
+   }
+  },
+  "dertrop": {
+   "type": "Hypothèse fausse et inutile",
+   "skill": "hyp",
+   "cause": "Tu as peut-être oublié la question 2 : $f$ n'est pas dérivable à gauche en $1$. Ici, la dérivabilité n'est pas demandée.",
+   "diag": {
+    "q": "Le théorème des valeurs intermédiaires demande",
+    "o": [
+     {
+      "t": "la continuité seulement",
+      "ok": true
+     },
+     {
+      "t": "la dérivabilité",
+      "skill": "hyp"
+     },
+     {
+      "t": "la continuité et la dérivabilité",
+      "skill": "hyp"
+     }
+    ]
+   }
+  },
+  "somdec": {
+   "type": "Somme de fonctions monotones",
+   "skill": "mono",
+   "cause": "Tu as peut-être regardé le sens de $x$ au lieu de celui de $-x$.",
+   "diag": {
+    "q": "Quel est le sens de variation de $x\\mapsto-x$ ?",
+    "o": [
+     {
+      "t": "Strictement décroissante",
+      "ok": true
+     },
+     {
+      "t": "Strictement croissante",
+      "skill": "mono"
+     },
+     {
+      "t": "Constante",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "ordrebornes": {
+   "type": "Image d’un segment",
+   "skill": "image",
+   "cause": "Tu as peut-être oublié qu'une fonction décroissante échange l'ordre des bornes.",
+   "diag": {
+    "q": "$g$ est continue et décroissante sur $[2,5]$. Quelle est l'image de $[2,5]$ ?",
+    "o": [
+     {
+      "t": "$[g(5),g(2)]$",
+      "ok": true
+     },
+     {
+      "t": "$[g(2),g(5)]$",
+      "skill": "image"
+     },
+     {
+      "t": "$[2,5]$",
+      "skill": "image"
+     }
+    ]
+   }
+  },
+  "isoleinv": {
+   "type": "Isoler $y$",
+   "skill": "recip",
+   "cause": "Tu as peut-être sauté une étape en remontant de $x$ à $y$, ou oublié le « $1-$ » final.",
+   "diag": {
+    "q": "$1-y=e^{-2}$. Que vaut $y$ ?",
+    "o": [
+     {
+      "t": "$1-e^{-2}$",
+      "ok": true
+     },
+     {
+      "t": "$e^{-2}-1$",
+      "skill": "recip"
+     },
+     {
+      "t": "$e^{-2}$",
+      "skill": "recip"
+     }
+    ]
+   }
+  },
+  "casinv": {
+   "type": "Cas particulier oublié",
+   "skill": "recip",
+   "cause": "Tu as peut-être voulu remplacer $x$ par $0$ dans la formule. L'inverse de $0$ n'existe pas.",
+   "diag": {
+    "q": "$f(1)=0$. Que vaut $f^{-1}(0)$ ?",
+    "o": [
+     {
+      "t": "$1$",
+      "ok": true
+     },
+     {
+      "t": "$0$",
+      "skill": "recip"
+     },
+     {
+      "t": "Ce nombre n’existe pas",
+      "skill": "recip"
+     }
+    ]
+   }
+  }
+ },
+ "ai": {
+  "beforeTry": "indice",
+  "afterTry": "explication",
+  "afterCorrection": "complet",
+  "never": [
+   "donner la réponse d’une question suivante",
+   "donner la réponse finale avant l’essai de l’élève"
+  ]
+ },
+ "questions": [
+  {
+   "id": "2010R-P-I-1",
+   "num": "I – 1)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Montrer que la fonction $f$ est continue à gauche en $1$.",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Continuité",
+    "Limites"
+   ],
+   "short": "Continuité à gauche en $1$",
+   "think": "Quel nombre faut-il trouver comme limite ? Avance de l'intérieur vers l'extérieur de la formule.",
+   "help": {
+    "hints": [
+     "Compare une limite à gauche et une valeur donnée.",
+     "Commence par $1-x$ quand $x\\to1^-$."
+    ],
+    "steps": [
+     [
+      "Écris les limites successives : $1-x$, puis $\\ln(1-x)$.",
+      "$1-x$ est-il positif ?",
+      "Oui, car $x\\lt1$."
+     ],
+     [
+      "Continue avec le dénominateur, puis avec le quotient.",
+      "Que devient un quotient dont le dénominateur est infini ?",
+      "Il tend vers zéro."
+     ]
+    ],
+    "skill": "contg"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Traduire la question",
+     "q": "Que faut-il démontrer ?",
+     "o": [
+      {
+       "t": "$\\lim\\limits_{x\\to1^-}f(x)=0$",
+       "ok": true
+      },
+      {
+       "t": "$\\lim\\limits_{x\\to1^-}f(x)=1$",
+       "err": "gaucheval"
+      },
+      {
+       "t": "$f(1)$ existe",
+       "err": "gaucheval"
+      },
+      {
+       "t": "$\\lim\\limits_{x\\to0^+}f(x)=f(0)$",
+       "err": "gaucheval"
+      }
+     ],
+     "ok": "La limite à gauche doit être égale à $f(1)=0$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Enchaîner les limites",
+     "q": "Que fait $1-\\ln(1-x)$ quand $x\\to1^-$ ?",
+     "o": [
+      {
+       "t": "Il tend vers $+\\infty$",
+       "ok": true
+      },
+      {
+       "t": "Il tend vers $-\\infty$",
+       "err": "chainlim"
+      },
+      {
+       "t": "Il tend vers $1$",
+       "err": "chainlim"
+      }
+     ],
+     "ok": "$1-x\\to0^+$, donc $\\ln(1-x)\\to-\\infty$ et $1-\\ln(1-x)\\to+\\infty$.",
+     "why": {
+      "q": "Que devient alors $f(x)$ ?",
+      "o": [
+       {
+        "t": "$f(x)\\to0$, car son dénominateur tend vers $+\\infty$",
+        "ok": true
+       },
+       {
+        "t": "$f(x)\\to+\\infty$, comme son dénominateur",
+        "err": "chainlim"
+       },
+       {
+        "t": "$f(x)\\to1$, car le numérateur vaut $1$",
+        "err": "chainlim"
+       }
+      ],
+      "ok": "Et $0=f(1)$."
+     }
+    }
+   ],
+   "final": {
+    "q": "Soit $g(x)=3+\\dfrac2{1-\\ln(1-x)}$ si $0\\leq x\\lt1$, et $g(1)=m$. Pour quel $m$ est-elle continue à gauche en $1$ ?",
+    "v": 3,
+    "show": "$m=3$",
+    "traps": [
+     [
+      5,
+      "chainlim"
+     ],
+     [
+      0,
+      "gaucheval"
+     ],
+     [
+      2,
+      "chainlim"
+     ]
+    ],
+    "err": "chainlim",
+    "ok": "$g(x)=3+2f(x)\\to3$."
+   },
+   "crit": [
+    "J'ai écrit $1-x\\to0^+$.",
+    "J'ai comparé la limite à $f(1)$."
+   ],
+   "correction": {
+    "idea": "Enchaîner les limites, puis comparer à $f(1)=0$.",
+    "lines": [
+     [
+      "calcul",
+      "Quand $x\\to1^-$ : $1-x\\to0^+$, donc $\\ln(1-x)\\to-\\infty$ et $1-\\ln(1-x)\\to+\\infty$.",
+      "$\\lim\\limits_{X\\to0^+}\\ln X=-\\infty$."
+     ],
+     [
+      "calcul",
+      "$\\lim\\limits_{x\\to1^-}f(x)=0$",
+      "Inverse d’une quantité qui tend vers l’infini."
+     ],
+     [
+      "justification",
+      "$\\lim\\limits_{x\\to1^-}f(x)=f(1)$ : $f$ est continue à gauche en $1$.",
+      "Définition."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2010R-P-I-2",
+   "num": "I – 2)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Étudier la dérivabilité de la fonction $f$ à gauche en $1$.",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Dérivabilité"
+   ],
+   "short": "Dérivabilité à gauche en $1$",
+   "think": "« Étudier » : la réponse peut être non. Quel changement de variable simplifie $\\ln(1-x)$ ?",
+   "help": {
+    "hints": [
+     "Écris le taux d'accroissement en $1$.",
+     "Pose $X=1-x$."
+    ],
+    "steps": [
+     [
+      "Remplace $f(x)$, $f(1)$ et $x-1$ dans le taux.",
+      "Attention au signe : que vaut $x-1$ en fonction de $X$ ?",
+      "L'opposé de $X$."
+     ],
+     [
+      "Développe le dénominateur et cherche sa limite et son signe.",
+      "Quelle limite usuelle reconnais-tu ?",
+      "Celle de $X\\ln X$ en $0^+$."
+     ]
+    ],
+    "skill": "demi"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Écrire le taux",
+     "q": "Avec $X=1-x$, à quoi est égal $\\dfrac{f(x)-f(1)}{x-1}$ ?",
+     "o": [
+      {
+       "t": "$\\dfrac{-1}{X-X\\ln X}$",
+       "ok": true
+      },
+      {
+       "t": "$\\dfrac1{X-X\\ln X}$",
+       "err": "tauxg"
+      },
+      {
+       "t": "$\\dfrac{-X}{1-\\ln X}$",
+       "err": "tauxg"
+      },
+      {
+       "t": "$\\dfrac{-1}{1-\\ln X}$",
+       "err": "tauxg"
+      }
+     ],
+     "ok": "$\\dfrac1{1-\\ln X}\\cdot\\dfrac1{-X}$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Trouver la limite",
+     "q": "Que vaut la limite du taux quand $X\\to0^+$ ?",
+     "o": [
+      {
+       "t": "$-\\infty$, car $X-X\\ln X\\to0^+$",
+       "ok": true
+      },
+      {
+       "t": "$0$, car $X\\ln X\\to-\\infty$",
+       "err": "xlnx"
+      },
+      {
+       "t": "$-1$, car $X-X\\ln X\\to1$",
+       "err": "xlnx"
+      }
+     ],
+     "ok": "$X\\ln X\\to0$, et $X-X\\ln X=X(1-\\ln X)\\gt0$ près de $0$.",
+     "why": {
+      "q": "Que peut-on conclure ?",
+      "o": [
+       {
+        "t": "$f$ n'est pas dérivable à gauche en $1$, et $(C)$ y a une demi-tangente verticale",
+        "ok": true
+       },
+       {
+        "t": "$f$ est dérivable à gauche en $1$, et $f_g'(1)=-\\infty$",
+        "err": "vertic"
+       },
+       {
+        "t": "$f$ est dérivable à gauche en $1$, car elle y est continue",
+        "err": "cont"
+       }
+      ],
+      "ok": "Continue, mais pas dérivable."
+     }
+    }
+   ],
+   "final": {
+    "q": "Calcule $\\lim\\limits_{X\\to0^+}\\left(4+X-3X\\ln X\\right)$.",
+    "v": 4,
+    "show": "$4$",
+    "traps": [
+     [
+      1,
+      "xlnx"
+     ],
+     [
+      7,
+      "xlnx"
+     ],
+     [
+      5,
+      "xlnx"
+     ]
+    ],
+    "err": "xlnx",
+    "ok": "$X\\to0$ et $X\\ln X\\to0$."
+   },
+   "crit": [
+    "J'ai écrit le taux d'accroissement avec le bon signe.",
+    "J'ai cité $\\lim\\limits_{X\\to0^+}X\\ln X=0$.",
+    "J'ai donné le signe du dénominateur."
+   ],
+   "correction": {
+    "idea": "Étudier le taux d'accroissement avec $X=1-x$.",
+    "lines": [
+     [
+      "calcul",
+      "$\\dfrac{f(x)-f(1)}{x-1}=\\dfrac1{(x-1)\\left(1-\\ln(1-x)\\right)}=\\dfrac{-1}{X-X\\ln X}$, avec $X=1-x$",
+      "$f(1)=0$ et $x-1=-X$."
+     ],
+     [
+      "justification",
+      "Quand $X\\to0^+$, $X-X\\ln X\\to0$ avec $X-X\\ln X\\gt0$ : le taux tend vers $-\\infty$.",
+      "$X\\ln X\\to0$, et $1-\\ln X\\gt0$ pour $X\\lt1$."
+     ],
+     [
+      "justification",
+      "$f$ n'est pas dérivable à gauche en $1$ ; $(C)$ a une demi-tangente verticale en $(1,0)$.",
+      "La limite du taux n’est pas un réel."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2010R-P-I-3",
+   "num": "I – 3)",
+   "points": 0.75,
+   "page": 3,
+   "stem": "Étudier les variations de la fonction $f$ sur l'intervalle $I$, puis donner son tableau de variations.",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Étude de fonction"
+   ],
+   "short": "Variations de $f$ sur $I$",
+   "think": "$f$ est l'inverse d'une fonction. Où est-elle dérivable ? Que faire de la borne $1$ ?",
+   "help": {
+    "hints": [
+     "Pose $u(x)=1-\\ln(1-x)$.",
+     "La dérivée de $\\ln(1-x)$ a deux signes $-$ à surveiller."
+    ],
+    "steps": [
+     [
+      "Calcule $u'(x)$, puis utilise la dérivée de $\\frac1u$.",
+      "Quel est le signe de $u'(x)$ ?",
+      "Positif, car $1-x\\gt0$."
+     ],
+     [
+      "Donne le signe de $f'(x)$, puis ajoute la borne $1$.",
+      "Quelle question précédente permet d’ajouter cette borne ?",
+      "La question 1)."
+     ]
+    ],
+    "skill": "oper"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Dériver",
+     "q": "Pour $0\\leq x\\lt1$, que vaut $f'(x)$ ?",
+     "o": [
+      {
+       "t": "$\\dfrac{-1}{(1-x)\\left(1-\\ln(1-x)\\right)^2}$",
+       "ok": true
+      },
+      {
+       "t": "$\\dfrac1{(1-x)\\left(1-\\ln(1-x)\\right)^2}$",
+       "err": "derf"
+      },
+      {
+       "t": "$\\dfrac{-1}{\\left(1-\\ln(1-x)\\right)^2}$",
+       "err": "derf"
+      },
+      {
+       "t": "$1-x$",
+       "err": "derf"
+      }
+     ],
+     "ok": "$f'=-\\dfrac{u'}{u^2}$ avec $u'(x)=\\dfrac1{1-x}$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Conclure sur $I$",
+     "q": "Quelle conclusion est correcte ?",
+     "o": [
+      {
+       "t": "$f'\\lt0$ sur $[0,1[$ et $f$ est continue en $1$, donc $f$ est strictement décroissante sur $[0,1]$",
+       "ok": true
+      },
+      {
+       "t": "$f'\\lt0$ sur $[0,1]$, donc $f$ est strictement décroissante sur $[0,1]$",
+       "err": "bornin"
+      },
+      {
+       "t": "$f'\\gt0$ sur $[0,1[$, donc $f$ est strictement croissante",
+       "err": "derf"
+      }
+     ],
+     "ok": "$f$ n'est pas dérivable en $1$ : la continuité y est nécessaire.",
+     "why": {
+      "q": "Quelles valeurs placer aux deux bouts du tableau ?",
+      "o": [
+       {
+        "t": "$f(0)=1$ et $f(1)=0$",
+        "ok": true
+       },
+       {
+        "t": "$f(0)=0$ et $f(1)=1$",
+        "err": "evaluer"
+       },
+       {
+        "t": "$f(0)=1$ et $f(1)=-\\infty$",
+        "err": "chainlim"
+       }
+      ],
+      "ok": "$\\ln1=0$, donc $f(0)=1$."
+     }
+    }
+   ],
+   "final": {
+    "q": "Calcule $f'\\left(1-\\dfrac1e\\right)$ à $10^{-2}$ près.",
+    "v": -0.6795704571147613,
+    "show": "$-\\dfrac e4\\approx-0{,}68$",
+    "traps": [
+     [
+      0.6795704571147613,
+      "derf"
+     ],
+     [
+      -0.25,
+      "derf"
+     ],
+     [
+      -0.09196986029286058,
+      "derf"
+     ],
+     [
+      -1.3591409142295225,
+      "derf"
+     ]
+    ],
+    "err": "derf",
+    "ok": "$1-x=\\dfrac1e$ et $1-\\ln\\dfrac1e=2$, donc $f'=\\dfrac{-1}{\\frac1e\\times4}$."
+   },
+   "crit": [
+    "J'ai calculé $f'(x)$ sur $[0,1[$.",
+    "J'ai utilisé la continuité en $1$.",
+    "Mon tableau contient les deux valeurs aux bornes."
+   ],
+   "correction": {
+    "idea": "Dériver $\\frac1u$ sur $[0,1[$, puis ajouter la borne $1$ par continuité.",
+    "lines": [
+     [
+      "calcul",
+      "Pour $x\\in[0,1[$, avec $u(x)=1-\\ln(1-x)$ : $u'(x)=\\dfrac1{1-x}$ et $f'(x)=\\dfrac{-1}{(1-x)\\left(1-\\ln(1-x)\\right)^2}$",
+      "$\\left(\\ln v\\right)'=\\frac{v'}v$ et $\\left(\\frac1u\\right)'=-\\frac{u'}{u^2}$."
+     ],
+     [
+      "justification",
+      "$f'(x)\\lt0$ sur $[0,1[$ et $f$ est continue à gauche en $1$ : $f$ est strictement décroissante sur $I$.",
+      "Question 1)."
+     ],
+     [
+      "calcul",
+      "Tableau : $f(0)=1$, flèche descendante, $f(1)=0$.",
+      "$\\ln1=0$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2010R-P-I-4a",
+   "num": "I – 4) a)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Montrer que la courbe admet un unique point d'inflexion, d'abscisse $\\dfrac{e-1}{e}$.",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Dérivée seconde",
+    "Point d'inflexion"
+   ],
+   "short": "Point d'inflexion unique",
+   "think": "Il faut $f''$. Quelle écriture de $f'$ évite des calculs lourds ?",
+   "help": {
+    "hints": [
+     "Écris $f'=-\\dfrac1D$ avec $D(x)=(1-x)u(x)^2$ et $u(x)=1-\\ln(1-x)$.",
+     "$f''$ a le signe de $D'$."
+    ],
+    "steps": [
+     [
+      "Dérive $D$ comme un produit.",
+      "Que devient $(1-x)u'(x)$ ?",
+      "$1$."
+     ],
+     [
+      "Factorise $D'$ par $u$, puis cherche où l'autre facteur s'annule.",
+      "$u$ peut-il s'annuler sur $[0,1[$ ?",
+      "Non, car $u(x)\\geq1$."
+     ]
+    ],
+    "skill": "inflexion"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "valeur",
+     "goal": "Dériver $D$",
+     "q": "Avec $u(x)=1-\\ln(1-x)$ et $D(x)=(1-x)u(x)^2$, on trouve $D'(x)=u(x)\\left(k-u(x)\\right)$. Que vaut $k$ ?",
+     "v": 2,
+     "show": "$k=2$",
+     "traps": [
+      [
+       1,
+       "secondu"
+      ],
+      [
+       -2,
+       "secondu"
+      ],
+      [
+       0,
+       "secondu"
+      ]
+     ],
+     "err": "secondu",
+     "ok": "$D'=-u^2+(1-x)\\cdot2u'u=-u^2+2u$, car $(1-x)u'=1$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Résoudre",
+     "q": "Où a-t-on $u(x)=2$ ?",
+     "o": [
+      {
+       "t": "En $x=1-\\dfrac1e$",
+       "ok": true
+      },
+      {
+       "t": "En $x=\\dfrac1e$",
+       "err": "lnresol"
+      },
+      {
+       "t": "En $x=1-e$",
+       "err": "lnresol"
+      }
+     ],
+     "ok": "$\\ln(1-x)=-1$ donne $1-x=\\dfrac1e$, donc $x=\\dfrac{e-1}e$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Conclure",
+     "q": "$f''=\\dfrac{D'}{D^2}$. Que reste-t-il à vérifier ?",
+     "o": [
+      {
+       "t": "Que $2-u(x)$ change de signe en ce point, et seulement là",
+       "ok": true
+      },
+      {
+       "t": "Rien, car $f''$ s'y annule",
+       "err": "inflsigne"
+      },
+      {
+       "t": "Que $f'$ s'y annule aussi",
+       "err": "inflsigne"
+      }
+     ],
+     "ok": "$u$ est strictement croissante : $2-u$ passe du positif au négatif, une seule fois."
+    }
+   ],
+   "final": {
+    "q": "Quelle est l'ordonnée du point d'inflexion ?",
+    "v": 0.5,
+    "show": "$\\dfrac12$",
+    "traps": [
+     [
+      0.6321205588285577,
+      "evaluer"
+     ],
+     [
+      2,
+      "evaluer"
+     ],
+     [
+      0,
+      "evaluer"
+     ],
+     [
+      1,
+      "evaluer"
+     ]
+    ],
+    "err": "evaluer",
+    "ok": "$f=\\dfrac1u$ et $u=2$ en ce point."
+   },
+   "crit": [
+    "J'ai calculé $f''(x)$ ou le signe de $D'(x)$.",
+    "J'ai vérifié le changement de signe.",
+    "J'ai justifié que le point est unique."
+   ],
+   "correction": {
+    "idea": "Écrire $f'=-\\frac1D$ : alors $f''=\\frac{D'}{D^2}$ a le signe de $D'$.",
+    "lines": [
+     [
+      "calcul",
+      "$u(x)=1-\\ln(1-x)$, $D(x)=(1-x)u(x)^2$ et $f'=-\\dfrac1D$",
+      "Question 3)."
+     ],
+     [
+      "calcul",
+      "$D'(x)=-u(x)^2+2u(x)=u(x)\\left(2-u(x)\\right)$",
+      "$u'(x)=\\dfrac1{1-x}$."
+     ],
+     [
+      "calcul",
+      "$f''(x)=\\dfrac{D'(x)}{D(x)^2}=\\dfrac{1+\\ln(1-x)}{(1-x)^2\\left(1-\\ln(1-x)\\right)^3}$",
+      "$2-u(x)=1+\\ln(1-x)$, et on simplifie par $u(x)$."
+     ],
+     [
+      "justification",
+      "Sur $[0,1[$, $u(x)\\geq1$, donc $f''(x)$ a le signe de $1+\\ln(1-x)$ : positif avant $\\dfrac{e-1}e$, négatif après.",
+      "$\\ln(1-x)=-1\\iff x=1-\\dfrac1e$, et $x\\mapsto\\ln(1-x)$ est strictement décroissante."
+     ],
+     [
+      "justification",
+      "$(C)$ admet un unique point d'inflexion, d'abscisse $\\dfrac{e-1}e$.",
+      "$f''$ s'annule une seule fois, en changeant de signe."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2010R-P-I-4b",
+   "num": "I – 4) b)",
+   "points": 0.75,
+   "page": 3,
+   "stem": "Construire la courbe $(C)$ en faisant apparaître sa demi-tangente au point d'abscisse $0$. (On prend $\\|\\vec{i}\\|=\\|\\vec{j}\\|=2cm$)",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Courbe",
+    "Tangente"
+   ],
+   "short": "Construire $(C)$",
+   "think": "Fais la liste : valeurs aux bornes, demi-tangentes, point d'inflexion. Que demande l'énoncé de montrer sur le dessin ?",
+   "help": {
+    "hints": [
+     "Il y a une demi-tangente à chaque extrémité.",
+     "Avec l'unité $2$ cm, la courbe tient dans un carré de $2$ cm de côté."
+    ],
+    "steps": [
+     [
+      "Calcule la pente en $0$ avec la question 3).",
+      "Le point de départ est-il l'origine ?",
+      "Non, regarde $f(0)$."
+     ],
+     [
+      "Rappelle-toi ce que la question 2) dit de la courbe en $1$.",
+      "Comment arrive-t-elle à ce point ?",
+      "Relis l’interprétation du taux."
+     ]
+    ],
+    "skill": "demi"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Demi-tangente en $0$",
+     "q": "Quelle est l'équation de la demi-tangente au point d'abscisse $0$ ?",
+     "o": [
+      {
+       "t": "$y=1-x$ avec $x\\geq0$",
+       "ok": true
+      },
+      {
+       "t": "$y=-x$ avec $x\\geq0$",
+       "err": "tang1"
+      },
+      {
+       "t": "$y=1+x$ avec $x\\geq0$",
+       "err": "tang1"
+      },
+      {
+       "t": "$y=1$ avec $x\\geq0$",
+       "err": "tang1"
+      }
+     ],
+     "ok": "$f(0)=1$ et $f'(0)=\\dfrac{-1}{1\\times1^2}=-1$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Arrivée en $1$",
+     "q": "Comment $(C)$ arrive-t-elle au point $(1,0)$ ?",
+     "o": [
+      {
+       "t": "Avec une demi-tangente verticale",
+       "ok": true
+      },
+      {
+       "t": "Avec une demi-tangente horizontale",
+       "err": "vertic"
+      },
+      {
+       "t": "Sans toucher ce point",
+       "err": "gaucheval"
+      }
+     ],
+     "ok": "Questions 1) et 2) : $f$ est continue en $1$ et le taux tend vers $-\\infty$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Compléter",
+     "q": "Quel point placer encore avant de tracer ?",
+     "o": [
+      {
+       "t": "Le point d'inflexion $\\left(\\dfrac{e-1}e,\\dfrac12\\right)$",
+       "ok": true
+      },
+      {
+       "t": "Un maximum au milieu de $I$",
+       "err": "trace"
+      },
+      {
+       "t": "Aucun, on relie les deux extrémités",
+       "err": "trace"
+      }
+     ],
+     "ok": "La concavité change en ce point."
+    }
+   ],
+   "final": {
+    "q": "Contrôle un point : calcule $f(0{,}5)$ à $10^{-2}$ près. La courbe y est-elle au-dessus de la demi-tangente ?",
+    "v": 0.5906161091496412,
+    "show": "$f(0{,}5)\\approx0{,}59$",
+    "traps": [
+     [
+      3.258891353270929,
+      "evaluer"
+     ],
+     [
+      1.6931471805599454,
+      "evaluer"
+     ],
+     [
+      0.5,
+      "evaluer"
+     ]
+    ],
+    "err": "evaluer",
+    "ok": "$\\dfrac1{1+\\ln2}\\approx0{,}59$, et la demi-tangente donne $0{,}5$ : la courbe est au-dessus."
+   },
+   "crit": [
+    "J'ai tracé la demi-tangente $y=1-x$ au point $(0,1)$.",
+    "J'ai montré la demi-tangente verticale en $(1,0)$.",
+    "J'ai placé le point d'inflexion.",
+    "J'ai pris $2$ cm comme unité."
+   ],
+   "correction": {
+    "idea": "Placer les deux extrémités avec leurs demi-tangentes, puis le point d’inflexion.",
+    "figure": {
+     "src": "data/fig/2010R.svg",
+     "alt": "Courbe de f sur [0, 1] : départ en (0, 1), point d’inflexion d’ordonnée 1/2, arrivée verticale en (1, 0)",
+     "w": 400,
+     "h": 350
+    },
+    "lines": [
+     [
+      "calcul",
+      "$f(0)=1$ et $f'(0)=-1$ : demi-tangente $y=1-x$, $x\\geq0$.",
+      "Question 3)."
+     ],
+     [
+      "justification",
+      "Demi-tangente verticale en $(1,0)$.",
+      "Question 2)."
+     ],
+     [
+      "justification",
+      "Point d'inflexion $\\left(\\dfrac{e-1}e,\\dfrac12\\right)\\approx(0{,}63\\,;\\,0{,}5)$, courbe toujours décroissante.",
+      "Questions 3) et 4) a)."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2010R-P-I-5",
+   "num": "I – 5)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Montrer qu'il existe un unique réel $\\alpha$ de l'intervalle $I$ vérifiant : $f(\\alpha)=\\alpha$",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Continuité (TVI)",
+    "Point fixe"
+   ],
+   "short": "Une solution unique de $f(\\alpha)=\\alpha$",
+   "think": "Le TVI cherche un nombre fixé. Ici, $\\alpha$ est des deux côtés : quelle fonction étudier ?",
+   "help": {
+    "hints": [
+     "Regroupe tout dans un seul membre.",
+     "Pour l'unicité, pense à la monotonie."
+    ],
+    "steps": [
+     [
+      "Définis une fonction qui s'annule exactement en $\\alpha$.",
+      "Quel est son signe en $0$ et en $1$ ?",
+      "Calcule les deux valeurs."
+     ],
+     [
+      "Étudie son sens de variation sans dériver.",
+      "Que sais-tu de $f$ et de $x\\mapsto-x$ ?",
+      "Elles varient dans le même sens."
+     ]
+    ],
+    "skill": "tvi"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Choisir la fonction",
+     "q": "À quelle fonction appliquer le théorème des valeurs intermédiaires ?",
+     "o": [
+      {
+       "t": "$k(x)=f(x)-x$",
+       "ok": true
+      },
+      {
+       "t": "$f$, car $f(1)\\lt f(0)$",
+       "err": "auxil"
+      },
+      {
+       "t": "$k(x)=f(x)-1$",
+       "err": "auxil"
+      }
+     ],
+     "ok": "$f(\\alpha)=\\alpha\\iff k(\\alpha)=0$."
+    },
+    {
+     "id": "s2",
+     "type": "hypotheses",
+     "goal": "Réunir les arguments",
+     "q": "Coche les arguments justes et utiles, et seulement eux.",
+     "o": [
+      {
+       "t": "$k$ est continue sur $[0,1]$",
+       "need": true,
+       "err": "oublicont"
+      },
+      {
+       "t": "$k$ est strictement décroissante sur $[0,1]$",
+       "need": true,
+       "err": "unicite"
+      },
+      {
+       "t": "$k(0)=1\\gt0$ et $k(1)=-1\\lt0$",
+       "need": true,
+       "err": "encadre"
+      },
+      {
+       "t": "$k$ est dérivable sur $[0,1]$",
+       "err": "dertrop"
+      }
+     ],
+     "ok": "$f$ n'est pas dérivable à gauche en $1$, donc $k$ non plus."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Justifier la monotonie",
+     "q": "Pourquoi $k$ est-elle strictement décroissante ?",
+     "o": [
+      {
+       "t": "C'est la somme de $f$ et de $x\\mapsto-x$, toutes deux strictement décroissantes",
+       "ok": true
+      },
+      {
+       "t": "Car $f$ est décroissante et $x\\mapsto x$ est croissante, donc on ne peut rien dire de plus",
+       "err": "somdec"
+      },
+      {
+       "t": "Car $k(0)\\gt k(1)$",
+       "err": "exemple"
+      }
+     ],
+     "ok": "Aucune dérivée n'est nécessaire."
+    }
+   ],
+   "final": {
+    "q": "Situe $\\alpha$ : calcule $k(0{,}4)$, $k(0{,}5)$ et $k(0{,}6)$. Quel est le plus petit de $0{,}4$, $0{,}5$, $0{,}6$ qui dépasse $\\alpha$ ?",
+    "v": 0.6,
+    "show": "$0{,}6$",
+    "traps": [
+     [
+      0.5,
+      "encadre"
+     ],
+     [
+      0.4,
+      "encadre"
+     ]
+    ],
+    "err": "encadre",
+    "ok": "$k(0{,}5)\\approx0{,}09\\gt0$ et $k(0{,}6)\\approx-0{,}08\\lt0$, donc $0{,}5\\lt\\alpha\\lt0{,}6$."
+   },
+   "crit": [
+    "J'ai défini $k(x)=f(x)-x$.",
+    "J'ai cité la continuité sur $[0,1]$.",
+    "J'ai justifié la stricte décroissance de $k$."
+   ],
+   "correction": {
+    "idea": "Étudier $k(x)=f(x)-x$ : continue, strictement décroissante, et de signes contraires aux bornes.",
+    "lines": [
+     [
+      "justification",
+      "$k$ est continue sur $[0,1]$.",
+      "$f$ est continue sur $[0,1[$ et à gauche en $1$ (question 1)."
+     ],
+     [
+      "justification",
+      "$k$ est strictement décroissante sur $[0,1]$.",
+      "Somme de $f$ et de $x\\mapsto-x$, strictement décroissantes."
+     ],
+     [
+      "calcul",
+      "$k(0)=1\\gt0$ et $k(1)=-1\\lt0$",
+      "$f(0)=1$ et $f(1)=0$."
+     ],
+     [
+      "justification",
+      "Il existe un unique $\\alpha\\in I$ tel que $k(\\alpha)=0$, c'est-à-dire $f(\\alpha)=\\alpha$.",
+      "Théorème des valeurs intermédiaires et stricte monotonie."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2010R-P-I-6a",
+   "num": "I – 6) a)",
+   "points": 0.25,
+   "page": 3,
+   "stem": "Montrer que la fonction $f$ est une bijection de l'intervalle $I$ vers $I$.",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Continuité",
+    "Bijection"
+   ],
+   "short": "$f$ est une bijection de $I$ vers $I$",
+   "think": "Deux choses à montrer : c'est une bijection, et l'ensemble d'arrivée est bien $I$.",
+   "help": {
+    "hints": [
+     "Tout est dans le tableau de variations.",
+     "$f$ est décroissante : attention à l'ordre des bornes."
+    ],
+    "steps": [
+     [
+      "Écris les hypothèses du théorème de la bijection.",
+      "Sur quel intervalle ?",
+      "Sur $I$ entier."
+     ],
+     [
+      "Calcule $f(I)$ avec les valeurs aux bornes.",
+      "Quelle borne donne la plus petite valeur ?",
+      "Celle de droite."
+     ]
+    ],
+    "skill": "image"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "hypotheses",
+     "goal": "Écrire les hypothèses",
+     "q": "Coche les hypothèses du théorème de la bijection, et seulement elles.",
+     "o": [
+      {
+       "t": "$f$ est continue sur $I$",
+       "need": true,
+       "err": "oublicont"
+      },
+      {
+       "t": "$f$ est strictement décroissante sur $I$",
+       "need": true,
+       "err": "unicite"
+      },
+      {
+       "t": "$f$ est dérivable sur $I$",
+       "err": "dertrop"
+      },
+      {
+       "t": "$f(0)=1$",
+       "err": "superflu"
+      }
+     ],
+     "ok": "Continue et strictement monotone sur un intervalle."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Calculer $f(I)$",
+     "q": "Comment écrit-on $f\\left([0,1]\\right)$ ?",
+     "o": [
+      {
+       "t": "$[f(1),f(0)]=[0,1]$",
+       "ok": true
+      },
+      {
+       "t": "$[f(0),f(1)]=[1,0]$",
+       "err": "ordrebornes"
+      },
+      {
+       "t": "$\\left]f(1),f(0)\\right[=\\left]0,1\\right[$",
+       "err": "ordrebornes"
+      }
+     ],
+     "ok": "Une fonction décroissante échange l'ordre des bornes, et les deux valeurs sont atteintes."
+    }
+   ],
+   "final": {
+    "q": "Calcule $f^{-1}\\left(\\dfrac12\\right)$ à $10^{-2}$ près. (Pense au point d'inflexion.)",
+    "v": 0.6321205588285577,
+    "show": "$1-\\dfrac1e\\approx0{,}63$",
+    "traps": [
+     [
+      2,
+      "inversef"
+     ],
+     [
+      0.5906161091496412,
+      "inversef"
+     ],
+     [
+      0.5,
+      "inversef"
+     ],
+     [
+      0.36787944117144233,
+      "lnresol"
+     ]
+    ],
+    "err": "inversef",
+    "ok": "$f\\left(1-\\dfrac1e\\right)=\\dfrac12$, donc $f^{-1}\\left(\\dfrac12\\right)=1-\\dfrac1e$."
+   },
+   "crit": [
+    "J’ai écrit « continue et strictement décroissante ».",
+    "J'ai calculé $f(I)=[f(1),f(0)]$."
+   ],
+   "correction": {
+    "idea": "Théorème de la bijection sur un segment.",
+    "lines": [
+     [
+      "justification",
+      "$f$ est continue et strictement décroissante sur $I=[0,1]$ : c'est une bijection de $I$ vers $f(I)$.",
+      "Questions 1) et 3)."
+     ],
+     [
+      "calcul",
+      "$f(I)=[f(1),f(0)]=[0,1]=I$",
+      "$f$ est décroissante."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2010R-P-I-6b",
+   "num": "I – 6) b)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Déterminer $f^{-1}(x)$ pour tout élément $x$ de l'intervalle $I$.",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Fonction réciproque"
+   ],
+   "short": "Trouver $f^{-1}(x)$",
+   "think": "Écris $f(y)=x$ et cherche $y$. Pour quelle valeur de $x$ faut-il faire attention ?",
+   "help": {
+    "hints": [
+     "Pose $y=f^{-1}(x)$.",
+     "Traite à part la valeur de $x$ qui n'a pas d'inverse."
+    ],
+    "steps": [
+     [
+      "Écris $f(y)=x$, puis prends l'inverse des deux membres.",
+      "Est-ce permis ?",
+      "Oui, si $x\\neq0$."
+     ],
+     [
+      "Isole le logarithme, puis applique l'exponentielle.",
+      "Quelle est la dernière opération ?",
+      "Passer de $1-y$ à $y$."
+     ]
+    ],
+    "skill": "recip"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Traiter le cas à part",
+     "q": "Que vaut $f^{-1}(0)$ ?",
+     "o": [
+      {
+       "t": "$1$, car $f(1)=0$",
+       "ok": true
+      },
+      {
+       "t": "$0$",
+       "err": "casinv"
+      },
+      {
+       "t": "Ce nombre n'existe pas, car on ne divise pas par $0$",
+       "err": "casinv"
+      }
+     ],
+     "ok": "Pour $x\\neq0$, $y=f^{-1}(x)$ est dans $[0,1[$ et on utilise la formule."
+    },
+    {
+     "id": "s2",
+     "type": "ordre",
+     "goal": "Remonter le calcul",
+     "q": "Pour $0\\lt x\\leq1$ et $y=f^{-1}(x)$, pars de $\\dfrac1{1-\\ln(1-y)}=x$ et remets les lignes dans l'ordre.",
+     "items": [
+      "$1-\\ln(1-y)=\\dfrac1x$",
+      "$\\ln(1-y)=1-\\dfrac1x$",
+      "$1-y=e^{1-\\frac1x}$",
+      "$y=1-e^{1-\\frac1x}$"
+     ],
+     "err": "isoleinv",
+     "ok": "On défait les opérations une par une, dans l'ordre inverse."
+    }
+   ],
+   "final": {
+    "q": "Calcule $f^{-1}\\left(\\dfrac13\\right)$ à $10^{-2}$ près.",
+    "v": 0.8646647167633873,
+    "show": "$1-e^{-2}\\approx0{,}86$",
+    "traps": [
+     [
+      0.1353352832366127,
+      "isoleinv"
+     ],
+     [
+      -6.38905609893065,
+      "isoleinv"
+     ],
+     [
+      3,
+      "inversef"
+     ],
+     [
+      0.7115082361212486,
+      "inversef"
+     ]
+    ],
+    "err": "isoleinv",
+    "ok": "$1-\\dfrac1{1/3}=-2$, donc $f^{-1}\\left(\\frac13\\right)=1-e^{-2}$."
+   },
+   "crit": [
+    "J'ai traité $x=0$ à part.",
+    "J'ai isolé $y$ étape par étape.",
+    "J’ai vérifié avec une valeur connue."
+   ],
+   "correction": {
+    "idea": "Résoudre $f(y)=x$ d'inconnue $y$.",
+    "lines": [
+     [
+      "justification",
+      "$f^{-1}(0)=1$",
+      "$f(1)=0$."
+     ],
+     [
+      "calcul",
+      "Pour $0\\lt x\\leq1$ et $y=f^{-1}(x)$ : $\\dfrac1{1-\\ln(1-y)}=x\\iff\\ln(1-y)=1-\\dfrac1x$",
+      "$x\\neq0$ et $y\\in[0,1[$."
+     ],
+     [
+      "calcul",
+      "$f^{-1}(x)=1-e^{1-\\frac1x}$",
+      "On applique l'exponentielle, puis on isole $y$."
+     ],
+     [
+      "justification",
+      "Vérification : $f^{-1}(1)=1-e^0=0$ et $f(0)=1$.",
+      "Contrôle avec une valeur connue."
+     ]
+    ]
+   }
+  }
+ ]
+}

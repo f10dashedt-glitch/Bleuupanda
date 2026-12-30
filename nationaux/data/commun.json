@@ -310,7 +310,7 @@
    "title": "Limites usuelles de $\\ln$",
    "course": "logarithme",
    "c": "n4",
-   "rappel": "$\\lim\\limits_{X\\to0}\\dfrac{\\ln(1+X)}X=1$, $\\lim\\limits_{X\\to+\\infty}\\dfrac{\\ln X}X=0$ et $\\lim\\limits_{X\\to0^+}\\ln X=-\\infty$. Le même $X$ doit apparaître dans $\\ln$ et au dénominateur.",
+   "rappel": "$\\lim\\limits_{X\\to0}\\dfrac{\\ln(1+X)}X=1$, $\\lim\\limits_{X\\to+\\infty}\\dfrac{\\ln X}X=0$, $\\lim\\limits_{X\\to0^+}\\ln X=-\\infty$ et $\\lim\\limits_{X\\to0^+}X\\ln X=0$. Le même $X$ doit apparaître partout.",
    "fix": {
     "q": "Calcule $\\lim\\limits_{x\\to0}\\dfrac{\\ln(1+4x)}{x}$.",
     "v": 4,
@@ -680,6 +680,27 @@
      ]
     ],
     "sol": "$\\dfrac{1-3^4}{1-3}=\\dfrac{-80}{-2}=40$."
+   }
+  },
+  "contg": {
+   "title": "Continuité à droite et à gauche",
+   "course": "continuite",
+   "c": "k4",
+   "rappel": "$g$ est continue à gauche en $a$ si $\\lim\\limits_{x\\to a^-}g(x)=g(a)$. On ne regarde que les $x\\lt a$.",
+   "fix": {
+    "q": "$g(x)=x+2$ si $x\\lt1$ et $g(1)=m$. Pour quel $m$ la fonction $g$ est-elle continue à gauche en $1$ ?",
+    "v": 3,
+    "traps": [
+     [
+      1,
+      "On compare $m$ à la limite de $g(x)$, pas à $x$."
+     ],
+     [
+      2,
+      "Remplace aussi $x$ par $1$."
+     ]
+    ],
+    "sol": "$\\lim\\limits_{x\\to1^-}(x+2)=3$, donc $m=3$."
    }
   }
  },
@@ -1427,6 +1448,72 @@
      },
      {
       "t": "$e$",
+      "skill": "lnalg"
+     }
+    ]
+   }
+  },
+  "inflsigne": {
+   "type": "Condition d’inflexion incomplète",
+   "skill": "inflexion",
+   "cause": "Tu as peut-être gardé $f''(x)=0$ sans vérifier le changement de signe.",
+   "diag": {
+    "q": "$g''(x)=x^2$ s'annule en $0$. La courbe y a-t-elle un point d'inflexion ?",
+    "o": [
+     {
+      "t": "Non, $g''$ ne change pas de signe",
+      "ok": true
+     },
+     {
+      "t": "Oui, car $g''(0)=0$",
+      "skill": "inflexion"
+     },
+     {
+      "t": "Oui, car $g'(0)=0$",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "inversef": {
+   "type": "$f^{-1}$ mal comprise",
+   "skill": "recip",
+   "cause": "Tu as peut-être pris la réciproque pour l'inverse $\\dfrac1f$, ou oublié d'échanger départ et arrivée.",
+   "diag": {
+    "q": "$g(4)=9$. Que peut-on écrire ?",
+    "o": [
+     {
+      "t": "$g^{-1}(9)=4$",
+      "ok": true
+     },
+     {
+      "t": "$g^{-1}(4)=\\dfrac19$",
+      "skill": "recip"
+     },
+     {
+      "t": "$g^{-1}(4)=9$",
+      "skill": "recip"
+     }
+    ]
+   }
+  },
+  "lnresol": {
+   "type": "Équation avec un logarithme",
+   "skill": "lnalg",
+   "cause": "Tu as peut-être mal isolé $1-x$, ou oublié de revenir à $x$.",
+   "diag": {
+    "q": "$\\ln t=-1$. Que vaut $t$ ?",
+    "o": [
+     {
+      "t": "$\\dfrac1e$",
+      "ok": true
+     },
+     {
+      "t": "$-e$",
+      "skill": "lnalg"
+     },
+     {
+      "t": "$-\\dfrac1e$",
       "skill": "lnalg"
      }
     ]

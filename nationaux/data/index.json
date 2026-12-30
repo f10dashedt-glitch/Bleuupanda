@@ -170,6 +170,76 @@
   "points": 3.75
  },
  {
+  "id": "2010R-P-I",
+  "year": 2010,
+  "session": "rattrapage",
+  "exercise": "Problème, partie I",
+  "title": "$\\dfrac1{1-\\ln(1-x)}$ : de la continuité à la réciproque",
+  "questions": [
+   {
+    "id": "2010R-P-I-1",
+    "num": "I – 1)",
+    "short": "Continuité à gauche en $1$"
+   },
+   {
+    "id": "2010R-P-I-2",
+    "num": "I – 2)",
+    "short": "Dérivabilité à gauche en $1$"
+   },
+   {
+    "id": "2010R-P-I-3",
+    "num": "I – 3)",
+    "short": "Variations de $f$ sur $I$"
+   },
+   {
+    "id": "2010R-P-I-4a",
+    "num": "I – 4) a)",
+    "short": "Point d'inflexion unique"
+   },
+   {
+    "id": "2010R-P-I-4b",
+    "num": "I – 4) b)",
+    "short": "Construire $(C)$"
+   },
+   {
+    "id": "2010R-P-I-5",
+    "num": "I – 5)",
+    "short": "Une solution unique de $f(\\alpha)=\\alpha$"
+   },
+   {
+    "id": "2010R-P-I-6a",
+    "num": "I – 6) a)",
+    "short": "$f$ est une bijection de $I$ vers $I$"
+   },
+   {
+    "id": "2010R-P-I-6b",
+    "num": "I – 6) b)",
+    "short": "Trouver $f^{-1}(x)$"
+   }
+  ],
+  "points": 4.25
+ },
+ {
+  "id": "2010R-P-III",
+  "year": 2010,
+  "session": "rattrapage",
+  "exercise": "Problème, partie III, question 2)",
+  "title": "Produit, puis inverse : deux variations",
+  "questions": [
+   {
+    "id": "2010R-P-III-2a",
+    "num": "III – 2) a)",
+    "short": "Un produit strictement décroissant"
+   },
+   {
+    "id": "2010R-P-III-2b",
+    "num": "III – 2) b)",
+    "short": "$\\dfrac{f(t)}{1-t}$ est strictement croissante"
+   }
+  ],
+  "points": 1
+ },
+ {
   "id": "2011N-E4-1",
   "year": 2011,
   "session": "normale",

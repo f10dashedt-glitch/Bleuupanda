@@ -1,0 +1,458 @@
+{
+ "v": 1,
+ "id": "2010R-P-III",
+ "year": 2010,
+ "session": "rattrapage",
+ "exercise": "Problème, partie III, question 2)",
+ "code": "RS24",
+ "track": "2 Bac Sciences Mathématiques A et B",
+ "title": "Produit, puis inverse : deux variations",
+ "sources": {
+  "subject": "Sujet officiel en arabe, page 4 (définitions page 3). Traduction française non officielle, comparée au sujet.",
+  "correction": "Le document officiel (RR24, page 2) ne donne que les points, sans solution. La correction affichée est rédigée par BleuPanda et vérifiée par le calcul."
+ },
+ "context": [
+  "$J=[0,1[$, et $f$ est la fonction de la partie I : $f(x)=\\dfrac1{1-\\ln(1-x)}$ pour $x\\in J$."
+ ],
+ "skills": {},
+ "errors": {
+  "derp": {
+   "type": "Dérivée du produit",
+   "skill": "oper",
+   "cause": "Tu as peut-être oublié un des deux termes de $(uv)'$, ou un signe dans $\\left(\\ln(1-x)\\right)'$.",
+   "diag": {
+    "q": "Que vaut $(1-x)\\times\\dfrac1{1-x}$ pour $x\\lt1$ ?",
+    "o": [
+     {
+      "t": "$1$",
+      "ok": true
+     },
+     {
+      "t": "$0$",
+      "skill": "oper"
+     },
+     {
+      "t": "$(1-x)^2$",
+      "skill": "oper"
+     }
+    ]
+   }
+  },
+  "zeroisole": {
+   "type": "Dérivée nulle en un seul point",
+   "skill": "mono",
+   "cause": "Tu as peut-être cru que $p'(0)=0$ empêche la stricte monotonie.",
+   "diag": {
+    "q": "$g(x)=x^3$ vérifie $g'(0)=0$. Est-elle strictement croissante sur $\\mathbb R$ ?",
+    "o": [
+     {
+      "t": "Oui",
+      "ok": true
+     },
+     {
+      "t": "Non, car $g'(0)=0$",
+      "skill": "mono"
+     },
+     {
+      "t": "Seulement pour $x\\gt0$",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "signelnj": {
+   "type": "Signe de $\\ln(1-x)$ sur $J$",
+   "skill": "lncomp",
+   "cause": "Tu as peut-être oublié que $1-x$ est entre $0$ et $1$ sur $J$.",
+   "diag": {
+    "q": "$0\\lt x\\lt1$. Quel est le signe de $\\ln(1-x)$ ?",
+    "o": [
+     {
+      "t": "Négatif",
+      "ok": true
+     },
+     {
+      "t": "Positif",
+      "skill": "lncomp"
+     },
+     {
+      "t": "Cela dépend de $x$",
+      "skill": "lncomp"
+     }
+    ]
+   }
+  },
+  "relie": {
+   "type": "Lien avec la question précédente",
+   "skill": "ineg",
+   "cause": "Tu as peut-être mal remplacé $f(t)$ dans le quotient.",
+   "diag": {
+    "q": "$f=\\dfrac1u$. Que vaut $\\dfrac{f}{v}$ ?",
+    "o": [
+     {
+      "t": "$\\dfrac1{uv}$",
+      "ok": true
+     },
+     {
+      "t": "$\\dfrac uv$",
+      "skill": "ineg"
+     },
+     {
+      "t": "$\\dfrac vu$",
+      "skill": "ineg"
+     }
+    ]
+   }
+  },
+  "invmono": {
+   "type": "Variation de l’inverse",
+   "skill": "mono",
+   "cause": "Tu as peut-être oublié la condition de signe : l'inverse change le sens de variation si la fonction garde un signe strict.",
+   "diag": {
+    "q": "$g$ est strictement positive et strictement décroissante. Et $\\dfrac1g$ ?",
+    "o": [
+     {
+      "t": "Strictement croissante",
+      "ok": true
+     },
+     {
+      "t": "Strictement décroissante",
+      "skill": "mono"
+     },
+     {
+      "t": "On ne peut pas savoir",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "prodmono": {
+   "type": "Produit de fonctions monotones",
+   "skill": "mono",
+   "cause": "Tu as peut-être conclu alors que les deux facteurs varient en sens contraires.",
+   "diag": {
+    "q": "$u$ croît et $v$ décroît, toutes deux positives. Que dire de $uv$ ?",
+    "o": [
+     {
+      "t": "Rien sans autre calcul",
+      "ok": true
+     },
+     {
+      "t": "Elle croît",
+      "skill": "mono"
+     },
+     {
+      "t": "Elle décroît",
+      "skill": "mono"
+     }
+    ]
+   }
+  }
+ },
+ "ai": {
+  "beforeTry": "indice",
+  "afterTry": "explication",
+  "afterCorrection": "complet",
+  "never": [
+   "donner la réponse d’une question suivante",
+   "donner la réponse finale avant l’essai de l’élève"
+  ]
+ },
+ "questions": [
+  {
+   "id": "2010R-P-III-2a",
+   "num": "III – 2) a)",
+   "points": 0.5,
+   "page": 4,
+   "stem": "Montrer que la fonction : $x\\to(1-x)\\left(1-\\ln(1-x)\\right)$ est strictement décroissante sur l'intervalle $J$.",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Étude de fonction"
+   ],
+   "short": "Un produit strictement décroissant",
+   "think": "Nomme la fonction $p$ et dérive-la. Que se passe-t-il en $0$ ?",
+   "help": {
+    "hints": [
+     "Pose $p(x)=(1-x)\\left(1-\\ln(1-x)\\right)$.",
+     "Après simplification, la dérivée est très courte."
+    ],
+    "steps": [
+     [
+      "Dérive chaque facteur séparément.",
+      "Quelle est la dérivée de $1-x$ ?",
+      "$-1$."
+     ],
+     [
+      "Simplifie, puis étudie le signe sur $J$.",
+      "Entre quels nombres est $1-x$ ?",
+      "Entre $0$ exclu et $1$."
+     ]
+    ],
+    "skill": "oper"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Dériver",
+     "q": "Quelle est la dérivée de $p(x)=(1-x)\\left(1-\\ln(1-x)\\right)$ ?",
+     "o": [
+      {
+       "t": "$p'(x)=\\ln(1-x)$",
+       "ok": true
+      },
+      {
+       "t": "$p'(x)=-1+\\ln(1-x)$",
+       "err": "derp"
+      },
+      {
+       "t": "$p'(x)=-\\dfrac1{1-x}$",
+       "err": "derp"
+      },
+      {
+       "t": "$p'(x)=-2+\\ln(1-x)$",
+       "err": "derp"
+      }
+     ],
+     "ok": "$p'(x)=-\\left(1-\\ln(1-x)\\right)+(1-x)\\cdot\\dfrac1{1-x}$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Lire le signe",
+     "q": "Quel est le signe de $p'$ sur $J=[0,1[$ ?",
+     "o": [
+      {
+       "t": "Strictement négatif sur $]0,1[$, nul en $0$",
+       "ok": true
+      },
+      {
+       "t": "Strictement positif sur $]0,1[$",
+       "err": "signelnj"
+      },
+      {
+       "t": "Il change de signe sur $]0,1[$",
+       "err": "signelnj"
+      }
+     ],
+     "ok": "$0\\lt1-x\\lt1$ pour $0\\lt x\\lt1$.",
+     "why": {
+      "q": "$p'(0)=0$ empêche-t-il $p$ d'être strictement décroissante sur $J$ ?",
+      "o": [
+       {
+        "t": "Non, car $p'$ s'annule en un seul point",
+        "ok": true
+       },
+       {
+        "t": "Oui, il faut exclure $0$",
+        "err": "zeroisole"
+       },
+       {
+        "t": "Oui, $p$ est seulement décroissante",
+        "err": "zeroisole"
+       }
+      ],
+      "ok": "Une dérivée nulle en un point isolé ne change rien."
+     }
+    }
+   ],
+   "final": {
+    "q": "En quelle abscisse de $J$ la courbe de $p$ a-t-elle une tangente de pente $-1$ ? (à $10^{-2}$ près)",
+    "v": 0.6321205588285577,
+    "show": "$1-\\dfrac1e\\approx0{,}63$",
+    "traps": [
+     [
+      0.36787944117144233,
+      "lnresol"
+     ],
+     [
+      0,
+      "derp"
+     ],
+     [
+      -1.718281828459045,
+      "lnresol"
+     ]
+    ],
+    "err": "lnresol",
+    "ok": "$\\ln(1-x)=-1$ donne $1-x=\\dfrac1e$."
+   },
+   "crit": [
+    "J'ai simplifié $p'(x)=\\ln(1-x)$.",
+    "J'ai justifié le signe sur $]0,1[$.",
+    "J'ai parlé du point $0$."
+   ],
+   "correction": {
+    "idea": "La dérivée du produit se simplifie en $\\ln(1-x)$.",
+    "lines": [
+     [
+      "calcul",
+      "$p(x)=(1-x)\\left(1-\\ln(1-x)\\right)$ et $p'(x)=-\\left(1-\\ln(1-x)\\right)+(1-x)\\cdot\\dfrac1{1-x}=\\ln(1-x)$",
+      "$(uv)'=u'v+uv'$ et $\\left(-\\ln(1-x)\\right)'=\\dfrac1{1-x}$."
+     ],
+     [
+      "justification",
+      "$p'(x)\\lt0$ sur $]0,1[$ et $p'(0)=0$.",
+      "$0\\lt1-x\\lt1$ pour $x\\in]0,1[$."
+     ],
+     [
+      "justification",
+      "$p$ est strictement décroissante sur $J$.",
+      "$p'\\leq0$ et ne s'annule qu'en un point."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2010R-P-III-2b",
+   "num": "III – 2) b)",
+   "points": 0.5,
+   "page": 4,
+   "stem": "En déduire que la fonction : $t\\to\\dfrac{f(t)}{1-t}$ est strictement croissante sur l'intervalle $\\left[0,x\\right]$, quel que soit $x$ dans l'intervalle $J$.",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Étude de fonction (monotonie)"
+   ],
+   "short": "$\\dfrac{f(t)}{1-t}$ est strictement croissante",
+   "before": "On vient de montrer que $p:x\\mapsto(1-x)\\left(1-\\ln(1-x)\\right)$ est strictement décroissante sur $J$.",
+   "think": "« En déduire » : écris le quotient avec la fonction $p$.",
+   "help": {
+    "hints": [
+     "Remplace $f(t)$ par son expression.",
+     "Pour passer à l'inverse, vérifie un signe."
+    ],
+    "steps": [
+     [
+      "Écris le quotient comme une seule fraction.",
+      "Que reconnais-tu au dénominateur ?",
+      "La fonction de la question précédente."
+     ],
+     [
+      "Donne le signe de cette fonction sur $J$, puis passe à l'inverse.",
+      "Que fait l'inverse au sens de variation ?",
+      "Il le change, sous une condition de signe."
+     ]
+    ],
+    "skill": "mono"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Reconnaître $p$",
+     "q": "Pour $t\\in J$, à quoi est égal $\\dfrac{f(t)}{1-t}$ ?",
+     "o": [
+      {
+       "t": "$\\dfrac1{p(t)}$",
+       "ok": true
+      },
+      {
+       "t": "$p(t)$",
+       "err": "relie"
+      },
+      {
+       "t": "$\\dfrac{1-t}{p(t)}$",
+       "err": "relie"
+      },
+      {
+       "t": "$\\dfrac{f(t)}{p(t)}$",
+       "err": "relie"
+      }
+     ],
+     "ok": "$\\dfrac1{(1-t)\\left(1-\\ln(1-t)\\right)}=\\dfrac1{p(t)}$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Passer à l’inverse",
+     "q": "Quel raisonnement est correct ?",
+     "o": [
+      {
+       "t": "$p$ est strictement positive et strictement décroissante, donc $\\dfrac1p$ est strictement croissante",
+       "ok": true
+      },
+      {
+       "t": "$p$ est strictement décroissante, donc $\\dfrac1p$ aussi",
+       "err": "invmono"
+      },
+      {
+       "t": "$f$ décroît et $\\dfrac1{1-t}$ croît, donc leur produit croît",
+       "err": "prodmono"
+      }
+     ],
+     "ok": "Si $0\\lt p(b)\\lt p(a)$, alors $\\dfrac1{p(a)}\\lt\\dfrac1{p(b)}$.",
+     "why": {
+      "q": "Pourquoi $p(t)\\gt0$ sur $J$ ?",
+      "o": [
+       {
+        "t": "Car $1-t\\gt0$ et $1-\\ln(1-t)\\geq1$",
+        "ok": true
+       },
+       {
+        "t": "Car $\\ln(1-t)\\geq0$",
+        "err": "signelnj"
+       },
+       {
+        "t": "Car $p$ est décroissante",
+        "err": "invmono"
+       }
+      ],
+      "ok": "$0\\lt1-t\\leq1$, donc $\\ln(1-t)\\leq0$."
+     }
+    }
+   ],
+   "final": {
+    "q": "Calcule $\\dfrac{f(t)}{1-t}$ pour $t=1-\\dfrac1e$, à $10^{-2}$ près.",
+    "v": 1.3591409142295225,
+    "show": "$\\dfrac e2\\approx1{,}36$",
+    "traps": [
+     [
+      0.7357588823428847,
+      "relie"
+     ],
+     [
+      0.5,
+      "relie"
+     ],
+     [
+      0.18393972058572117,
+      "relie"
+     ]
+    ],
+    "err": "relie",
+    "ok": "$p(t)=\\dfrac1e\\times2=\\dfrac2e$, et son inverse est $\\dfrac e2$. C'est plus grand que la valeur $1$ en $0$ : cohérent avec une fonction croissante."
+   },
+   "crit": [
+    "J'ai écrit $\\dfrac{f(t)}{1-t}=\\dfrac1{p(t)}$.",
+    "J'ai justifié $p(t)\\gt0$.",
+    "J'ai dit que $[0,x]\\subset J$."
+   ],
+   "correction": {
+    "idea": "Le quotient est l'inverse de la fonction $p$, strictement positive et strictement décroissante.",
+    "lines": [
+     [
+      "calcul",
+      "Pour $t\\in J$ : $\\dfrac{f(t)}{1-t}=\\dfrac1{(1-t)\\left(1-\\ln(1-t)\\right)}=\\dfrac1{p(t)}$",
+      "Expression de $f$ sur $J$."
+     ],
+     [
+      "justification",
+      "$p(t)\\gt0$ sur $J$.",
+      "$1-t\\gt0$ et $\\ln(1-t)\\leq0$, donc $1-\\ln(1-t)\\geq1$."
+     ],
+     [
+      "justification",
+      "$\\dfrac1p$ est strictement croissante sur $[0,x]$, pour tout $x\\in J$.",
+      "$p$ est strictement positive et strictement décroissante sur $[0,x]\\subset J$."
+     ]
+    ]
+   }
+  }
+ ]
+}

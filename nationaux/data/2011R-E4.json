@@ -105,28 +105,6 @@
     ]
    }
   },
-  "inversef": {
-   "type": "$f^{-1}$ mal comprise",
-   "skill": "recip",
-   "cause": "Tu as peut-être pris $f^{-1}$ pour $\\dfrac1f$, ou oublié d'échanger départ et arrivée.",
-   "diag": {
-    "q": "$g(4)=9$. Que peut-on écrire ?",
-    "o": [
-     {
-      "t": "$g^{-1}(9)=4$",
-      "ok": true
-     },
-     {
-      "t": "$g^{-1}(4)=\\dfrac19$",
-      "skill": "recip"
-     },
-     {
-      "t": "$g^{-1}(4)=9$",
-      "skill": "recip"
-     }
-    ]
-   }
-  },
   "symetrie": {
    "type": "Mauvaise symétrie",
    "skill": "recip",
