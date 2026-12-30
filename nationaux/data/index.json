@@ -90,6 +90,31 @@
   "points": 2.75
  },
  {
+  "id": "2010N-E4-I",
+  "year": 2010,
+  "session": "normale",
+  "exercise": "Exercice 4, partie I",
+  "title": "Étude d’une fonction avec exponentielle",
+  "questions": [
+   {
+    "id": "2010N-E4-I-1",
+    "num": "I – 1)",
+    "short": "Limite de $f$ en $+\\infty$"
+   },
+   {
+    "id": "2010N-E4-I-2",
+    "num": "I – 2)",
+    "short": "Variations de $f$"
+   },
+   {
+    "id": "2010N-E4-I-3",
+    "num": "I – 3)",
+    "short": "Demi-tangente et courbe"
+   }
+  ],
+  "points": 2
+ },
+ {
   "id": "2010N-E4-II",
   "year": 2010,
   "session": "normale",
@@ -143,5 +168,80 @@
    }
   ],
   "points": 3.75
+ },
+ {
+  "id": "2011N-E4-1",
+  "year": 2011,
+  "session": "normale",
+  "exercise": "Exercice 4, première partie",
+  "title": "L'équation $e^x=x^n$",
+  "questions": [
+   {
+    "id": "2011N-E4-1-1",
+    "num": "Partie 1 – 1-",
+    "short": "De $(E)$ à $f(x)=n$"
+   },
+   {
+    "id": "2011N-E4-1-2",
+    "num": "Partie 1 – 2-",
+    "short": "Dérivabilité à droite en $0$"
+   },
+   {
+    "id": "2011N-E4-1-3",
+    "num": "Partie 1 – 3-",
+    "short": "Quatre limites et leur sens"
+   },
+   {
+    "id": "2011N-E4-1-4",
+    "num": "Partie 1 – 4-",
+    "short": "Variations de $f$"
+   },
+   {
+    "id": "2011N-E4-1-5",
+    "num": "Partie 1 – 5-",
+    "short": "Point d'inflexion"
+   },
+   {
+    "id": "2011N-E4-1-6",
+    "num": "Partie 1 – 6-",
+    "short": "Construire $(C)$"
+   },
+   {
+    "id": "2011N-E4-1-7",
+    "num": "Partie 1 – 7-",
+    "short": "Deux solutions $a_n$ et $b_n$"
+   }
+  ],
+  "points": 4.5
+ },
+ {
+  "id": "2011N-E4-2",
+  "year": 2011,
+  "session": "normale",
+  "exercise": "Exercice 4, deuxième partie",
+  "title": "Convergence de deux suites de solutions",
+  "questions": [
+   {
+    "id": "2011N-E4-2-1",
+    "num": "Partie 2 – 1-",
+    "short": "$b_n\\geq n$ et limite de $(b_n)$"
+   },
+   {
+    "id": "2011N-E4-2-2a",
+    "num": "Partie 2 – 2- a)",
+    "short": "Monotonie et convergence de $(a_n)$"
+   },
+   {
+    "id": "2011N-E4-2-2b",
+    "num": "Partie 2 – 2- b)",
+    "short": "Encadrer $\\ln(a_n)$ et trouver la limite"
+   },
+   {
+    "id": "2011N-E4-2-2c",
+    "num": "Partie 2 – 2- c)",
+    "short": "Limite de $a_n^{\\,n}$"
+   }
+  ],
+  "points": 2
  }
 ]

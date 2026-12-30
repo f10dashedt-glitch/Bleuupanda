@@ -1,0 +1,580 @@
+{
+ "v": 1,
+ "id": "2010N-E4-I",
+ "year": 2010,
+ "session": "normale",
+ "exercise": "Exercice 4, partie I",
+ "code": "NS24",
+ "track": "2 Bac Sciences Mathématiques A et B",
+ "title": "Étude d’une fonction avec exponentielle",
+ "sources": {
+  "subject": "Sujet officiel en arabe, page 3. Traduction française non officielle, comparée au sujet.",
+  "correction": "Éléments de réponse officiels (NR24, page 2), traduits et comparés à l’original. Les explications détaillées sont rédigées par BleuPanda et vérifiées par le calcul."
+ },
+ "context": [
+  "On considère la fonction $f$ définie sur $\\left[0;+\\infty\\right[$ par : $f(x)=4xe^{-x^2}$.",
+  "$(C)$ est la courbe de $f$ dans un repère orthonormé $\\left(O;\\vec i;\\vec j\\right)$."
+ ],
+ "skills": {},
+ "errors": {
+  "compexp": {
+   "type": "Puissances de l’exponentielle",
+   "skill": "expo",
+   "cause": "Tu as peut-être remplacé $e^{-x^2}$ par une autre expression.",
+   "diag": {
+    "q": "Quelle égalité est vraie pour tout réel $x$ ?",
+    "o": [
+     {
+      "t": "$e^{-x^2}=\\dfrac1{e^{x^2}}$",
+      "ok": true
+     },
+     {
+      "t": "$e^{-x^2}=\\left(e^{-x}\\right)^2$",
+      "skill": "expo"
+     },
+     {
+      "t": "$e^{-x^2}=-e^{x^2}$",
+      "skill": "expo"
+     }
+    ]
+   }
+  },
+  "zero": {
+   "type": "Zéro ou signe de la dérivée",
+   "skill": "mono",
+   "cause": "Tu as peut-être mal résolu l'équation $f'(x)=0$, ou inversé le signe autour de sa solution.",
+   "diag": {
+    "q": "$x\\geq0$. Quand a-t-on $1-4x^2\\gt0$ ?",
+    "o": [
+     {
+      "t": "Quand $x\\lt\\frac12$",
+      "ok": true
+     },
+     {
+      "t": "Quand $x\\gt\\frac12$",
+      "skill": "mono"
+     },
+     {
+      "t": "Quand $x\\lt\\frac14$",
+      "skill": "ineg"
+     }
+    ]
+   }
+  },
+  "droite": {
+   "type": "Équation de la tangente",
+   "skill": "demi",
+   "cause": "Tu as peut-être oublié la pente $f'(0)$ ou le point de départ de la demi-tangente.",
+   "diag": {
+    "q": "Une droite passe par $O$ avec la pente $m$. Quelle est son équation ?",
+    "o": [
+     {
+      "t": "$y=mx$",
+      "ok": true
+     },
+     {
+      "t": "$y=m$",
+      "skill": "demi"
+     },
+     {
+      "t": "$y=x+m$",
+      "skill": "demi"
+     }
+    ]
+   }
+  },
+  "sommet": {
+   "type": "Tangente au maximum",
+   "skill": "nombre",
+   "cause": "Tu as peut-être oublié que $f'$ s'annule au maximum.",
+   "diag": {
+    "q": "$g'(2)=0$. Quelle est la pente de la tangente au point d'abscisse $2$ ?",
+    "o": [
+     {
+      "t": "$0$",
+      "ok": true
+     },
+     {
+      "t": "$2$",
+      "skill": "nombre"
+     },
+     {
+      "t": "Elle n’a pas de pente",
+      "skill": "nombre"
+     }
+    ]
+   }
+  }
+ },
+ "ai": {
+  "beforeTry": "indice",
+  "afterTry": "explication",
+  "afterCorrection": "complet",
+  "never": [
+   "donner la réponse d’une question suivante",
+   "donner la réponse finale avant l’essai de l’élève"
+  ]
+ },
+ "questions": [
+  {
+   "id": "2010N-E4-I-1",
+   "num": "I – 1)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Calculer la limite de la fonction $f$ en $+\\infty$.",
+   "official": {
+    "kind": "elements",
+    "text": "$\\lim\\limits_{x\\to+\\infty}f(x)=0$ — 0,5 pt"
+   },
+   "themes": [
+    "Limites"
+   ],
+   "short": "Limite de $f$ en $+\\infty$",
+   "think": "Quand $x\\to+\\infty$, que fait chaque facteur ? Quelle quantité est répétée dans l'exposant ?",
+   "help": {
+    "hints": [
+     "C'est une forme $\\infty\\times0$ : transforme l'écriture.",
+     "Fais apparaître $Xe^{-X}$."
+    ],
+    "steps": [
+     [
+      "Choisis $X$ égal à la quantité placée dans l'exposant, au signe près.",
+      "Que vaut $\\lim X$ ?",
+      "$+\\infty$."
+     ],
+     [
+      "Multiplie et divise pour faire apparaître $X$ devant l'exponentielle.",
+      "Quel facteur reste-t-il ?",
+      "Un quotient dont le dénominateur est $x$."
+     ]
+    ],
+    "skill": "expo"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Transformer",
+     "q": "Quelle écriture permet de conclure ?",
+     "o": [
+      {
+       "t": "$f(x)=\\dfrac4x\\cdot x^2e^{-x^2}$",
+       "ok": true
+      },
+      {
+       "t": "$f(x)=4x\\left(e^{-x}\\right)^2$",
+       "err": "compexp"
+      },
+      {
+       "t": "$4x\\to+\\infty$, donc $f(x)\\to+\\infty$",
+       "err": "croissance"
+      },
+      {
+       "t": "$+\\infty\\times0=0$, rien à transformer",
+       "err": "indet"
+      }
+     ],
+     "ok": "L'exposant et la puissance contiennent maintenant le même $x^2$.",
+     "why": {
+      "q": "Que donne $x^2e^{-x^2}$ quand $x\\to+\\infty$ ?",
+      "o": [
+       {
+        "t": "$0$, car $Xe^{-X}\\to0$ avec $X=x^2$",
+        "ok": true
+       },
+       {
+        "t": "$+\\infty$, car $x^2\\to+\\infty$",
+        "err": "croissance"
+       },
+       {
+        "t": "$1$, car les deux se compensent",
+        "err": "indet"
+       }
+      ],
+      "ok": "En $+\\infty$, l'exponentielle l'emporte."
+     }
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Interpréter",
+     "q": "$f(x)\\to0$ en $+\\infty$. Que peut-on dire de $(C)$ ?",
+     "o": [
+      {
+       "t": "La droite $y=0$ est asymptote horizontale",
+       "ok": true
+      },
+      {
+       "t": "La droite $x=0$ est asymptote verticale",
+       "err": "axes"
+      },
+      {
+       "t": "Elle coupe l'axe des abscisses très loin",
+       "err": "axes"
+      }
+     ],
+     "ok": "$f(x)\\gt0$ pour $x\\gt0$ : la courbe s'approche de l'axe sans le toucher."
+    }
+   ],
+   "final": {
+    "q": "Calcule $\\lim\\limits_{x\\to+\\infty}\\left(1{,}5+x\\,f(x)\\right)$.",
+    "v": 1.5,
+    "show": "$1{,}5$",
+    "traps": [
+     [
+      5.5,
+      "croissance"
+     ],
+     [
+      0,
+      "croissance"
+     ],
+     [
+      2.5,
+      "croissance"
+     ]
+    ],
+    "err": "croissance",
+    "ok": "$x\\,f(x)=4x^2e^{-x^2}\\to0$."
+   },
+   "crit": [
+    "J'ai transformé l'écriture avant de conclure.",
+    "J'ai cité $\\lim\\limits_{X\\to+\\infty}Xe^{-X}=0$."
+   ],
+   "correction": {
+    "idea": "Faire apparaître $Xe^{-X}$ avec $X=x^2$.",
+    "lines": [
+     [
+      "calcul",
+      "Pour $x\\gt0$ : $f(x)=\\dfrac4x\\cdot x^2e^{-x^2}$",
+      "$4x=\\dfrac4x\\cdot x^2$."
+     ],
+     [
+      "justification",
+      "$x^2e^{-x^2}\\to0$ quand $x\\to+\\infty$",
+      "$X=x^2\\to+\\infty$ et $Xe^{-X}\\to0$."
+     ],
+     [
+      "justification",
+      "$\\lim\\limits_{x\\to+\\infty}f(x)=0$",
+      "Les deux facteurs $\\dfrac4x$ et $x^2e^{-x^2}$ tendent vers $0$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2010N-E4-I-2",
+   "num": "I – 2)",
+   "points": 0.75,
+   "page": 3,
+   "stem": "Étudier les variations de la fonction $f$ sur l'intervalle $\\left[0;+\\infty\\right[$, puis dresser son tableau de variations.",
+   "official": {
+    "kind": "elements",
+    "text": "$f$ est croissante sur l'intervalle $\\left[0,\\dfrac{\\sqrt2}{2}\\right]$ et décroissante sur l'intervalle $\\left[\\dfrac{\\sqrt2}{2},+\\infty\\right[$ — 0,5 pt<br>Tableau de variations de $f$ — 0,25 pt"
+   },
+   "themes": [
+    "Étude de fonction"
+   ],
+   "short": "Variations de $f$",
+   "think": "Dérive un produit, puis factorise. Quel facteur peut changer de signe ?",
+   "help": {
+    "hints": [
+     "N'oublie pas la dérivée de $-x^2$.",
+     "$e^{-x^2}$ est toujours positif : mets-le en facteur."
+    ],
+    "steps": [
+     [
+      "Pose $u(x)=4x$ et $v(x)=e^{-x^2}$, et écris leurs dérivées.",
+      "Combien de termes a $f'(x)$ ?",
+      "Deux."
+     ],
+     [
+      "Factorise, puis cherche où s'annule le facteur qui reste.",
+      "Gardes-tu la solution négative ?",
+      "Non, on travaille sur $\\left[0,+\\infty\\right[$."
+     ]
+    ],
+    "skill": "derexp"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "valeur",
+     "goal": "Dériver et factoriser",
+     "q": "Écris $f'(x)=4\\left(1-k\\,x^2\\right)e^{-x^2}$. Que vaut $k$ ?",
+     "v": 2,
+     "show": "$k=2$",
+     "traps": [
+      [
+       1,
+       "derexpo"
+      ],
+      [
+       -2,
+       "derexpo"
+      ],
+      [
+       0,
+       "derexpo"
+      ]
+     ],
+     "err": "derexpo",
+     "ok": "$f'(x)=4e^{-x^2}+4x\\left(-2x\\right)e^{-x^2}$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Lire le signe",
+     "q": "Comment varie $f$ ?",
+     "o": [
+      {
+       "t": "Croissante sur $\\left[0,\\frac{\\sqrt2}2\\right]$, puis décroissante",
+       "ok": true
+      },
+      {
+       "t": "Décroissante sur $\\left[0,\\frac{\\sqrt2}2\\right]$, puis croissante",
+       "err": "zero"
+      },
+      {
+       "t": "Croissante sur $\\left[0,\\frac12\\right]$, puis décroissante",
+       "err": "zero"
+      }
+     ],
+     "ok": "$1-2x^2\\gt0$ équivaut à $x\\lt\\frac{\\sqrt2}2$ pour $x\\geq0$."
+    },
+    {
+     "id": "s3",
+     "type": "valeur",
+     "goal": "Compléter le tableau",
+     "q": "Calcule le maximum $f\\left(\\frac{\\sqrt2}2\\right)$ à $10^{-2}$ près.",
+     "v": 1.7155277699214138,
+     "show": "$2\\sqrt2\\,e^{-\\frac12}\\approx1{,}72$",
+     "traps": [
+      [
+       2.8284271247461903,
+       "evaluer"
+      ],
+      [
+       4.663287963194249,
+       "evaluer"
+      ],
+      [
+       0.7071067811865476,
+       "evaluer"
+      ]
+     ],
+     "err": "evaluer",
+     "ok": "Avec $f(0)=0$ et la limite $0$ en $+\\infty$, le tableau est complet."
+    }
+   ],
+   "final": {
+    "q": "Même méthode pour $g(x)=5xe^{-2x^2}$ sur $\\left[0,+\\infty\\right[$. En quelle abscisse $g$ atteint-elle son maximum ?",
+    "v": 0.5,
+    "show": "$\\frac12$",
+    "traps": [
+     [
+      0.7071067811865476,
+      "derexpo"
+     ],
+     [
+      0.25,
+      "zero"
+     ],
+     [
+      2,
+      "zero"
+     ]
+    ],
+    "err": "zero",
+    "ok": "$g'(x)=5\\left(1-4x^2\\right)e^{-2x^2}$ s'annule en $\\frac12$."
+   },
+   "crit": [
+    "J'ai écrit la dérivée de $e^{-x^2}$ avec son facteur.",
+    "J'ai étudié le signe de $f'(x)$.",
+    "Mon tableau contient les deux bouts et le maximum."
+   ],
+   "correction": {
+    "idea": "Factoriser $f'(x)$ : le signe vient de $1-2x^2$.",
+    "lines": [
+     [
+      "calcul",
+      "$f'(x)=4e^{-x^2}-8x^2e^{-x^2}=4\\left(1-2x^2\\right)e^{-x^2}$",
+      "$(uv)'=u'v+uv'$ et $\\left(e^u\\right)'=u'e^u$."
+     ],
+     [
+      "justification",
+      "$f$ est strictement croissante sur $\\left[0,\\frac{\\sqrt2}2\\right]$ et strictement décroissante sur $\\left[\\frac{\\sqrt2}2,+\\infty\\right[$.",
+      "$4e^{-x^2}\\gt0$, donc $f'(x)$ a le signe de $1-2x^2$."
+     ],
+     [
+      "calcul",
+      "Tableau : $f(0)=0$, maximum $f\\left(\\frac{\\sqrt2}2\\right)=2\\sqrt2\\,e^{-\\frac12}\\approx1{,}72$, limite $0$ en $+\\infty$.",
+      "Question 1) pour la limite."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2010N-E4-I-3",
+   "num": "I – 3)",
+   "points": 0.75,
+   "page": 3,
+   "stem": "Déterminer une équation de la demi-tangente à la courbe $(C)$ à l'origine du repère, puis construire $(C)$. (On prend $\\|\\vec{i}\\|=\\|\\vec{j}\\|=2cm$ et on admet que le point d'abscisse $\\sqrt{\\dfrac32}$ est un point d'inflexion de la courbe $(C)$)",
+   "official": {
+    "kind": "elements",
+    "text": "Équation de la demi-tangente — 0,25 pt<br>Construction de $(C)$ — 0,5 pt"
+   },
+   "themes": [
+    "Dérivation (tangente)",
+    "Courbe"
+   ],
+   "short": "Demi-tangente et courbe",
+   "think": "Pourquoi parle-t-on de demi-tangente ? De quels nombres as-tu besoin pour l'écrire ?",
+   "help": {
+    "hints": [
+     "Tu as déjà calculé $f'(x)$ à la question 2).",
+     "Place le maximum et le point d'inflexion avant de tracer."
+    ],
+    "steps": [
+     [
+      "Calcule $f(0)$ et $f'(0)$, puis écris l'équation.",
+      "Pour quels $x$ est-elle valable ?",
+      "Seulement du côté où $f$ est définie."
+     ],
+     [
+      "Place l'origine, le maximum, le point d'inflexion et l'asymptote.",
+      "Que fait la courbe au point d'inflexion ?",
+      "Elle change de concavité."
+     ]
+    ],
+    "skill": "demi"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Écrire la demi-tangente",
+     "q": "Quelle est l'équation de la demi-tangente à $(C)$ à l'origine ?",
+     "o": [
+      {
+       "t": "$y=4x$ avec $x\\geq0$",
+       "ok": true
+      },
+      {
+       "t": "$y=4$",
+       "err": "droite"
+      },
+      {
+       "t": "$y=x+4$ avec $x\\geq0$",
+       "err": "droite"
+      },
+      {
+       "t": "$y=0$ avec $x\\geq0$",
+       "err": "droite"
+      }
+     ],
+     "ok": "$f(0)=0$ et $f'(0)=4\\left(1-0\\right)e^0=4$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Préparer le tracé",
+     "q": "Que places-tu avant de tracer $(C)$ ?",
+     "o": [
+      {
+       "t": "La demi-tangente en $O$, le maximum, le point d'inflexion et l'asymptote $y=0$",
+       "ok": true
+      },
+      {
+       "t": "Beaucoup de points calculés, puis on les relie",
+       "err": "trace"
+      },
+      {
+       "t": "L'origine et le maximum seulement",
+       "err": "trace"
+      },
+      {
+       "t": "Le maximum et l'asymptote $x=0$",
+       "err": "axes"
+      }
+     ],
+     "ok": "Avec l'unité $2$ cm demandée par l'énoncé."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Situer la tangente du maximum",
+     "q": "Comment est la tangente au point d'abscisse $\\frac{\\sqrt2}2$ ?",
+     "o": [
+      {
+       "t": "Horizontale",
+       "ok": true
+      },
+      {
+       "t": "Verticale",
+       "err": "sommet"
+      },
+      {
+       "t": "Parallèle à la demi-tangente en $O$",
+       "err": "sommet"
+      }
+     ],
+     "ok": "$f'\\left(\\frac{\\sqrt2}2\\right)=0$."
+    }
+   ],
+   "final": {
+    "q": "Pour placer le point d'inflexion, calcule son ordonnée $f\\left(\\sqrt{\\frac32}\\right)$ à $10^{-2}$ près.",
+    "v": 1.0931100771782933,
+    "show": "$1{,}09$",
+    "traps": [
+     [
+      1.338780960890579,
+      "evaluer"
+     ],
+     [
+      1.4394801533361579,
+      "evaluer"
+     ],
+     [
+      4.898979485566356,
+      "evaluer"
+     ]
+    ],
+    "err": "evaluer",
+    "ok": "$4\\sqrt{\\frac32}\\,e^{-\\frac32}\\approx1{,}09$ : le point est à peu près $(1{,}22\\,;\\,1{,}09)$."
+   },
+   "crit": [
+    "J'ai écrit $x\\geq0$ dans l'équation de la demi-tangente.",
+    "J'ai placé le maximum et le point d'inflexion.",
+    "Ma courbe s'approche de l'axe des abscisses sans le toucher.",
+    "J'ai pris $2$ cm comme unité."
+   ],
+   "correction": {
+    "idea": "La demi-tangente donne le départ, le tableau de variations donne la forme.",
+    "figure": {
+     "src": "data/fig/2010N.svg",
+     "alt": "Courbe de f : départ à l’origine, maximum, point d’inflexion, puis rapprochement de l’axe des abscisses",
+     "w": 460,
+     "h": 322
+    },
+    "lines": [
+     [
+      "calcul",
+      "$f(0)=0$ et $f'(0)=4$",
+      "Question 2)."
+     ],
+     [
+      "justification",
+      "La demi-tangente à l'origine a pour équation $y=4x$, avec $x\\geq0$.",
+      "$f$ est définie seulement pour $x\\geq0$."
+     ],
+     [
+      "justification",
+      "On place le maximum $\\left(\\frac{\\sqrt2}2\\,;\\,1{,}72\\right)$, le point d'inflexion $\\left(\\sqrt{\\frac32}\\,;\\,1{,}09\\right)$ et l'asymptote $y=0$.",
+      "Questions 1) et 2), et l'inflexion admise par l'énoncé."
+     ]
+    ]
+   }
+  }
+ ]
+}

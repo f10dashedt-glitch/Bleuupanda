@@ -237,28 +237,6 @@
     ]
    }
   },
-  "quotient": {
-   "type": "Dérivée d’un quotient",
-   "skill": "oper",
-   "cause": "Tu as peut-être échangé les deux termes du numérateur, ou choisi la mauvaise ligne à contrôler.",
-   "diag": {
-    "q": "Le numérateur de $\\left(\\dfrac uv\\right)'$ est :",
-    "o": [
-     {
-      "t": "$u'v-uv'$",
-      "ok": true
-     },
-     {
-      "t": "$uv'-u'v$",
-      "skill": "oper"
-     },
-     {
-      "t": "$u'v+uv'$",
-      "skill": "oper"
-     }
-    ]
-   }
-  },
   "local": {
    "type": "Point confondu avec intervalle",
    "skill": "nombre",
@@ -369,28 +347,6 @@
     ]
    }
   },
-  "union": {
-   "type": "Réunion d’intervalles",
-   "skill": "mono",
-   "cause": "Tu as peut-être conclu sur $I$ à partir de deux intervalles séparés. Il faut un argument en $0$.",
-   "diag": {
-    "q": "$x\\mapsto\\frac1x$ a une dérivée négative sur $\\mathbb R^*$. Est-elle décroissante sur $\\mathbb R^*$ ?",
-    "o": [
-     {
-      "t": "Non : $-1\\lt1$ et $\\frac1{-1}\\lt\\frac11$",
-      "ok": true
-     },
-     {
-      "t": "Oui, car sa dérivée est négative",
-      "skill": "mono"
-     },
-     {
-      "t": "Non, elle est croissante",
-      "skill": "mono"
-     }
-    ]
-   }
-  },
   "antimono": {
    "type": "Extremum mal placé",
    "skill": "mono",
@@ -435,28 +391,6 @@
     ]
    }
   },
-  "axes": {
-   "type": "Asymptote mal lue",
-   "skill": "asym",
-   "cause": "Tu as peut-être échangé abscisse et ordonnée.",
-   "diag": {
-    "q": "$\\lim\\limits_{x\\to a}g(x)=+\\infty$. Quelle droite est asymptote ?",
-    "o": [
-     {
-      "t": "$x=a$",
-      "ok": true
-     },
-     {
-      "t": "$y=a$",
-      "skill": "asym"
-     },
-     {
-      "t": "$y=x+a$",
-      "skill": "asym"
-     }
-    ]
-   }
-  },
   "exposant": {
    "type": "Comparaison insuffisante",
    "skill": "lncomp",
@@ -497,28 +431,6 @@
      {
       "t": "En $1{,}25$ exactement",
       "skill": "tvi"
-     }
-    ]
-   }
-  },
-  "trace": {
-   "type": "Tracé sans repères",
-   "skill": "asym",
-   "cause": "Tu as peut-être voulu relier des points. Les limites et la tangente disent comment la courbe se comporte entre eux.",
-   "diag": {
-    "q": "Une courbe passe par $(0,2)$ et $(1,1)$. Ces deux points suffisent-ils à la tracer ?",
-    "o": [
-     {
-      "t": "Non, il manque les limites, les variations et les tangentes",
-      "ok": true
-     },
-     {
-      "t": "Oui, on les relie",
-      "skill": "asym"
-     },
-     {
-      "t": "Oui, si la fonction est continue",
-      "skill": "contpt"
      }
     ]
    }

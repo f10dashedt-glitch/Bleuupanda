@@ -82,50 +82,6 @@
     ]
    }
   },
-  "croissance": {
-   "type": "Puissance et exponentielle",
-   "skill": "expo",
-   "cause": "Tu as peut-être regardé $x^n\\to+\\infty$ sans voir que l'exponentielle l'emporte.",
-   "diag": {
-    "q": "Que vaut $\\lim\\limits_{x\\to+\\infty}x^{5}e^{-x}$ ?",
-    "o": [
-     {
-      "t": "$0$",
-      "ok": true
-     },
-     {
-      "t": "$+\\infty$",
-      "skill": "expo"
-     },
-     {
-      "t": "Elle n’existe pas",
-      "skill": "limop"
-     }
-    ]
-   }
-  },
-  "derexpo": {
-   "type": "Dérivée de $e^{-x^2}$",
-   "skill": "derexp",
-   "cause": "Tu as peut-être oublié la dérivée de $-x^2$.",
-   "diag": {
-    "q": "Que vaut $\\left(e^{-x^2}\\right)'$ ?",
-    "o": [
-     {
-      "t": "$-2xe^{-x^2}$",
-      "ok": true
-     },
-     {
-      "t": "$e^{-x^2}$",
-      "skill": "derexp"
-     },
-     {
-      "t": "$-x^2e^{-x^2}$",
-      "skill": "derexp"
-     }
-    ]
-   }
-  },
   "racine": {
    "type": "Zéro ou signe de la dérivée",
    "skill": "mono",
@@ -214,28 +170,6 @@
     ]
    }
   },
-  "antecedents": {
-   "type": "Des images aux antécédents",
-   "skill": "mono",
-   "cause": "Tu as peut-être comparé les images sans dire pourquoi l'ordre des antécédents est le même.",
-   "diag": {
-    "q": "$g$ est strictement décroissante et $g(a)\\lt g(b)$. Que peut-on dire ?",
-    "o": [
-     {
-      "t": "$a\\gt b$",
-      "ok": true
-     },
-     {
-      "t": "$a\\lt b$",
-      "skill": "mono"
-     },
-     {
-      "t": "Rien",
-      "skill": "mono"
-     }
-    ]
-   }
-  },
   "lnprod": {
    "type": "Logarithme d’un produit",
    "skill": "lnalg",
@@ -253,28 +187,6 @@
      },
      {
       "t": "$\\ln2\\times3\\ln a$",
-      "skill": "lnalg"
-     }
-    ]
-   }
-  },
-  "lnzero": {
-   "type": "Revenir de $\\ln u_n$ à $u_n$",
-   "skill": "lnalg",
-   "cause": "Tu as peut-être confondu la limite de $\\ln(u_n)$ et celle de $u_n$.",
-   "diag": {
-    "q": "$\\ln t=0$. Que vaut $t$ ?",
-    "o": [
-     {
-      "t": "$1$",
-      "ok": true
-     },
-     {
-      "t": "$0$",
-      "skill": "lnalg"
-     },
-     {
-      "t": "$e$",
       "skill": "lnalg"
      }
     ]
@@ -298,50 +210,6 @@
      {
       "t": "Quand $g$ est croissante",
       "skill": "mono"
-     }
-    ]
-   }
-  },
-  "evaluer": {
-   "type": "Valeur en un point",
-   "skill": "expo",
-   "cause": "Tu as peut-être mal remplacé $x$ dans $4x^ne^{-x^2}$, ou oublié le signe de l'exposant.",
-   "diag": {
-    "q": "Que vaut $e^{-x^2}$ pour $x=1$ ?",
-    "o": [
-     {
-      "t": "$\\dfrac1e$",
-      "ok": true
-     },
-     {
-      "t": "$e$",
-      "skill": "expo"
-     },
-     {
-      "t": "$0$",
-      "skill": "expo"
-     }
-    ]
-   }
-  },
-  "minorant": {
-   "type": "Minorant oublié",
-   "skill": "ordre",
-   "cause": "Tu as peut-être oublié qu'il faut un nombre fixe, strictement positif, placé sous toute la suite.",
-   "diag": {
-    "q": "$(w_n)$ est croissante, $w_0=-5$ et elle converge. Sa limite est-elle forcément positive ?",
-    "o": [
-     {
-      "t": "Non",
-      "ok": true
-     },
-     {
-      "t": "Oui",
-      "skill": "ordre"
-     },
-     {
-      "t": "Oui, si elle est majorée",
-      "skill": "conv"
      }
     ]
    }

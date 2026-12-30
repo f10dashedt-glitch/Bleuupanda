@@ -57,6 +57,21 @@ index.forEach((x) => {
     let last = 0; for (let n = 2; n < 60; n++) { const u = root1(n), l = Math.log(u); ok(u > last && u < 1 && near(f(n + 1, u), u) && near(f(n + 3, u), u ** F(4)) && l > -L / n && l < 1 / n - L / n, `u${n}`); last = u; } ok(root1(5000) > 0.999, 'limit'); ok(near(root1(2), 0.6, 5e-3), 'u2');
     ok(near((3e9 - 1) / 2e9, F(6)) && near(F(7), 0.5 - L / 2) && Math.exp(F(7)) < 0.83 && near(2 * Math.log(F(8)), Math.log(9)), '5');
   }
+  if (x.id === '2010N-E4-I') {
+    const f = (z) => 4 * z * Math.exp(-z * z), near = (a, b, e) => Math.abs(a - b) < (e || 1e-6), F = (k) => ex.questions[k].final.v, m = Math.SQRT1_2, d2 = (z) => (f(z + 1e-3) - 2 * f(z) + f(z - 1e-3)) / 1e-6, g = (z) => 5 * z * Math.exp(-2 * z * z);
+    ok(f(30) < 1e-9 && near(1.5 + 30 * f(30), F(0)), '1'); [0.2, 0.7, 1.4].forEach((z) => ok(near((f(z + 1e-5) - f(z - 1e-5)) / 2e-5, 4 * (1 - ex.questions[1].stages[0].v * z * z) * Math.exp(-z * z)), '2')); ok(near(f(m), ex.questions[1].stages[2].v) && f(m) > f(m - 0.01) && f(m) > f(m + 0.01) && near(f(m), 1.72, 5e-3), '2 maximum');
+    ok(g(F(1)) > g(F(1) - 0.01) && g(F(1)) > g(F(1) + 0.01), '2 final'); ok(near(f(1e-7) / 1e-7, 4), '3'); ok(near(F(2), f(Math.sqrt(1.5))) && near(F(2), 1.09, 5e-3) && d2(1.2) < 0 && d2(1.25) > 0, '3 inflexion');
+  }
+  if (x.id === '2011N-E4-1' || x.id === '2011N-E4-2') {
+    const f = (z) => z / Math.log(z), e = Math.E, near = (a, b, t) => Math.abs(a - b) < (t || 1e-6), F = (k) => ex.questions[k].final.v, d = (z) => (f(z + 1e-5) - f(z - 1e-5)) / 2e-5, d2 = (z) => (f(z + 1e-3) - 2 * f(z) + f(z - 1e-3)) / 1e-6;
+    const cut = (n, a, b, down) => { for (let i = 0; i < 200; i++) { const m = (a + b) / 2; if ((f(m) > n) === down) a = m; else b = m; } return a; }, A = (n) => cut(n, 1 + 1e-15, e, true), B = (n) => cut(n, e, 1e6, false);
+    if (x.id === '2011N-E4-1') {
+      ok(near(Math.exp(2), 2 ** F(0), 1e-6), '1'); ok(Math.abs(1 / Math.log(1e-300)) < 2e-3 && F(1) === 3, '2'); ok(f(1 - 1e-9) < -1e8 && f(1 + 1e-9) > 1e8 && f(1e12) > 1e10 && f(1e300) / 1e300 < 2e-3 && F(2) === 2, '3');
+      [0.3, 0.9, 1.5, 2.5, 6, 9].forEach((z) => { const l = Math.log(z); ok(near(d(z), (l - 1) / l / l, 1e-4), '4 derivative'); ok(near(d2(z), (ex.questions[4].stages[1].v - l) / (z * l ** 3), 1e-2 * Math.max(1, Math.abs(d2(z)))), '5 second derivative'); });
+      ok(near(ex.questions[3].stages[0].v, d(e * e), 1e-6) && near(F(3), f(e)) && f(0.5) < 0 && f(2) > 0, '4'); ok(near(F(4), f(e * e)) && near(F(4), 3.69, 5e-3) && d2(7) > 0 && d2(8) < 0 && d2(0.5) < 0, '5'); ok(near(f(F(5)), F(5)), '6'); ok(f(1.8) > 3 && f(1.9) < 3 && F(6) === 1.9 && near(f(1.8), 3.06, 5e-3) && near(f(1.9), 2.96, 5e-3), '7');
+    } else ok(F(0) === 2 && f(1.4) > 4 && f(1.5) < 4 && F(1) === 1.5 && near(f(1.4), 4.16, 5e-3) && near(f(1.5), 3.70, 5e-3) && A(3) > 1.8 && F(2) === 5 && near(F(3), e * e), 'final values');
+    let last = e; for (let n = 3; n < 60; n++) { const a = A(n), b = B(n); ok(a > 1 && a < last && b > e && b >= n && near(f(a), n, 1e-6) && near(f(b), n, 1e-6) && near(Math.exp(a), a ** n, 1e-6) && Math.log(a) > 1 / n && Math.log(a) < e / n && (b <= e * e || b > 2 * n), `n = ${n}`); last = a; } ok(near(A(1e5) ** 1e5, e, 1e-3), 'limit of a_n^n');
+  }
 
   /* ───── Whole sessions, with a pretend page ───── */
   const st = { v: 1, questions: {}, skills: {} }, host = { innerHTML: '', pick: {}, querySelector: (s) => (s === '#nx-v' ? { value: host.val } : null), querySelectorAll: (s) => (host.pick[/"(.*?)"/.exec(s)[1]] || []).map((v) => ({ value: v })) };

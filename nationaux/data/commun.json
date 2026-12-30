@@ -573,6 +573,72 @@
     ],
     "sol": "$\\frac1n\\gt0$ tend vers $0$, et $1+\\frac1n\\gt0$ tend vers $1$. Seul $\\ell\\geq0$ est sûr."
    }
+  },
+  "branche": {
+   "title": "Branches infinies",
+   "course": "derivabilite",
+   "c": "d13",
+   "rappel": "Si $g(x)\\to\\pm\\infty$ en $+\\infty$, on regarde $\\lim\\dfrac{g(x)}x$. Limite $0$ : branche parabolique de direction $(Ox)$. Limite infinie : branche parabolique de direction $(Oy)$.",
+   "fix": {
+    "q": "$g(x)=\\sqrt x$ : $g(x)\\to+\\infty$ et $\\dfrac{g(x)}x\\to0$. Que fait la courbe en $+\\infty$ ?",
+    "o": [
+     {
+      "t": "Branche parabolique de direction $(Ox)$",
+      "ok": true
+     },
+     {
+      "t": "Asymptote $y=0$",
+      "err": 1
+     },
+     {
+      "t": "Branche parabolique de direction $(Oy)$",
+      "err": 1
+     }
+    ],
+    "sol": "La courbe monte sans limite, mais de plus en plus à plat : direction $(Ox)$."
+   }
+  },
+  "inflexion": {
+   "title": "Concavité et inflexion",
+   "course": "derivabilite",
+   "c": "d13",
+   "rappel": "$(C)$ a un point d'inflexion là où $g''$ s'annule <strong>en changeant de signe</strong>, en un point du domaine.",
+   "fix": {
+    "q": "$g''(x)=x-5$ sur $\\mathbb R$. Quelle est l'abscisse du point d'inflexion ?",
+    "v": 5,
+    "traps": [
+     [
+      0,
+      "On cherche le zéro de $g''$, pas $x=0$."
+     ],
+     [
+      -5,
+      "Résous $x-5=0$."
+     ]
+    ],
+    "sol": "$g''$ s'annule en $5$ en passant du négatif au positif."
+   }
+  },
+  "demi": {
+   "title": "Dérivabilité à droite",
+   "course": "derivabilite",
+   "c": "d3",
+   "rappel": "$g$ est dérivable à droite en $a$ si $\\lim\\limits_{x\\to a^+}\\dfrac{g(x)-g(a)}{x-a}$ est un réel. Ce réel est la pente de la demi-tangente, qui part du point d'abscisse $a$.",
+   "fix": {
+    "q": "$g(0)=0$ et $g(x)=x\\sqrt x+4x$ pour $x\\gt0$. Calcule $g_d'(0)$.",
+    "v": 4,
+    "traps": [
+     [
+      0,
+      "Divise par $x$ avant de passer à la limite."
+     ],
+     [
+      5,
+      "$\\sqrt x\\to0$, pas $1$."
+     ]
+    ],
+    "sol": "$\\dfrac{g(x)}x=\\sqrt x+4\\to4$."
+   }
   }
  },
  "errors": {
@@ -1100,6 +1166,226 @@
      {
       "t": "$+\\infty$",
       "skill": "limop"
+     }
+    ]
+   }
+  },
+  "croissance": {
+   "type": "Puissance et exponentielle",
+   "skill": "expo",
+   "cause": "Tu as peut-être regardé $x^n\\to+\\infty$ sans voir que l'exponentielle l'emporte.",
+   "diag": {
+    "q": "Que vaut $\\lim\\limits_{x\\to+\\infty}x^{5}e^{-x}$ ?",
+    "o": [
+     {
+      "t": "$0$",
+      "ok": true
+     },
+     {
+      "t": "$+\\infty$",
+      "skill": "expo"
+     },
+     {
+      "t": "Elle n’existe pas",
+      "skill": "limop"
+     }
+    ]
+   }
+  },
+  "axes": {
+   "type": "Asymptote mal lue",
+   "skill": "asym",
+   "cause": "Tu as peut-être échangé abscisse et ordonnée.",
+   "diag": {
+    "q": "$\\lim\\limits_{x\\to a}g(x)=+\\infty$. Quelle droite est asymptote ?",
+    "o": [
+     {
+      "t": "$x=a$",
+      "ok": true
+     },
+     {
+      "t": "$y=a$",
+      "skill": "asym"
+     },
+     {
+      "t": "$y=x+a$",
+      "skill": "asym"
+     }
+    ]
+   }
+  },
+  "derexpo": {
+   "type": "Dérivée de $e^{-x^2}$",
+   "skill": "derexp",
+   "cause": "Tu as peut-être oublié la dérivée de $-x^2$.",
+   "diag": {
+    "q": "Que vaut $\\left(e^{-x^2}\\right)'$ ?",
+    "o": [
+     {
+      "t": "$-2xe^{-x^2}$",
+      "ok": true
+     },
+     {
+      "t": "$e^{-x^2}$",
+      "skill": "derexp"
+     },
+     {
+      "t": "$-x^2e^{-x^2}$",
+      "skill": "derexp"
+     }
+    ]
+   }
+  },
+  "evaluer": {
+   "type": "Valeur en un point",
+   "skill": "expo",
+   "cause": "Tu as peut-être mal remplacé $x$ dans l’expression, ou oublié le signe de l’exposant.",
+   "diag": {
+    "q": "Que vaut $e^{-x^2}$ pour $x=1$ ?",
+    "o": [
+     {
+      "t": "$\\dfrac1e$",
+      "ok": true
+     },
+     {
+      "t": "$e$",
+      "skill": "expo"
+     },
+     {
+      "t": "$0$",
+      "skill": "expo"
+     }
+    ]
+   }
+  },
+  "trace": {
+   "type": "Tracé sans repères",
+   "skill": "asym",
+   "cause": "Tu as peut-être voulu relier des points. Les limites et la tangente disent comment la courbe se comporte entre eux.",
+   "diag": {
+    "q": "Une courbe passe par $(0,2)$ et $(1,1)$. Ces deux points suffisent-ils à la tracer ?",
+    "o": [
+     {
+      "t": "Non, il manque les limites, les variations et les tangentes",
+      "ok": true
+     },
+     {
+      "t": "Oui, on les relie",
+      "skill": "asym"
+     },
+     {
+      "t": "Oui, si la fonction est continue",
+      "skill": "contpt"
+     }
+    ]
+   }
+  },
+  "quotient": {
+   "type": "Dérivée d’un quotient",
+   "skill": "oper",
+   "cause": "Tu as peut-être échangé les deux termes du numérateur, ou dérivé en haut et en bas séparément.",
+   "diag": {
+    "q": "Le numérateur de $\\left(\\dfrac uv\\right)'$ est :",
+    "o": [
+     {
+      "t": "$u'v-uv'$",
+      "ok": true
+     },
+     {
+      "t": "$uv'-u'v$",
+      "skill": "oper"
+     },
+     {
+      "t": "$u'v+uv'$",
+      "skill": "oper"
+     }
+    ]
+   }
+  },
+  "union": {
+   "type": "Réunion d’intervalles",
+   "skill": "mono",
+   "cause": "Tu as peut-être conclu sur une réunion d’intervalles. Les variations se donnent sur un intervalle à la fois.",
+   "diag": {
+    "q": "$x\\mapsto\\frac1x$ a une dérivée négative sur $\\mathbb R^*$. Est-elle décroissante sur $\\mathbb R^*$ ?",
+    "o": [
+     {
+      "t": "Non : $-1\\lt1$ et $\\frac1{-1}\\lt\\frac11$",
+      "ok": true
+     },
+     {
+      "t": "Oui, car sa dérivée est négative",
+      "skill": "mono"
+     },
+     {
+      "t": "Non, elle est croissante",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "antecedents": {
+   "type": "Des images aux antécédents",
+   "skill": "mono",
+   "cause": "Tu as peut-être comparé les images sans dire pourquoi l'ordre des antécédents est le même.",
+   "diag": {
+    "q": "$g$ est strictement décroissante et $g(a)\\lt g(b)$. Que peut-on dire ?",
+    "o": [
+     {
+      "t": "$a\\gt b$",
+      "ok": true
+     },
+     {
+      "t": "$a\\lt b$",
+      "skill": "mono"
+     },
+     {
+      "t": "Rien",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "minorant": {
+   "type": "Minorant oublié",
+   "skill": "ordre",
+   "cause": "Tu as peut-être oublié qu’il faut un nombre fixe placé sous toute la suite.",
+   "diag": {
+    "q": "$(w_n)$ est croissante, $w_0=-5$ et elle converge. Sa limite est-elle forcément positive ?",
+    "o": [
+     {
+      "t": "Non",
+      "ok": true
+     },
+     {
+      "t": "Oui",
+      "skill": "ordre"
+     },
+     {
+      "t": "Oui, si elle est majorée",
+      "skill": "conv"
+     }
+    ]
+   }
+  },
+  "lnzero": {
+   "type": "Revenir de $\\ln u_n$ à $u_n$",
+   "skill": "lnalg",
+   "cause": "Tu as peut-être confondu la limite du logarithme d'une suite et la limite de la suite.",
+   "diag": {
+    "q": "$\\ln t=0$. Que vaut $t$ ?",
+    "o": [
+     {
+      "t": "$1$",
+      "ok": true
+     },
+     {
+      "t": "$0$",
+      "skill": "lnalg"
+     },
+     {
+      "t": "$e$",
+      "skill": "lnalg"
      }
     ]
    }

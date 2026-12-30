@@ -1,0 +1,774 @@
+{
+ "v": 1,
+ "id": "2011N-E4-2",
+ "year": 2011,
+ "session": "normale",
+ "exercise": "Exercice 4, deuxième partie",
+ "code": "NS24",
+ "track": "2 Bac Sciences Mathématiques A et B",
+ "title": "Convergence de deux suites de solutions",
+ "sources": {
+  "subject": "Sujet officiel en arabe, page 4. Traduction française non officielle, comparée au sujet.",
+  "correction": "Éléments de réponse officiels (NR24, page 2), traduits et comparés à l’original. Les explications détaillées sont rédigées par BleuPanda et vérifiées par le calcul."
+ },
+ "context": [
+  "$n$ est un entier naturel non nul et $(E)$ est l'équation $e^x=x^n$. On étudie ses solutions positives.",
+  "$f$ est définie sur $D=\\left[0,1\\right[\\cup\\left]1,+\\infty\\right[$ par $f(x)=\\dfrac{x}{\\ln x}$ si $x\\neq0$, et $f(0)=0$.",
+  "Pour $n\\geq3$, $(E)$ admet exactement deux solutions $a_n$ et $b_n$, avec $1\\lt a_n\\lt e\\lt b_n$. On sait aussi que $f$ est strictement décroissante sur $\\left]1,e\\right]$ et strictement croissante sur $\\left[e,+\\infty\\right[$ (première partie)."
+ ],
+ "skills": {},
+ "errors": {
+  "solution": {
+   "type": "Relation oubliée",
+   "skill": "lnalg",
+   "cause": "Tu as peut-être cherché une formule pour $a_n$ ou $b_n$. Tout vient du fait qu'ils sont solutions : $f(x)=n$.",
+   "diag": {
+    "q": "$x$ vérifie $\\dfrac x{\\ln x}=n$. Quelle égalité est vraie ?",
+    "o": [
+     {
+      "t": "$x=n\\ln x$",
+      "ok": true
+     },
+     {
+      "t": "$x=\\dfrac n{\\ln x}$",
+      "skill": "lnalg"
+     },
+     {
+      "t": "$x=\\ln(nx)$",
+      "skill": "lnalg"
+     }
+    ]
+   }
+  },
+  "lnun": {
+   "type": "Comparer $\\ln x$ à $1$",
+   "skill": "lncomp",
+   "cause": "Tu as peut-être oublié que $x\\gt e$ donne $\\ln x\\gt1$.",
+   "diag": {
+    "q": "$x\\gt e$. Que peut-on dire de $\\ln x$ ?",
+    "o": [
+     {
+      "t": "$\\ln x\\gt1$",
+      "ok": true
+     },
+     {
+      "t": "$0\\lt\\ln x\\lt1$",
+      "skill": "lncomp"
+     },
+     {
+      "t": "$\\ln x\\gt e$",
+      "skill": "lncomp"
+     }
+    ]
+   }
+  },
+  "minorinf": {
+   "type": "Comparaison à l’infini",
+   "skill": "ordre",
+   "cause": "Tu as peut-être gardé une inégalité qui ne force pas la suite à grandir.",
+   "diag": {
+    "q": "$w_n\\geq n$ pour tout $n$. Que fait $w_n$ ?",
+    "o": [
+     {
+      "t": "$w_n\\to+\\infty$",
+      "ok": true
+     },
+     {
+      "t": "Rien de sûr",
+      "skill": "ordre"
+     },
+     {
+      "t": "$w_n$ est majorée",
+      "skill": "ordre"
+     }
+    ]
+   }
+  },
+  "rangf": {
+   "type": "Images mal calculées",
+   "skill": "rang",
+   "cause": "Tu as peut-être oublié la définition : $a_n$ est l'antécédent de $n$.",
+   "diag": {
+    "q": "Que vaut $f(a_{n+1})$ ?",
+    "o": [
+     {
+      "t": "$n+1$",
+      "ok": true
+     },
+     {
+      "t": "$n$",
+      "skill": "rang"
+     },
+     {
+      "t": "$a_n$",
+      "skill": "rang"
+     }
+    ]
+   }
+  },
+  "contexp": {
+   "type": "Passage à la limite non justifié",
+   "skill": "contpt",
+   "cause": "Tu as peut-être remplacé $a_n$ par sa limite sans dire pourquoi c'est permis.",
+   "diag": {
+    "q": "$w_n\\to2$. Pourquoi a-t-on $e^{w_n}\\to e^2$ ?",
+    "o": [
+     {
+      "t": "Car l’exponentielle est continue",
+      "ok": true
+     },
+     {
+      "t": "Car l’exponentielle est croissante",
+      "skill": "mono"
+     },
+     {
+      "t": "Car l’exponentielle est positive",
+      "skill": "expo"
+     }
+    ]
+   }
+  },
+  "unpuis": {
+   "type": "Forme $1^\\infty$",
+   "skill": "limop",
+   "cause": "Tu as peut-être pensé que $1$ à une puissance infinie donne toujours $1$. Ici la base et l'exposant changent ensemble.",
+   "diag": {
+    "q": "$w_n=e^{\\frac1n}$ tend vers $1$. Que vaut $w_n^{\\,n}$ ?",
+    "o": [
+     {
+      "t": "$e$",
+      "ok": true
+     },
+     {
+      "t": "$1$",
+      "skill": "limop"
+     },
+     {
+      "t": "$+\\infty$",
+      "skill": "limop"
+     }
+    ]
+   }
+  },
+  "utile": {
+   "type": "Encadrement vrai, mais inutile",
+   "skill": "squeeze",
+   "cause": "Tu as peut-être choisi un encadrement vrai qui ne donne pas les bornes demandées. Il faut deux nombres fixes, les plus précis connus.",
+   "diag": {
+    "q": "On veut montrer $\\dfrac{w_n}n\\to0$. Quel encadrement suffit ?",
+    "o": [
+     {
+      "t": "$1\\lt w_n\\lt3$",
+      "ok": true
+     },
+     {
+      "t": "$1\\lt w_n\\lt n$",
+      "skill": "squeeze"
+     },
+     {
+      "t": "$1\\lt w_n$",
+      "skill": "squeeze"
+     }
+    ]
+   }
+  }
+ },
+ "ai": {
+  "beforeTry": "indice",
+  "afterTry": "explication",
+  "afterCorrection": "complet",
+  "never": [
+   "donner la réponse d’une question suivante",
+   "donner la réponse finale avant l’essai de l’élève"
+  ]
+ },
+ "questions": [
+  {
+   "id": "2011N-E4-2-1",
+   "num": "Partie 2 – 1-",
+   "points": 0.5,
+   "page": 4,
+   "stem": "Montrer que : $\\left(\\forall n\\geq3\\right)\\ b_n\\geq n$, puis en déduire la limite de la suite $\\left(b_n\\right)_{n\\geq3}$.",
+   "official": {
+    "kind": "elements",
+    "text": "$\\left(\\forall n\\geq3\\right)\\ b_n\\geq n$ — 0,25 pt<br>$\\lim\\limits_{n\\to+\\infty}b_n=+\\infty$ — 0,25 pt"
+   },
+   "themes": [
+    "Suites implicites (comparaison)"
+   ],
+   "short": "$b_n\\geq n$ et limite de $(b_n)$",
+   "think": "Tu n'as pas de formule pour $b_n$. Quelle égalité vérifie-t-il ? Où est-il placé par rapport à $e$ ?",
+   "help": {
+    "hints": [
+     "Écris $f(b_n)=n$ sans quotient.",
+     "Utilise $b_n\\gt e$."
+    ],
+    "steps": [
+     [
+      "Exprime $b_n$ comme un produit.",
+      "Quels sont les deux facteurs ?",
+      "$n$ et un logarithme."
+     ],
+     [
+      "Compare le logarithme à $1$, puis conclus.",
+      "Quel théorème donne la limite ?",
+      "La comparaison avec une suite qui tend vers l’infini."
+     ]
+    ],
+    "skill": "lncomp"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Écrire la relation",
+     "q": "Quelle égalité vérifie $b_n$ ?",
+     "o": [
+      {
+       "t": "$b_n=n\\ln(b_n)$",
+       "ok": true
+      },
+      {
+       "t": "$b_n=\\dfrac n{\\ln(b_n)}$",
+       "err": "solution"
+      },
+      {
+       "t": "$b_n=\\ln(n\\,b_n)$",
+       "err": "solution"
+      },
+      {
+       "t": "$b_n=\\dfrac n{\\ln n}$",
+       "err": "solution"
+      }
+     ],
+     "ok": "C'est $f(b_n)=n$, écrit sans quotient."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Comparer à $n$",
+     "q": "Pourquoi $n\\ln(b_n)\\geq n$ ?",
+     "o": [
+      {
+       "t": "Car $b_n\\gt e$, donc $\\ln(b_n)\\gt1$",
+       "ok": true
+      },
+      {
+       "t": "Car $b_n\\gt1$, donc $\\ln(b_n)\\gt0$",
+       "err": "lnun"
+      },
+      {
+       "t": "Car $f$ est croissante",
+       "err": "lnun"
+      }
+     ],
+     "ok": "On obtient même $b_n\\gt n$.",
+     "why": {
+      "q": "Comment en déduire la limite de $(b_n)$ ?",
+      "o": [
+       {
+        "t": "$b_n\\geq n$ et $n\\to+\\infty$, donc $b_n\\to+\\infty$",
+        "ok": true
+       },
+       {
+        "t": "$(b_n)$ est minorée, donc elle converge",
+        "err": "bornee"
+       },
+       {
+        "t": "$b_n\\gt e$, donc $b_n\\to e$",
+        "err": "minorinf"
+       }
+      ],
+      "ok": "Théorème de comparaison."
+     }
+    }
+   ],
+   "final": {
+    "q": "Comme $b_n\\to+\\infty$, on a $b_n\\gt e^2$ à partir d'un certain rang. Le même raisonnement donne alors $b_n\\gt k\\,n$. Quel est le meilleur $k$ ainsi obtenu ?",
+    "v": 2,
+    "show": "$k=2$",
+    "traps": [
+     [
+      7.3890560989306495,
+      "lnun"
+     ],
+     [
+      1,
+      "lnun"
+     ],
+     [
+      2.718281828459045,
+      "lnun"
+     ]
+    ],
+    "err": "lnun",
+    "ok": "$\\ln(b_n)\\gt\\ln\\left(e^2\\right)=2$, donc $b_n=n\\ln(b_n)\\gt2n$."
+   },
+   "crit": [
+    "J'ai écrit $b_n=n\\ln(b_n)$.",
+    "J'ai utilisé $b_n\\gt e$.",
+    "J’ai cité la comparaison pour la limite."
+   ],
+   "correction": {
+    "idea": "$b_n$ est le produit de $n$ par un nombre plus grand que $1$.",
+    "lines": [
+     [
+      "calcul",
+      "$f(b_n)=n$ donne $b_n=n\\ln(b_n)$.",
+      "$b_n$ est solution de $(E)$."
+     ],
+     [
+      "justification",
+      "$b_n\\gt e$, donc $\\ln(b_n)\\gt1$ et $b_n\\gt n$. En particulier $b_n\\geq n$.",
+      "$\\ln$ est strictement croissante et $n\\gt0$."
+     ],
+     [
+      "justification",
+      "$\\lim\\limits_{n\\to+\\infty}b_n=+\\infty$",
+      "Comparaison avec $n\\to+\\infty$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2011N-E4-2-2a",
+   "num": "Partie 2 – 2- a)",
+   "points": 0.5,
+   "page": 4,
+   "stem": "Montrer que la suite $\\left(a_n\\right)_{n\\geq3}$ est décroissante, puis en déduire qu'elle est convergente.",
+   "official": {
+    "kind": "elements",
+    "text": "La suite $\\left(a_n\\right)_{n\\geq3}$ est décroissante — 0,25 pt<br>Déduction de la convergence de $\\left(a_n\\right)_{n\\geq3}$ — 0,25 pt"
+   },
+   "themes": [
+    "Suites implicites (monotonie, convergence)"
+   ],
+   "short": "Monotonie et convergence de $(a_n)$",
+   "think": "Compare $a_{n+1}$ et $a_n$ sans les calculer : que sais-tu de leurs images par $f$ ?",
+   "help": {
+    "hints": [
+     "Calcule $f(a_n)$ et $f(a_{n+1})$.",
+     "Attention au sens de variation de $f$ là où se trouvent $a_n$ et $a_{n+1}$."
+    ],
+    "steps": [
+     [
+      "Compare les deux images.",
+      "Laquelle est la plus grande ?",
+      "Celle dont le rang est le plus grand."
+     ],
+     [
+      "Reviens aux antécédents avec les variations de $f$, puis cherche un minorant.",
+      "Dans quel intervalle sont tous les $a_n$ ?",
+      "Dans $\\left]1,e\\right[$."
+     ]
+    ],
+    "skill": "mono"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Comparer les images",
+     "q": "Que valent $f(a_n)$ et $f(a_{n+1})$ ?",
+     "o": [
+      {
+       "t": "$n$ et $n+1$",
+       "ok": true
+      },
+      {
+       "t": "$a_n$ et $a_{n+1}$",
+       "err": "rangf"
+      },
+      {
+       "t": "$n+1$ et $n$",
+       "err": "rangf"
+      }
+     ],
+     "ok": "Donc $f(a_{n+1})\\gt f(a_n)$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Revenir aux antécédents",
+     "q": "$f(a_{n+1})\\gt f(a_n)$. Que peut-on en déduire ?",
+     "o": [
+      {
+       "t": "$a_{n+1}\\lt a_n$, car $f$ est strictement décroissante sur $\\left]1,e\\right]$",
+       "ok": true
+      },
+      {
+       "t": "$a_{n+1}\\gt a_n$, car l'ordre est conservé",
+       "err": "antecedents"
+      },
+      {
+       "t": "$a_{n+1}\\gt a_n$, car $f$ est croissante sur $\\left[e,+\\infty\\right[$",
+       "err": "antecedents"
+      }
+     ],
+     "ok": "Une fonction strictement décroissante inverse l'ordre."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Conclure",
+     "q": "Pourquoi $(a_n)$ converge-t-elle ?",
+     "o": [
+      {
+       "t": "Elle est décroissante et minorée par $1$",
+       "ok": true
+      },
+      {
+       "t": "Elle est décroissante et majorée par $e$",
+       "err": "minorant"
+      },
+      {
+       "t": "Elle est bornée",
+       "err": "bornee"
+      }
+     ],
+     "ok": "Une suite décroissante a besoin d'un minorant."
+    }
+   ],
+   "final": {
+    "q": "Contrôle avec $a_4$ : calcule $f(1{,}4)$, $f(1{,}5)$ et $f(1{,}6)$. Quel est le plus petit de $1{,}4$, $1{,}5$, $1{,}6$ qui dépasse $a_4$ ?",
+    "v": 1.5,
+    "show": "$1{,}5$",
+    "traps": [
+     [
+      1.4,
+      "antecedents"
+     ],
+     [
+      1.6,
+      "antecedents"
+     ]
+    ],
+    "err": "antecedents",
+    "ok": "$f(1{,}4)\\approx4{,}16\\gt4$ et $f(1{,}5)\\approx3{,}70\\lt4$, donc $1{,}4\\lt a_4\\lt1{,}5$. Or $a_3\\gt1{,}8$ : on voit bien $a_4\\lt a_3$."
+   },
+   "crit": [
+    "J'ai écrit $f(a_n)=n$ et $f(a_{n+1})=n+1$.",
+    "J'ai cité la stricte décroissance de $f$ sur $\\left]1,e\\right]$.",
+    "J’ai écrit « décroissante et minorée »."
+   ],
+   "correction": {
+    "idea": "Comparer les images, puis utiliser la décroissance de $f$.",
+    "lines": [
+     [
+      "calcul",
+      "$f(a_{n+1})=n+1\\gt n=f(a_n)$",
+      "$a_n$ et $a_{n+1}$ sont solutions pour les rangs $n$ et $n+1$."
+     ],
+     [
+      "justification",
+      "$a_{n+1}\\lt a_n$ : la suite est décroissante.",
+      "$f$ est strictement décroissante sur $\\left]1,e\\right]$, qui contient $a_n$ et $a_{n+1}$."
+     ],
+     [
+      "justification",
+      "$(a_n)$ est décroissante et minorée par $1$, donc convergente.",
+      "Théorème de la convergence monotone."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2011N-E4-2-2b",
+   "num": "Partie 2 – 2- b)",
+   "points": 0.5,
+   "page": 4,
+   "stem": "Montrer que : $\\left(\\forall n\\geq3\\right)\\ \\dfrac1n\\lt \\ln\\left(a_n\\right)\\lt \\dfrac en$, puis en déduire la limite de la suite $\\left(a_n\\right)_{n\\geq3}$.",
+   "official": {
+    "kind": "elements",
+    "text": "Encadrement de $\\ln\\left(a_n\\right)$ — 0,25 pt<br>Déduction : $\\lim\\limits_{n\\to+\\infty}a_n=1$ — 0,25 pt"
+   },
+   "themes": [
+    "Suites (encadrement)"
+   ],
+   "short": "Encadrer $\\ln(a_n)$ et trouver la limite",
+   "think": "Exprime $\\ln(a_n)$ avec $a_n$ et $n$, puis utilise la position de $a_n$.",
+   "help": {
+    "hints": [
+     "Pars de $f(a_n)=n$.",
+     "Tu connais un encadrement de $a_n$."
+    ],
+    "steps": [
+     [
+      "Isole $\\ln(a_n)$ dans l'égalité.",
+      "Par quoi divises-tu ?",
+      "Par $n$, qui est strictement positif."
+     ],
+     [
+      "Remplace $a_n$ par ses bornes, puis fais tendre $n$ vers $+\\infty$.",
+      "Comment revenir de $\\ln(a_n)$ à $a_n$ ?",
+      "Avec l'exponentielle."
+     ]
+    ],
+    "skill": "squeeze"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Exprimer $\\ln(a_n)$",
+     "q": "À quoi est égal $\\ln(a_n)$ ?",
+     "o": [
+      {
+       "t": "$\\dfrac{a_n}n$",
+       "ok": true
+      },
+      {
+       "t": "$\\dfrac n{a_n}$",
+       "err": "solution"
+      },
+      {
+       "t": "$n\\,a_n$",
+       "err": "solution"
+      },
+      {
+       "t": "$\\ln n$",
+       "err": "solution"
+      }
+     ],
+     "ok": "$\\dfrac{a_n}{\\ln(a_n)}=n$ donne $\\ln(a_n)=\\dfrac{a_n}n$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Encadrer",
+     "q": "Quel encadrement de $a_n$ utiliser ?",
+     "o": [
+      {
+       "t": "$1\\lt a_n\\lt e$",
+       "ok": true
+      },
+      {
+       "t": "$0\\lt a_n\\lt e$",
+       "err": "utile"
+      },
+      {
+       "t": "$1\\lt a_n\\lt n$",
+       "err": "utile"
+      }
+     ],
+     "ok": "En divisant par $n\\gt0$ : $\\dfrac1n\\lt\\ln(a_n)\\lt\\dfrac en$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Trouver la limite",
+     "q": "Les deux bornes tendent vers $0$. Quelle est la limite de $(a_n)$ ?",
+     "o": [
+      {
+       "t": "$1$, car $a_n=e^{\\ln(a_n)}\\to e^0$",
+       "ok": true
+      },
+      {
+       "t": "$0$, car $\\ln(a_n)\\to0$",
+       "err": "lnzero"
+      },
+      {
+       "t": "$e$, car $a_n\\lt e$",
+       "err": "strict"
+      }
+     ],
+     "ok": "L'exponentielle est continue en $0$."
+    }
+   ],
+   "final": {
+    "q": "Même méthode : $\\dfrac1n\\lt\\ln\\left(\\dfrac{c_n}5\\right)\\lt\\dfrac en$ pour tout $n\\geq3$. Quelle est la limite de $c_n$ ?",
+    "v": 5,
+    "show": "$5$",
+    "traps": [
+     [
+      0,
+      "lnzero"
+     ],
+     [
+      1,
+      "lnzero"
+     ],
+     [
+      13.591409142295225,
+      "lnzero"
+     ]
+    ],
+    "err": "lnzero",
+    "ok": "$\\dfrac{c_n}5\\to e^0=1$, donc $c_n\\to5$."
+   },
+   "crit": [
+    "J'ai écrit $\\ln(a_n)=\\frac{a_n}n$.",
+    "J’ai cité le théorème des gendarmes.",
+    "J'ai justifié le retour à $a_n$ par la continuité."
+   ],
+   "correction": {
+    "idea": "$\\ln(a_n)=\\frac{a_n}n$, et $a_n$ reste entre $1$ et $e$.",
+    "lines": [
+     [
+      "calcul",
+      "$f(a_n)=n$ donne $\\ln(a_n)=\\dfrac{a_n}n$.",
+      "$n\\neq0$."
+     ],
+     [
+      "justification",
+      "$1\\lt a_n\\lt e$, donc $\\dfrac1n\\lt\\ln(a_n)\\lt\\dfrac en$.",
+      "On divise par $n\\gt0$."
+     ],
+     [
+      "justification",
+      "$\\ln(a_n)\\to0$",
+      "Théorème des gendarmes."
+     ],
+     [
+      "justification",
+      "$a_n=e^{\\ln(a_n)}\\to e^0=1$",
+      "L'exponentielle est continue en $0$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2011N-E4-2-2c",
+   "num": "Partie 2 – 2- c)",
+   "points": 0.5,
+   "page": 4,
+   "stem": "Montrer que : $\\lim\\limits_{n\\to+\\infty}a_n^n=e$",
+   "official": {
+    "kind": "elements",
+    "text": "Déduction : $\\lim\\limits_{n\\to+\\infty}a_n^n=e$ — 0,5 pt"
+   },
+   "themes": [
+    "Suites (limite)"
+   ],
+   "short": "Limite de $a_n^{\\,n}$",
+   "before": "On vient de montrer : $\\lim\\limits_{n\\to+\\infty}a_n=1$.",
+   "think": "L'exposant et la base changent ensemble. Quelle égalité contient déjà $a_n^{\\,n}$ ?",
+   "help": {
+    "hints": [
+     "Relis l'équation $(E)$.",
+     "Remplace $x$ par $a_n$ dans $(E)$."
+    ],
+    "steps": [
+     [
+      "Écris que $a_n$ est solution de $(E)$.",
+      "Que devient $a_n^{\\,n}$ ?",
+      "Une exponentielle."
+     ],
+     [
+      "Utilise la limite de $(a_n)$ de la question précédente.",
+      "Quelle propriété de l’exponentielle justifie le passage à la limite ?",
+      "Sa continuité."
+     ]
+    ],
+    "skill": "expo"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Trouver la bonne écriture",
+     "q": "Comment écrire $a_n^{\\,n}$ ?",
+     "o": [
+      {
+       "t": "$a_n^{\\,n}=e^{a_n}$, car $a_n$ est solution de $(E)$",
+       "ok": true
+      },
+      {
+       "t": "$a_n\\to1$, donc $a_n^{\\,n}\\to1^n=1$",
+       "err": "unpuis"
+      },
+      {
+       "t": "$a_n^{\\,n}=n\\,a_n$",
+       "err": "solution"
+      },
+      {
+       "t": "$a_n^{\\,n}=e^n$",
+       "err": "solution"
+      }
+     ],
+     "ok": "L'exposant $n$ a disparu."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Passer à la limite",
+     "q": "Quelle est la limite de $e^{a_n}$ ?",
+     "o": [
+      {
+       "t": "$e$, car $a_n\\to1$",
+       "ok": true
+      },
+      {
+       "t": "$1$, car $a_n\\to1$",
+       "err": "unpuis"
+      },
+      {
+       "t": "$+\\infty$, car $n\\to+\\infty$",
+       "err": "unpuis"
+      }
+     ],
+     "ok": "$e^{a_n}\\to e^1$.",
+     "why": {
+      "q": "Quelle propriété le justifie ?",
+      "o": [
+       {
+        "t": "L'exponentielle est continue en $1$",
+        "ok": true
+       },
+       {
+        "t": "L'exponentielle est croissante",
+        "err": "contexp"
+       },
+       {
+        "t": "$(a_n)$ est décroissante",
+        "err": "contexp"
+       }
+      ],
+      "ok": "La continuité permet de passer à la limite dans la fonction."
+     }
+    }
+   ],
+   "final": {
+    "q": "Calcule $\\lim\\limits_{n\\to+\\infty}a_n^{\\,2n}$ à $10^{-2}$ près.",
+    "v": 7.3890560989306495,
+    "show": "$e^2\\approx7{,}39$",
+    "traps": [
+     [
+      1,
+      "unpuis"
+     ],
+     [
+      5.43656365691809,
+      "solution"
+     ],
+     [
+      2.718281828459045,
+      "solution"
+     ]
+    ],
+    "err": "unpuis",
+    "ok": "$a_n^{\\,2n}=\\left(a_n^{\\,n}\\right)^2\\to e^2$."
+   },
+   "crit": [
+    "J'ai écrit $a_n^{\\,n}=e^{a_n}$.",
+    "J’ai cité la continuité de l’exponentielle."
+   ],
+   "correction": {
+    "idea": "L'équation $(E)$ donne directement $a_n^{\\,n}$.",
+    "lines": [
+     [
+      "justification",
+      "$a_n$ est solution de $(E)$, donc $a_n^{\\,n}=e^{a_n}$.",
+      "$(E)$ : $e^x=x^n$ avec $x=a_n$."
+     ],
+     [
+      "justification",
+      "$a_n\\to1$, donc $a_n^{\\,n}=e^{a_n}\\to e^1=e$.",
+      "L'exponentielle est continue en $1$."
+     ]
+    ],
+    "other": "Avec le logarithme : $\\ln\\left(a_n^{\\,n}\\right)=n\\ln(a_n)=a_n\\to1$, donc $a_n^{\\,n}\\to e^1=e$ par continuité de l'exponentielle."
+   }
+  }
+ ]
+}

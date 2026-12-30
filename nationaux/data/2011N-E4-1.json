@@ -1,0 +1,1339 @@
+{
+ "v": 1,
+ "id": "2011N-E4-1",
+ "year": 2011,
+ "session": "normale",
+ "exercise": "Exercice 4, première partie",
+ "code": "NS24",
+ "track": "2 Bac Sciences Mathématiques A et B",
+ "title": "L'équation $e^x=x^n$",
+ "sources": {
+  "subject": "Sujet officiel en arabe, pages 3 et 4. Traduction française non officielle, comparée au sujet.",
+  "correction": "Éléments de réponse officiels (NR24, page 2), traduits et comparés à l’original. Les explications détaillées sont rédigées par BleuPanda et vérifiées par le calcul."
+ },
+ "context": [
+  "$n$ est un entier naturel non nul et $(E)$ est l'équation $e^x=x^n$. On étudie ses solutions positives.",
+  "$f$ est définie sur $D=\\left[0,1\\right[\\cup\\left]1,+\\infty\\right[$ par $f(x)=\\dfrac{x}{\\ln x}$ si $x\\neq0$, et $f(0)=0$.",
+  "$(C)$ est la courbe de $f$ dans un repère orthonormé $\\left(O,\\vec i,\\vec j\\right)$."
+ ],
+ "skills": {},
+ "errors": {
+  "divln": {
+   "type": "Division par un nombre qui peut être nul",
+   "skill": "lnalg",
+   "cause": "Tu as peut-être divisé par $\\ln x$ sans regarder quand il s'annule.",
+   "diag": {
+    "q": "Pour quel $x$ a-t-on $\\ln x=0$ ?",
+    "o": [
+     {
+      "t": "$x=1$",
+      "ok": true
+     },
+     {
+      "t": "$x=0$",
+      "skill": "lnalg"
+     },
+     {
+      "t": "$x=e$",
+      "skill": "lnalg"
+     }
+    ]
+   }
+  },
+  "lnpuis": {
+   "type": "Logarithme d’une puissance",
+   "skill": "lnalg",
+   "cause": "Tu as peut-être mal transformé $\\ln\\left(x^n\\right)$, ou inversé le quotient.",
+   "diag": {
+    "q": "$x\\gt0$. Que vaut $\\ln\\left(x^5\\right)$ ?",
+    "o": [
+     {
+      "t": "$5\\ln x$",
+      "ok": true
+     },
+     {
+      "t": "$(\\ln x)^5$",
+      "skill": "lnalg"
+     },
+     {
+      "t": "$\\dfrac{\\ln x}5$",
+      "skill": "lnalg"
+     }
+    ]
+   }
+  },
+  "tauxd": {
+   "type": "Taux d’accroissement mal écrit",
+   "skill": "demi",
+   "cause": "Tu as peut-être étudié $f(x)$ au lieu de $\\dfrac{f(x)-f(0)}{x-0}$, ou oublié de simplifier par $x$.",
+   "diag": {
+    "q": "$g(0)=0$. Quelle limite donne $g_d'(0)$ ?",
+    "o": [
+     {
+      "t": "$\\lim\\limits_{x\\to0^+}\\dfrac{g(x)}x$",
+      "ok": true
+     },
+     {
+      "t": "$\\lim\\limits_{x\\to0^+}g(x)$",
+      "skill": "contpt"
+     },
+     {
+      "t": "$\\lim\\limits_{x\\to0^+}g'(0)$",
+      "skill": "demi"
+     }
+    ]
+   }
+  },
+  "lnzerop": {
+   "type": "$\\ln$ près de $0$ et de $1$",
+   "skill": "limln",
+   "cause": "Tu as peut-être échangé ce que fait $\\ln x$ près de $0$ et près de $1$.",
+   "diag": {
+    "q": "Que fait $\\ln x$ quand $x\\to0^+$ ?",
+    "o": [
+     {
+      "t": "Il tend vers $-\\infty$",
+      "ok": true
+     },
+     {
+      "t": "Il tend vers $0$",
+      "skill": "limln"
+     },
+     {
+      "t": "Il tend vers $+\\infty$",
+      "skill": "limln"
+     }
+    ]
+   }
+  },
+  "signezero": {
+   "type": "Signe de $\\ln x$ autour de $1$",
+   "skill": "lncomp",
+   "cause": "Tu as peut-être oublié que $\\ln x$ est négatif avant $1$ et positif après.",
+   "diag": {
+    "q": "Quel est le signe de $\\ln(0{,}9)$ ?",
+    "o": [
+     {
+      "t": "Négatif",
+      "ok": true
+     },
+     {
+      "t": "Positif",
+      "skill": "lncomp"
+     },
+     {
+      "t": "Nul",
+      "skill": "lncomp"
+     }
+    ]
+   }
+  },
+  "parabole": {
+   "type": "Branche infinie mal lue",
+   "skill": "branche",
+   "cause": "Tu as peut-être lu la limite de $\\dfrac{f(x)}x$ comme celle de $f(x)$.",
+   "diag": {
+    "q": "$g(x)\\to+\\infty$ et $\\dfrac{g(x)}x\\to0$. La droite $y=0$ est-elle asymptote ?",
+    "o": [
+     {
+      "t": "Non, $g(x)$ ne tend pas vers $0$",
+      "ok": true
+     },
+     {
+      "t": "Oui, car une limite vaut $0$",
+      "skill": "branche"
+     },
+     {
+      "t": "Oui, car $g$ est positive",
+      "skill": "branche"
+     }
+    ]
+   }
+  },
+  "inflsigne": {
+   "type": "Condition d’inflexion incomplète",
+   "skill": "inflexion",
+   "cause": "Tu as peut-être gardé $f''(x)=0$ sans vérifier le changement de signe.",
+   "diag": {
+    "q": "$g''(x)=x^2$ s'annule en $0$. La courbe y a-t-elle un point d'inflexion ?",
+    "o": [
+     {
+      "t": "Non, $g''$ ne change pas de signe",
+      "ok": true
+     },
+     {
+      "t": "Oui, car $g''(0)=0$",
+      "skill": "inflexion"
+     },
+     {
+      "t": "Oui, car $g'(0)=0$",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "second": {
+   "type": "Dérivée seconde",
+   "skill": "oper",
+   "cause": "Tu as peut-être mal dérivé $\\dfrac1{\\ln x}-\\dfrac1{(\\ln x)^2}$, ou mal réduit.",
+   "diag": {
+    "q": "Que vaut $\\left(\\dfrac1{u}\\right)'$ ?",
+    "o": [
+     {
+      "t": "$-\\dfrac{u'}{u^2}$",
+      "ok": true
+     },
+     {
+      "t": "$\\dfrac{u'}{u^2}$",
+      "skill": "oper"
+     },
+     {
+      "t": "$\\dfrac1{u'}$",
+      "skill": "oper"
+     }
+    ]
+   }
+  },
+  "horsdom": {
+   "type": "Point hors du domaine",
+   "skill": "inflexion",
+   "cause": "Tu as peut-être regardé les changements de signe sans vérifier que le point est dans $D$.",
+   "diag": {
+    "q": "Le point d'abscisse $1$ peut-il être sur $(C)$ ?",
+    "o": [
+     {
+      "t": "Non, $1\\notin D$",
+      "ok": true
+     },
+     {
+      "t": "Oui, car $f''$ y change de signe",
+      "skill": "inflexion"
+     },
+     {
+      "t": "Oui, car $\\ln1=0$",
+      "skill": "lncomp"
+     }
+    ]
+   }
+  },
+  "demihor": {
+   "type": "Départ de la courbe",
+   "skill": "demi",
+   "cause": "Tu as peut-être oublié la question 2 : $f_d'(0)=0$.",
+   "diag": {
+    "q": "La pente de la demi-tangente en $O$ vaut $0$. Comment est-elle ?",
+    "o": [
+     {
+      "t": "Horizontale",
+      "ok": true
+     },
+     {
+      "t": "Verticale",
+      "skill": "demi"
+     },
+     {
+      "t": "Il n’y en a pas",
+      "skill": "demi"
+     }
+    ]
+   }
+  },
+  "egalx": {
+   "type": "Résoudre avec le logarithme",
+   "skill": "lnalg",
+   "cause": "Tu as peut-être confondu $\\ln x=1$ et $x=1$.",
+   "diag": {
+    "q": "Que vaut $x$ si $\\ln x=1$ ?",
+    "o": [
+     {
+      "t": "$e$",
+      "ok": true
+     },
+     {
+      "t": "$1$",
+      "skill": "lnalg"
+     },
+     {
+      "t": "$0$",
+      "skill": "lnalg"
+     }
+    ]
+   }
+  },
+  "roleN": {
+   "type": "Rôle de l'hypothèse $n\\geq3$",
+   "skill": "image",
+   "cause": "Tu as peut-être oublié que $f$ ne prend pas de valeur entre $0$ et $e$ sur $\\left]1,+\\infty\\right[$.",
+   "diag": {
+    "q": "Sur $\\left]1,+\\infty\\right[$, le minimum de $f$ est $e$. L'équation $f(x)=2$ y a-t-elle une solution ?",
+    "o": [
+     {
+      "t": "Non, car $2\\lt e$",
+      "ok": true
+     },
+     {
+      "t": "Oui, une seule",
+      "skill": "image"
+     },
+     {
+      "t": "Oui, deux",
+      "skill": "image"
+     }
+    ]
+   }
+  },
+  "sensdec": {
+   "type": "Fonction décroissante mal lue",
+   "skill": "mono",
+   "cause": "Tu as peut-être oublié que $f$ décroît : dépasser l'abscisse fait descendre $f(x)$.",
+   "diag": {
+    "q": "$g$ décroît et $g(a)=3$. Si $x\\gt a$, que peut-on dire ?",
+    "o": [
+     {
+      "t": "$g(x)\\lt3$",
+      "ok": true
+     },
+     {
+      "t": "$g(x)\\gt3$",
+      "skill": "mono"
+     },
+     {
+      "t": "Rien",
+      "skill": "mono"
+     }
+    ]
+   }
+  }
+ },
+ "ai": {
+  "beforeTry": "indice",
+  "afterTry": "explication",
+  "afterCorrection": "complet",
+  "never": [
+   "donner la réponse d’une question suivante",
+   "donner la réponse finale avant l’essai de l’élève"
+  ]
+ },
+ "questions": [
+  {
+   "id": "2011N-E4-1-1",
+   "num": "Partie 1 – 1-",
+   "points": 0.25,
+   "page": 3,
+   "stem": "Vérifier que pour tout $x$ de l'ensemble $\\left]0,1\\right[\\cup\\left]1,+\\infty\\right[$ on a : $e^x=x^n\\iff n=f(x)$",
+   "official": {
+    "kind": "elements",
+    "text": "$e^x=x^n\\iff n=f(x)$ — 0,25 pt"
+   },
+   "themes": [
+    "Équation et fonction"
+   ],
+   "short": "De $(E)$ à $f(x)=n$",
+   "think": "Comment descendre l'exposant $n$ ? Pour diviser, que faut-il vérifier ?",
+   "help": {
+    "hints": [
+     "Applique une fonction qui transforme les puissances en produits.",
+     "Regarde pourquoi l'énoncé exclut $1$."
+    ],
+    "steps": [
+     [
+      "Vérifie que les deux membres sont strictement positifs, puis applique $\\ln$.",
+      "Obtiens-tu une équivalence ?",
+      "Oui, car $\\ln$ est strictement croissante."
+     ],
+     [
+      "Isole $n$.",
+      "Par quoi divises-tu ?",
+      "Par $\\ln x$ : justifie que c'est possible."
+     ]
+    ],
+    "skill": "lnalg"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "ordre",
+     "goal": "Enchaîner les équivalences",
+     "q": "Pars de $e^x=x^n$ et remets les lignes dans l'ordre.",
+     "items": [
+      "$\\ln\\left(e^x\\right)=\\ln\\left(x^n\\right)$",
+      "$x=n\\ln x$",
+      "$\\dfrac x{\\ln x}=n$",
+      "$f(x)=n$"
+     ],
+     "err": "lnpuis",
+     "ok": "Chaque ligne est équivalente à la précédente."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Justifier la division",
+     "q": "Pourquoi peut-on diviser par $\\ln x$ ?",
+     "o": [
+      {
+       "t": "Car $x\\neq1$",
+       "ok": true
+      },
+      {
+       "t": "Car $x\\gt0$",
+       "err": "divln"
+      },
+      {
+       "t": "Car $\\ln x\\gt0$",
+       "err": "signezero"
+      }
+     ],
+     "ok": "Pour $x\\gt0$, $\\ln x=0$ équivaut à $x=1$, qui est exclu."
+    }
+   ],
+   "final": {
+    "q": "Pour quel réel $n$ le nombre $x=2$ vérifie-t-il $e^x=x^n$ ? (à $10^{-2}$ près)",
+    "v": 2.8853900817779268,
+    "show": "$\\dfrac2{\\ln2}\\approx2{,}89$",
+    "traps": [
+     [
+      0.34657359027997264,
+      "lnpuis"
+     ],
+     [
+      2,
+      "lnpuis"
+     ],
+     [
+      1.3862943611198906,
+      "lnpuis"
+     ]
+    ],
+    "err": "lnpuis",
+    "ok": "$n=f(2)=\\dfrac2{\\ln2}$."
+   },
+   "crit": [
+    "J'ai dit que les deux membres sont strictement positifs.",
+    "J'ai justifié $\\ln x\\neq0$.",
+    "J’ai écrit des équivalences."
+   ],
+   "correction": {
+    "idea": "Appliquer $\\ln$, puis isoler $n$.",
+    "lines": [
+     [
+      "justification",
+      "Pour $x\\gt0$ : $e^x\\gt0$ et $x^n\\gt0$, donc $e^x=x^n\\iff x=n\\ln x$.",
+      "$\\ln$ est strictement croissante, $\\ln\\left(e^x\\right)=x$ et $\\ln\\left(x^n\\right)=n\\ln x$."
+     ],
+     [
+      "justification",
+      "$x\\neq1$, donc $\\ln x\\neq0$ et $x=n\\ln x\\iff n=\\dfrac x{\\ln x}=f(x)$.",
+      "On divise par un nombre non nul."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2011N-E4-1-2",
+   "num": "Partie 1 – 2-",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Montrer que la fonction $f$ est dérivable à droite en $0$.",
+   "official": {
+    "kind": "elements",
+    "text": "Dérivabilité de la fonction $f$ à droite en $0$ — 0,5 pt"
+   },
+   "themes": [
+    "Dérivabilité"
+   ],
+   "short": "Dérivabilité à droite en $0$",
+   "think": "$f(0)$ est donné à part. Par quelle limite faut-il passer ?",
+   "help": {
+    "hints": [
+     "Écris le taux d'accroissement en $0$ et simplifie.",
+     "Que fait $\\ln x$ quand $x\\to0^+$ ?"
+    ],
+    "steps": [
+     [
+      "Remplace $f(x)$ et $f(0)$ dans le taux.",
+      "Qu’est-ce qui se simplifie ?",
+      "Le facteur $x$."
+     ],
+     [
+      "Calcule la limite de ce qui reste.",
+      "Le dénominateur tend-il vers un réel ?",
+      "Non, il devient infini."
+     ]
+    ],
+    "skill": "demi"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Écrire le taux",
+     "q": "Pour $x\\in\\left]0,1\\right[$, à quoi est égal $\\dfrac{f(x)-f(0)}{x-0}$ ?",
+     "o": [
+      {
+       "t": "$\\dfrac1{\\ln x}$",
+       "ok": true
+      },
+      {
+       "t": "$\\dfrac x{\\ln x}$",
+       "err": "tauxd"
+      },
+      {
+       "t": "$\\dfrac{x^2}{\\ln x}$",
+       "err": "tauxd"
+      },
+      {
+       "t": "$\\ln x$",
+       "err": "tauxd"
+      }
+     ],
+     "ok": "$\\dfrac{x}{\\ln x}\\cdot\\dfrac1x=\\dfrac1{\\ln x}$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Calculer la limite",
+     "q": "Que vaut $\\lim\\limits_{x\\to0^+}\\dfrac1{\\ln x}$ ?",
+     "o": [
+      {
+       "t": "Elle vaut $0$",
+       "ok": true
+      },
+      {
+       "t": "Elle vaut $-\\infty$",
+       "err": "lnzerop"
+      },
+      {
+       "t": "Elle vaut $+\\infty$",
+       "err": "lnzerop"
+      }
+     ],
+     "ok": "$\\ln x\\to-\\infty$, donc son inverse tend vers $0$.",
+     "why": {
+      "q": "Que peut-on conclure ?",
+      "o": [
+       {
+        "t": "$f$ est dérivable à droite en $0$, avec une demi-tangente horizontale",
+        "ok": true
+       },
+       {
+        "t": "$f$ n'est pas dérivable à droite en $0$, car la limite est nulle",
+        "err": "demihor"
+       },
+       {
+        "t": "$f$ est seulement continue en $0$",
+        "err": "demihor"
+       }
+      ],
+      "ok": "$0$ est un réel : $f_d'(0)=0$."
+     }
+    }
+   ],
+   "final": {
+    "q": "Soit $g(x)=\\dfrac{x}{\\ln x}+3x$ pour $x\\in\\left]0,1\\right[$ et $g(0)=0$. Calcule $g_d'(0)$.",
+    "v": 3,
+    "show": "$3$",
+    "traps": [
+     [
+      0,
+      "tauxd"
+     ],
+     [
+      4,
+      "lnzerop"
+     ]
+    ],
+    "err": "tauxd",
+    "ok": "$\\dfrac{g(x)}x=\\dfrac1{\\ln x}+3\\to3$."
+   },
+   "crit": [
+    "J'ai écrit le taux d'accroissement.",
+    "J'ai utilisé $\\lim\\limits_{x\\to0^+}\\ln x=-\\infty$.",
+    "J'ai conclu avec $f_d'(0)=0$."
+   ],
+   "correction": {
+    "idea": "Revenir à la définition, car $f(0)$ est donné à part.",
+    "lines": [
+     [
+      "calcul",
+      "$\\dfrac{f(x)-f(0)}{x}=\\dfrac1{\\ln x}$ pour $x\\in\\left]0,1\\right[$",
+      "$f(0)=0$ et on simplifie par $x$."
+     ],
+     [
+      "justification",
+      "$\\lim\\limits_{x\\to0^+}\\dfrac1{\\ln x}=0$",
+      "$\\ln x\\to-\\infty$."
+     ],
+     [
+      "justification",
+      "$f$ est dérivable à droite en $0$ et $f_d'(0)=0$.",
+      "La limite du taux est un réel."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2011N-E4-1-3",
+   "num": "Partie 1 – 3-",
+   "points": 1.5,
+   "page": 3,
+   "stem": "Calculer les limites : $\\lim\\limits_{x\\to1^-}f(x)$, $\\lim\\limits_{x\\to1^+}f(x)$, $\\lim\\limits_{x\\to+\\infty}f(x)$ et $\\lim\\limits_{x\\to+\\infty}\\dfrac{f(x)}{x}$, puis interpréter géométriquement les résultats obtenus.",
+   "official": {
+    "kind": "elements",
+    "text": "Chacune des quatre limites — 0,25 pt<br>Chacune des deux interprétations — 0,25 pt"
+   },
+   "themes": [
+    "Limites",
+    "Branches infinies"
+   ],
+   "short": "Quatre limites et leur sens",
+   "think": "Pour chaque limite, note d'abord ce que fait $\\ln x$, avec son signe.",
+   "help": {
+    "hints": [
+     "En $1$, le numérateur tend vers $1$ et le dénominateur vers $0$.",
+     "En $+\\infty$, écris $f(x)$ comme l'inverse d'un quotient connu."
+    ],
+    "steps": [
+     [
+      "Étudie $\\ln x$ à gauche et à droite de $1$.",
+      "Son signe est-il le même ?",
+      "Non, il change."
+     ],
+     [
+      "En $+\\infty$, utilise la limite de $\\dfrac{\\ln x}x$.",
+      "Ce quotient est-il positif ?",
+      "Oui, pour $x\\gt1$."
+     ]
+    ],
+    "skill": "limln"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Autour de $1$",
+     "q": "Que valent $\\lim\\limits_{x\\to1^-}f(x)$ et $\\lim\\limits_{x\\to1^+}f(x)$ ?",
+     "o": [
+      {
+       "t": "$-\\infty$ et $+\\infty$",
+       "ok": true
+      },
+      {
+       "t": "$+\\infty$ et $-\\infty$",
+       "err": "signezero"
+      },
+      {
+       "t": "$+\\infty$ et $+\\infty$",
+       "err": "signezero"
+      },
+      {
+       "t": "$1$ et $1$",
+       "err": "lnzerop"
+      }
+     ],
+     "ok": "$\\ln x\\to0^-$ à gauche et $\\ln x\\to0^+$ à droite."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "En $+\\infty$",
+     "q": "Quel calcul donne $\\lim\\limits_{x\\to+\\infty}f(x)$ ?",
+     "o": [
+      {
+       "t": "$f(x)=\\dfrac1{\\frac{\\ln x}x}\\to+\\infty$, car $\\frac{\\ln x}x\\to0^+$",
+       "ok": true
+      },
+      {
+       "t": "$\\dfrac{+\\infty}{+\\infty}=1$",
+       "err": "indet"
+      },
+      {
+       "t": "$\\ln x\\to+\\infty$, donc $f(x)\\to0$",
+       "err": "indet"
+      }
+     ],
+     "ok": "On s'est ramené à la limite usuelle $\\frac{\\ln x}x\\to0$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Interpréter",
+     "q": "$\\dfrac{f(x)}x=\\dfrac1{\\ln x}\\to0$ en $+\\infty$. Quelles sont les deux interprétations à écrire ?",
+     "o": [
+      {
+       "t": "Asymptote $x=1$ et branche parabolique de direction $(Ox)$",
+       "ok": true
+      },
+      {
+       "t": "Asymptote $x=1$ et asymptote $y=0$",
+       "err": "parabole"
+      },
+      {
+       "t": "Asymptote $x=1$ et branche parabolique de direction $(Oy)$",
+       "err": "parabole"
+      },
+      {
+       "t": "Asymptote $y=1$ et branche parabolique de direction $(Ox)$",
+       "err": "axes"
+      }
+     ],
+     "ok": "$f(x)\\to+\\infty$ et $\\frac{f(x)}x\\to0$ : direction $(Ox)$."
+    }
+   ],
+   "final": {
+    "q": "Calcule $\\lim\\limits_{x\\to+\\infty}\\dfrac{2x+f(x)}{x}$.",
+    "v": 2,
+    "show": "$2$",
+    "traps": [
+     [
+      3,
+      "indet"
+     ],
+     [
+      0,
+      "parabole"
+     ]
+    ],
+    "err": "indet",
+    "ok": "C'est $2+\\dfrac{f(x)}x$, et $\\dfrac{f(x)}x\\to0$."
+   },
+   "crit": [
+    "J'ai donné le signe de $\\ln x$ de chaque côté de $1$.",
+    "J’ai calculé les quatre limites.",
+    "J’ai écrit les deux interprétations."
+   ],
+   "correction": {
+    "idea": "Tout vient de $\\ln x$ : son signe autour de $1$, puis $\\frac{\\ln x}x\\to0$.",
+    "lines": [
+     [
+      "calcul",
+      "$\\lim\\limits_{x\\to1^-}f(x)=-\\infty$ et $\\lim\\limits_{x\\to1^+}f(x)=+\\infty$",
+      "$x\\to1\\gt0$, et $\\ln x\\to0^-$ à gauche, $0^+$ à droite."
+     ],
+     [
+      "justification",
+      "La droite $x=1$ est asymptote verticale.",
+      "Limites infinies en $1$."
+     ],
+     [
+      "calcul",
+      "$f(x)=\\dfrac1{\\frac{\\ln x}x}\\to+\\infty$ et $\\dfrac{f(x)}x=\\dfrac1{\\ln x}\\to0$ quand $x\\to+\\infty$",
+      "$\\frac{\\ln x}x\\to0^+$ et $\\ln x\\to+\\infty$."
+     ],
+     [
+      "justification",
+      "$(C)$ admet une branche parabolique de direction $(Ox)$ en $+\\infty$.",
+      "$f(x)\\to+\\infty$ et $\\frac{f(x)}x\\to0$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2011N-E4-1-4",
+   "num": "Partie 1 – 4-",
+   "points": 0.75,
+   "page": 3,
+   "stem": "Étudier les variations de la fonction $f$ sur chacun des intervalles $\\left[0,1\\right[$ et $\\left]1,+\\infty\\right[$, puis donner son tableau de variations.",
+   "official": {
+    "kind": "elements",
+    "text": "Calcul de $f'(x)$ — 0,25 pt<br>Variations de $f$ — 0,25 pt<br>Tableau de variations de $f$ — 0,25 pt"
+   },
+   "themes": [
+    "Étude de fonction"
+   ],
+   "short": "Variations de $f$",
+   "think": "$f$ est un quotient. Le dénominateur de $f'$ est un carré : que faut-il étudier ?",
+   "help": {
+    "hints": [
+     "Écris $u=x$ et $v=\\ln x$ avec leurs dérivées.",
+     "Compare $\\ln x$ à $1$."
+    ],
+    "steps": [
+     [
+      "Applique la formule du quotient et simplifie.",
+      "Que devient $x\\cdot\\frac1x$ ?",
+      "$1$."
+     ],
+     [
+      "Étudie le signe du numérateur sur chacun des deux intervalles de l'énoncé.",
+      "Pourquoi séparer les deux intervalles ?",
+      "Parce que $f$ n'est pas définie en $1$."
+     ]
+    ],
+    "skill": "oper"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "valeur",
+     "goal": "Dériver",
+     "q": "Calcule $f'(x)$ sur ta feuille, puis donne $f'\\left(e^2\\right)$.",
+     "v": 0.25,
+     "show": "$\\frac14$",
+     "traps": [
+      [
+       -0.25,
+       "quotient"
+      ],
+      [
+       0.5,
+       "quotient"
+      ],
+      [
+       7.3890560989306495,
+       "quotient"
+      ]
+     ],
+     "err": "quotient",
+     "ok": "$f'(x)=\\dfrac{\\ln x-1}{(\\ln x)^2}$ et $\\ln\\left(e^2\\right)=2$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Lire les variations",
+     "q": "Comment varie $f$ ?",
+     "o": [
+      {
+       "t": "Décroissante sur $[0,1[$, décroissante sur $]1,e]$, croissante sur $[e,+\\infty[$",
+       "ok": true
+      },
+      {
+       "t": "Croissante sur $[0,1[$, décroissante sur $]1,e]$, croissante sur $[e,+\\infty[$",
+       "err": "signezero"
+      },
+      {
+       "t": "Décroissante sur $[0,1[$, croissante sur $]1,+\\infty[$",
+       "err": "egalx"
+      }
+     ],
+     "ok": "$f'(x)$ a le signe de $\\ln x-1$, qui s'annule en $e$.",
+     "why": {
+      "q": "Pourquoi ne pas écrire « $f$ est décroissante sur $[0,1[\\,\\cup\\,]1,e]$ » ?",
+      "o": [
+       {
+        "t": "Car $f(0{,}5)\\lt0\\lt f(2)$, alors que $0{,}5\\lt2$",
+        "ok": true
+       },
+       {
+        "t": "Car $f'$ change de signe en $1$",
+        "err": "signezero"
+       },
+       {
+        "t": "C’est la même chose, on peut l’écrire",
+        "err": "union"
+       }
+      ],
+      "ok": "On donne les variations intervalle par intervalle."
+     }
+    }
+   ],
+   "final": {
+    "q": "Quel est le minimum de $f$ sur $\\left]1,+\\infty\\right[$ ? (à $10^{-2}$ près)",
+    "v": 2.718281828459045,
+    "show": "$f(e)=e\\approx2{,}72$",
+    "traps": [
+     [
+      1,
+      "egalx"
+     ],
+     [
+      0,
+      "egalx"
+     ],
+     [
+      0.36787944117144233,
+      "lnpuis"
+     ]
+    ],
+    "err": "egalx",
+    "ok": "$f(e)=\\dfrac e{\\ln e}=e$."
+   },
+   "crit": [
+    "J'ai calculé $f'(x)$.",
+    "J'ai résolu $\\ln x\\gt1$.",
+    "Mon tableau a une double barre en $1$."
+   ],
+   "correction": {
+    "idea": "$f'$ a le signe de $\\ln x-1$.",
+    "lines": [
+     [
+      "calcul",
+      "Pour $x\\in D$, $x\\neq0$ : $f'(x)=\\dfrac{\\ln x-x\\cdot\\frac1x}{(\\ln x)^2}=\\dfrac{\\ln x-1}{(\\ln x)^2}$",
+      "Dérivée d’un quotient."
+     ],
+     [
+      "justification",
+      "$\\ln x-1\\lt0$ sur $\\left]0,1\\right[$ et sur $\\left]1,e\\right[$ ; $\\ln x-1\\gt0$ sur $\\left]e,+\\infty\\right[$.",
+      "$\\ln$ est strictement croissante et $\\ln e=1$."
+     ],
+     [
+      "justification",
+      "$f$ est strictement décroissante sur $\\left[0,1\\right[$ et sur $\\left]1,e\\right]$, strictement croissante sur $\\left[e,+\\infty\\right[$.",
+      "$f$ est continue en $0$ à droite, car elle y est dérivable à droite."
+     ],
+     [
+      "calcul",
+      "Tableau : $f(0)=0$, limites $-\\infty$ et $+\\infty$ de part et d'autre de $1$, minimum $f(e)=e$, limite $+\\infty$.",
+      "Question 3."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2011N-E4-1-5",
+   "num": "Partie 1 – 5-",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Montrer que la courbe $(C)$ admet un point d'inflexion dont on déterminera le couple de coordonnées.",
+   "official": {
+    "kind": "elements",
+    "text": "Couple de coordonnées du point d'inflexion $\\left(e^2;\\dfrac{e^2}{2}\\right)$ — 0,5 pt"
+   },
+   "themes": [
+    "Dérivée seconde",
+    "Point d'inflexion"
+   ],
+   "short": "Point d'inflexion",
+   "think": "Quelle dérivée renseigne sur la concavité ? Quelle condition exacte faut-il vérifier ?",
+   "help": {
+    "hints": [
+     "Écris $f'(x)=\\frac1{\\ln x}-\\frac1{(\\ln x)^2}$ avant de dériver encore.",
+     "Pose $t=\\ln x$ pour étudier le signe."
+    ],
+    "steps": [
+     [
+      "Dérive chaque terme, puis réduis au même dénominateur.",
+      "Quel est le dénominateur commun ?",
+      "$x(\\ln x)^3$."
+     ],
+     [
+      "Fais un tableau de signes sur $D$ sans oublier que $\\ln x$ peut être négatif.",
+      "Le point d'abscisse $1$ compte-t-il ?",
+      "Regarde s'il est dans $D$."
+     ]
+    ],
+    "skill": "inflexion"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Choisir le critère",
+     "q": "Que faut-il montrer ?",
+     "o": [
+      {
+       "t": "$f''$ s'annule en changeant de signe",
+       "ok": true
+      },
+      {
+       "t": "$f''$ s'annule",
+       "err": "inflsigne"
+      },
+      {
+       "t": "$f'$ s'annule en changeant de signe",
+       "err": "inflsigne"
+      }
+     ],
+     "ok": "Le changement de signe traduit le changement de concavité."
+    },
+    {
+     "id": "s2",
+     "type": "valeur",
+     "goal": "Dériver deux fois",
+     "q": "On trouve $f''(x)=\\dfrac{k-\\ln x}{x(\\ln x)^3}$. Que vaut $k$ ?",
+     "v": 2,
+     "show": "$k=2$",
+     "traps": [
+      [
+       -2,
+       "second"
+      ],
+      [
+       1,
+       "second"
+      ],
+      [
+       0,
+       "second"
+      ]
+     ],
+     "err": "second",
+     "ok": "$f''(x)=\\dfrac1x\\left(-\\dfrac1{(\\ln x)^2}+\\dfrac2{(\\ln x)^3}\\right)$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Vérifier le domaine",
+     "q": "$f''$ change aussi de signe autour de $1$. Pourquoi n'y a-t-il qu'un seul point d'inflexion ?",
+     "o": [
+      {
+       "t": "Car $1\\notin D$ : il n'y a pas de point de $(C)$ d'abscisse $1$",
+       "ok": true
+      },
+      {
+       "t": "Car $f''(1)\\neq0$",
+       "err": "horsdom"
+      },
+      {
+       "t": "Car $f$ est décroissante autour de $1$",
+       "err": "inflsigne"
+      }
+     ],
+     "ok": "Il reste l'abscisse où $\\ln x=2$."
+    }
+   ],
+   "final": {
+    "q": "Quelle est l'ordonnée du point d'inflexion ? (à $10^{-2}$ près)",
+    "v": 3.6945280494653248,
+    "show": "$\\dfrac{e^2}2\\approx3{,}69$",
+    "traps": [
+     [
+      7.3890560989306495,
+      "egalx"
+     ],
+     [
+      2,
+      "egalx"
+     ],
+     [
+      2.718281828459045,
+      "egalx"
+     ]
+    ],
+    "err": "egalx",
+    "ok": "$\\ln x=2$ donne $x=e^2$ et $f\\left(e^2\\right)=\\dfrac{e^2}2$."
+   },
+   "crit": [
+    "J'ai calculé $f''(x)$ et je l'ai réduit.",
+    "J'ai vérifié le changement de signe en $e^2$.",
+    "J’ai donné les deux coordonnées."
+   ],
+   "correction": {
+    "idea": "Chercher où $f''$ s'annule en changeant de signe, dans $D$.",
+    "lines": [
+     [
+      "calcul",
+      "$f'(x)=\\dfrac1{\\ln x}-\\dfrac1{(\\ln x)^2}$, donc $f''(x)=\\dfrac1x\\left(-\\dfrac1{(\\ln x)^2}+\\dfrac2{(\\ln x)^3}\\right)=\\dfrac{2-\\ln x}{x(\\ln x)^3}$",
+      "$\\left(\\frac1u\\right)'=-\\frac{u'}{u^2}$ et $\\left(\\frac1{u^2}\\right)'=-\\frac{2u'}{u^3}$, avec $u=\\ln x$."
+     ],
+     [
+      "justification",
+      "$f''\\gt0$ sur $\\left]1,e^2\\right[$ et $f''\\lt0$ sur $\\left]e^2,+\\infty\\right[$ ; sur $\\left]0,1\\right[$, $f''\\lt0$ et ne s'annule pas.",
+      "Signes de $2-\\ln x$ et de $(\\ln x)^3$."
+     ],
+     [
+      "justification",
+      "Le seul point d'inflexion est $\\left(e^2,\\dfrac{e^2}2\\right)$.",
+      "$f''$ s'annule en changeant de signe, et $e^2\\in D$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2011N-E4-1-6",
+   "num": "Partie 1 – 6-",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Construire la courbe $(C)$.",
+   "official": {
+    "kind": "elements",
+    "text": "Construction de la courbe — 0,5 pt"
+   },
+   "themes": [
+    "Courbe"
+   ],
+   "short": "Construire $(C)$",
+   "think": "La courbe a deux morceaux. Fais la liste de ce que tu sais sur chacun.",
+   "help": {
+    "hints": [
+     "Trace d'abord la droite qui sépare les deux morceaux.",
+     "Sur $]0,1[$, regarde le signe de $f(x)$."
+    ],
+    "steps": [
+     [
+      "Place le point de départ et sa demi-tangente, puis suis les variations vers $1^-$.",
+      "La courbe monte-t-elle ou descend-elle ?",
+      "Relis le tableau de variations."
+     ],
+     [
+      "À droite de $1$, place le minimum et le point d'inflexion.",
+      "Que change la courbe après le point d'inflexion ?",
+      "Sa concavité."
+     ]
+    ],
+    "skill": "asym"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Morceau de gauche",
+     "q": "Comment est $(C)$ sur $[0,1[$ ?",
+     "o": [
+      {
+       "t": "Elle part de $O$ à l'horizontale, puis descend le long de $x=1$",
+       "ok": true
+      },
+      {
+       "t": "Elle part de $O$ et monte le long de $x=1$",
+       "err": "signezero"
+      },
+      {
+       "t": "Elle part de $O$ à la verticale, puis descend",
+       "err": "demihor"
+      }
+     ],
+     "ok": "$f_d'(0)=0$, et $f(x)\\lt0$ sur $]0,1[$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Morceau de droite",
+     "q": "Que places-tu à droite de $1$ avant de tracer ?",
+     "o": [
+      {
+       "t": "Le minimum $(e,e)$ avec sa tangente horizontale, et le point $\\left(e^2,\\frac{e^2}2\\right)$",
+       "ok": true
+      },
+      {
+       "t": "Deux ou trois points calculés au hasard",
+       "err": "trace"
+      },
+      {
+       "t": "Le minimum $(1,e)$ et l'asymptote $y=0$",
+       "err": "parabole"
+      }
+     ],
+     "ok": "La courbe descend, remonte, puis s’aplatit."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Aller vers $+\\infty$",
+     "q": "Que fait $(C)$ quand $x\\to+\\infty$ ?",
+     "o": [
+      {
+       "t": "Elle monte sans limite, de plus en plus à plat",
+       "ok": true
+      },
+      {
+       "t": "Elle se rapproche d'une droite horizontale",
+       "err": "parabole"
+      },
+      {
+       "t": "Elle monte de plus en plus vite",
+       "err": "parabole"
+      }
+     ],
+     "ok": "Branche parabolique de direction $(Ox)$."
+    }
+   ],
+   "final": {
+    "q": "Contrôle ton dessin : à part $O$, en quelle abscisse $(C)$ coupe-t-elle la droite $y=x$ ? (à $10^{-2}$ près)",
+    "v": 2.718281828459045,
+    "show": "$x=e\\approx2{,}72$",
+    "traps": [
+     [
+      1,
+      "egalx"
+     ],
+     [
+      7.3890560989306495,
+      "egalx"
+     ],
+     [
+      0,
+      "egalx"
+     ]
+    ],
+    "err": "egalx",
+    "ok": "$\\dfrac x{\\ln x}=x$ donne $\\ln x=1$ : c'est le minimum $(e,e)$."
+   },
+   "crit": [
+    "J'ai tracé l'asymptote $x=1$.",
+    "Le morceau de gauche est sous l'axe des abscisses.",
+    "J'ai placé $(e,e)$ et le point d'inflexion."
+   ],
+   "correction": {
+    "idea": "Deux morceaux séparés par l’asymptote, chacun lu dans le tableau.",
+    "figure": {
+     "src": "data/fig/2011N.svg",
+     "alt": "Courbe de f : un morceau sous l’axe entre 0 et 1, un morceau à droite de x = 1 avec le minimum (e, e) et le point d’inflexion",
+     "w": 460,
+     "h": 502
+    },
+    "lines": [
+     [
+      "justification",
+      "Demi-tangente horizontale en $O$, puis $f(x)\\to-\\infty$ en $1^-$.",
+      "Questions 2 et 3."
+     ],
+     [
+      "justification",
+      "Asymptote $x=1$, minimum $(e,e)$ avec $e\\approx2{,}72$.",
+      "Questions 3 et 4."
+     ],
+     [
+      "justification",
+      "Inflexion en $\\left(e^2,\\frac{e^2}2\\right)\\approx(7{,}4\\,;\\,3{,}7)$, puis branche parabolique de direction $(Ox)$.",
+      "Questions 3 et 5."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2011N-E4-1-7",
+   "num": "Partie 1 – 7-",
+   "points": 0.5,
+   "page": 4,
+   "stem": "Montrer que si $n\\geq3$, alors l'équation $(E)$ admet exactement deux solutions $a_n$ et $b_n$ telles que : $1\\lt a_n\\lt e\\lt b_n$",
+   "official": {
+    "kind": "elements",
+    "text": "Existence et unicité de $a_n$, et $1\\lt a_n\\lt e$ — 0,25 pt<br>Existence et unicité de $b_n$, et $b_n\\gt e$ — 0,25 pt"
+   },
+   "themes": [
+    "Continuité (TVI)",
+    "Équation"
+   ],
+   "short": "Deux solutions $a_n$ et $b_n$",
+   "think": "Résoudre $(E)$, c'est chercher les antécédents de $n$ par $f$. Combien d'intervalles faut-il étudier ?",
+   "help": {
+    "hints": [
+     "Traite séparément $\\left]0,1\\right[$, $\\left]1,e\\right]$ et $\\left[e,+\\infty\\right[$.",
+     "Compare $n$ au minimum de $f$ à droite de $1$."
+    ],
+    "steps": [
+     [
+      "Vérifie à part $x=0$ et $x=1$, puis étudie $\\left]0,1\\right[$.",
+      "Quel est le signe de $f$ sur cet intervalle ?",
+      "Relis la courbe."
+     ],
+     [
+      "Sur chacun des deux autres intervalles, trouve l'image par $f$.",
+      "$n$ est-il dans ces images ?",
+      "Oui, grâce à l'hypothèse sur $n$."
+     ]
+    ],
+    "skill": "image"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Éliminer un intervalle",
+     "q": "Pourquoi n'y a-t-il aucune solution dans $\\left]0,1\\right[$ ?",
+     "o": [
+      {
+       "t": "Car $f(x)\\lt0$ et $n\\gt0$",
+       "ok": true
+      },
+      {
+       "t": "Car $f$ y est décroissante",
+       "err": "signezero"
+      },
+      {
+       "t": "Car $f$ n'y est pas définie",
+       "err": "horsdom"
+      }
+     ],
+     "ok": "Et $0$ et $1$ ne vérifient pas $e^x=x^n$ : $e^0\\neq0$ et $e^1\\neq1$."
+    },
+    {
+     "id": "s2",
+     "type": "hypotheses",
+     "goal": "Trouver $a_n$",
+     "q": "Coche ce qui donne une solution unique dans $\\left]1,e\\right]$, et seulement cela.",
+     "o": [
+      {
+       "t": "$f$ est continue sur $\\left]1,e\\right]$",
+       "need": true,
+       "err": "oublicont"
+      },
+      {
+       "t": "$f$ est strictement décroissante sur $\\left]1,e\\right]$",
+       "need": true,
+       "err": "unicite"
+      },
+      {
+       "t": "$n$ appartient à $f\\left(\\left]1,e\\right]\\right)=\\left[e,+\\infty\\right[$",
+       "need": true,
+       "err": "encadre"
+      },
+      {
+       "t": "$f$ change de signe sur $\\left]1,e\\right]$",
+       "err": "signes"
+      }
+     ],
+     "ok": "Même raisonnement sur $\\left[e,+\\infty\\right[$, où $f$ est strictement croissante : on trouve $b_n$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Utiliser $n\\geq3$",
+     "q": "Où sert l'hypothèse $n\\geq3$ ?",
+     "o": [
+      {
+       "t": "Elle donne $n\\gt e$, donc $n$ est atteint, et $a_n$ et $b_n$ sont différents de $e$",
+       "ok": true
+      },
+      {
+       "t": "Elle rend $f$ monotone",
+       "err": "roleN"
+      },
+      {
+       "t": "Elle assure que $x^n$ existe",
+       "err": "roleN"
+      }
+     ],
+     "ok": "Le minimum de $f$ sur $\\left]1,+\\infty\\right[$ est $f(e)=e\\approx2{,}72$."
+    }
+   ],
+   "final": {
+    "q": "Pour $n=3$ : calcule $f(1{,}8)$, $f(1{,}9)$ et $f(2)$. Quel est le plus petit de $1{,}8$, $1{,}9$, $2$ qui dépasse $a_3$ ?",
+    "v": 1.9,
+    "show": "$1{,}9$",
+    "traps": [
+     [
+      1.8,
+      "sensdec"
+     ],
+     [
+      2,
+      "sensdec"
+     ]
+    ],
+    "err": "sensdec",
+    "ok": "$f(1{,}8)\\approx3{,}06\\gt3$ et $f(1{,}9)\\approx2{,}96\\lt3$. Comme $f$ décroît, $1{,}8\\lt a_3\\lt1{,}9$."
+   },
+   "crit": [
+    "J'ai traité $\\left]0,1\\right[$ et les cas $x=0$ et $x=1$.",
+    "J'ai écrit continuité et stricte monotonie sur chaque intervalle.",
+    "J'ai utilisé $n\\geq3\\gt e$."
+   ],
+   "correction": {
+    "idea": "Chercher les antécédents de $n$ par $f$, intervalle par intervalle.",
+    "lines": [
+     [
+      "justification",
+      "$0$ et $1$ ne sont pas solutions. Pour les autres $x\\gt0$ : $(E)\\iff f(x)=n$.",
+      "$e^0=1\\neq0$, $e^1\\neq1$, et question 1."
+     ],
+     [
+      "justification",
+      "Sur $\\left]0,1\\right[$, $f(x)\\lt0\\lt n$ : aucune solution.",
+      "$\\ln x\\lt0$."
+     ],
+     [
+      "justification",
+      "Sur $\\left]1,e\\right]$, $f$ est continue, strictement décroissante, d'image $\\left[e,+\\infty\\right[$, et $n\\geq3\\gt e$ : il existe un unique $a_n$, et $1\\lt a_n\\lt e$.",
+      "$a_n\\neq e$ car $f(e)=e\\neq n$."
+     ],
+     [
+      "justification",
+      "Sur $\\left[e,+\\infty\\right[$, $f$ est continue, strictement croissante, d'image $\\left[e,+\\infty\\right[$ : il existe un unique $b_n$, et $b_n\\gt e$.",
+      "Même argument."
+     ]
+    ]
+   }
+  }
+ ]
+}
