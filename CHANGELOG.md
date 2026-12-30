@@ -2,6 +2,15 @@
 
 `node tools/release.js` adds the newest one here.
 
+## 1.8.0 (107), 2026-12-30
+
+Révision 90 minutes : la dernière ligne droite
+
+- Peu de temps avant le contrôle ? Un diagnostic rapide, puis seulement ce qui te manque, dans Pro in Analyse.
+- Choisis ton temps, de 15 à 180 minutes, et les leçons que tu as faites.
+- 84 questions du national : on va droit à la partie utile, avec le piège et la justification à ne pas oublier.
+- À la fin, une feuille Flash Final avec tes relations, tes erreurs et des phrases pour justifier.
+
 ## 1.7.0 (106), 2026-12-30
 
 Pro in Analyse : les examens nationaux, pas à pas
