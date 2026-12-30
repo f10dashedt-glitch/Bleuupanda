@@ -1,0 +1,1894 @@
+{
+ "v": 1,
+ "id": "2008R-E4-I",
+ "year": 2008,
+ "session": "rattrapage",
+ "exercise": "Exercice 4, partie I",
+ "code": "C: RS24",
+ "track": "2 Bac Sciences Mathématiques A et B",
+ "title": "Rolle, puis l’étude complète d’une fonction",
+ "sources": {
+  "subject": "Sujet officiel en arabe, pages 3 et 4. Traduction française non officielle, comparée au sujet.",
+  "correction": "Aucun corrigé officiel de cette session n’a été retrouvé. La correction affichée est rédigée par BleuPanda et vérifiée par le calcul."
+ },
+ "context": [
+  "$f$ est définie sur $I=\\left]-\\dfrac12,+\\infty\\right[$ par $f(x)=\\dfrac{\\ln(1+2x)}{x}$ si $x\\neq0$, et $f(0)=2$.",
+  "$(C)$ est la courbe de $f$ dans un repère orthonormé $\\left(O;\\vec i,\\vec j\\right)$."
+ ],
+ "skills": {},
+ "errors": {
+  "contdef": {
+   "type": "Définition de la continuité",
+   "skill": "contpt",
+   "cause": "Tu as peut-être oublié que la continuité compare deux nombres : la limite et $f(0)$.",
+   "diag": {
+    "q": "$g(2)=5$ et $\\lim\\limits_{x\\to2}g(x)=4$. $g$ est-elle continue en $2$ ?",
+    "o": [
+     {
+      "t": "Non",
+      "ok": true
+     },
+     {
+      "t": "Oui, car $g(2)$ existe",
+      "skill": "contpt"
+     },
+     {
+      "t": "Oui, car la limite existe",
+      "skill": "contpt"
+     }
+    ]
+   }
+  },
+  "limref": {
+   "type": "Limite usuelle mal ajustée",
+   "skill": "limln",
+   "cause": "Tu as peut-être appliqué la limite usuelle sans avoir le même $X$ dans $\\ln$ et au dénominateur.",
+   "diag": {
+    "q": "Quelle écriture est exacte ?",
+    "o": [
+     {
+      "t": "$\\dfrac{\\ln(1+3x)}{x}=3\\cdot\\dfrac{\\ln(1+3x)}{3x}$",
+      "ok": true
+     },
+     {
+      "t": "$\\dfrac{\\ln(1+3x)}{x}=\\dfrac{\\ln(1+3x)}{3x}$",
+      "skill": "limln"
+     },
+     {
+      "t": "$\\dfrac{\\ln(1+3x)}{x}=\\dfrac13\\cdot\\dfrac{\\ln(1+3x)}{3x}$",
+      "skill": "limln"
+     }
+    ]
+   }
+  },
+  "tvirolle": {
+   "type": "TVI pris pour Rolle",
+   "skill": "rolle",
+   "cause": "Tu as peut-être cherché un zéro de $h_a$. La formule demandée vient d'un zéro de sa dérivée.",
+   "diag": {
+    "q": "Quel théorème donne un zéro de la dérivée ?",
+    "o": [
+     {
+      "t": "Rolle",
+      "ok": true
+     },
+     {
+      "t": "Le TVI",
+      "skill": "tvi"
+     },
+     {
+      "t": "La convergence monotone",
+      "skill": "conv"
+     }
+    ]
+   }
+  },
+  "fonction": {
+   "type": "Mauvaise fonction",
+   "skill": "rolle",
+   "cause": "Tu as peut-être laissé de côté la fonction $h_a$, que l'énoncé a construite pour cette question.",
+   "diag": {
+    "q": "Pour appliquer Rolle à une fonction $g$ entre $0$ et $a$, quelle égalité faut-il ?",
+    "o": [
+     {
+      "t": "$g(0)=g(a)$",
+      "ok": true
+     },
+     {
+      "t": "$g(0)=a$",
+      "skill": "rolle"
+     },
+     {
+      "t": "$g'(0)=g'(a)$",
+      "skill": "rolle"
+     }
+    ]
+   }
+  },
+  "egalbornes": {
+   "type": "Hypothèse oubliée : l’égalité aux bornes",
+   "skill": "rolle",
+   "cause": "Tu as peut-être gardé les hypothèses du TAF. Rolle en demande une de plus.",
+   "diag": {
+    "q": "Quelle hypothèse Rolle ajoute-t-il au TAF ?",
+    "o": [
+     {
+      "t": "$g(a)=g(b)$",
+      "ok": true
+     },
+     {
+      "t": "$g(a)g(b)\\lt0$",
+      "skill": "tvi"
+     },
+     {
+      "t": "$g$ est croissante",
+      "skill": "rolle"
+     }
+    ]
+   }
+  },
+  "signea": {
+   "type": "Hypothèse en trop",
+   "skill": "rolle",
+   "cause": "Tu as peut-être supposé $a\\gt0$. Or $a$ peut être dans $\\left]-\\frac12,0\\right[$.",
+   "diag": {
+    "q": "Si $a\\lt0$, sur quel intervalle travaille-t-on ?",
+    "o": [
+     {
+      "t": "$[a,0]$",
+      "ok": true
+     },
+     {
+      "t": "$[0,a]$",
+      "skill": "rolle"
+     },
+     {
+      "t": "Aucun, la question n’a plus de sens",
+      "skill": "rolle"
+     }
+    ]
+   }
+  },
+  "simplif": {
+   "type": "Simplification mal placée",
+   "skill": "rolle",
+   "cause": "Tu as peut-être divisé trop tôt, ou sans vérifier que le diviseur n'est pas nul.",
+   "diag": {
+    "q": "Pourquoi peut-on diviser par $b$ ?",
+    "o": [
+     {
+      "t": "$b$ est strictement entre $0$ et $a$, donc $b\\neq0$",
+      "ok": true
+     },
+     {
+      "t": "$b$ est toujours positif",
+      "skill": "rolle"
+     },
+     {
+      "t": "$b=a$ et $a\\neq0$",
+      "skill": "rolle"
+     }
+    ]
+   }
+  },
+  "taux": {
+   "type": "Taux d’accroissement mal écrit",
+   "skill": "nombre",
+   "cause": "Tu as peut-être oublié $f(0)=2$, ou mélangé abscisses et ordonnées.",
+   "diag": {
+    "q": "Dans le taux d'accroissement en $0$, que retranche-t-on au numérateur ?",
+    "o": [
+     {
+      "t": "$f(0)$",
+      "ok": true
+     },
+     {
+      "t": "$0$",
+      "skill": "nombre"
+     },
+     {
+      "t": "$f'(0)$",
+      "skill": "nombre"
+     }
+    ]
+   }
+  },
+  "formule": {
+   "type": "Formule utilisée en dehors de son domaine",
+   "skill": "nombre",
+   "cause": "Tu as peut-être voulu remplacer $x$ par $0$ dans $f'(x)$. Cette formule n'existe que pour $x\\neq0$.",
+   "diag": {
+    "q": "$f(x)=\\frac{\\ln(1+2x)}x$ est-elle valable en $x=0$ ?",
+    "o": [
+     {
+      "t": "Non, on divise par zéro",
+      "ok": true
+     },
+     {
+      "t": "Oui",
+      "skill": "nombre"
+     },
+     {
+      "t": "Oui, car $f$ est continue en $0$",
+      "skill": "contpt"
+     }
+    ]
+   }
+  },
+  "bdepend": {
+   "type": "Statut du nombre b",
+   "skill": "squeeze",
+   "cause": "Tu as peut-être oublié que $b$ dépend de $a$ et reste coincé entre $0$ et $a$.",
+   "diag": {
+    "q": "$b$ est toujours entre $0$ et $a$, et $a\\to0$. Que fait $b$ ?",
+    "o": [
+     {
+      "t": "$b\\to0$",
+      "ok": true
+     },
+     {
+      "t": "$b$ ne bouge pas",
+      "skill": "squeeze"
+     },
+     {
+      "t": "On ne peut rien dire",
+      "skill": "squeeze"
+     }
+    ]
+   }
+  },
+  "quotient": {
+   "type": "Dérivée d’un quotient",
+   "skill": "oper",
+   "cause": "Tu as peut-être échangé les deux termes du numérateur, ou choisi la mauvaise ligne à contrôler.",
+   "diag": {
+    "q": "Le numérateur de $\\left(\\dfrac uv\\right)'$ est :",
+    "o": [
+     {
+      "t": "$u'v-uv'$",
+      "ok": true
+     },
+     {
+      "t": "$uv'-u'v$",
+      "skill": "oper"
+     },
+     {
+      "t": "$u'v+uv'$",
+      "skill": "oper"
+     }
+    ]
+   }
+  },
+  "local": {
+   "type": "Point confondu avec intervalle",
+   "skill": "nombre",
+   "cause": "Tu as peut-être utilisé le résultat en $0$ pour parler des autres points.",
+   "diag": {
+    "q": "$g$ est dérivable en $0$. Est-elle forcément dérivable en $1$ ?",
+    "o": [
+     {
+      "t": "Non",
+      "ok": true
+     },
+     {
+      "t": "Oui",
+      "skill": "nombre"
+     },
+     {
+      "t": "Oui, si $g$ est continue",
+      "skill": "hyp"
+     }
+    ]
+   }
+  },
+  "produit": {
+   "type": "Dérivée d’un produit",
+   "skill": "oper",
+   "cause": "Tu as peut-être oublié un des deux termes en dérivant $(1+2x)\\ln(1+2x)$.",
+   "diag": {
+    "q": "Que vaut $(x\\ln x)'$ ?",
+    "o": [
+     {
+      "t": "$\\ln x+1$",
+      "ok": true
+     },
+     {
+      "t": "$\\ln x$",
+      "skill": "oper"
+     },
+     {
+      "t": "$\\dfrac1x$",
+      "skill": "oper"
+     }
+    ]
+   }
+  },
+  "signeln": {
+   "type": "Signe de $\\ln$",
+   "skill": "lncomp",
+   "cause": "Tu as peut-être oublié que $\\ln(1+2x)$ est négatif quand $x\\lt0$.",
+   "diag": {
+    "q": "Quel est le signe de $\\ln(0{,}5)$ ?",
+    "o": [
+     {
+      "t": "Négatif",
+      "ok": true
+     },
+     {
+      "t": "Positif",
+      "skill": "lncomp"
+     },
+     {
+      "t": "Ce nombre n’existe pas",
+      "skill": "lncomp"
+     }
+    ]
+   }
+  },
+  "signex2": {
+   "type": "Signe d’un produit de facteurs",
+   "skill": "mono",
+   "cause": "Tu as peut-être regardé le signe de $x$ alors que le facteur est $x^2$.",
+   "diag": {
+    "q": "$x\\lt0$. Quel est le signe de $x^2$ ?",
+    "o": [
+     {
+      "t": "Positif",
+      "ok": true
+     },
+     {
+      "t": "Négatif",
+      "skill": "mono"
+     },
+     {
+      "t": "Cela dépend de $x$",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "gvar": {
+   "type": "Variations et signe confondus",
+   "skill": "mono",
+   "cause": "Tu as peut-être utilisé les variations de $g$. Dans $f'(x)$, c'est le signe de $g(x)$ qui compte.",
+   "diag": {
+    "q": "$f'(x)=g(x)$ et $g$ est décroissante, toujours positive. Comment varie $f$ ?",
+    "o": [
+     {
+      "t": "Elle est croissante",
+      "ok": true
+     },
+     {
+      "t": "Elle est décroissante",
+      "skill": "mono"
+     },
+     {
+      "t": "On ne peut pas savoir",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "union": {
+   "type": "Réunion d’intervalles",
+   "skill": "mono",
+   "cause": "Tu as peut-être conclu sur $I$ à partir de deux intervalles séparés. Il faut un argument en $0$.",
+   "diag": {
+    "q": "$x\\mapsto\\frac1x$ a une dérivée négative sur $\\mathbb R^*$. Est-elle décroissante sur $\\mathbb R^*$ ?",
+    "o": [
+     {
+      "t": "Non : $-1\\lt1$ et $\\frac1{-1}\\lt\\frac11$",
+      "ok": true
+     },
+     {
+      "t": "Oui, car sa dérivée est négative",
+      "skill": "mono"
+     },
+     {
+      "t": "Non, elle est croissante",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "antimono": {
+   "type": "Extremum mal placé",
+   "skill": "mono",
+   "cause": "Tu as peut-être oublié le sens de variation.",
+   "diag": {
+    "q": "$f$ est décroissante sur $[0,2]$. Où est son maximum ?",
+    "o": [
+     {
+      "t": "En $0$",
+      "ok": true
+     },
+     {
+      "t": "En $2$",
+      "skill": "mono"
+     },
+     {
+      "t": "En $1$",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "limsigne": {
+   "type": "Signe d’une limite infinie",
+   "skill": "limop",
+   "cause": "Tu as peut-être regardé $\\ln(1+2x)$ seul. Il est divisé par un nombre proche de $-\\frac12$.",
+   "diag": {
+    "q": "Un nombre très grand négatif, divisé par $-\\frac12$, donne :",
+    "o": [
+     {
+      "t": "Un nombre très grand positif",
+      "ok": true
+     },
+     {
+      "t": "Un nombre très grand négatif",
+      "skill": "limop"
+     },
+     {
+      "t": "Un nombre proche de $0$",
+      "skill": "limop"
+     }
+    ]
+   }
+  },
+  "axes": {
+   "type": "Asymptote mal lue",
+   "skill": "asym",
+   "cause": "Tu as peut-être échangé abscisse et ordonnée.",
+   "diag": {
+    "q": "$\\lim\\limits_{x\\to a}g(x)=+\\infty$. Quelle droite est asymptote ?",
+    "o": [
+     {
+      "t": "$x=a$",
+      "ok": true
+     },
+     {
+      "t": "$y=a$",
+      "skill": "asym"
+     },
+     {
+      "t": "$y=x+a$",
+      "skill": "asym"
+     }
+    ]
+   }
+  },
+  "exposant": {
+   "type": "Comparaison insuffisante",
+   "skill": "lncomp",
+   "cause": "Tu as peut-être comparé $5$ au mauvais nombre. $\\dfrac{\\ln5}2\\lt1$ veut dire $\\ln5\\lt2$.",
+   "diag": {
+    "q": "Quel nombre a pour logarithme $2$ ?",
+    "o": [
+     {
+      "t": "$e^2$",
+      "ok": true
+     },
+     {
+      "t": "$2e$",
+      "skill": "lncomp"
+     },
+     {
+      "t": "$2$",
+      "skill": "lncomp"
+     }
+    ]
+   }
+  },
+  "moitie": {
+   "type": "Mauvaise moitié",
+   "skill": "tvi",
+   "cause": "Tu as peut-être gardé la moitié où $f(x)-1$ ne change pas de signe.",
+   "diag": {
+    "q": "$f$ décroît, $f(1)\\gt1$ et $f(1{,}5)\\lt1$. Où est la solution de $f(x)=1$ ?",
+    "o": [
+     {
+      "t": "Entre $1$ et $1{,}5$",
+      "ok": true
+     },
+     {
+      "t": "Après $1{,}5$",
+      "skill": "tvi"
+     },
+     {
+      "t": "En $1{,}25$ exactement",
+      "skill": "tvi"
+     }
+    ]
+   }
+  },
+  "trace": {
+   "type": "Tracé sans repères",
+   "skill": "asym",
+   "cause": "Tu as peut-être voulu relier des points. Les limites et la tangente disent comment la courbe se comporte entre eux.",
+   "diag": {
+    "q": "Une courbe passe par $(0,2)$ et $(1,1)$. Ces deux points suffisent-ils à la tracer ?",
+    "o": [
+     {
+      "t": "Non, il manque les limites, les variations et les tangentes",
+      "ok": true
+     },
+     {
+      "t": "Oui, on les relie",
+      "skill": "asym"
+     },
+     {
+      "t": "Oui, si la fonction est continue",
+      "skill": "contpt"
+     }
+    ]
+   }
+  },
+  "pente": {
+   "type": "Pente mal lue",
+   "skill": "nombre",
+   "cause": "Tu as peut-être oublié le signe de $f'(0)=-2$.",
+   "diag": {
+    "q": "Une droite de pente $-2$ : quand $x$ augmente de $1$, $y$",
+    "o": [
+     {
+      "t": "diminue de $2$",
+      "ok": true
+     },
+     {
+      "t": "augmente de $2$",
+      "skill": "nombre"
+     },
+     {
+      "t": "ne change pas",
+      "skill": "nombre"
+     }
+    ]
+   }
+  }
+ },
+ "ai": {
+  "beforeTry": "indice",
+  "afterTry": "explication",
+  "afterCorrection": "complet",
+  "never": [
+   "donner la réponse d’une question suivante",
+   "donner la réponse finale avant l’essai de l’élève"
+  ]
+ },
+ "questions": [
+  {
+   "id": "2008R-E4-I-1",
+   "num": "I – 1)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Montrer que la fonction $f$ est continue en zéro.",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Continuité",
+    "Limites"
+   ],
+   "short": "Continuité en $0$",
+   "think": "Traduis « $f$ est continue en $0$ » par une égalité.",
+   "help": {
+    "hints": [
+     "Compare une limite et une valeur.",
+     "Pense à la limite usuelle $\\frac{\\ln(1+X)}X$ en $0$."
+    ],
+    "steps": [
+     [
+      "Écris la limite à calculer et le nombre auquel tu la compares.",
+      "Quel nombre est donné par l'énoncé ?",
+      "La valeur de $f$ en $0$."
+     ],
+     [
+      "Fais apparaître le même $X$ dans $\\ln$ et au dénominateur.",
+      "Quel $X$ choisis-tu ?",
+      "Ce qui est ajouté à $1$ dans $\\ln$."
+     ]
+    ],
+    "skill": "limln"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Traduire la question",
+     "q": "Que veut dire « $f$ est continue en $0$ » ?",
+     "o": [
+      {
+       "t": "$\\lim\\limits_{x\\to0}\\dfrac{\\ln(1+2x)}x=2$",
+       "ok": true
+      },
+      {
+       "t": "$f(0)$ existe",
+       "err": "contdef"
+      },
+      {
+       "t": "$\\lim\\limits_{x\\to0}\\dfrac{\\ln(1+2x)}x=0$",
+       "err": "contdef"
+      },
+      {
+       "t": "$f$ est dérivable sur $I\\setminus\\{0\\}$",
+       "err": "local"
+      }
+     ],
+     "ok": "La limite en $0$ doit être égale à $f(0)=2$."
+    },
+    {
+     "id": "s2",
+     "type": "valeur",
+     "goal": "Se ramener à la limite usuelle",
+     "q": "On pose $X=2x$. Trouve le nombre $k$ tel que $\\dfrac{\\ln(1+2x)}x=k\\cdot\\dfrac{\\ln(1+X)}X$.",
+     "v": 2,
+     "show": "$k=2$",
+     "traps": [
+      [
+       0.5,
+       "limref"
+      ],
+      [
+       1,
+       "limref"
+      ]
+     ],
+     "err": "limref",
+     "ok": "$x=\\dfrac X2$, donc diviser par $x$ revient à multiplier par $2$ et diviser par $X$."
+    }
+   ],
+   "final": {
+    "q": "Même méthode : calcule $\\lim\\limits_{x\\to0}\\dfrac{\\ln(1+5x)}{3x}$.",
+    "v": 1.6666666666666667,
+    "show": "$\\frac53$",
+    "traps": [
+     [
+      5,
+      "limref"
+     ],
+     [
+      0.3333333333333333,
+      "limref"
+     ],
+     [
+      0.6,
+      "limref"
+     ],
+     [
+      1,
+      "limref"
+     ]
+    ],
+    "err": "limref",
+    "ok": "$\\dfrac{\\ln(1+5x)}{3x}=\\dfrac53\\cdot\\dfrac{\\ln(1+5x)}{5x}\\to\\dfrac53$."
+   },
+   "crit": [
+    "J'ai comparé la limite à $f(0)$.",
+    "J'ai fait apparaître $\\frac{\\ln(1+X)}X$.",
+    "J’ai écrit la conclusion."
+   ],
+   "correction": {
+    "idea": "Comparer la limite en $0$ à la valeur donnée $f(0)=2$.",
+    "lines": [
+     [
+      "calcul",
+      "Pour $x\\neq0$ : $f(x)=2\\cdot\\dfrac{\\ln(1+2x)}{2x}$",
+      "On met le même $X=2x$ partout."
+     ],
+     [
+      "calcul",
+      "$\\lim\\limits_{x\\to0}f(x)=2\\times1=2$",
+      "$\\lim\\limits_{X\\to0}\\dfrac{\\ln(1+X)}X=1$."
+     ],
+     [
+      "justification",
+      "$\\lim\\limits_{x\\to0}f(x)=f(0)$, donc $f$ est continue en $0$.",
+      "Définition de la continuité en un point."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2008R-E4-I-2a",
+   "num": "I – 2) a)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Calculer $h_a(a)$ et $h_a(0)$, puis en déduire qu'il existe un réel $b$ compris entre $0$ et $a$ tel que : $\\displaystyle \\frac{\\ln(1+2a)-2a}{a^2}=\\frac{-2}{1+2b}$",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Théorème de Rolle"
+   ],
+   "short": "Appliquer le théorème de Rolle",
+   "before": "Pour tout réel non nul $a$ de $I$, on définit $h_a$ sur $I$ par $h_a(x)=\\left(\\ln(1+2a)-2a\\right)x^2-\\left(\\ln(1+2x)-2x\\right)a^2$.",
+   "think": "« En déduire » : à quoi servent les valeurs $h_a(0)$ et $h_a(a)$ ? Dans $h_a$, $a$ est fixé et $x$ varie.",
+   "help": {
+    "hints": [
+     "Compare $h_a(0)$ et $h_a(a)$. Quel théorème commence ainsi ?",
+     "La formule cherchée contient $\\frac{2}{1+2b}$ : cela ressemble à une dérivée de $\\ln(1+2x)$."
+    ],
+    "steps": [
+     [
+      "Écris les trois hypothèses du théorème sur l'intervalle d'extrémités $0$ et $a$.",
+      "$a$ est-il forcément positif ?",
+      "Non, il est seulement dans $I$ et non nul."
+     ],
+     [
+      "Dérive $h_a$ par rapport à $x$, écris que cette dérivée s'annule en $b$, puis isole.",
+      "Que représente $\\ln(1+2a)-2a$ quand on dérive ?",
+      "Une constante."
+     ]
+    ],
+    "skill": "rolle"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "valeur",
+     "goal": "Calculer aux deux bornes",
+     "q": "Calcule $h_a(a)$ et $h_a(0)$. Que vaut $h_a(a)-h_a(0)$ ?",
+     "v": 0,
+     "show": "$h_a(a)-h_a(0)=0$",
+     "traps": [],
+     "err": "fonction",
+     "ok": "$h_a(a)=0$ car les deux termes sont opposés, et $h_a(0)=0$ car $\\ln1=0$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Choisir le théorème",
+     "q": "Quel théorème appliquer, et à quelle fonction ?",
+     "o": [
+      {
+       "t": "Rolle, à $h_a$, entre $0$ et $a$",
+       "ok": true
+      },
+      {
+       "t": "Le TVI, à $h_a$, entre $0$ et $a$",
+       "err": "tvirolle"
+      },
+      {
+       "t": "Rolle, à $f$, entre $0$ et $a$",
+       "err": "fonction"
+      },
+      {
+       "t": "Le TAF, à $f$, entre $0$ et $a$",
+       "err": "fonction"
+      }
+     ],
+     "ok": "Rolle donne un point où $h_a'$ s'annule.",
+     "why": {
+      "q": "Qu’est-ce qui le montre ?",
+      "o": [
+       {
+        "t": "$h_a(0)=h_a(a)$",
+        "ok": true
+       },
+       {
+        "t": "$h_a$ change de signe entre $0$ et $a$",
+        "err": "tvirolle"
+       },
+       {
+        "t": "$h_a(0)=0$ suffit",
+        "err": "egalbornes"
+       }
+      ],
+      "ok": "L’égalité aux deux extrémités est la signature de Rolle."
+     }
+    },
+    {
+     "id": "s3",
+     "type": "hypotheses",
+     "goal": "Écrire les hypothèses",
+     "q": "Coche les hypothèses de Rolle, et seulement elles.",
+     "o": [
+      {
+       "t": "$h_a$ est continue sur le segment d'extrémités $0$ et $a$",
+       "need": true,
+       "err": "oublicont"
+      },
+      {
+       "t": "$h_a$ est dérivable strictement entre $0$ et $a$",
+       "need": true,
+       "err": "derivable"
+      },
+      {
+       "t": "$h_a(0)=h_a(a)$",
+       "need": true,
+       "err": "egalbornes"
+      },
+      {
+       "t": "$a\\gt0$",
+       "err": "signea"
+      }
+     ],
+     "ok": "Le théorème marche aussi pour $a\\lt0$, sur $[a,0]$."
+    },
+    {
+     "id": "s4",
+     "type": "ordre",
+     "goal": "Aller jusqu’à la formule",
+     "q": "Remets les étapes dans l’ordre.",
+     "items": [
+      "Il existe $b$ strictement entre $0$ et $a$ tel que $h_a'(b)=0$.",
+      "$2b\\left(\\ln(1+2a)-2a\\right)+\\dfrac{4b\\,a^2}{1+2b}=0$",
+      "On divise par $2b\\neq0$ : $\\ln(1+2a)-2a=\\dfrac{-2a^2}{1+2b}$",
+      "On divise par $a^2\\neq0$ : $\\dfrac{\\ln(1+2a)-2a}{a^2}=\\dfrac{-2}{1+2b}$"
+     ],
+     "err": "simplif",
+     "ok": "$b\\neq0$ parce que Rolle le place strictement entre $0$ et $a$."
+    }
+   ],
+   "final": {
+    "q": "Prends $a=1$ dans la formule. Trouve $b$ et arrondis à $10^{-2}$.",
+    "v": 0.609400524800144,
+    "show": "$b\\approx0{,}61$",
+    "traps": [
+     [
+      0.5,
+      "quelconque"
+     ],
+     [
+      1.109400524800144,
+      "simplif"
+     ]
+    ],
+    "err": "simplif",
+    "ok": "$\\ln3-2=\\dfrac{-2}{1+2b}$ donne $b=\\dfrac1{2-\\ln3}-\\dfrac12\\approx0{,}61$. Il est bien entre $0$ et $1$, sans être le milieu."
+   },
+   "crit": [
+    "J'ai calculé $h_a(0)$ et $h_a(a)$.",
+    "J’ai écrit les trois hypothèses de Rolle.",
+    "J'ai justifié $b\\neq0$ avant de diviser."
+   ],
+   "correction": {
+    "idea": "$h_a$ est construite pour s'annuler en $0$ et en $a$ : Rolle donne un zéro de $h_a'$, et ce zéro est la formule cherchée.",
+    "lines": [
+     [
+      "calcul",
+      "$h_a(a)=\\left(\\ln(1+2a)-2a\\right)a^2-\\left(\\ln(1+2a)-2a\\right)a^2=0$ et $h_a(0)=0$.",
+      "$\\ln1=0$."
+     ],
+     [
+      "justification",
+      "$h_a$ est dérivable sur $I$, donc continue sur le segment d'extrémités $0$ et $a$ et dérivable à l'intérieur, et $h_a(0)=h_a(a)$. Il existe $b$ strictement entre $0$ et $a$ tel que $h_a'(b)=0$.",
+      "Théorème de Rolle."
+     ],
+     [
+      "calcul",
+      "$h_a'(x)=2x\\left(\\ln(1+2a)-2a\\right)-\\left(\\dfrac2{1+2x}-2\\right)a^2=2x\\left(\\ln(1+2a)-2a\\right)+\\dfrac{4x\\,a^2}{1+2x}$",
+      "$a$ est une constante ; $\\dfrac2{1+2x}-2=\\dfrac{-4x}{1+2x}$."
+     ],
+     [
+      "calcul",
+      "$h_a'(b)=0$ donne $\\dfrac{\\ln(1+2a)-2a}{a^2}=\\dfrac{-2}{1+2b}$",
+      "On divise par $2b\\,a^2$, non nul car $b\\neq0$ et $a\\neq0$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2008R-E4-I-2b",
+   "num": "I – 2) b)",
+   "points": 0.75,
+   "page": 3,
+   "stem": "En déduire que la fonction $f$ est dérivable en zéro et que : $f'(0)=-2$.",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Dérivabilité",
+    "Limites"
+   ],
+   "short": "Dérivabilité en $0$",
+   "before": "On vient de montrer : pour tout $a\\neq0$ de $I$, il existe $b$ entre $0$ et $a$ tel que $\\dfrac{\\ln(1+2a)-2a}{a^2}=\\dfrac{-2}{1+2b}$.",
+   "think": "Écris le taux d'accroissement de $f$ en $0$ avec la variable $a$, puis cherche le quotient de la question précédente.",
+   "help": {
+    "hints": [
+     "Reviens à la définition de $f'(0)$.",
+     "Réduis au même dénominateur : tu dois retrouver $a^2$."
+    ],
+    "steps": [
+     [
+      "Écris $\\dfrac{f(a)-f(0)}{a-0}$ en remplaçant $f(a)$ et $f(0)$.",
+      "Reconnais-tu un quotient déjà vu ?",
+      "Oui, celui de la question précédente."
+     ],
+     [
+      "Remplace-le par son expression avec $b$, puis fais tendre $a$ vers $0$.",
+      "$b$ est-il un nombre fixe ?",
+      "Non, il change quand $a$ change."
+     ]
+    ],
+    "skill": "nombre"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Partir de la définition",
+     "q": "Quelle limite faut-il étudier pour obtenir $f'(0)$ ?",
+     "o": [
+      {
+       "t": "$\\lim\\limits_{a\\to0}\\dfrac{f(a)-2}{a}$",
+       "ok": true
+      },
+      {
+       "t": "$\\lim\\limits_{a\\to0}\\dfrac{f(a)}{a}$",
+       "err": "taux"
+      },
+      {
+       "t": "$\\lim\\limits_{a\\to0}\\dfrac{f(a)-2}{a-2}$",
+       "err": "taux"
+      },
+      {
+       "t": "On remplace $x$ par $0$ dans la formule de $f'(x)$",
+       "err": "formule"
+      }
+     ],
+     "ok": "$f(0)=2$, donc le taux est $\\dfrac{f(a)-2}a=\\dfrac{\\ln(1+2a)-2a}{a^2}$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Suivre $b$",
+     "q": "Le taux vaut $\\dfrac{-2}{1+2b}$. Que fait $b$ quand $a\\to0$ ?",
+     "o": [
+      {
+       "t": "$b\\to0$",
+       "ok": true
+      },
+      {
+       "t": "$b$ reste fixe",
+       "err": "bdepend"
+      },
+      {
+       "t": "On ne peut pas savoir, car $b$ est inconnu",
+       "err": "bdepend"
+      }
+     ],
+     "ok": "Alors $1+2b\\to1$ et le taux tend vers $-2$.",
+     "why": {
+      "q": "Quelle inégalité le démontre ?",
+      "o": [
+       {
+        "t": "$0\\lt|b|\\lt|a|$",
+        "ok": true
+       },
+       {
+        "t": "$b\\lt a$",
+        "err": "bdepend"
+       },
+       {
+        "t": "$b=\\dfrac a2$",
+        "err": "quelconque"
+       }
+      ],
+      "ok": "La valeur absolue couvre aussi le cas $a\\lt0$."
+     }
+    }
+   ],
+   "final": {
+    "q": "Près de $0$, $f(x)\\approx f(0)+f'(0)\\,x$. Donne ainsi une valeur approchée de $f(0{,}02)$.",
+    "v": 1.96,
+    "show": "$1{,}96$",
+    "traps": [
+     [
+      2.04,
+      "pente"
+     ],
+     [
+      2,
+      "taux"
+     ],
+     [
+      -0.04,
+      "taux"
+     ]
+    ],
+    "err": "pente",
+    "ok": "$2-2\\times0{,}02=1{,}96$. La calculatrice donne $\\dfrac{\\ln(1{,}04)}{0{,}02}\\approx1{,}961$ : $f'(0)=-2$ est cohérent."
+   },
+   "crit": [
+    "J'ai écrit le taux d'accroissement avec $f(0)=2$.",
+    "J'ai utilisé la question précédente.",
+    "J'ai justifié $b\\to0$."
+   ],
+   "correction": {
+    "idea": "Le taux d'accroissement de $f$ en $0$ est exactement le quotient de la question 2) a).",
+    "lines": [
+     [
+      "calcul",
+      "$\\dfrac{f(a)-f(0)}{a-0}=\\dfrac{\\frac{\\ln(1+2a)}a-2}{a}=\\dfrac{\\ln(1+2a)-2a}{a^2}=\\dfrac{-2}{1+2b}$",
+      "Question 2) a)."
+     ],
+     [
+      "justification",
+      "$0\\lt|b|\\lt|a|$, donc $b\\to0$ quand $a\\to0$.",
+      "Encadrement."
+     ],
+     [
+      "justification",
+      "$\\lim\\limits_{a\\to0}\\dfrac{f(a)-f(0)}a=-2$ : $f$ est dérivable en $0$ et $f'(0)=-2$.",
+      "La limite du taux est finie."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2008R-E4-I-3a",
+   "num": "I – 3) a)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Montrer que la fonction $f$ est dérivable sur $I\\setminus\\{0\\}$ et que : $\\left(\\forall x\\in I\\setminus\\{0\\}\\right)\\ ;\\ f'(x)=\\dfrac{g(x)}{x^2(1+2x)}$, où : $g(x)=2x-(1+2x)\\ln(1+2x)$",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Dérivation"
+   ],
+   "short": "Calculer $f'(x)$ pour $x\\neq0$",
+   "think": "$f$ est un quotient. Qui sont $u$ et $v$ ? Où $v$ s'annule-t-il ?",
+   "help": {
+    "hints": [
+     "Écris $u$, $u'$, $v$ et $v'$ avant d'appliquer la formule.",
+     "Pour retrouver $g(x)$, réduis au même dénominateur."
+    ],
+    "steps": [
+     [
+      "Justifie d'abord la dérivabilité de $f$ sur $I\\setminus\\{0\\}$.",
+      "Quelle est la condition sur $v$ ?",
+      "Il ne doit pas s'annuler."
+     ],
+     [
+      "Applique la formule du quotient, puis fais disparaître la fraction du numérateur.",
+      "Par quoi multiplies-tu en haut et en bas ?",
+      "Par le dénominateur de $u'$."
+     ]
+    ],
+    "skill": "oper"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Justifier la dérivabilité",
+     "q": "Pourquoi $f$ est-elle dérivable sur $I\\setminus\\{0\\}$ ?",
+     "o": [
+      {
+       "t": "C’est un quotient de fonctions dérivables, et le dénominateur ne s’annule pas",
+       "ok": true
+      },
+      {
+       "t": "$f$ est continue sur $I$",
+       "err": "cont"
+      },
+      {
+       "t": "$f$ est dérivable en $0$",
+       "err": "local"
+      },
+      {
+       "t": "$1+2x\\neq0$ sur $I$",
+       "err": "domaine"
+      }
+     ],
+     "ok": "$x\\mapsto\\ln(1+2x)$ et $x\\mapsto x$ sont dérivables sur $I$, et $x\\neq0$."
+    },
+    {
+     "id": "s2",
+     "type": "ligne",
+     "goal": "Trouver l’erreur",
+     "q": "Un élève a écrit ce calcul. Quelle ligne contient une erreur ?",
+     "lines": [
+      {
+       "t": "$u(x)=\\ln(1+2x)$ et $v(x)=x$",
+       "err": "quotient"
+      },
+      {
+       "t": "$u'(x)=\\dfrac2{1+2x}$ et $v'(x)=1$",
+       "err": "derivee"
+      },
+      {
+       "t": "$f'(x)=\\dfrac{\\ln(1+2x)-\\frac{2x}{1+2x}}{x^2}$",
+       "ok": true
+      },
+      {
+       "t": "On multiplie en haut et en bas par $1+2x$.",
+       "err": "quotient"
+      }
+     ],
+     "ok": "Les deux termes du numérateur sont échangés.",
+     "why": {
+      "q": "Quelle formule fallait-il appliquer ?",
+      "o": [
+       {
+        "t": "$\\dfrac{u'v-uv'}{v^2}$",
+        "ok": true
+       },
+       {
+        "t": "$\\dfrac{u'}{v'}$",
+        "err": "quotient"
+       },
+       {
+        "t": "$\\dfrac{u'v+uv'}{v^2}$",
+        "err": "quotient"
+       }
+      ],
+      "ok": "Le numérateur commence par $u'v=\\dfrac{2x}{1+2x}$."
+     }
+    }
+   ],
+   "final": {
+    "q": "Calcule $f'(1)$ et arrondis à $10^{-2}$.",
+    "v": -0.4319456220014429,
+    "show": "$f'(1)\\approx-0{,}43$",
+    "traps": [
+     [
+      0.4319456220014429,
+      "quotient"
+     ],
+     [
+      0.6666666666666666,
+      "quotient"
+     ],
+     [
+      -0.7652789553347763,
+      "derivee"
+     ]
+    ],
+    "err": "quotient",
+    "ok": "$f'(1)=\\dfrac{g(1)}{3}=\\dfrac{2-3\\ln3}{3}\\approx-0{,}43$."
+   },
+   "crit": [
+    "J’ai justifié la dérivabilité.",
+    "J'ai écrit $u'$ et $v'$ séparément.",
+    "J'ai retrouvé $g(x)$ au numérateur."
+   ],
+   "correction": {
+    "idea": "Dériver un quotient, puis réduire pour faire apparaître $g(x)$.",
+    "lines": [
+     [
+      "justification",
+      "Sur $I\\setminus\\{0\\}$, $f$ est le quotient de deux fonctions dérivables et le dénominateur $x$ ne s'annule pas : $f$ est dérivable.",
+      "Opérations sur les fonctions dérivables."
+     ],
+     [
+      "calcul",
+      "$f'(x)=\\dfrac{\\frac{2}{1+2x}\\,x-\\ln(1+2x)}{x^2}$",
+      "$\\left(\\dfrac uv\\right)'=\\dfrac{u'v-uv'}{v^2}$."
+     ],
+     [
+      "calcul",
+      "$f'(x)=\\dfrac{2x-(1+2x)\\ln(1+2x)}{x^2(1+2x)}=\\dfrac{g(x)}{x^2(1+2x)}$",
+      "On multiplie en haut et en bas par $1+2x\\neq0$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2008R-E4-I-3b",
+   "num": "I – 3) b)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Montrer que : $\\left(\\forall x\\in I\\setminus\\{0\\}\\right)\\ ;\\ g(x)\\lt 0$",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Étude de fonction (signe)"
+   ],
+   "short": "Le signe de $g$",
+   "before": "On rappelle que $g(x)=2x-(1+2x)\\ln(1+2x)$.",
+   "think": "Le signe de $g(x)$ n'est pas visible directement. Quelle étude peut le donner ? Que vaut $g(0)$ ?",
+   "help": {
+    "hints": [
+     "Étudie les variations de $g$ sur $I$.",
+     "Un maximum égal à $0$ donne le signe."
+    ],
+    "steps": [
+     [
+      "Calcule $g'(x)$ avec la formule du produit.",
+      "Combien de termes donne la dérivée du produit ?",
+      "Deux. Vérifie que tu les as écrits."
+     ],
+     [
+      "Étudie le signe de $g'(x)$ à gauche puis à droite de $0$.",
+      "Quand $\\ln(1+2x)$ change-t-il de signe ?",
+      "Quand $1+2x$ passe par $1$."
+     ]
+    ],
+    "skill": "mono"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Choisir une méthode",
+     "q": "Comment démontrer que $g(x)\\lt0$ pour tout $x\\neq0$ de $I$ ?",
+     "o": [
+      {
+       "t": "Étudier les variations de $g$ et montrer que son maximum est $0$, atteint seulement en $0$",
+       "ok": true
+      },
+      {
+       "t": "Calculer $g(1)$ et $g(2)$, et voir qu'ils sont négatifs",
+       "err": "exemple"
+      },
+      {
+       "t": "Dire que $\\ln(1+2x)\\gt0$, donc que $g(x)\\lt0$",
+       "err": "signeln"
+      },
+      {
+       "t": "Dire que $g(0)=0$ et que $g$ est continue",
+       "err": "exemple"
+      }
+     ],
+     "ok": "Quand le signe ne se lit pas, on passe par les variations."
+    },
+    {
+     "id": "s2",
+     "type": "valeur",
+     "goal": "Dériver",
+     "q": "Calcule $g'(x)$ sur ta feuille, puis donne $g'(1)$ à $10^{-2}$ près.",
+     "v": -2.197224577336219,
+     "show": "$g'(1)=-2\\ln3\\approx-2{,}20$",
+     "traps": [
+      [
+       -0.19722457733621912,
+       "produit"
+      ],
+      [
+       2.197224577336219,
+       "signeln"
+      ],
+      [
+       0,
+       "produit"
+      ]
+     ],
+     "err": "produit",
+     "ok": "$g'(x)=2-2\\ln(1+2x)-2=-2\\ln(1+2x)$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Lire les variations",
+     "q": "Quel est le signe de $g'(x)=-2\\ln(1+2x)$ ?",
+     "o": [
+      {
+       "t": "Positif sur $\\left]-\\frac12,0\\right[$, négatif sur $\\left]0,+\\infty\\right[$",
+       "ok": true
+      },
+      {
+       "t": "Négatif sur $I$ entier",
+       "err": "signeln"
+      },
+      {
+       "t": "Négatif sur $\\left]-\\frac12,0\\right[$, positif sur $\\left]0,+\\infty\\right[$",
+       "err": "signeln"
+      }
+     ],
+     "ok": "$g$ croît jusqu'à $0$, puis décroît : $g(0)=0$ est le maximum, atteint une seule fois."
+    }
+   ],
+   "final": {
+    "q": "Utilise les variations de $g$ : quel est le maximum sur $I$ de $k(x)=3+2x-(1+2x)\\ln(1+2x)$ ?",
+    "v": 3,
+    "show": "$3$",
+    "traps": [
+     [
+      0,
+      "antimono"
+     ],
+     [
+      1.7041631339956713,
+      "exemple"
+     ]
+    ],
+    "err": "antimono",
+    "ok": "$k=3+g$ et le maximum de $g$ est $0$, donc celui de $k$ est $3$."
+   },
+   "crit": [
+    "J'ai trouvé $g'(x)=-2\\ln(1+2x)$.",
+    "J'ai donné le signe de $g'$ des deux côtés de $0$.",
+    "J'ai utilisé $g(0)=0$ pour conclure."
+   ],
+   "correction": {
+    "idea": "$g$ monte jusqu'à $g(0)=0$ puis redescend : partout ailleurs, elle est en dessous de $0$.",
+    "lines": [
+     [
+      "calcul",
+      "$g'(x)=2-\\left(2\\ln(1+2x)+(1+2x)\\cdot\\dfrac{2}{1+2x}\\right)=-2\\ln(1+2x)$",
+      "Dérivée d’un produit."
+     ],
+     [
+      "justification",
+      "Sur $\\left]-\\frac12,0\\right[$, $0\\lt1+2x\\lt1$, donc $g'(x)\\gt0$. Sur $\\left]0,+\\infty\\right[$, $1+2x\\gt1$, donc $g'(x)\\lt0$.",
+      "Signe de $\\ln$."
+     ],
+     [
+      "justification",
+      "$g$ est strictement croissante puis strictement décroissante, avec $g(0)=0$. Donc $g(x)\\lt0$ pour tout $x\\in I\\setminus\\{0\\}$.",
+      "$0$ est le maximum, atteint seulement en $0$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2008R-E4-I-3c",
+   "num": "I – 3) c)",
+   "points": 0.25,
+   "page": 3,
+   "stem": "En déduire les variations de la fonction $f$ sur l'intervalle $I$.",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Étude de fonction"
+   ],
+   "short": "Variations de $f$",
+   "think": "Tu connais $f'(x)$ pour $x\\neq0$ et $f'(0)$. Comment conclure sur $I$ entier ?",
+   "help": {
+    "hints": [
+     "Regarde chaque facteur de $f'(x)=\\dfrac{g(x)}{x^2(1+2x)}$.",
+     "N'oublie pas le point $0$."
+    ],
+    "steps": [
+     [
+      "Donne le signe du dénominateur sur $I\\setminus\\{0\\}$, puis celui du quotient.",
+      "Quel facteur pourrait changer de signe avec $x$ ?",
+      "Aucun : regarde l'exposant de $x$."
+     ],
+     [
+      "Recolle les deux intervalles.",
+      "Que sais-tu de $f$ en $0$ ?",
+      "Elle y est continue et même dérivable."
+     ]
+    ],
+    "skill": "mono"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Trouver le signe de $f'$",
+     "q": "Quel est le signe de $f'(x)$ sur $I\\setminus\\{0\\}$ ?",
+     "o": [
+      {
+       "t": "Négatif, car $x^2(1+2x)\\gt0$ et $g(x)\\lt0$",
+       "ok": true
+      },
+      {
+       "t": "Il change en $0$, comme celui de $x$",
+       "err": "signex2"
+      },
+      {
+       "t": "Il change en $0$, car $g$ y change de variation",
+       "err": "gvar"
+      },
+      {
+       "t": "Positif, car $x^2(1+2x)\\gt0$",
+       "err": "signex2"
+      }
+     ],
+     "ok": "Le dénominateur est strictement positif : $f'(x)$ a le signe de $g(x)$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Conclure sur $I$",
+     "q": "Pourquoi $f$ est-elle strictement décroissante sur $I$ entier, et pas seulement de chaque côté de $0$ ?",
+     "o": [
+      {
+       "t": "Parce que $f$ est continue en $0$, et même $f'(0)=-2\\lt0$",
+       "ok": true
+      },
+      {
+       "t": "Parce que $f'\\lt0$ sur $I\\setminus\\{0\\}$, cela suffit toujours",
+       "err": "union"
+      },
+      {
+       "t": "Parce que $f(0)=2\\gt0$",
+       "err": "union"
+      }
+     ],
+     "ok": "La continuité en $0$ recolle les deux morceaux.",
+     "why": {
+      "q": "$x\\mapsto\\frac1x$ a aussi une dérivée négative de chaque côté de $0$. Qu'est-ce qui change ici ?",
+      "o": [
+       {
+        "t": "$\\frac1x$ n'est pas définie en $0$, alors que $f$ y est continue",
+        "ok": true
+       },
+       {
+        "t": "Rien, $\\frac1x$ est décroissante sur $\\mathbb R^*$",
+        "err": "union"
+       },
+       {
+        "t": "$\\frac1x$ est négative pour $x\\lt0$",
+        "err": "gvar"
+       }
+      ],
+      "ok": "On conclut sur un intervalle, jamais sur deux intervalles séparés."
+     }
+    }
+   ],
+   "final": {
+    "q": "Quel est le maximum de $f$ sur $[0,2]$ ?",
+    "v": 2,
+    "show": "$f(0)=2$",
+    "traps": [
+     [
+      0.8047189562170501,
+      "antimono"
+     ],
+     [
+      0,
+      "antimono"
+     ]
+    ],
+    "err": "antimono",
+    "ok": "$f$ est décroissante : le maximum est à gauche, $f(0)=2$."
+   },
+   "crit": [
+    "J'ai donné le signe de $x^2(1+2x)$.",
+    "J'ai parlé du point $0$.",
+    "J'ai conclu sur l'intervalle $I$."
+   ],
+   "correction": {
+    "idea": "$f'$ a le signe de $g$, et le point $0$ se traite avec $f'(0)=-2$.",
+    "lines": [
+     [
+      "justification",
+      "Pour $x\\in I\\setminus\\{0\\}$ : $x^2(1+2x)\\gt0$ et $g(x)\\lt0$, donc $f'(x)\\lt0$.",
+      "Question 3) b)."
+     ],
+     [
+      "justification",
+      "$f'(0)=-2\\lt0$, donc $f'\\lt0$ sur l'intervalle $I$ : $f$ est strictement décroissante sur $I$.",
+      "Question 2) b). Une dérivée strictement négative sur un intervalle."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2008R-E4-I-4a",
+   "num": "I – 4) a)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Calculer les deux limites $\\lim\\limits_{\\substack{x\\to-\\frac12\\\\ x\\gt -\\frac12}}f(x)$ et $\\lim\\limits_{x\\to+\\infty}f(x)$, puis interpréter géométriquement les deux résultats obtenus.",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Limites",
+    "Asymptotes"
+   ],
+   "short": "Limites et asymptotes",
+   "think": "Pour chaque limite, écris séparément ce que font $\\ln(1+2x)$ et $x$. Une des deux demande une transformation.",
+   "help": {
+    "hints": [
+     "En $-\\frac12$, le dénominateur ne tend pas vers $0$.",
+     "En $+\\infty$, fais apparaître $\\frac{\\ln X}X$."
+    ],
+    "steps": [
+     [
+      "À droite de $-\\frac12$, trouve la limite de $\\ln(1+2x)$, puis celle de $\\frac1x$.",
+      "Que faut-il surveiller dans le produit ?",
+      "Les signes."
+     ],
+     [
+      "En $+\\infty$, écris $f(x)$ comme un produit avec $X=1+2x$.",
+      "Quel est le second facteur ?",
+      "$\\dfrac{1+2x}x$, dont la limite se calcule facilement."
+     ]
+    ],
+    "skill": "limop"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Limite en $-\\frac12$",
+     "q": "Que vaut $\\lim\\limits_{x\\to-\\frac12^+}f(x)$ ?",
+     "o": [
+      {
+       "t": "$+\\infty$, car $\\ln(1+2x)\\to-\\infty$ et $\\frac1x\\to-2$",
+       "ok": true
+      },
+      {
+       "t": "$-\\infty$, car $\\ln(1+2x)\\to-\\infty$",
+       "err": "limsigne"
+      },
+      {
+       "t": "C’est une forme indéterminée",
+       "err": "limsigne"
+      }
+     ],
+     "ok": "Produit d'une quantité qui tend vers $-\\infty$ et d'une autre qui tend vers $-2$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Limite en $+\\infty$",
+     "q": "Quel calcul de $\\lim\\limits_{x\\to+\\infty}f(x)$ est correct ?",
+     "o": [
+      {
+       "t": "$\\dfrac{\\ln(1+2x)}{1+2x}\\times\\dfrac{1+2x}x\\to0\\times2=0$",
+       "ok": true
+      },
+      {
+       "t": "$\\ln(1+2x)\\to+\\infty$, donc $f(x)\\to+\\infty$",
+       "err": "indet"
+      },
+      {
+       "t": "$\\dfrac{+\\infty}{+\\infty}=1$",
+       "err": "indet"
+      }
+     ],
+     "ok": "On a fait apparaître $\\dfrac{\\ln X}X$ avec $X=1+2x$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Interpréter",
+     "q": "Quelles sont les asymptotes de $(C)$ ?",
+     "o": [
+      {
+       "t": "$x=-\\dfrac12$ et $y=0$",
+       "ok": true
+      },
+      {
+       "t": "$y=-\\dfrac12$ et $x=0$",
+       "err": "axes"
+      },
+      {
+       "t": "$x=-\\dfrac12$ seulement",
+       "err": "axes"
+      }
+     ],
+     "ok": "Verticale en $-\\frac12$, horizontale en $+\\infty$."
+    }
+   ],
+   "final": {
+    "q": "Calcule $\\lim\\limits_{x\\to+\\infty}\\dfrac{3x+\\ln(1+2x)}{x}$.",
+    "v": 3,
+    "show": "$3$",
+    "traps": [
+     [
+      5,
+      "indet"
+     ],
+     [
+      4,
+      "indet"
+     ]
+    ],
+    "err": "indet",
+    "ok": "C'est $3+f(x)$, et $f(x)\\to0$."
+   },
+   "crit": [
+    "J’ai écrit les limites de chaque facteur.",
+    "J'ai fait apparaître $\\frac{\\ln X}X$.",
+    "J’ai donné les équations des deux asymptotes."
+   ],
+   "correction": {
+    "idea": "En $-\\frac12$, on conclut avec les signes ; en $+\\infty$, on se ramène à $\\frac{\\ln X}X$.",
+    "lines": [
+     [
+      "calcul",
+      "Quand $x\\to-\\frac12^+$ : $1+2x\\to0^+$, donc $\\ln(1+2x)\\to-\\infty$, et $\\dfrac1x\\to-2$. Donc $f(x)\\to+\\infty$.",
+      "Règle des signes dans un produit."
+     ],
+     [
+      "calcul",
+      "$f(x)=\\dfrac{\\ln(1+2x)}{1+2x}\\cdot\\dfrac{1+2x}{x}\\to0\\times2=0$ quand $x\\to+\\infty$.",
+      "$\\lim\\limits_{X\\to+\\infty}\\dfrac{\\ln X}X=0$."
+     ],
+     [
+      "justification",
+      "La droite $x=-\\dfrac12$ est asymptote verticale et la droite $y=0$ est asymptote horizontale en $+\\infty$.",
+      "Interprétation des deux limites."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2008R-E4-I-4b",
+   "num": "I – 4) b)",
+   "points": 0.5,
+   "page": 4,
+   "stem": "Montrer qu'il existe un unique réel $\\alpha$ de l'intervalle $\\left[1,2\\right]$ tel que : $f(\\alpha)=1$",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Continuité (TVI)"
+   ],
+   "short": "Une solution unique $\\alpha$",
+   "think": "« Il existe un unique » contient deux affirmations. Quel argument pour chacune ?",
+   "help": {
+    "hints": [
+     "Tu connais déjà les variations de $f$.",
+     "Compare $f(1)$ et $f(2)$ à $1$, pas à $0$."
+    ],
+    "steps": [
+     [
+      "Écris les hypothèses sur $f$ dans $[1,2]$.",
+      "Laquelle donne l'unicité ?",
+      "La stricte monotonie."
+     ],
+     [
+      "Compare $f(1)$ et $f(2)$ à $1$ sans calculatrice.",
+      "Quel nombre célèbre sert de repère pour $\\ln$ ?",
+      "$e$, dont le logarithme est $1$."
+     ]
+    ],
+    "skill": "tvi"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "hypotheses",
+     "goal": "Réunir les hypothèses",
+     "q": "Coche ce qui sert à démontrer l'existence et l'unicité de $\\alpha$, et seulement cela.",
+     "o": [
+      {
+       "t": "$f$ est continue sur $[1,2]$",
+       "need": true,
+       "err": "oublicont"
+      },
+      {
+       "t": "$f$ est strictement décroissante sur $[1,2]$",
+       "need": true,
+       "err": "unicite"
+      },
+      {
+       "t": "$f(2)\\lt1\\lt f(1)$",
+       "need": true,
+       "err": "encadre"
+      },
+      {
+       "t": "$f(1)$ et $f(2)$ sont de signes contraires",
+       "err": "signes"
+      }
+     ],
+     "ok": "Continuité et valeur intermédiaire : existence. Stricte monotonie : unicité."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Comparer sans calculatrice",
+     "q": "Pourquoi $f(2)=\\dfrac{\\ln5}2$ est-il plus petit que $1$ ?",
+     "o": [
+      {
+       "t": "Car $5\\lt e^2$",
+       "ok": true
+      },
+      {
+       "t": "Car $5\\gt e$",
+       "err": "exposant"
+      },
+      {
+       "t": "Car $\\ln5\\gt1$",
+       "err": "exposant"
+      }
+     ],
+     "ok": "$e^2\\gt2{,}7^2\\gt7$, donc $5\\lt e^2$ et $\\ln5\\lt2$. De même, $3\\gt e$ donne $f(1)=\\ln3\\gt1$."
+    }
+   ],
+   "final": {
+    "q": "Calcule $f(1{,}5)$. On sait alors que $\\alpha$ est dans un intervalle deux fois plus petit que $[1,2]$. Quelle est sa borne de droite ?",
+    "v": 1.5,
+    "show": "$1{,}5$",
+    "traps": [
+     [
+      2,
+      "moitie"
+     ],
+     [
+      1.25,
+      "moitie"
+     ]
+    ],
+    "err": "moitie",
+    "ok": "$f(1{,}5)\\approx0{,}92\\lt1\\lt f(1)$, donc $\\alpha\\in[1\\,;1{,}5]$."
+   },
+   "crit": [
+    "J'ai écrit « continue » et « strictement décroissante ».",
+    "J'ai comparé $f(1)$ et $f(2)$ à $1$.",
+    "J’ai séparé existence et unicité."
+   ],
+   "correction": {
+    "idea": "Le TVI donne l'existence, la stricte monotonie donne l'unicité.",
+    "lines": [
+     [
+      "justification",
+      "$f$ est continue et strictement décroissante sur $[1,2]$.",
+      "Questions 1) et 3) c)."
+     ],
+     [
+      "calcul",
+      "$f(1)=\\ln3\\gt1$ et $f(2)=\\dfrac{\\ln5}2\\lt1$",
+      "$3\\gt e$ et $5\\lt e^2$."
+     ],
+     [
+      "justification",
+      "$1$ est compris entre $f(2)$ et $f(1)$ : il existe un unique $\\alpha\\in[1,2]$ tel que $f(\\alpha)=1$.",
+      "Théorème des valeurs intermédiaires et stricte monotonie."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2008R-E4-I-4c",
+   "num": "I – 4) c)",
+   "points": 0.5,
+   "page": 4,
+   "stem": "Construire la courbe $(C)$. (On prend : $\\alpha\\approx1{,}3$)",
+   "official": {
+    "kind": "absent",
+    "text": ""
+   },
+   "themes": [
+    "Courbe"
+   ],
+   "short": "Construire $(C)$",
+   "before": "On prend $\\alpha\\approx1{,}3$, où $f(\\alpha)=1$.",
+   "think": "Avant le moindre trait, fais la liste de tout ce que tu sais déjà : limites, variations, points, tangente.",
+   "help": {
+    "hints": [
+     "Place d'abord les droites, ensuite les points, enfin la courbe.",
+     "$f'(0)$ te donne une direction au point d'abscisse $0$."
+    ],
+    "steps": [
+     [
+      "Trace les deux asymptotes, puis place les points d'abscisses $0$ et $\\alpha$.",
+      "Quelles sont leurs ordonnées ?",
+      "Elles sont dans l'énoncé : $f(0)$ et $f(\\alpha)$."
+     ],
+     [
+      "Trace un petit segment de tangente en $x=0$, puis relie en respectant les variations.",
+      "La courbe peut-elle remonter ?",
+      "Non, regarde le sens de variation de $f$."
+     ]
+    ],
+    "skill": "asym"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Préparer le tracé",
+     "q": "Que places-tu avant de tracer la courbe ?",
+     "o": [
+      {
+       "t": "Les deux asymptotes, les points $(0,2)$ et $(\\alpha,1)$, la tangente en $(0,2)$",
+       "ok": true
+      },
+      {
+       "t": "Beaucoup de points calculés, puis on les relie",
+       "err": "trace"
+      },
+      {
+       "t": "Les asymptotes et l'origine du repère",
+       "err": "trace"
+      },
+      {
+       "t": "Les points $(0,2)$ et $(\\alpha,1)$ seulement",
+       "err": "trace"
+      }
+     ],
+     "ok": "Chaque question précédente donne un élément du dessin."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Placer la tangente",
+     "q": "Comment est la tangente au point $(0,2)$ ?",
+     "o": [
+      {
+       "t": "Elle descend de $2$ quand on avance de $1$",
+       "ok": true
+      },
+      {
+       "t": "Elle monte de $2$ quand on avance de $1$",
+       "err": "pente"
+      },
+      {
+       "t": "Elle est horizontale",
+       "err": "pente"
+      }
+     ],
+     "ok": "$f'(0)=-2$ : elle passe par $(0,2)$ et $(1,0)$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Situer la courbe",
+     "q": "Où est $(C)$ par rapport à l'axe des abscisses ?",
+     "o": [
+      {
+       "t": "Toujours au-dessus, car $\\ln(1+2x)$ et $x$ ont le même signe",
+       "ok": true
+      },
+      {
+       "t": "En dessous pour $x\\lt0$",
+       "err": "signeln"
+      },
+      {
+       "t": "Elle le coupe au point d'abscisse $\\alpha$",
+       "err": "signes"
+      }
+     ],
+     "ok": "$f(x)\\gt0$ sur $I$. Au point d'abscisse $\\alpha$, l'ordonnée est $1$."
+    }
+   ],
+   "final": {
+    "q": "Contrôle ton dessin : à quelle abscisse la tangente en $(0,2)$ coupe-t-elle l'axe des abscisses ?",
+    "v": 1,
+    "show": "$1$",
+    "traps": [
+     [
+      -1,
+      "pente"
+     ],
+     [
+      2,
+      "pente"
+     ],
+     [
+      1.3,
+      "signes"
+     ],
+     [
+      4,
+      "pente"
+     ]
+    ],
+    "err": "pente",
+    "ok": "$y=-2x+2$ s'annule en $x=1$."
+   },
+   "crit": [
+    "J'ai tracé les deux asymptotes.",
+    "J'ai placé $(0,2)$ avec sa tangente, et $(\\alpha,1)$.",
+    "Ma courbe descend tout le temps et reste au-dessus de l'axe des abscisses."
+   ],
+   "correction": {
+    "idea": "Rassembler les résultats de toute la partie I sur un seul dessin.",
+    "figure": {
+     "src": "data/fig/2008R.svg",
+     "alt": "Courbe de f : asymptotes x = -1/2 et y = 0, points (0, 2) et (alpha, 1)",
+     "w": 460,
+     "h": 342
+    },
+    "lines": [
+     [
+      "justification",
+      "Asymptotes : $x=-\\dfrac12$ et $y=0$.",
+      "Question 4) a)."
+     ],
+     [
+      "justification",
+      "Point $(0,2)$, avec une tangente de pente $-2$.",
+      "Question 2) b)."
+     ],
+     [
+      "justification",
+      "Point $(\\alpha,1)$ avec $\\alpha\\approx1{,}3$, et une courbe toujours décroissante.",
+      "Questions 4) b) et 3) c)."
+     ]
+    ]
+   }
+  }
+ ]
+}

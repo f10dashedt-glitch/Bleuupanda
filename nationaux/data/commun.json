@@ -1,0 +1,1108 @@
+{
+ "v": 1,
+ "skills": {
+  "compo": {
+   "title": "Dériver $\\ln(u)$",
+   "course": "logarithme",
+   "c": "n9",
+   "rappel": "Si $u$ est dérivable et strictement positive sur $I$, alors $\\ln(u)$ est dérivable sur $I$ et $\\left(\\ln u\\right)'=\\dfrac{u'}{u}$. Deux choses à écrire : la condition $u\\gt0$, puis le facteur $u'$.",
+   "fix": {
+    "q": "Soit $h(x)=\\ln(1+5x)$. Calcule $h'(1)$.",
+    "v": 0.8333333333333334,
+    "traps": [
+     [
+      0.16666666666666666,
+      "Tu as oublié $u'=5$ au numérateur."
+     ]
+    ],
+    "sol": "$h'(x)=\\dfrac{5}{1+5x}$, donc $h'(1)=\\dfrac56$."
+   }
+  },
+  "ineg": {
+   "title": "Démontrer une inégalité",
+   "course": "logarithme",
+   "c": "n10",
+   "rappel": "Passer à l'inverse change le sens d'une inégalité, et seulement entre nombres de même signe : si $0\\lt a\\leq b$, alors $0\\lt\\dfrac1b\\leq\\dfrac1a$. Une valeur approchée aide à deviner, elle ne démontre pas.",
+   "fix": {
+    "q": "On sait que $x\\geq3$. Quel encadrement est exact pour $\\dfrac{6}{x}$ ?",
+    "o": [
+     {
+      "t": "$0\\lt\\dfrac6x\\leq2$",
+      "ok": true
+     },
+     {
+      "t": "$\\dfrac6x\\geq2$",
+      "err": 1
+     },
+     {
+      "t": "$0\\lt\\dfrac6x\\leq18$ et on ne peut pas faire mieux",
+      "err": 1
+     }
+    ],
+    "sol": "$x\\geq3\\gt0$ donne $0\\lt\\dfrac1x\\leq\\dfrac13$, puis $0\\lt\\dfrac6x\\leq2$. La valeur $2$ est atteinte pour $x=3$."
+   }
+  },
+  "lncomp": {
+   "title": "Comparer avec $\\ln$",
+   "course": "logarithme",
+   "c": "n3",
+   "rappel": "$\\ln$ est strictement croissante sur $\\left]0,+\\infty\\right[$, avec $\\ln1=0$ et $\\ln e=1$. Donc $\\ln a\\gt1\\iff a\\gt e$.",
+   "fix": {
+    "q": "Quelle comparaison démontre que $\\ln5\\gt1$ ?",
+    "o": [
+     {
+      "t": "$5\\gt e$",
+      "ok": true
+     },
+     {
+      "t": "$5\\gt1$",
+      "err": 1
+     },
+     {
+      "t": "$5\\gt0$",
+      "err": 1
+     }
+    ],
+    "sol": "$\\ln$ est strictement croissante : $5\\gt e$ donne $\\ln5\\gt\\ln e=1$. Avec $5\\gt1$, on obtient seulement $\\ln5\\gt0$."
+   }
+  },
+  "image": {
+   "title": "Image d’un segment par une fonction monotone",
+   "course": "continuite",
+   "c": "k9",
+   "rappel": "Si $g$ est <strong>continue et croissante</strong> sur $[a,b]$, alors $g([a,b])=[g(a),g(b)]$. La continuité garantit qu'il n'y a pas de trou, la croissance que les bornes sont bien $g(a)$ et $g(b)$.",
+   "fix": {
+    "q": "Soit $g(x)=x^2$ sur $[-1,2]$. Que vaut $g([-1,2])$ ?",
+    "o": [
+     {
+      "t": "$[0,4]$",
+      "ok": true
+     },
+     {
+      "t": "$[1,4]$",
+      "err": 1
+     },
+     {
+      "t": "$\\{1,4\\}$",
+      "err": 1
+     }
+    ],
+    "sol": "$g$ n'est pas monotone sur $[-1,2]$ : elle descend jusqu'à $g(0)=0$ puis monte jusqu'à $g(2)=4$. Calculer $g(-1)$ et $g(2)$ ne suffit donc pas."
+   }
+  },
+  "inclusion": {
+   "title": "Intervalle stable",
+   "course": "suites",
+   "c": "c12",
+   "rappel": "$\\varphi(J)\\subset J$ veut dire : pour <strong>tout</strong> $x$ de $J$, $\\varphi(x)$ est encore dans $J$. On n'a besoin ni de l'égalité $\\varphi(J)=J$, ni seulement de quelques valeurs.",
+   "fix": {
+    "q": "On sait que $g([0,2])=\\left[\\frac12,1\\right]$. L'intervalle $[0,2]$ est-il stable par $g$ ?",
+    "o": [
+     {
+      "t": "Oui, car $\\left[\\frac12,1\\right]\\subset[0,2]$",
+      "ok": true
+     },
+     {
+      "t": "Non, car $g([0,2])\\neq[0,2]$",
+      "err": 1
+     },
+     {
+      "t": "On ne peut pas savoir sans connaître $g(1)$",
+      "err": 1
+     }
+    ],
+    "sol": "Seule l'inclusion compte : toutes les images sont dans $\\left[\\frac12,1\\right]$, donc dans $[0,2]$."
+   }
+  },
+  "rec": {
+   "title": "Raisonnement par récurrence",
+   "course": "suites",
+   "c": "c4",
+   "rappel": "Trois temps : on vérifie le premier rang ; on <strong>fixe un</strong> entier $n$ et on suppose la propriété vraie à ce rang ; on la démontre au rang $n+1$. Supposer « pour tout $n$ », c'est supposer ce qu'on cherche.",
+   "fix": {
+    "q": "Quelle phrase ouvre correctement l'hérédité ?",
+    "o": [
+     {
+      "t": "Soit $n\\in\\mathbb N$. Supposons que $P(n)$ est vraie.",
+      "ok": true
+     },
+     {
+      "t": "Supposons que $P(n)$ est vraie pour tout $n\\in\\mathbb N$.",
+      "err": 1
+     },
+     {
+      "t": "Supposons que $P(n+1)$ est vraie.",
+      "err": 1
+     }
+    ],
+    "sol": "On fixe un seul rang $n$. Avec « pour tout $n$ », il n'y a plus rien à démontrer ; avec $P(n+1)$, on suppose la conclusion."
+   }
+  },
+  "taf": {
+   "title": "Accroissements finis",
+   "course": "derivabilite",
+   "c": "d10",
+   "rappel": "Si $g$ est continue sur $[a,b]$ et dérivable sur $\\left]a,b\\right[$, il existe <strong>au moins un</strong> $c$ de $\\left]a,b\\right[$ tel que $g(b)-g(a)=g'(c)(b-a)$. On ne choisit pas $c$ : on sait seulement où il se trouve. C'est assez pour majorer $|g'(c)|$.",
+   "fix": {
+    "q": "$g$ est dérivable sur $\\mathbb R$ et $|g'(x)|\\leq3$ sur $[1,5]$. Que peut-on affirmer ?",
+    "o": [
+     {
+      "t": "$|g(5)-g(1)|\\leq12$",
+      "ok": true
+     },
+     {
+      "t": "$|g(5)-g(1)|\\leq3$",
+      "err": 1
+     },
+     {
+      "t": "$g(5)-g(1)=12$",
+      "err": 1
+     }
+    ],
+    "sol": "$g(5)-g(1)=g'(c)\\times4$ avec $c\\in\\left]1,5\\right[$, donc $|g(5)-g(1)|\\leq3\\times4=12$. On majore l'accroissement, on ne le calcule pas."
+   }
+  },
+  "hyp": {
+   "title": "Continuité et dérivabilité",
+   "course": "derivabilite",
+   "c": "d4",
+   "rappel": "Dérivable $\\Rightarrow$ continue. La réciproque est fausse : $x\\mapsto|x|$ est continue en $0$ et non dérivable en $0$. Le TAF demande la continuité sur l'intervalle <strong>fermé</strong> et la dérivabilité sur l'intervalle <strong>ouvert</strong>.",
+   "fix": {
+    "q": "Pour $g(x)=\\sqrt x$ sur $[0,4]$, peut-on appliquer le TAF ?",
+    "o": [
+     {
+      "t": "Oui : $g$ est continue sur $[0,4]$ et dérivable sur $\\left]0,4\\right[$",
+      "ok": true
+     },
+     {
+      "t": "Non : $g$ n'est pas dérivable en $0$",
+      "err": 1
+     },
+     {
+      "t": "Oui : toute fonction continue sur $[0,4]$ convient",
+      "err": 1
+     }
+    ],
+    "sol": "La dérivabilité n'est demandée que sur $\\left]0,4\\right[$. Le défaut en $0$ ne gêne pas, mais la continuité seule ne suffirait pas."
+   }
+  },
+  "rolle": {
+   "title": "Théorème de Rolle",
+   "course": "derivabilite",
+   "c": "d9",
+   "rappel": "Rolle demande une hypothèse de plus, $g(a)=g(b)$, et donne $g'(c)=0$. Le TAF n'a pas besoin de cette égalité et relie $g(b)-g(a)$ à $b-a$.",
+   "fix": {
+    "q": "Soit $g(x)=x^2$ sur $[0,2]$. Quel théorème s'applique ?",
+    "o": [
+     {
+      "t": "Le TAF, mais pas Rolle",
+      "ok": true
+     },
+     {
+      "t": "Rolle, mais pas le TAF",
+      "err": 1
+     },
+     {
+      "t": "Aucun des deux",
+      "err": 1
+     }
+    ],
+    "sol": "$g$ est continue et dérivable, mais $g(0)=0\\neq4=g(2)$. Le TAF s'applique, Rolle non."
+   }
+  },
+  "tvi": {
+   "title": "Valeurs intermédiaires",
+   "course": "continuite",
+   "c": "k10",
+   "rappel": "Le TVI prouve qu'une valeur est <strong>atteinte</strong> : il donne l'existence d'une solution. Il ne compare pas deux images et ne parle pas de la dérivée.",
+   "fix": {
+    "q": "Quelle question se traite avec le TVI ?",
+    "o": [
+     {
+      "t": "Montrer que $g(x)=0$ a une solution dans $[1,2]$",
+      "ok": true
+     },
+     {
+      "t": "Montrer que $|g(a)-g(b)|\\leq\\frac12|a-b|$",
+      "err": 1
+     },
+     {
+      "t": "Montrer que $g$ est dérivable en $1$",
+      "err": 1
+     }
+    ],
+    "sol": "Existence d'une solution : TVI. Majoration d'un écart d'images : accroissements finis."
+   }
+  },
+  "geom": {
+   "title": "Limite de $q^n$",
+   "course": "suites",
+   "c": "c8",
+   "rappel": "Si $-1\\lt q\\lt1$, alors $\\lim q^n=0$. Être décroissante et positive prouve la convergence, pas que la limite est $0$ : $1+\\frac1{n+1}$ décroît vers $1$.",
+   "fix": {
+    "q": "Laquelle de ces suites tend vers $0$ ?",
+    "o": [
+     {
+      "t": "$\\left(-\\frac45\\right)^n$",
+      "ok": true
+     },
+     {
+      "t": "$\\left(\\frac54\\right)^n$",
+      "err": 1
+     },
+     {
+      "t": "$(-1)^n$",
+      "err": 1
+     }
+    ],
+    "sol": "$-1\\lt-\\frac45\\lt1$. Pour $\\frac54\\gt1$, la limite est $+\\infty$ ; $(-1)^n$ n'a pas de limite."
+   }
+  },
+  "squeeze": {
+   "title": "Limite par encadrement",
+   "course": "suites",
+   "c": "c9",
+   "rappel": "Si $0\\leq|u_n-\\ell|\\leq v_n$ et $\\lim v_n=0$, alors $(u_n)$ converge et $\\lim u_n=\\ell$. La convergence <strong>et</strong> la limite arrivent ensemble.",
+   "fix": {
+    "q": "On sait que $|w_n-3|\\leq\\dfrac{1}{n+1}$ pour tout $n$. Que peut-on conclure ?",
+    "o": [
+     {
+      "t": "$(w_n)$ converge vers $3$",
+      "ok": true
+     },
+     {
+      "t": "$(w_n)$ converge vers $0$",
+      "err": 1
+     },
+     {
+      "t": "$(w_n)$ est bornée, on ne sait rien de sa limite",
+      "err": 1
+     }
+    ],
+    "sol": "C'est l'écart $|w_n-3|$ qui tend vers $0$, donc $w_n\\to3$."
+   }
+  },
+  "conv": {
+   "title": "Convergence monotone",
+   "course": "suites",
+   "c": "c10",
+   "rappel": "Croissante <strong>et</strong> majorée $\\Rightarrow$ convergente. Bornée seule ne suffit pas : $(-1)^n$. Et un majorant n'est pas forcément la limite : $1-\\frac1{n+1}$ est majorée par $5$.",
+   "fix": {
+    "q": "$(v_n)$ est croissante et majorée par $4$. Que sait-on ?",
+    "o": [
+     {
+      "t": "$(v_n)$ converge vers une limite $\\ell\\leq4$",
+      "ok": true
+     },
+     {
+      "t": "$(v_n)$ converge vers $4$",
+      "err": 1
+     },
+     {
+      "t": "$(v_n)$ peut diverger",
+      "err": 1
+     }
+    ],
+    "sol": "La convergence est acquise. La limite est au plus $4$, mais rien ne dit qu'elle vaut $4$."
+   }
+  },
+  "limln": {
+   "title": "Limites usuelles de $\\ln$",
+   "course": "logarithme",
+   "c": "n4",
+   "rappel": "$\\lim\\limits_{X\\to0}\\dfrac{\\ln(1+X)}X=1$, $\\lim\\limits_{X\\to+\\infty}\\dfrac{\\ln X}X=0$ et $\\lim\\limits_{X\\to0^+}\\ln X=-\\infty$. Le même $X$ doit apparaître dans $\\ln$ et au dénominateur.",
+   "fix": {
+    "q": "Calcule $\\lim\\limits_{x\\to0}\\dfrac{\\ln(1+4x)}{x}$.",
+    "v": 4,
+    "traps": [
+     [
+      1,
+      "Il manque le facteur $4$ : le dénominateur doit être $4x$."
+     ],
+     [
+      0.25,
+      "Le facteur est inversé."
+     ]
+    ],
+    "sol": "$\\dfrac{\\ln(1+4x)}{x}=4\\cdot\\dfrac{\\ln(1+4x)}{4x}\\to4$."
+   }
+  },
+  "contpt": {
+   "title": "Continuité en un point",
+   "course": "continuite",
+   "c": "k3",
+   "rappel": "$g$ est continue en $a$ si $\\lim\\limits_{x\\to a}g(x)=g(a)$. Il faut les deux nombres, et l'égalité.",
+   "fix": {
+    "q": "$g(x)=\\dfrac{x^2-1}{x-1}$ si $x\\neq1$ et $g(1)=3$. $g$ est-elle continue en $1$ ?",
+    "o": [
+     {
+      "t": "Non, la limite vaut $2$ et $g(1)=3$",
+      "ok": true
+     },
+     {
+      "t": "Oui, $g(1)$ existe",
+      "err": 1
+     },
+     {
+      "t": "Oui, la limite existe",
+      "err": 1
+     }
+    ],
+    "sol": "$g(x)=x+1$ si $x\\neq1$, donc la limite est $2\\neq g(1)$."
+   }
+  },
+  "nombre": {
+   "title": "Nombre dérivé",
+   "course": "derivabilite",
+   "c": "d1",
+   "rappel": "$g'(a)=\\lim\\limits_{x\\to a}\\dfrac{g(x)-g(a)}{x-a}$. Quand $g(a)$ est défini à part, on revient à ce quotient.",
+   "fix": {
+    "q": "$g(0)=3$. Quel quotient donne $g'(0)$ quand $x\\to0$ ?",
+    "o": [
+     {
+      "t": "$\\dfrac{g(x)-3}{x}$",
+      "ok": true
+     },
+     {
+      "t": "$\\dfrac{g(x)}{x}$",
+      "err": 1
+     },
+     {
+      "t": "$\\dfrac{g(x)-3}{x-3}$",
+      "err": 1
+     }
+    ],
+    "sol": "On retranche $g(0)=3$ en haut et $0$ en bas."
+   }
+  },
+  "oper": {
+   "title": "Dérivées et opérations",
+   "course": "derivabilite",
+   "c": "d5",
+   "rappel": "$(uv)'=u'v+uv'$ et $\\left(\\dfrac uv\\right)'=\\dfrac{u'v-uv'}{v^2}$ si $v\\neq0$. Dans le quotient, l'ordre compte.",
+   "fix": {
+    "q": "$k(x)=\\dfrac{x}{1+x}$. Calcule $k'(1)$.",
+    "v": 0.25,
+    "traps": [
+     [
+      -0.25,
+      "Les deux termes du numérateur sont échangés."
+     ],
+     [
+      1,
+      "On ne dérive pas en haut et en bas séparément."
+     ]
+    ],
+    "sol": "$k'(x)=\\dfrac{(1+x)-x}{(1+x)^2}=\\dfrac1{(1+x)^2}$, donc $k'(1)=\\dfrac14$."
+   }
+  },
+  "mono": {
+   "title": "Signe de la dérivée et variations",
+   "course": "derivabilite",
+   "c": "d11",
+   "rappel": "C'est le <strong>signe</strong> de $g'$ sur un <strong>intervalle</strong> qui donne les variations. Si $g$ est strictement croissante sur un intervalle, alors $g(a)\\lt g(b)\\iff a\\lt b$ pour $a$ et $b$ dans cet intervalle.",
+   "fix": {
+    "q": "$g$ est strictement croissante sur $[0,1]$, $a$ et $b$ sont dans $[0,1]$ et $g(a)\\lt g(b)$. Que peut-on dire ?",
+    "o": [
+     {
+      "t": "$a\\lt b$",
+      "ok": true
+     },
+     {
+      "t": "$a\\gt b$",
+      "err": 1
+     },
+     {
+      "t": "On ne peut pas comparer $a$ et $b$",
+      "err": 1
+     }
+    ],
+    "sol": "Si on avait $a\\geq b$, on aurait $g(a)\\geq g(b)$, ce qui est faux."
+   }
+  },
+  "asym": {
+   "title": "Asymptotes",
+   "course": "derivabilite",
+   "c": "d13",
+   "rappel": "Limite infinie en un réel $a$ : asymptote verticale $x=a$. Limite finie $b$ en l'infini : asymptote horizontale $y=b$.",
+   "fix": {
+    "q": "$\\lim\\limits_{x\\to+\\infty}g(x)=3$. Quelle droite est asymptote ?",
+    "o": [
+     {
+      "t": "$y=3$",
+      "ok": true
+     },
+     {
+      "t": "$x=3$",
+      "err": 1
+     },
+     {
+      "t": "$y=3x$",
+      "err": 1
+     }
+    ],
+    "sol": "Les ordonnées se rapprochent de $3$ : la droite est horizontale, $y=3$."
+   }
+  },
+  "limop": {
+   "title": "Opérations sur les limites",
+   "course": "continuite",
+   "c": "k2",
+   "rappel": "Dans un produit, on regarde aussi le signe. $\\dfrac\\infty\\infty$, $0\\times\\infty$ et $\\infty-\\infty$ sont indéterminées : il faut transformer l'expression.",
+   "fix": {
+    "q": "$u(x)\\to-\\infty$ et $v(x)\\to-3$. Quelle est la limite de $u(x)v(x)$ ?",
+    "o": [
+     {
+      "t": "$+\\infty$",
+      "ok": true
+     },
+     {
+      "t": "$-\\infty$",
+      "err": 1
+     },
+     {
+      "t": "On ne peut pas savoir",
+      "err": 1
+     }
+    ],
+    "sol": "Deux facteurs négatifs, l'un infini, l'autre de limite non nulle : le produit tend vers $+\\infty$."
+   }
+  },
+  "expo": {
+   "title": "L'exponentielle et les puissances",
+   "course": "logarithme",
+   "c": "n8",
+   "rappel": "$\\lim\\limits_{x\\to+\\infty}x^ne^{-x}=0$ pour tout entier $n$ : en $+\\infty$, l'exponentielle l'emporte sur les puissances. $x\\mapsto e^x$ est strictement croissante et toujours strictement positive.",
+   "fix": {
+    "q": "Calcule $\\lim\\limits_{x\\to+\\infty}\\left(2+x^3e^{-x}\\right)$.",
+    "v": 2,
+    "traps": [
+     [
+      0,
+      "Le terme $x^3e^{-x}$ tend vers $0$, mais il reste $2$."
+     ]
+    ],
+    "sol": "$x^3e^{-x}\\to0$, donc la limite est $2$."
+   }
+  },
+  "derexp": {
+   "title": "Dériver $e^u$",
+   "course": "logarithme",
+   "c": "n9",
+   "rappel": "$\\left(e^{u}\\right)'=u'e^{u}$. Le facteur $u'$ s'oublie facilement quand $u$ est au carré.",
+   "fix": {
+    "q": "$k(x)=e^{x^2-1}$. Calcule $k'(1)$.",
+    "v": 2,
+    "traps": [
+     [
+      1,
+      "Il manque $u'(1)=2$."
+     ]
+    ],
+    "sol": "$k'(x)=2xe^{x^2-1}$, donc $k'(1)=2$."
+   }
+  },
+  "lnalg": {
+   "title": "Propriétés algébriques de $\\ln$",
+   "course": "logarithme",
+   "c": "n2",
+   "rappel": "Pour $a\\gt0$ et $b\\gt0$ : $\\ln(ab)=\\ln a+\\ln b$ et $\\ln(a^n)=n\\ln a$. De plus $\\ln(e^t)=t$.",
+   "fix": {
+    "q": "$a\\gt0$. À quoi est égal $\\ln(3a^2)$ ?",
+    "o": [
+     {
+      "t": "$\\ln3+2\\ln a$",
+      "ok": true
+     },
+     {
+      "t": "$2\\ln(3a)$",
+      "err": 1
+     },
+     {
+      "t": "$2\\ln3\\times\\ln a$",
+      "err": 1
+     }
+    ],
+    "sol": "Le carré porte sur $a$ seulement : $\\ln3+\\ln(a^2)=\\ln3+2\\ln a$."
+   }
+  },
+  "rang": {
+   "title": "Indices et rangs",
+   "course": "suites",
+   "c": "c2",
+   "rappel": "Dans $f_{n}(u_n)$, l'indice de la fonction et celui de la suite jouent deux rôles. Changer l'un ne change pas l'autre.",
+   "fix": {
+    "q": "$g_n(x)=x^n$. Que vaut $g_{n+1}(u_n)$ ?",
+    "o": [
+     {
+      "t": "$u_n^{\\,n+1}$",
+      "ok": true
+     },
+     {
+      "t": "$u_{n+1}^{\\,n+1}$",
+      "err": 1
+     },
+     {
+      "t": "$u_{n+1}^{\\,n}$",
+      "err": 1
+     }
+    ],
+    "sol": "On remplace $n$ par $n+1$ dans la fonction, puis $x$ par $u_n$."
+   }
+  },
+  "ordre": {
+   "title": "Limite et inégalités",
+   "course": "suites",
+   "c": "c9",
+   "rappel": "Si $a\\lt u_n\\lt b$ pour tout $n$, on obtient à la limite $a\\leq\\ell\\leq b$. Les inégalités strictes deviennent larges.",
+   "fix": {
+    "q": "$w_n\\gt0$ pour tout $n$ et $w_n\\to\\ell$. Que peut-on affirmer ?",
+    "o": [
+     {
+      "t": "$\\ell\\geq0$",
+      "ok": true
+     },
+     {
+      "t": "$\\ell\\gt0$",
+      "err": 1
+     },
+     {
+      "t": "$\\ell=0$",
+      "err": 1
+     }
+    ],
+    "sol": "$\\frac1n\\gt0$ tend vers $0$, et $1+\\frac1n\\gt0$ tend vers $1$. Seul $\\ell\\geq0$ est sûr."
+   }
+  }
+ },
+ "errors": {
+  "cont": {
+   "type": "Continuité prise pour dérivabilité",
+   "skill": "hyp",
+   "cause": "Tu as peut-être utilisé la réciproque de « dérivable donc continue ».",
+   "diag": {
+    "q": "$g$ est continue sur $I$. Est-elle forcément dérivable sur $I$ ?",
+    "o": [
+     {
+      "t": "Non, par exemple $x\\mapsto|x|$ en $0$",
+      "ok": true
+     },
+     {
+      "t": "Oui, toujours",
+      "skill": "hyp"
+     },
+     {
+      "t": "Oui, si $I$ est ouvert",
+      "skill": "hyp"
+     }
+    ]
+   }
+  },
+  "domaine": {
+   "type": "Condition de définition incomplète",
+   "skill": "compo",
+   "cause": "Tu as peut-être retenu la condition d'un quotient à la place de celle de $\\ln$.",
+   "diag": {
+    "q": "À quelle condition $\\ln(u(x))$ existe-t-il ?",
+    "o": [
+     {
+      "t": "$u(x)\\gt0$",
+      "ok": true
+     },
+     {
+      "t": "$u(x)\\neq0$",
+      "skill": "compo"
+     },
+     {
+      "t": "$u(x)\\geq0$",
+      "skill": "compo"
+     }
+    ]
+   }
+  },
+  "derivee": {
+   "type": "Facteur oublié dans une dérivée composée",
+   "skill": "compo",
+   "cause": "Tu as peut-être dérivé $\\ln$ sans multiplier par la dérivée de l'intérieur.",
+   "diag": {
+    "q": "Quelle est la dérivée de $x\\mapsto1+2x$ ?",
+    "o": [
+     {
+      "t": "$2$",
+      "ok": true
+     },
+     {
+      "t": "$1$",
+      "skill": "compo"
+     },
+     {
+      "t": "$2x$",
+      "skill": "compo"
+     }
+    ]
+   }
+  },
+  "inverse": {
+   "type": "Sens d’une inégalité",
+   "skill": "ineg",
+   "cause": "L’ordre des étapes ou le passage à l’inverse a posé problème.",
+   "diag": {
+    "q": "Si $a\\geq3$, que peut-on dire de $\\dfrac1a$ ?",
+    "o": [
+     {
+      "t": "$0\\lt\\dfrac1a\\leq\\dfrac13$",
+      "ok": true
+     },
+     {
+      "t": "$\\dfrac1a\\geq\\dfrac13$",
+      "skill": "ineg"
+     },
+     {
+      "t": "Rien, sans connaître $a$",
+      "skill": "ineg"
+     }
+    ]
+   }
+  },
+  "egalite": {
+   "type": "Inclusion prise pour une égalité",
+   "skill": "inclusion",
+   "cause": "Tu as peut-être lu $\\subset$ comme $=$.",
+   "diag": {
+    "q": "A-t-on $[2,3]\\subset[1,4]$ ?",
+    "o": [
+     {
+      "t": "Oui",
+      "ok": true
+     },
+     {
+      "t": "Non, les intervalles sont différents",
+      "skill": "inclusion"
+     },
+     {
+      "t": "Non, il faut les mêmes bornes",
+      "skill": "inclusion"
+     }
+    ]
+   }
+  },
+  "superflu": {
+   "type": "Hypothèse en trop",
+   "skill": "image",
+   "cause": "Tu as peut-être coché un résultat vrai, mais que le théorème ne demande pas.",
+   "diag": {
+    "q": "$g$ est continue et croissante sur $[a,b]$. Que faut-il de plus pour écrire $g([a,b])=[g(a),g(b)]$ ?",
+    "o": [
+     {
+      "t": "Rien de plus",
+      "ok": true
+     },
+     {
+      "t": "$g(b)=b$",
+      "skill": "image"
+     },
+     {
+      "t": "$g'(x)\\lt1$",
+      "skill": "image"
+     }
+    ]
+   }
+  },
+  "heredite": {
+   "type": "Hérédité mal posée",
+   "skill": "rec",
+   "cause": "Tu as peut-être vérifié les calculs sans regarder les mots « pour tout ».",
+   "diag": {
+    "q": "Dans l'hérédité, pour combien de valeurs de $n$ suppose-t-on la propriété ?",
+    "o": [
+     {
+      "t": "Pour un seul $n$, fixé",
+      "ok": true
+     },
+     {
+      "t": "Pour tous les $n$",
+      "skill": "rec"
+     },
+     {
+      "t": "Pour $n=0$ seulement",
+      "skill": "rec"
+     }
+    ]
+   }
+  },
+  "tvitaf": {
+   "type": "Mauvais théorème : TVI au lieu du TAF",
+   "skill": "tvi",
+   "cause": "Tu as peut-être reconnu une fonction continue et pensé au TVI. Regarde ce que chaque théorème donne à la fin.",
+   "diag": {
+    "q": "Que donne le TVI comme conclusion ?",
+    "o": [
+     {
+      "t": "L’existence d’un antécédent",
+      "ok": true
+     },
+     {
+      "t": "Une majoration de l’écart entre deux images",
+      "skill": "taf"
+     },
+     {
+      "t": "La valeur de la dérivée",
+      "skill": "taf"
+     }
+    ]
+   }
+  },
+  "rolle": {
+   "type": "Rolle et TAF confondus",
+   "skill": "rolle",
+   "cause": "Tu as peut-être ajouté la condition $g(a)=g(b)$, qui n'appartient qu'à Rolle.",
+   "diag": {
+    "q": "Quelle est la conclusion du théorème de Rolle ?",
+    "o": [
+     {
+      "t": "Il existe $c$ tel que $g'(c)=0$",
+      "ok": true
+     },
+     {
+      "t": "Il existe $c$ tel que $g(c)=0$",
+      "skill": "tvi"
+     },
+     {
+      "t": "Il existe $c$ tel que $g(b)-g(a)=g'(c)(b-a)$",
+      "skill": "rolle"
+     }
+    ]
+   }
+  },
+  "derivable": {
+   "type": "Hypothèse oubliée : la dérivabilité",
+   "skill": "hyp",
+   "cause": "Tu as peut-être gardé la continuité seule. Sans dérivabilité, la dérivée en un point de l’intervalle n’a pas de sens.",
+   "diag": {
+    "q": "$g(x)=|x|$ sur $[-1,1]$ : existe-t-il $c$ avec $g(1)-g(-1)=g'(c)\\times2$ ?",
+    "o": [
+     {
+      "t": "Non : il faudrait $g'(c)=0$, et $g'$ vaut $-1$ ou $1$",
+      "ok": true
+     },
+     {
+      "t": "Oui, $c=0$",
+      "skill": "hyp"
+     },
+     {
+      "t": "Oui, car $g$ est continue",
+      "skill": "hyp"
+     }
+    ]
+   }
+  },
+  "bords": {
+   "type": "Trop demander aux bornes",
+   "skill": "hyp",
+   "cause": "Tu as peut-être voulu la dérivabilité sur l'intervalle fermé. Ici elle est vraie, mais le théorème ne la demande pas.",
+   "diag": {
+    "q": "Dans le TAF sur $[a,b]$, où demande-t-on la dérivabilité ?",
+    "o": [
+     {
+      "t": "Sur $\\left]a,b\\right[$",
+      "ok": true
+     },
+     {
+      "t": "Sur $[a,b]$",
+      "skill": "hyp"
+     },
+     {
+      "t": "En $a$ et en $b$ seulement",
+      "skill": "hyp"
+     }
+    ]
+   }
+  },
+  "quelconque": {
+   "type": "Statut du nombre c",
+   "skill": "taf",
+   "cause": "Tu as peut-être cru qu'on pouvait choisir $c$, ou que l'égalité était vraie pour tout $c$.",
+   "diag": {
+    "q": "Dans le TAF, que sait-on de $c$ ?",
+    "o": [
+     {
+      "t": "Il existe et il est strictement entre $a$ et $b$",
+      "ok": true
+     },
+     {
+      "t": "C'est le milieu de $[a,b]$",
+      "skill": "taf"
+     },
+     {
+      "t": "On peut prendre n'importe quel point de $\\left]a,b\\right[$",
+      "skill": "taf"
+     }
+    ]
+   }
+  },
+  "arrondi": {
+   "type": "Arrondi dans le mauvais sens",
+   "skill": "geom",
+   "cause": "Tu as peut-être arrondi à l'entier le plus proche. Il faut que la condition soit vraie.",
+   "diag": {
+    "q": "On cherche le plus petit entier $n$ tel que $n\\geq4{,}2$. Lequel ?",
+    "o": [
+     {
+      "t": "$5$",
+      "ok": true
+     },
+     {
+      "t": "$4$",
+      "skill": "ineg"
+     },
+     {
+      "t": "$4{,}2$",
+      "skill": "ineg"
+     }
+    ]
+   }
+  },
+  "bornee": {
+   "type": "Bornée prise pour convergente",
+   "skill": "conv",
+   "cause": "Tu as peut-être oublié la monotonie.",
+   "diag": {
+    "q": "La suite $(-1)^n$ est bornée. Converge-t-elle ?",
+    "o": [
+     {
+      "t": "Non",
+      "ok": true
+     },
+     {
+      "t": "Oui, vers $0$",
+      "skill": "geom"
+     },
+     {
+      "t": "Oui, car elle est bornée",
+      "skill": "conv"
+     }
+    ]
+   }
+  },
+  "pointfixe": {
+   "type": "Point fixe pris pour une limite",
+   "skill": "squeeze",
+   "cause": "Tu as peut-être conclu trop vite : $\\varphi(\\alpha)=\\alpha$ dit où la limite peut être, pas que la suite converge.",
+   "diag": {
+    "q": "$v_{n+1}=2v_n$ et $v_0=1$. La fonction $x\\mapsto2x$ a pour point fixe $0$. $(v_n)$ tend-elle vers $0$ ?",
+    "o": [
+     {
+      "t": "Non, $v_n=2^n$ tend vers $+\\infty$",
+      "ok": true
+     },
+     {
+      "t": "Oui, car $0$ est le seul point fixe",
+      "skill": "squeeze"
+     },
+     {
+      "t": "Oui, car $x\\mapsto2x$ est continue",
+      "skill": "squeeze"
+     }
+    ]
+   }
+  },
+  "puissance": {
+   "type": "Limite de $q^n$ mal justifiée",
+   "skill": "geom",
+   "cause": "Tu as peut-être utilisé un argument vrai qui ne suffit pas à trouver la limite.",
+   "diag": {
+    "q": "$1+\\frac1{n+1}$ est décroissante et positive. Quelle est sa limite ?",
+    "o": [
+     {
+      "t": "$1$",
+      "ok": true
+     },
+     {
+      "t": "$0$, comme toute suite décroissante positive",
+      "skill": "geom"
+     },
+     {
+      "t": "Elle n'en a pas",
+      "skill": "conv"
+     }
+    ]
+   }
+  },
+  "majorant": {
+   "type": "Majorant pris pour la limite",
+   "skill": "conv",
+   "cause": "Tu as peut-être pensé que la limite d'une suite croissante est n'importe quel majorant.",
+   "diag": {
+    "q": "$1-\\frac1{n+1}$ est croissante et majorée par $5$. Quelle est sa limite ?",
+    "o": [
+     {
+      "t": "$1$",
+      "ok": true
+     },
+     {
+      "t": "$5$",
+      "skill": "conv"
+     },
+     {
+      "t": "On ne peut pas la trouver",
+      "skill": "conv"
+     }
+    ]
+   }
+  },
+  "oublicont": {
+   "type": "Hypothèse oubliée : la continuité",
+   "skill": "hyp",
+   "cause": "Tu as peut-être pensé que la continuité allait sans dire. Elle se vérifie et s’écrit.",
+   "diag": {
+    "q": "$g$ est dérivable sur $I$. Est-elle continue sur $I$ ?",
+    "o": [
+     {
+      "t": "Oui, toujours",
+      "ok": true
+     },
+     {
+      "t": "Non, pas forcément",
+      "skill": "hyp"
+     },
+     {
+      "t": "Oui, mais seulement si $g'$ est positive",
+      "skill": "hyp"
+     }
+    ]
+   }
+  },
+  "signes": {
+   "type": "Changement de signe mal placé",
+   "skill": "tvi",
+   "cause": "Tu as peut-être gardé la condition « signes contraires », qui sert pour $g(x)=0$, alors qu'on cherche $g(x)=1$.",
+   "diag": {
+    "q": "Pour résoudre $g(x)=1$ avec un changement de signe, quelle fonction étudie-t-on ?",
+    "o": [
+     {
+      "t": "$x\\mapsto g(x)-1$",
+      "ok": true
+     },
+     {
+      "t": "$x\\mapsto g(x)$",
+      "skill": "tvi"
+     },
+     {
+      "t": "$x\\mapsto g'(x)$",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "unicite": {
+   "type": "Unicité non justifiée",
+   "skill": "tvi",
+   "cause": "Tu as peut-être obtenu l’existence avec le TVI et oublié ce qui donne l’unicité.",
+   "diag": {
+    "q": "$g$ est continue sur $[a,b]$ et la valeur $1$ est entre $g(a)$ et $g(b)$. Combien de solutions a $g(x)=1$ ?",
+    "o": [
+     {
+      "t": "Au moins une",
+      "ok": true
+     },
+     {
+      "t": "Exactement une",
+      "skill": "tvi"
+     },
+     {
+      "t": "Au plus une",
+      "skill": "tvi"
+     }
+    ]
+   }
+  },
+  "encadre": {
+   "type": "Valeur non située",
+   "skill": "tvi",
+   "cause": "Tu as peut-être oublié de vérifier que la valeur cherchée est bien atteinte.",
+   "diag": {
+    "q": "$g$ est continue et croissante sur $[0,1]$, $g(0)=2$ et $g(1)=5$. $g(x)=1$ a-t-elle une solution dans $[0,1]$ ?",
+    "o": [
+     {
+      "t": "Non, $1$ n'est pas dans $[2,5]$",
+      "ok": true
+     },
+     {
+      "t": "Oui, car $g$ est continue",
+      "skill": "tvi"
+     },
+     {
+      "t": "Oui, car $g$ est monotone",
+      "skill": "tvi"
+     }
+    ]
+   }
+  },
+  "exemple": {
+   "type": "Des exemples pris pour une preuve",
+   "skill": "mono",
+   "cause": "Tu as peut-être conclu à partir d’une ou deux valeurs.",
+   "diag": {
+    "q": "$g(1)\\lt0$ et $g(2)\\lt0$. A-t-on $g(x)\\lt0$ sur $[1,2]$ ?",
+    "o": [
+     {
+      "t": "Pas forcément",
+      "ok": true
+     },
+     {
+      "t": "Oui",
+      "skill": "mono"
+     },
+     {
+      "t": "Oui, si $g$ est continue",
+      "skill": "tvi"
+     }
+    ]
+   }
+  },
+  "strict": {
+   "type": "Inégalité stricte gardée à la limite",
+   "skill": "ordre",
+   "cause": "Tu as peut-être gardé $\\lt$ après le passage à la limite.",
+   "diag": {
+    "q": "$1-\\frac1n\\lt1$ pour tout $n\\geq1$. Quelle est la limite ?",
+    "o": [
+     {
+      "t": "$1$",
+      "ok": true
+     },
+     {
+      "t": "Un nombre strictement plus petit que $1$",
+      "skill": "ordre"
+     },
+     {
+      "t": "$0$",
+      "skill": "limop"
+     }
+    ]
+   }
+  },
+  "indet": {
+   "type": "Forme indéterminée",
+   "skill": "limop",
+   "cause": "Tu as peut-être donné une valeur à une forme indéterminée, ou regardé un seul des deux termes.",
+   "diag": {
+    "q": "$u\\to+\\infty$ et $v\\to+\\infty$. Que vaut $\\lim\\dfrac uv$ ?",
+    "o": [
+     {
+      "t": "On ne peut pas le dire sans transformer",
+      "ok": true
+     },
+     {
+      "t": "$1$",
+      "skill": "limop"
+     },
+     {
+      "t": "$+\\infty$",
+      "skill": "limop"
+     }
+    ]
+   }
+  }
+ }
+}

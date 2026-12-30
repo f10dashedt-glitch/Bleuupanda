@@ -1,0 +1,1681 @@
+{
+ "v": 1,
+ "id": "2010N-E4-II",
+ "year": 2010,
+ "session": "normale",
+ "exercise": "Exercice 4, partie II",
+ "code": "NS24",
+ "track": "2 Bac Sciences Mathématiques A et B",
+ "title": "Une suite définie par une équation",
+ "sources": {
+  "subject": "Sujet officiel en arabe, pages 3 et 4. Traduction française non officielle, comparée au sujet.",
+  "correction": "Éléments de réponse officiels (NR24, pages 2 et 3), traduits et comparés à l’original. Les explications détaillées sont rédigées par BleuPanda et vérifiées par le calcul."
+ },
+ "context": [
+  "Soit $n$ un entier naturel supérieur ou égal à $2$. On considère la fonction $f_n$ définie sur $\\left[0;+\\infty\\right[$ par : $f_n(x)=4x^ne^{-x^2}$."
+ ],
+ "skills": {},
+ "errors": {
+  "carre": {
+   "type": "Comparer $x^2$ et $x$",
+   "skill": "ineg",
+   "cause": "Tu as peut-être cru que $x^2\\gt x$ est toujours vrai. Cela dépend de la position de $x$ par rapport à $1$.",
+   "diag": {
+    "q": "$x=\\frac12$. Que peut-on dire ?",
+    "o": [
+     {
+      "t": "$x^2\\lt x$",
+      "ok": true
+     },
+     {
+      "t": "$x^2\\gt x$",
+      "skill": "ineg"
+     },
+     {
+      "t": "$x^2=x$",
+      "skill": "ineg"
+     }
+    ]
+   }
+  },
+  "expsens": {
+   "type": "Sens de l’inégalité avec l’exponentielle",
+   "skill": "expo",
+   "cause": "Tu as peut-être changé le sens une fois de trop, ou une fois de moins. Le signe $-$ change le sens ; l'exponentielle le garde.",
+   "diag": {
+    "q": "$a\\lt b$. Compare $e^{-a}$ et $e^{-b}$.",
+    "o": [
+     {
+      "t": "$e^{-a}\\gt e^{-b}$",
+      "ok": true
+     },
+     {
+      "t": "$e^{-a}\\lt e^{-b}$",
+      "skill": "ineg"
+     },
+     {
+      "t": "Cela dépend du signe de $a$",
+      "skill": "expo"
+     }
+    ]
+   }
+  },
+  "uncote": {
+   "type": "Encadrement incomplet",
+   "skill": "squeeze",
+   "cause": "Tu as peut-être gardé une seule des deux inégalités.",
+   "diag": {
+    "q": "On sait seulement que $g(x)\\leq\\frac1x$ pour $x\\gt0$. Peut-on dire que $g(x)\\to0$ en $+\\infty$ ?",
+    "o": [
+     {
+      "t": "Non, il manque un minorant",
+      "ok": true
+     },
+     {
+      "t": "Oui",
+      "skill": "squeeze"
+     },
+     {
+      "t": "Oui, si $g$ est continue",
+      "skill": "contpt"
+     }
+    ]
+   }
+  },
+  "croissance": {
+   "type": "Puissance et exponentielle",
+   "skill": "expo",
+   "cause": "Tu as peut-être regardé $x^n\\to+\\infty$ sans voir que l'exponentielle l'emporte.",
+   "diag": {
+    "q": "Que vaut $\\lim\\limits_{x\\to+\\infty}x^{5}e^{-x}$ ?",
+    "o": [
+     {
+      "t": "$0$",
+      "ok": true
+     },
+     {
+      "t": "$+\\infty$",
+      "skill": "expo"
+     },
+     {
+      "t": "Elle n’existe pas",
+      "skill": "limop"
+     }
+    ]
+   }
+  },
+  "derexpo": {
+   "type": "Dérivée de $e^{-x^2}$",
+   "skill": "derexp",
+   "cause": "Tu as peut-être oublié la dérivée de $-x^2$.",
+   "diag": {
+    "q": "Que vaut $\\left(e^{-x^2}\\right)'$ ?",
+    "o": [
+     {
+      "t": "$-2xe^{-x^2}$",
+      "ok": true
+     },
+     {
+      "t": "$e^{-x^2}$",
+      "skill": "derexp"
+     },
+     {
+      "t": "$-x^2e^{-x^2}$",
+      "skill": "derexp"
+     }
+    ]
+   }
+  },
+  "racine": {
+   "type": "Zéro ou signe de la dérivée",
+   "skill": "mono",
+   "cause": "Tu as peut-être mal résolu $n-2x^2=0$, ou inversé le signe autour de cette valeur.",
+   "diag": {
+    "q": "$x\\geq0$. Quand a-t-on $6-2x^2\\gt0$ ?",
+    "o": [
+     {
+      "t": "Quand $x\\lt\\sqrt3$",
+      "ok": true
+     },
+     {
+      "t": "Quand $x\\gt\\sqrt3$",
+      "skill": "mono"
+     },
+     {
+      "t": "Quand $x\\lt3$",
+      "skill": "ineg"
+     }
+    ]
+   }
+  },
+  "portee": {
+   "type": "Variation donnée sur le mauvais intervalle",
+   "skill": "mono",
+   "cause": "Tu as peut-être oublié de vérifier que $[0,1]$ est entièrement avant le maximum.",
+   "diag": {
+    "q": "$g$ croît sur $[0,3]$ puis décroît. Sur quel intervalle est-on sûr qu'elle est croissante ?",
+    "o": [
+     {
+      "t": "$[0,1]$",
+      "ok": true
+     },
+     {
+      "t": "$[0,5]$",
+      "skill": "mono"
+     },
+     {
+      "t": "$[2,4]$",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "rangs": {
+   "type": "Indices mélangés",
+   "skill": "rang",
+   "cause": "Tu as peut-être changé le rang de la fonction et celui de la suite en même temps.",
+   "diag": {
+    "q": "$f_n(x)=4x^ne^{-x^2}$. Dans $f_{n+1}(u_n)$, que devient $x$ ?",
+    "o": [
+     {
+      "t": "$u_n$",
+      "ok": true
+     },
+     {
+      "t": "$u_{n+1}$",
+      "skill": "rang"
+     },
+     {
+      "t": "$u_n+1$",
+      "skill": "rang"
+     }
+    ]
+   }
+  },
+  "definition": {
+   "type": "Définition de la suite oubliée",
+   "skill": "rang",
+   "cause": "Tu as peut-être cherché une formule pour $u_n$. Il n'y en a pas : tout vient de $f_n(u_n)=1$.",
+   "diag": {
+    "q": "Que sait-on de $u_3$ ?",
+    "o": [
+     {
+      "t": "$f_3(u_3)=1$",
+      "ok": true
+     },
+     {
+      "t": "$u_3=f_3(1)$",
+      "skill": "rang"
+     },
+     {
+      "t": "$f_3(u_2)=1$",
+      "skill": "rang"
+     }
+    ]
+   }
+  },
+  "antecedents": {
+   "type": "Des images aux antécédents",
+   "skill": "mono",
+   "cause": "Tu as peut-être comparé les images sans dire pourquoi l'ordre des antécédents est le même.",
+   "diag": {
+    "q": "$g$ est strictement décroissante et $g(a)\\lt g(b)$. Que peut-on dire ?",
+    "o": [
+     {
+      "t": "$a\\gt b$",
+      "ok": true
+     },
+     {
+      "t": "$a\\lt b$",
+      "skill": "mono"
+     },
+     {
+      "t": "Rien",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "lnprod": {
+   "type": "Logarithme d’un produit",
+   "skill": "lnalg",
+   "cause": "Tu as peut-être mal séparé les facteurs de $4u_n^ne^{-u_n^2}$.",
+   "diag": {
+    "q": "$a\\gt0$. Que vaut $\\ln\\left(2a^3\\right)$ ?",
+    "o": [
+     {
+      "t": "$\\ln2+3\\ln a$",
+      "ok": true
+     },
+     {
+      "t": "$3\\ln(2a)$",
+      "skill": "lnalg"
+     },
+     {
+      "t": "$\\ln2\\times3\\ln a$",
+      "skill": "lnalg"
+     }
+    ]
+   }
+  },
+  "lnzero": {
+   "type": "Revenir de $\\ln u_n$ à $u_n$",
+   "skill": "lnalg",
+   "cause": "Tu as peut-être confondu la limite de $\\ln(u_n)$ et celle de $u_n$.",
+   "diag": {
+    "q": "$\\ln t=0$. Que vaut $t$ ?",
+    "o": [
+     {
+      "t": "$1$",
+      "ok": true
+     },
+     {
+      "t": "$0$",
+      "skill": "lnalg"
+     },
+     {
+      "t": "$e$",
+      "skill": "lnalg"
+     }
+    ]
+   }
+  },
+  "passage": {
+   "type": "Passage à la limite non justifié",
+   "skill": "contpt",
+   "cause": "Tu as peut-être écrit $\\lim\\ln(u_n)=\\ln(\\ell)$ sans dire quelle propriété de $\\ln$ le permet.",
+   "diag": {
+    "q": "$u_n\\to\\ell$. Quand est-on sûr que $g(u_n)\\to g(\\ell)$ ?",
+    "o": [
+     {
+      "t": "Quand $g$ est continue en $\\ell$",
+      "ok": true
+     },
+     {
+      "t": "Toujours",
+      "skill": "contpt"
+     },
+     {
+      "t": "Quand $g$ est croissante",
+      "skill": "mono"
+     }
+    ]
+   }
+  },
+  "evaluer": {
+   "type": "Valeur en un point",
+   "skill": "expo",
+   "cause": "Tu as peut-être mal remplacé $x$ dans $4x^ne^{-x^2}$, ou oublié le signe de l'exposant.",
+   "diag": {
+    "q": "Que vaut $e^{-x^2}$ pour $x=1$ ?",
+    "o": [
+     {
+      "t": "$\\dfrac1e$",
+      "ok": true
+     },
+     {
+      "t": "$e$",
+      "skill": "expo"
+     },
+     {
+      "t": "$0$",
+      "skill": "expo"
+     }
+    ]
+   }
+  },
+  "minorant": {
+   "type": "Minorant oublié",
+   "skill": "ordre",
+   "cause": "Tu as peut-être oublié qu'il faut un nombre fixe, strictement positif, placé sous toute la suite.",
+   "diag": {
+    "q": "$(w_n)$ est croissante, $w_0=-5$ et elle converge. Sa limite est-elle forcément positive ?",
+    "o": [
+     {
+      "t": "Non",
+      "ok": true
+     },
+     {
+      "t": "Oui",
+      "skill": "ordre"
+     },
+     {
+      "t": "Oui, si elle est majorée",
+      "skill": "conv"
+     }
+    ]
+   }
+  },
+  "bornesn": {
+   "type": "Limite des bornes",
+   "skill": "limop",
+   "cause": "Tu as peut-être oublié que $\\ln4$ est divisé par $n$.",
+   "diag": {
+    "q": "Que vaut $\\lim\\limits_{n\\to+\\infty}\\dfrac{5}{n}$ ?",
+    "o": [
+     {
+      "t": "$0$",
+      "ok": true
+     },
+     {
+      "t": "$5$",
+      "skill": "limop"
+     },
+     {
+      "t": "$+\\infty$",
+      "skill": "limop"
+     }
+    ]
+   }
+  }
+ },
+ "ai": {
+  "beforeTry": "indice",
+  "afterTry": "explication",
+  "afterCorrection": "complet",
+  "never": [
+   "donner la réponse d’une question suivante",
+   "donner la réponse finale avant l’essai de l’élève"
+  ]
+ },
+ "questions": [
+  {
+   "id": "2010N-E4-II-1a",
+   "num": "II – 1) a)",
+   "points": 0.25,
+   "page": 3,
+   "stem": "Montrer que : $\\left(\\forall x\\gt 1\\right)\\quad e^{-x^2}\\lt e^{-x}$",
+   "official": {
+    "kind": "bareme",
+    "text": ""
+   },
+   "themes": [
+    "Étude de fonction (inégalité)"
+   ],
+   "short": "Comparer deux exponentielles",
+   "think": "Compare d'abord les exposants. À quoi sert l'hypothèse $x\\gt1$ ?",
+   "help": {
+    "hints": [
+     "Commence par $x$ et $x^2$.",
+     "Surveille le sens quand tu multiplies par $-1$."
+    ],
+    "steps": [
+     [
+      "Compare $x^2$ et $x$ en multipliant $x\\gt1$ par un nombre bien choisi.",
+      "Ce nombre est-il positif ?",
+      "Oui, car $x\\gt1$."
+     ],
+     [
+      "Passe aux opposés, puis applique l'exponentielle.",
+      "Laquelle des deux étapes change le sens ?",
+      "Le passage aux opposés."
+     ]
+    ],
+    "skill": "expo"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Comparer les exposants",
+     "q": "Pour $x\\gt1$, quelle inégalité est vraie ?",
+     "o": [
+      {
+       "t": "$-x^2\\lt-x$",
+       "ok": true
+      },
+      {
+       "t": "$-x^2\\gt-x$",
+       "err": "expsens"
+      },
+      {
+       "t": "$-x^2=-x$",
+       "err": "carre"
+      },
+      {
+       "t": "Cela dépend de $x$",
+       "err": "carre"
+      }
+     ],
+     "ok": "$x\\gt1$ multiplié par $x\\gt0$ donne $x^2\\gt x$, puis $-x^2\\lt-x$.",
+     "why": {
+      "q": "Où sert l'hypothèse $x\\gt1$ ?",
+      "o": [
+       {
+        "t": "Pour avoir $x^2\\gt x$",
+        "ok": true
+       },
+       {
+        "t": "Pour que $e^{-x}$ existe",
+        "err": "carre"
+       },
+       {
+        "t": "Pour que $e^{-x^2}$ soit positif",
+        "err": "carre"
+       }
+      ],
+      "ok": "Entre $0$ et $1$, on a $x^2\\lt x$ et l'inégalité s'inverse."
+     }
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Conclure",
+     "q": "Quelle propriété permet de passer de $-x^2\\lt-x$ à $e^{-x^2}\\lt e^{-x}$ ?",
+     "o": [
+      {
+       "t": "L’exponentielle est strictement croissante",
+       "ok": true
+      },
+      {
+       "t": "L’exponentielle est strictement positive",
+       "err": "expsens"
+      },
+      {
+       "t": "L’exponentielle est décroissante pour les nombres négatifs",
+       "err": "expsens"
+      }
+     ],
+     "ok": "Une fonction strictement croissante conserve l’ordre."
+    }
+   ],
+   "final": {
+    "q": "Même idée avec une égalité : résous $e^{-x^2}=e^{-3x}$ dans $\\left]0,+\\infty\\right[$.",
+    "v": 3,
+    "show": "$x=3$",
+    "traps": [
+     [
+      0,
+      "carre"
+     ],
+     [
+      1.7320508075688772,
+      "carre"
+     ],
+     [
+      1,
+      "carre"
+     ]
+    ],
+    "err": "carre",
+    "ok": "$x^2=3x$ avec $x\\gt0$, donc $x=3$."
+   },
+   "crit": [
+    "J'ai utilisé $x\\gt1$ pour comparer $x^2$ et $x$.",
+    "J’ai cité la stricte croissance de l’exponentielle."
+   ],
+   "correction": {
+    "idea": "Comparer les exposants, puis appliquer une fonction strictement croissante.",
+    "lines": [
+     [
+      "calcul",
+      "Pour $x\\gt1$ : $x^2\\gt x$, donc $-x^2\\lt-x$.",
+      "On multiplie $x\\gt1$ par $x\\gt0$, puis on prend les opposés."
+     ],
+     [
+      "justification",
+      "$e^{-x^2}\\lt e^{-x}$",
+      "$t\\mapsto e^t$ est strictement croissante sur $\\mathbb R$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2010N-E4-II-1b",
+   "num": "II – 1) b)",
+   "points": 0.25,
+   "page": 3,
+   "stem": "En déduire la limite de la fonction $f_n$ quand $x$ tend vers $+\\infty$.",
+   "official": {
+    "kind": "elements",
+    "text": "On a : $\\left(\\forall x\\gt 1\\right)\\quad0\\lt x^ne^{-x^2}\\lt x^ne^{-x}$ et on obtient $\\lim\\limits_{x\\to+\\infty}f_n(x)=0$ — 0,25 pt"
+   },
+   "themes": [
+    "Limites (encadrement)"
+   ],
+   "short": "Limite de $f_n$ en $+\\infty$",
+   "think": "« En déduire » : comment transformer l'inégalité précédente pour faire apparaître $f_n(x)$ ?",
+   "help": {
+    "hints": [
+     "Multiplie l'inégalité par un facteur positif.",
+     "Cherche aussi un minorant de $f_n(x)$."
+    ],
+    "steps": [
+     [
+      "Fais apparaître $4x^ne^{-x^2}$ dans l'inégalité.",
+      "Le facteur garde-t-il le sens ?",
+      "Oui, il est strictement positif pour $x\\gt1$."
+     ],
+     [
+      "Écris la limite usuelle du majorant.",
+      "Qui l'emporte, la puissance ou l'exponentielle ?",
+      "L’exponentielle."
+     ]
+    ],
+    "skill": "squeeze"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Encadrer",
+     "q": "Pour $x\\gt1$, quel encadrement utiliser ?",
+     "o": [
+      {
+       "t": "$0\\lt f_n(x)\\lt4x^ne^{-x}$",
+       "ok": true
+      },
+      {
+       "t": "$f_n(x)\\lt4x^ne^{-x}$ seulement",
+       "err": "uncote"
+      },
+      {
+       "t": "$0\\lt f_n(x)\\lt e^{-x}$",
+       "err": "croissance"
+      },
+      {
+       "t": "$4x^ne^{-x}\\lt f_n(x)$",
+       "err": "expsens"
+      }
+     ],
+     "ok": "On a multiplié $0\\lt e^{-x^2}\\lt e^{-x}$ par $4x^n\\gt0$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Passer à la limite",
+     "q": "Que vaut $\\lim\\limits_{x\\to+\\infty}4x^ne^{-x}$ ?",
+     "o": [
+      {
+       "t": "$0$",
+       "ok": true
+      },
+      {
+       "t": "$+\\infty$, car $x^n\\to+\\infty$",
+       "err": "croissance"
+      },
+      {
+       "t": "Elle dépend de $n$",
+       "err": "croissance"
+      }
+     ],
+     "ok": "Limite usuelle, vraie pour tout entier $n$.",
+     "why": {
+      "q": "Pourquoi peut-on conclure pour $f_n$ ?",
+      "o": [
+       {
+        "t": "$f_n(x)$ est entre deux quantités qui tendent vers $0$",
+        "ok": true
+       },
+       {
+        "t": "$f_n(x)$ est majoré, cela suffit",
+        "err": "uncote"
+       },
+       {
+        "t": "$f_n$ est continue",
+        "err": "uncote"
+       }
+      ],
+      "ok": "Théorème des gendarmes."
+     }
+    }
+   ],
+   "final": {
+    "q": "Calcule $\\lim\\limits_{x\\to+\\infty}\\dfrac{7+f_3(x)}{2}$.",
+    "v": 3.5,
+    "show": "$3{,}5$",
+    "traps": [
+     [
+      5.5,
+      "croissance"
+     ],
+     [
+      0,
+      "croissance"
+     ],
+     [
+      4,
+      "croissance"
+     ]
+    ],
+    "err": "croissance",
+    "ok": "$f_3(x)\\to0$, donc la limite est $\\dfrac72$."
+   },
+   "crit": [
+    "J'ai écrit les deux inégalités.",
+    "J'ai cité $\\lim\\limits_{x\\to+\\infty}x^ne^{-x}=0$."
+   ],
+   "correction": {
+    "idea": "L'inégalité précédente majore $f_n$ par une fonction dont la limite est connue.",
+    "lines": [
+     [
+      "calcul",
+      "Pour $x\\gt1$ : $0\\lt4x^ne^{-x^2}\\lt4x^ne^{-x}$",
+      "On multiplie par $4x^n\\gt0$."
+     ],
+     [
+      "justification",
+      "$\\lim\\limits_{x\\to+\\infty}4x^ne^{-x}=0$",
+      "Limite usuelle."
+     ],
+     [
+      "justification",
+      "$\\lim\\limits_{x\\to+\\infty}f_n(x)=0$",
+      "Théorème des gendarmes."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2010N-E4-II-2",
+   "num": "II – 2)",
+   "points": 0.75,
+   "page": 3,
+   "stem": "Étudier les variations de la fonction $f_n$ sur l'intervalle $\\left[0;+\\infty\\right[$, puis dresser son tableau de variations.",
+   "official": {
+    "kind": "elements",
+    "text": "$f_n$ est croissante sur l'intervalle $\\left[0,\\sqrt{\\dfrac n2}\\right]$ et décroissante sur l'intervalle $\\left[\\sqrt{\\dfrac n2},+\\infty\\right[$ — 0,5 pt<br>Tableau de variations de $f_n$ — 0,25 pt"
+   },
+   "themes": [
+    "Étude de fonction"
+   ],
+   "short": "Variations de $f_n$",
+   "think": "$f_n$ est un produit, et l'un des facteurs est une composée. Quel facteur de la dérivée peut changer de signe ?",
+   "help": {
+    "hints": [
+     "Dérive séparément $4x^n$ et $e^{-x^2}$.",
+     "Mets en facteur tout ce qui est positif."
+    ],
+    "steps": [
+     [
+      "Applique $(uv)'=u'v+uv'$.",
+      "Quel facteur vient de la composée $e^{-x^2}$ ?",
+      "La dérivée de son exposant."
+     ],
+     [
+      "Factorise par $4x^{n-1}e^{-x^2}$ et étudie le signe du reste.",
+      "Combien de fois ce reste s'annule-t-il pour $x\\geq0$ ?",
+      "Une seule fois."
+     ]
+    ],
+    "skill": "derexp"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "valeur",
+     "goal": "Dériver et factoriser",
+     "q": "Sur ta feuille, écris $f_n'(x)=4x^{n-1}\\left(n-k\\,x^2\\right)e^{-x^2}$. Que vaut $k$ ?",
+     "v": 2,
+     "show": "$k=2$",
+     "traps": [
+      [
+       1,
+       "derexpo"
+      ],
+      [
+       -2,
+       "derexpo"
+      ],
+      [
+       0,
+       "derexpo"
+      ]
+     ],
+     "err": "derexpo",
+     "ok": "$f_n'(x)=4nx^{n-1}e^{-x^2}-8x^{n+1}e^{-x^2}$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Lire le signe",
+     "q": "Sur quel intervalle $f_n$ est-elle croissante ?",
+     "o": [
+      {
+       "t": "$\\left[0,\\sqrt{\\dfrac n2}\\right]$",
+       "ok": true
+      },
+      {
+       "t": "$\\left[\\sqrt{\\dfrac n2},+\\infty\\right[$",
+       "err": "racine"
+      },
+      {
+       "t": "$\\left[0,\\dfrac n2\\right]$",
+       "err": "racine"
+      },
+      {
+       "t": "$\\left[0,+\\infty\\right[$",
+       "err": "racine"
+      }
+     ],
+     "ok": "Pour $x\\gt0$, $f_n'(x)$ a le signe de $n-2x^2$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Compléter le tableau",
+     "q": "Quelles valeurs écris-tu aux deux bouts du tableau, en $0$ et en $+\\infty$ ?",
+     "o": [
+      {
+       "t": "$0$ et $0$",
+       "ok": true
+      },
+      {
+       "t": "$0$ et $+\\infty$",
+       "err": "croissance"
+      },
+      {
+       "t": "$4$ et $0$",
+       "err": "evaluer"
+      }
+     ],
+     "ok": "$f_n(0)=0$ car $n\\geq2$, et la limite en $+\\infty$ vient de la question 1) b)."
+    }
+   ],
+   "final": {
+    "q": "Prends $n=8$. En quelle abscisse $f_8$ atteint-elle son maximum ?",
+    "v": 2,
+    "show": "$x=2$",
+    "traps": [
+     [
+      4,
+      "racine"
+     ],
+     [
+      2.8284271247461903,
+      "derexpo"
+     ],
+     [
+      8,
+      "racine"
+     ]
+    ],
+    "err": "racine",
+    "ok": "$\\sqrt{\\dfrac82}=2$."
+   },
+   "crit": [
+    "J'ai factorisé $f_n'(x)$.",
+    "J'ai trouvé la valeur qui annule la dérivée.",
+    "Mon tableau contient les deux bouts et le maximum."
+   ],
+   "correction": {
+    "idea": "Factoriser $f_n'$ : un seul facteur change de signe.",
+    "lines": [
+     [
+      "calcul",
+      "$f_n'(x)=4nx^{n-1}e^{-x^2}+4x^n\\left(-2x\\right)e^{-x^2}=4x^{n-1}\\left(n-2x^2\\right)e^{-x^2}$",
+      "$(uv)'=u'v+uv'$ et $\\left(e^u\\right)'=u'e^u$."
+     ],
+     [
+      "justification",
+      "Pour $x\\gt0$, $f_n'(x)$ a le signe de $n-2x^2$, nul en $\\sqrt{\\dfrac n2}$.",
+      "$4x^{n-1}e^{-x^2}\\gt0$."
+     ],
+     [
+      "justification",
+      "$f_n$ est strictement croissante sur $\\left[0,\\sqrt{\\dfrac n2}\\right]$ et strictement décroissante sur $\\left[\\sqrt{\\dfrac n2},+\\infty\\right[$.",
+      "Signe de la dérivée sur un intervalle."
+     ],
+     [
+      "calcul",
+      "Tableau : $f_n(0)=0$, maximum $f_n\\left(\\sqrt{\\dfrac n2}\\right)=4\\left(\\dfrac n2\\right)^{\\frac n2}e^{-\\frac n2}$, limite $0$ en $+\\infty$.",
+      "Question 1) b) pour la limite."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2010N-E4-II-3",
+   "num": "II – 3)",
+   "points": 0.5,
+   "page": 3,
+   "stem": "Montrer qu'il existe un unique réel $u_n$ de l'intervalle $\\left]0,1\\right[$ tel que : $f_n\\left(u_n\\right)=1$",
+   "official": {
+    "kind": "elements",
+    "text": "On a : $f_n(0)=0\\lt 1$ et $f_n(1)=\\dfrac4e\\gt 1$, et $f_n$ est continue et strictement monotone sur l'intervalle $\\left[0,1\\right]$ — 0,5 pt"
+   },
+   "themes": [
+    "Continuité (TVI)"
+   ],
+   "short": "Existence et unicité de $u_n$",
+   "think": "Où se place $\\sqrt{\\frac n2}$ par rapport à l'intervalle $[0,1]$ ? À quel nombre compares-tu $f_n(0)$ et $f_n(1)$ ?",
+   "help": {
+    "hints": [
+     "Utilise les variations trouvées en 2).",
+     "L'hypothèse $n\\geq2$ sert ici."
+    ],
+    "steps": [
+     [
+      "Compare $\\sqrt{\\frac n2}$ et $1$.",
+      "Quelle hypothèse sur $n$ utilises-tu ?",
+      "$n\\geq2$."
+     ],
+     [
+      "Calcule $f_n$ aux deux bornes et situe $1$ entre ces valeurs.",
+      "Les valeurs aux bornes dépendent-elles de $n$ ?",
+      "Non, car $0^n$ et $1^n$ ne changent pas."
+     ]
+    ],
+    "skill": "tvi"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Se placer sur $[0,1]$",
+     "q": "Pourquoi $f_n$ est-elle strictement croissante sur $[0,1]$ ?",
+     "o": [
+      {
+       "t": "Car $n\\geq2$, donc $\\sqrt{\\dfrac n2}\\geq1$",
+       "ok": true
+      },
+      {
+       "t": "Car $f_n$ est croissante sur $\\left[0,+\\infty\\right[$",
+       "err": "portee"
+      },
+      {
+       "t": "Car $f_n(0)\\lt f_n(1)$",
+       "err": "exemple"
+      }
+     ],
+     "ok": "$[0,1]$ est contenu dans $\\left[0,\\sqrt{\\frac n2}\\right]$."
+    },
+    {
+     "id": "s2",
+     "type": "hypotheses",
+     "goal": "Réunir les hypothèses",
+     "q": "Coche ce qui sert à obtenir un unique $u_n$ tel que $f_n(u_n)=1$, et seulement cela.",
+     "o": [
+      {
+       "t": "$f_n$ est continue sur $[0,1]$",
+       "need": true,
+       "err": "oublicont"
+      },
+      {
+       "t": "$f_n$ est strictement croissante sur $[0,1]$",
+       "need": true,
+       "err": "unicite"
+      },
+      {
+       "t": "$f_n(0)\\lt1\\lt f_n(1)$",
+       "need": true,
+       "err": "encadre"
+      },
+      {
+       "t": "$f_n(0)$ et $f_n(1)$ sont de signes contraires",
+       "err": "signes"
+      }
+     ],
+     "ok": "$f_n(0)=0$ n'est même pas négatif : on compare à $1$, pas à $0$."
+    },
+    {
+     "id": "s3",
+     "type": "valeur",
+     "goal": "Calculer à la borne",
+     "q": "Donne $f_n(1)$ à $10^{-2}$ près.",
+     "v": 1.4715177646857693,
+     "show": "$\\dfrac4e\\approx1{,}47$",
+     "traps": [
+      [
+       10.87312731383618,
+       "evaluer"
+      ],
+      [
+       4,
+       "evaluer"
+      ],
+      [
+       0.36787944117144233,
+       "evaluer"
+      ]
+     ],
+     "err": "evaluer",
+     "ok": "$f_n(1)=4e^{-1}=\\dfrac4e\\gt1$, car $e\\lt4$."
+    }
+   ],
+   "final": {
+    "q": "Calcule $f_2(0{,}5)$, $f_2(0{,}6)$ et $f_2(0{,}7)$. Quel est le plus petit de ces trois nombres $0{,}5$, $0{,}6$, $0{,}7$ qui dépasse $u_2$ ?",
+    "v": 0.6,
+    "show": "$0{,}6$",
+    "traps": [
+     [
+      0.5,
+      "encadre"
+     ],
+     [
+      0.7,
+      "encadre"
+     ]
+    ],
+    "err": "encadre",
+    "ok": "$f_2(0{,}5)\\approx0{,}78\\lt1$ et $f_2(0{,}6)\\approx1{,}005\\gt1$, donc $0{,}5\\lt u_2\\lt0{,}6$."
+   },
+   "crit": [
+    "J'ai justifié la stricte croissance sur $[0,1]$ avec $n\\geq2$.",
+    "J'ai comparé $f_n(0)$ et $f_n(1)$ à $1$.",
+    "J’ai cité la continuité."
+   ],
+   "correction": {
+    "idea": "Le TVI et la stricte monotonie, sur un intervalle où $f_n$ est croissante.",
+    "lines": [
+     [
+      "justification",
+      "$n\\geq2$, donc $\\sqrt{\\dfrac n2}\\geq1$ : $f_n$ est continue et strictement croissante sur $[0,1]$.",
+      "Question 2)."
+     ],
+     [
+      "calcul",
+      "$f_n(0)=0\\lt1$ et $f_n(1)=\\dfrac4e\\gt1$",
+      "$e\\lt4$."
+     ],
+     [
+      "justification",
+      "Il existe un unique $u_n\\in\\left]0,1\\right[$ tel que $f_n(u_n)=1$.",
+      "Les bornes sont exclues, car $f_n(0)\\neq1$ et $f_n(1)\\neq1$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2010N-E4-II-4a",
+   "num": "II – 4) a)",
+   "points": 0.25,
+   "page": 3,
+   "stem": "Vérifier que : $\\left(\\forall n\\geq2\\right)\\quad f_{n+1}\\left(u_n\\right)=u_n$",
+   "official": {
+    "kind": "elements",
+    "text": "On a : $f_{n+1}\\left(u_n\\right)=4u_n^{n+1}e^{-u_n^2}=u_n$ — 0,25 pt"
+   },
+   "themes": [
+    "Suites implicites"
+   ],
+   "short": "Calculer $f_{n+1}(u_n)$",
+   "think": "Quelle est la seule information que tu as sur $u_n$ ?",
+   "help": {
+    "hints": [
+     "Change seulement l'indice de la fonction.",
+     "Une puissance peut se couper en deux."
+    ],
+    "steps": [
+     [
+      "Écris $f_{n+1}(x)$, puis remplace $x$ par $u_n$.",
+      "Quel est l'exposant de $u_n$ ?",
+      "$n+1$."
+     ],
+     [
+      "Sépare un facteur pour retrouver $f_n(u_n)$.",
+      "Que vaut $f_n(u_n)$ ?",
+      "C'est la définition de $u_n$, question 3)."
+     ]
+    ],
+    "skill": "rang"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Écrire l’expression",
+     "q": "Quelle est l'expression de $f_{n+1}(u_n)$ ?",
+     "o": [
+      {
+       "t": "$4u_n^{\\,n+1}e^{-u_n^2}$",
+       "ok": true
+      },
+      {
+       "t": "$4u_{n+1}^{\\,n+1}e^{-u_{n+1}^2}$",
+       "err": "rangs"
+      },
+      {
+       "t": "$4u_n^{\\,n}e^{-u_n^2}$",
+       "err": "rangs"
+      },
+      {
+       "t": "$4u_n^{\\,n+1}e^{-u_{n+1}^2}$",
+       "err": "rangs"
+      }
+     ],
+     "ok": "Seul l'indice de la fonction a changé."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Utiliser la définition",
+     "q": "Quelle relation termine le calcul ?",
+     "o": [
+      {
+       "t": "$f_n(u_n)=1$",
+       "ok": true
+      },
+      {
+       "t": "$f_{n+1}(u_{n+1})=1$",
+       "err": "definition"
+      },
+      {
+       "t": "$u_n\\lt1$",
+       "err": "definition"
+      }
+     ],
+     "ok": "$4u_n^{n+1}e^{-u_n^2}=u_n\\times4u_n^ne^{-u_n^2}=u_n\\times1$.",
+     "why": {
+      "q": "Qu'est-ce qu'on a mis en facteur ?",
+      "o": [
+       {
+        "t": "$u_n$, car $u_n^{n+1}=u_n\\times u_n^n$",
+        "ok": true
+       },
+       {
+        "t": "$u_n$, car $u_n^{n+1}=u_n+u_n^n$",
+        "err": "rangs"
+       },
+       {
+        "t": "$n+1$",
+        "err": "rangs"
+       }
+      ],
+      "ok": "Règle des puissances."
+     }
+    }
+   ],
+   "final": {
+    "q": "Même méthode : $f_{n+3}(u_n)=u_n^{\\,k}$. Que vaut $k$ ?",
+    "v": 3,
+    "show": "$k=3$",
+    "traps": [
+     [
+      1,
+      "rangs"
+     ],
+     [
+      4,
+      "rangs"
+     ],
+     [
+      0,
+      "definition"
+     ]
+    ],
+    "err": "rangs",
+    "ok": "$u_n^{n+3}=u_n^3\\times u_n^n$, donc $f_{n+3}(u_n)=u_n^3$."
+   },
+   "crit": [
+    "J'ai écrit $u_n^{n+1}=u_n\\times u_n^n$.",
+    "J'ai utilisé $f_n(u_n)=1$."
+   ],
+   "correction": {
+    "idea": "Faire apparaître $f_n(u_n)$, qui vaut $1$.",
+    "lines": [
+     [
+      "calcul",
+      "$f_{n+1}(u_n)=4u_n^{n+1}e^{-u_n^2}=u_n\\times4u_n^ne^{-u_n^2}=u_n\\,f_n(u_n)$",
+      "$u_n^{n+1}=u_n\\times u_n^n$."
+     ],
+     [
+      "justification",
+      "$f_{n+1}(u_n)=u_n$",
+      "$f_n(u_n)=1$ par définition de $u_n$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2010N-E4-II-4b",
+   "num": "II – 4) b)",
+   "points": 0.75,
+   "page": 3,
+   "stem": "Montrer que la suite $\\left(u_n\\right)_{n\\geq2}$ est strictement croissante, puis en déduire qu'elle est convergente.",
+   "official": {
+    "kind": "elements",
+    "text": "On a : $f_{n+1}\\left(u_n\\right)=u_n\\lt 1=f_{n+1}\\left(u_{n+1}\\right)$, et $f_{n+1}$ est strictement croissante sur l'intervalle $\\left[0,1\\right]$<br>donc la suite $\\left(u_n\\right)_{n\\geq2}$ est strictement croissante — 0,5 pt<br>La suite $\\left(u_n\\right)_{n\\geq2}$ est strictement croissante et majorée par $1$, donc convergente — 0,25 pt"
+   },
+   "themes": [
+    "Suites implicites (monotonie, convergence)"
+   ],
+   "short": "Monotonie et convergence de $(u_n)$",
+   "before": "On vient de montrer : $f_{n+1}(u_n)=u_n$.",
+   "think": "Tu ne connais pas $u_n$ par une formule. Comment comparer $u_n$ et $u_{n+1}$ grâce à une fonction ?",
+   "help": {
+    "hints": [
+     "Compare les images de $u_n$ et $u_{n+1}$ par la même fonction.",
+     "Quelle est l'image de $u_{n+1}$ par $f_{n+1}$ ?"
+    ],
+    "steps": [
+     [
+      "Choisis la fonction dont tu connais les deux images.",
+      "Quel est son indice ?",
+      "Celui pour lequel la question précédente donne un résultat."
+     ],
+     [
+      "Passe des images aux antécédents, puis cherche un majorant de la suite.",
+      "Quelle propriété de la fonction utilises-tu ?",
+      "Sa stricte croissance sur $[0,1]$."
+     ]
+    ],
+    "skill": "mono"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "ordre",
+     "goal": "Construire la preuve",
+     "q": "Remets dans l'ordre la preuve de $u_n\\lt u_{n+1}$.",
+     "items": [
+      "$f_{n+1}(u_n)=u_n$",
+      "Donc $f_{n+1}(u_n)\\lt1$",
+      "Donc $f_{n+1}(u_n)\\lt f_{n+1}(u_{n+1})$",
+      "On revient aux antécédents : $u_n\\lt u_{n+1}$"
+     ],
+     "err": "antecedents",
+     "ok": "On compare les images, puis on revient aux antécédents."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Justifier le retour",
+     "q": "Pourquoi $f_{n+1}(u_n)\\lt f_{n+1}(u_{n+1})$ donne-t-il $u_n\\lt u_{n+1}$ ?",
+     "o": [
+      {
+       "t": "$f_{n+1}$ est strictement croissante sur $[0,1]$",
+       "ok": true
+      },
+      {
+       "t": "$f_{n+1}$ est continue sur $[0,1]$",
+       "err": "antecedents"
+      },
+      {
+       "t": "$f_{n+1}$ est strictement croissante sur $\\left[0,+\\infty\\right[$",
+       "err": "portee"
+      }
+     ],
+     "ok": "Et les deux nombres sont bien dans $[0,1]$."
+    },
+    {
+     "id": "s3",
+     "type": "choix",
+     "goal": "Conclure",
+     "q": "Pourquoi $(u_n)$ converge-t-elle ?",
+     "o": [
+      {
+       "t": "Elle est croissante et majorée par $1$",
+       "ok": true
+      },
+      {
+       "t": "Elle est bornée",
+       "err": "bornee"
+      },
+      {
+       "t": "Elle est croissante et majorée par $1$, donc elle tend vers $1$",
+       "err": "majorant"
+      }
+     ],
+     "ok": "On sait qu'elle converge, mais pas encore vers quoi."
+    }
+   ],
+   "final": {
+    "q": "Contrôle avec $u_3$ : calcule $f_3(0{,}6)$, $f_3(0{,}7)$ et $f_3(0{,}8)$. Quel est le plus petit de $0{,}6$, $0{,}7$, $0{,}8$ qui dépasse $u_3$ ?",
+    "v": 0.8,
+    "show": "$0{,}8$",
+    "traps": [
+     [
+      0.7,
+      "encadre"
+     ],
+     [
+      0.6,
+      "encadre"
+     ]
+    ],
+    "err": "encadre",
+    "ok": "$f_3(0{,}7)\\approx0{,}84\\lt1$ et $f_3(0{,}8)\\approx1{,}08\\gt1$, donc $0{,}7\\lt u_3\\lt0{,}8$. Avec $u_2\\lt0{,}6$, on voit bien $u_2\\lt u_3$."
+   },
+   "crit": [
+    "J'ai comparé les images par $f_{n+1}$.",
+    "J'ai cité la stricte croissance sur $[0,1]$.",
+    "J’ai écrit « croissante et majorée »."
+   ],
+   "correction": {
+    "idea": "Comparer $f_{n+1}(u_n)$ et $f_{n+1}(u_{n+1})$, puis utiliser la stricte croissance.",
+    "lines": [
+     [
+      "calcul",
+      "$f_{n+1}(u_n)=u_n\\lt1=f_{n+1}(u_{n+1})$",
+      "Question 4) a), et définition de $u_{n+1}$."
+     ],
+     [
+      "justification",
+      "$u_n\\lt u_{n+1}$ : la suite est strictement croissante.",
+      "$f_{n+1}$ est strictement croissante sur $[0,1]$, qui contient $u_n$ et $u_{n+1}$."
+     ],
+     [
+      "justification",
+      "$(u_n)$ est croissante et majorée par $1$, donc convergente.",
+      "Théorème de la convergence monotone."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2010N-E4-II-5a",
+   "num": "II – 5) a)",
+   "points": 0.25,
+   "page": 4,
+   "stem": "Montrer que : $0\\lt \\ell\\leq1$",
+   "official": {
+    "kind": "elements",
+    "text": "On a : $0\\leq\\ell\\leq1$ et $\\left(u_n\\right)_{n\\geq2}$ est strictement croissante, donc $u_n\\gt u_2\\gt 0\\quad\\left(\\forall n\\gt 2\\right)$ — 0,25 pt"
+   },
+   "themes": [
+    "Suites (limite et ordre)"
+   ],
+   "short": "Situer la limite $\\ell$",
+   "before": "On pose : $\\ell=\\lim\\limits_{n\\to+\\infty}u_n$.",
+   "think": "Une inégalité est stricte et l'autre est large. D'où vient chacune ?",
+   "help": {
+    "hints": [
+     "Passer à la limite transforme $\\lt$ en $\\leq$.",
+     "Pour garder $\\ell\\gt0$, cherche un nombre fixe sous toute la suite."
+    ],
+    "steps": [
+     [
+      "Passe à la limite dans $u_n\\lt1$.",
+      "L’inégalité reste-t-elle stricte ?",
+      "Non, elle devient large."
+     ],
+     [
+      "Utilise la croissance de la suite pour minorer $u_n$ par un terme fixe.",
+      "Quel est le premier terme de la suite ?",
+      "Celui d'indice $2$, car $n\\geq2$."
+     ]
+    ],
+    "skill": "ordre"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Majorer la limite",
+     "q": "$u_n\\lt1$ pour tout $n\\geq2$. Que peut-on en déduire ?",
+     "o": [
+      {
+       "t": "$\\ell\\leq1$",
+       "ok": true
+      },
+      {
+       "t": "$\\ell\\lt1$",
+       "err": "strict"
+      },
+      {
+       "t": "$\\ell=1$",
+       "err": "majorant"
+      }
+     ],
+     "ok": "À la limite, une inégalité stricte devient large."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Minorer la limite",
+     "q": "Quel argument démontre $\\ell\\gt0$ ?",
+     "o": [
+      {
+       "t": "$u_n\\geq u_2\\gt0$, donc $\\ell\\geq u_2\\gt0$",
+       "ok": true
+      },
+      {
+       "t": "$u_n\\gt0$, donc $\\ell\\gt0$",
+       "err": "strict"
+      },
+      {
+       "t": "$u_n$ est croissante, donc $\\ell\\gt0$",
+       "err": "minorant"
+      },
+      {
+       "t": "$u_n\\to\\ell$ et $u_n\\neq0$, donc $\\ell\\gt0$",
+       "err": "strict"
+      }
+     ],
+     "ok": "$u_2$ est un nombre fixe strictement positif : il reste sous la limite.",
+     "why": {
+      "q": "Pourquoi « $u_n\\gt0$, donc $\\ell\\gt0$ » est-il faux en général ?",
+      "o": [
+       {
+        "t": "$\\frac1n\\gt0$ et sa limite est $0$",
+        "ok": true
+       },
+       {
+        "t": "Une suite positive a toujours une limite nulle",
+        "err": "strict"
+       },
+       {
+        "t": "Une suite positive ne converge pas",
+        "err": "minorant"
+       }
+      ],
+      "ok": "Un contre-exemple suffit."
+     }
+    }
+   ],
+   "final": {
+    "q": "$w_n=\\dfrac{3n-1}{2n}$ vérifie $w_n\\lt1{,}5$ pour tout $n\\geq1$. Calcule sa limite.",
+    "v": 1.5,
+    "show": "$1{,}5$",
+    "traps": [
+     [
+      1,
+      "strict"
+     ],
+     [
+      3,
+      "indet"
+     ],
+     [
+      0,
+      "indet"
+     ]
+    ],
+    "err": "strict",
+    "ok": "$w_n=\\dfrac32-\\dfrac1{2n}\\to\\dfrac32$ : la limite peut être égale au majorant strict."
+   },
+   "crit": [
+    "J'ai minoré $u_n$ par $u_2$.",
+    "J'ai écrit $\\ell\\leq1$ avec une inégalité large."
+   ],
+   "correction": {
+    "idea": "Un nombre fixe, $u_2$, garde la limite loin de $0$.",
+    "lines": [
+     [
+      "justification",
+      "Pour $n\\geq2$ : $0\\lt u_2\\leq u_n\\lt1$",
+      "$(u_n)$ est croissante, et $u_n\\in\\left]0,1\\right[$."
+     ],
+     [
+      "justification",
+      "$0\\lt u_2\\leq\\ell\\leq1$",
+      "Passage à la limite : les inégalités deviennent larges."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2010N-E4-II-5b",
+   "num": "II – 5) b)",
+   "points": 0.25,
+   "page": 4,
+   "stem": "Montrer que : $\\left(\\forall n\\geq2\\right)\\quad-\\dfrac{\\ln(4)}{n}\\lt \\ln\\left(u_n\\right)\\lt \\dfrac1n-\\dfrac{\\ln(4)}{n}$",
+   "official": {
+    "kind": "elements",
+    "text": "On a : $f_n\\left(u_n\\right)=1$ équivaut à $\\ln(4)+n\\ln\\left(u_n\\right)=u_n^2$, et comme : $0\\lt u_n\\lt 1$ — 0,25 pt"
+   },
+   "themes": [
+    "Suites implicites (encadrement)"
+   ],
+   "short": "Encadrer $\\ln(u_n)$",
+   "think": "Pour faire apparaître $\\ln(u_n)$, pars de l'égalité qui définit $u_n$.",
+   "help": {
+    "hints": [
+     "Applique $\\ln$ aux deux membres de $f_n(u_n)=1$.",
+     "Isole $\\ln(u_n)$, puis utilise la position de $u_n$."
+    ],
+    "steps": [
+     [
+      "Développe le logarithme du produit.",
+      "Combien de termes obtiens-tu ?",
+      "Trois, un par facteur."
+     ],
+     [
+      "Isole $\\ln(u_n)$, puis encadre $u_n^2$.",
+      "Entre quels nombres est $u_n^2$ ?",
+      "Les mêmes que pour $u_n$."
+     ]
+    ],
+    "skill": "lnalg"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Passer au logarithme",
+     "q": "Que donne $\\ln$ appliqué à $4u_n^ne^{-u_n^2}=1$ ?",
+     "o": [
+      {
+       "t": "$\\ln4+n\\ln(u_n)-u_n^2=0$",
+       "ok": true
+      },
+      {
+       "t": "$n\\ln(4u_n)-u_n^2=0$",
+       "err": "lnprod"
+      },
+      {
+       "t": "$\\ln4+n\\ln(u_n)-u_n^2=1$",
+       "err": "lnzero"
+      },
+      {
+       "t": "$\\ln4\\times n\\ln(u_n)\\times\\left(-u_n^2\\right)=0$",
+       "err": "lnprod"
+      }
+     ],
+     "ok": "La puissance $n$ porte sur $u_n$ seulement, et $\\ln1=0$."
+    },
+    {
+     "id": "s2",
+     "type": "ordre",
+     "goal": "Encadrer",
+     "q": "On a donc $\\ln(u_n)=\\dfrac{u_n^2-\\ln4}{n}$. Remets les étapes de l'encadrement dans l'ordre.",
+     "items": [
+      "$0\\lt u_n\\lt1$",
+      "$0\\lt u_n^2\\lt1$",
+      "$-\\ln4\\lt u_n^2-\\ln4\\lt1-\\ln4$",
+      "On divise par $n\\gt0$ : $-\\dfrac{\\ln4}n\\lt\\ln(u_n)\\lt\\dfrac1n-\\dfrac{\\ln4}n$"
+     ],
+     "err": "inverse",
+     "ok": "Diviser par $n\\gt0$ garde le sens."
+    }
+   ],
+   "final": {
+    "q": "Pour $n=2$, calcule la borne de droite de l'encadrement, à $10^{-2}$ près.",
+    "v": -0.1931471805599453,
+    "show": "$\\dfrac{1-\\ln4}2\\approx-0{,}19$",
+    "traps": [
+     [
+      -0.6931471805599453,
+      "inverse"
+     ],
+     [
+      0.1931471805599453,
+      "inverse"
+     ],
+     [
+      -0.3862943611198906,
+      "inverse"
+     ],
+     [
+      -0.8862943611198906,
+      "inverse"
+     ]
+    ],
+    "err": "inverse",
+    "ok": "$\\ln(u_2)\\lt-0{,}19$, donc $u_2\\lt0{,}83$. C'est cohérent avec $u_2\\approx0{,}60$."
+   },
+   "crit": [
+    "J'ai isolé $\\ln(u_n)$.",
+    "J'ai encadré $u_n^2$ avec $0\\lt u_n\\lt1$.",
+    "J'ai divisé par $n\\gt0$."
+   ],
+   "correction": {
+    "idea": "Traduire $f_n(u_n)=1$ avec le logarithme, puis encadrer $u_n^2$.",
+    "lines": [
+     [
+      "calcul",
+      "$4u_n^ne^{-u_n^2}=1\\iff\\ln4+n\\ln(u_n)=u_n^2$",
+      "$\\ln(ab)=\\ln a+\\ln b$, $\\ln(a^n)=n\\ln a$ et $\\ln\\left(e^t\\right)=t$."
+     ],
+     [
+      "calcul",
+      "$\\ln(u_n)=\\dfrac{u_n^2-\\ln4}n$",
+      "$n\\neq0$."
+     ],
+     [
+      "justification",
+      "$-\\dfrac{\\ln4}n\\lt\\ln(u_n)\\lt\\dfrac1n-\\dfrac{\\ln4}n$",
+      "$0\\lt u_n\\lt1$ donne $0\\lt u_n^2\\lt1$, et $n\\gt0$."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2010N-E4-II-5c",
+   "num": "II – 5) c)",
+   "points": 0.5,
+   "page": 4,
+   "stem": "En déduire que : $\\ell=1$",
+   "official": {
+    "kind": "elements",
+    "text": "On a : $\\left(\\forall n\\geq2\\right)\\quad-\\dfrac{\\ln(4)}{n}\\lt \\ln\\left(u_n\\right)\\lt \\dfrac1n-\\dfrac{\\ln(4)}{n}$<br>et la fonction $x\\to\\ln(x)$ est continue sur $\\left]0,1\\right]$, et $\\lim\\limits_{n\\to+\\infty}u_n=\\ell$<br>Quand $n$ tend vers $+\\infty$, on obtient $\\ln(\\ell)=0$ — 0,5 pt<br>Toute autre méthode correcte est acceptée."
+   },
+   "themes": [
+    "Suites (limite par encadrement)",
+    "Continuité"
+   ],
+   "short": "Trouver la valeur de $\\ell$",
+   "think": "Que deviennent les deux bornes quand $n\\to+\\infty$ ? Comment revenir de $\\ln(u_n)$ à $u_n$ ?",
+   "help": {
+    "hints": [
+     "Cherche d'abord la limite de $\\ln(u_n)$.",
+     "Il te faut $\\ell\\gt0$ pour écrire $\\ln(\\ell)$."
+    ],
+    "steps": [
+     [
+      "Calcule les limites des deux bornes de 5) b).",
+      "Sont-elles égales ?",
+      "Oui. Nomme alors le théorème."
+     ],
+     [
+      "Écris la limite de $\\ln(u_n)$ d'une autre façon, avec $\\ell$.",
+      "Quelle propriété de $\\ln$ utilises-tu ?",
+      "Sa continuité en $\\ell$."
+     ]
+    ],
+    "skill": "squeeze"
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "type": "choix",
+     "goal": "Limite de $\\ln(u_n)$",
+     "q": "Que donne l'encadrement de 5) b) quand $n\\to+\\infty$ ?",
+     "o": [
+      {
+       "t": "$\\ln(u_n)\\to0$",
+       "ok": true
+      },
+      {
+       "t": "$\\ln(u_n)\\to-\\ln4$",
+       "err": "bornesn"
+      },
+      {
+       "t": "$u_n\\to0$",
+       "err": "lnzero"
+      },
+      {
+       "t": "Rien, car les bornes sont différentes",
+       "err": "bornesn"
+      }
+     ],
+     "ok": "$\\dfrac{\\ln4}n\\to0$ et $\\dfrac1n\\to0$ : les deux bornes tendent vers $0$."
+    },
+    {
+     "id": "s2",
+     "type": "choix",
+     "goal": "Revenir à $\\ell$",
+     "q": "Comment en déduire $\\ell$ ?",
+     "o": [
+      {
+       "t": "$\\ln(u_n)\\to\\ln(\\ell)$, donc $\\ln(\\ell)=0$ et $\\ell=1$",
+       "ok": true
+      },
+      {
+       "t": "$\\ln(u_n)\\to0$, donc $\\ell=0$",
+       "err": "lnzero"
+      },
+      {
+       "t": "$(u_n)$ est croissante et majorée par $1$, donc $\\ell=1$",
+       "err": "majorant"
+      }
+     ],
+     "ok": "On utilise l'unicité de la limite de $\\ln(u_n)$.",
+     "why": {
+      "q": "Qu'est-ce qui autorise $\\ln(u_n)\\to\\ln(\\ell)$ ?",
+      "o": [
+       {
+        "t": "$\\ln$ est continue en $\\ell$, et $\\ell\\gt0$",
+        "ok": true
+       },
+       {
+        "t": "$\\ln$ est croissante",
+        "err": "passage"
+       },
+       {
+        "t": "C'est toujours vrai pour une fonction",
+        "err": "passage"
+       }
+      ],
+      "ok": "Voilà pourquoi la question 5) a) demandait $\\ell\\gt0$."
+     }
+    }
+   ],
+   "final": {
+    "q": "Même méthode : $\\ln9-\\dfrac1n\\leq2\\ln(v_n)\\leq\\ln9+\\dfrac1n$ pour tout $n\\geq1$. Quelle est la limite de $v_n$ ?",
+    "v": 3,
+    "show": "$3$",
+    "traps": [
+     [
+      1.0986122886681096,
+      "lnzero"
+     ],
+     [
+      9,
+      "lnprod"
+     ],
+     [
+      4.5,
+      "lnprod"
+     ],
+     [
+      2.1972245773362196,
+      "lnzero"
+     ],
+     [
+      1,
+      "lnzero"
+     ]
+    ],
+    "err": "lnzero",
+    "ok": "$\\ln(v_n)\\to\\dfrac{\\ln9}2=\\ln3$, donc $v_n\\to3$."
+   },
+   "crit": [
+    "J’ai cité le théorème des gendarmes.",
+    "J'ai utilisé la continuité de $\\ln$ en $\\ell\\gt0$."
+   ],
+   "correction": {
+    "idea": "Trouver la limite de $\\ln(u_n)$ de deux façons.",
+    "lines": [
+     [
+      "justification",
+      "$-\\dfrac{\\ln4}n\\to0$ et $\\dfrac1n-\\dfrac{\\ln4}n\\to0$, donc $\\ln(u_n)\\to0$.",
+      "Théorème des gendarmes."
+     ],
+     [
+      "justification",
+      "$u_n\\to\\ell$ avec $\\ell\\gt0$, donc $\\ln(u_n)\\to\\ln(\\ell)$.",
+      "$\\ln$ est continue en $\\ell$. Question 5) a)."
+     ],
+     [
+      "calcul",
+      "$\\ln(\\ell)=0$, donc $\\ell=1$.",
+      "Unicité de la limite."
+     ]
+    ],
+    "other": "On peut aussi écrire $u_n=e^{\\ln(u_n)}$. Comme $\\ln(u_n)\\to0$ et que l'exponentielle est continue en $0$, $u_n\\to e^0=1$."
+   }
+  }
+ ]
+}

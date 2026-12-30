@@ -1,5 +1,60 @@
 [
  {
+  "id": "2008R-E4-I",
+  "year": 2008,
+  "session": "rattrapage",
+  "exercise": "Exercice 4, partie I",
+  "title": "Rolle, puis l’étude complète d’une fonction",
+  "questions": [
+   {
+    "id": "2008R-E4-I-1",
+    "num": "I – 1)",
+    "short": "Continuité en $0$"
+   },
+   {
+    "id": "2008R-E4-I-2a",
+    "num": "I – 2) a)",
+    "short": "Appliquer le théorème de Rolle"
+   },
+   {
+    "id": "2008R-E4-I-2b",
+    "num": "I – 2) b)",
+    "short": "Dérivabilité en $0$"
+   },
+   {
+    "id": "2008R-E4-I-3a",
+    "num": "I – 3) a)",
+    "short": "Calculer $f'(x)$ pour $x\\neq0$"
+   },
+   {
+    "id": "2008R-E4-I-3b",
+    "num": "I – 3) b)",
+    "short": "Le signe de $g$"
+   },
+   {
+    "id": "2008R-E4-I-3c",
+    "num": "I – 3) c)",
+    "short": "Variations de $f$"
+   },
+   {
+    "id": "2008R-E4-I-4a",
+    "num": "I – 4) a)",
+    "short": "Limites et asymptotes"
+   },
+   {
+    "id": "2008R-E4-I-4b",
+    "num": "I – 4) b)",
+    "short": "Une solution unique $\\alpha$"
+   },
+   {
+    "id": "2008R-E4-I-4c",
+    "num": "I – 4) c)",
+    "short": "Construire $(C)$"
+   }
+  ],
+  "points": 4.5
+ },
+ {
   "id": "2008R-E4-II",
   "year": 2008,
   "session": "rattrapage",
@@ -33,5 +88,60 @@
    }
   ],
   "points": 2.75
+ },
+ {
+  "id": "2010N-E4-II",
+  "year": 2010,
+  "session": "normale",
+  "exercise": "Exercice 4, partie II",
+  "title": "Une suite définie par une équation",
+  "questions": [
+   {
+    "id": "2010N-E4-II-1a",
+    "num": "II – 1) a)",
+    "short": "Comparer deux exponentielles"
+   },
+   {
+    "id": "2010N-E4-II-1b",
+    "num": "II – 1) b)",
+    "short": "Limite de $f_n$ en $+\\infty$"
+   },
+   {
+    "id": "2010N-E4-II-2",
+    "num": "II – 2)",
+    "short": "Variations de $f_n$"
+   },
+   {
+    "id": "2010N-E4-II-3",
+    "num": "II – 3)",
+    "short": "Existence et unicité de $u_n$"
+   },
+   {
+    "id": "2010N-E4-II-4a",
+    "num": "II – 4) a)",
+    "short": "Calculer $f_{n+1}(u_n)$"
+   },
+   {
+    "id": "2010N-E4-II-4b",
+    "num": "II – 4) b)",
+    "short": "Monotonie et convergence de $(u_n)$"
+   },
+   {
+    "id": "2010N-E4-II-5a",
+    "num": "II – 5) a)",
+    "short": "Situer la limite $\\ell$"
+   },
+   {
+    "id": "2010N-E4-II-5b",
+    "num": "II – 5) b)",
+    "short": "Encadrer $\\ln(u_n)$"
+   },
+   {
+    "id": "2010N-E4-II-5c",
+    "num": "II – 5) c)",
+    "short": "Trouver la valeur de $\\ell$"
+   }
+  ],
+  "points": 3.75
  }
 ]

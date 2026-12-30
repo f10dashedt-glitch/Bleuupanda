@@ -11,6 +11,9 @@
   'use strict';
   const read = (s) => root.BP_NOTEBOOK.parse(s);
 
+  /* Concepts and mistakes shared by several exercises live in data/commun.json; an exercise can add its own */
+  const join = (x, c) => Object.assign({}, x, { skills: Object.assign({}, c.skills, x.skills), errors: Object.assign({}, c.errors, x.errors) });
+
   /* ───────── Judging (no DOM) ───────── */
   function judge(st, a) {
     if (st.type === 'valeur') {
@@ -94,8 +97,8 @@
       if (r.p === 'paper') return `<h2 class="su-h2">${t('paper')}</h2><p>${t('paperp')}</p><div class="su-actions">${btn('did', t('did'))}</div>`;
       if (r.p === 'final') return r.good ? `<h2 class="su-h2">${t('final')}</h2>${good(q.final.ok)}` : `<h2 class="su-h2">${t('final')}</h2><p class="su-muted">${t('finalp')}</p>${F(q.final.q)}${number()}${note()}<div class="su-actions">${btn('check', t('check'))}${btn('skip', t('skip'), 1)}</div>`;
       const c = q.correction, i = ex.questions.indexOf(q), nx = ex.questions[i + 1], lv = level(r);
-      return `<h2 class="su-h2">${t('corr')}</h2><p class="su-note">${q.official.kind === 'absent' ? t('noff') : q.official.kind === 'bareme' ? t('bareme') : `${t('off')} : ${F(q.official.text, 'span')}`}</p><p><b>${t('idea')}</b></p>${F(c.idea)}
-        <ol class="nx-corr">${c.lines.map((l) => `<li class="is-${l[0]}"><b>${t(l[0])}</b>${F(l[1])}<p class="nx-why"><i>${t('because')}</i> ${F(l[2], 'span')}</p></li>`).join('')}</ol>${c.other ? `<details class="nx-other"><summary>${t('other')}</summary>${F(c.other)}</details>` : ''}
+      return `<h2 class="su-h2">${t('corr')}</h2><div class="su-note">${q.official.kind === 'absent' ? t('noff') : q.official.kind === 'bareme' ? t('bareme') : `<b>${t('off')}</b>${F(q.official.text)}`}</div><p><b>${t('idea')}</b></p>${F(c.idea)}
+        <ol class="nx-corr">${c.lines.map((l) => `<li class="is-${l[0]}"><b>${t(l[0])}</b>${F(l[1])}<p class="nx-why"><i>${t('because')}</i> ${F(l[2], 'span')}</p></li>`).join('')}</ol>${c.figure ? `<img class="nx-fig" src="${c.figure.src}" alt="${c.figure.alt}" width="${c.figure.w}" height="${c.figure.h}" loading="lazy">` : ''}${c.other ? `<details class="nx-other"><summary>${t('other')}</summary>${F(c.other)}</details>` : ''}
         <h3 class="su-h3">${t('crit')}</h3><p class="su-muted">${t('critp')}</p><div class="nx-crit">${q.crit.map((x, k) => `<label><input type="checkbox" data-crit="${k}"${r.crit[k] ? ' checked' : ''}>${F(x, 'span')}</label>`).join('')}</div>
         ${r.p === 'end' ? `<div class="su-fb ${r.last === 'solo' ? 'su-fb-ok' : 'su-fb-warn'}" role="status" tabindex="-1" id="nx-fb"><p><strong>${t('s_' + r.last)}</strong></p><p>${t('e_' + r.last)}</p>${r.last === 'weak' && r.miss ? `<p><a class="text-link" href="${link(r.miss)}">${t('lesson')} : ${F(ex.skills[r.miss].title, 'span')}</a></p>` : ''}</div><div class="su-actions">${nx ? `<a class="button button-primary" href="#/${ex.id}/${nx.id.split('-').pop()}">${t('nextq')}</a>` : ''}<a class="button su-button-ghost" href="#/${ex.id}">${t('all')}</a>${btn('redo', t('redo'), 1)}</div>` : `<div class="su-actions">${btn('end', t('end'))}</div>`}<span hidden data-level="${lv}"></span>`;
     }
@@ -165,5 +168,5 @@
     function tick(k, on) { at().crit[k] = on; h.save(); }
     return { t, list, exercise, question, act, tick };
   }
-  root.BP_NATIONAL = { create, judge, level, mix, skillOf, UI };
+  root.BP_NATIONAL = { join, create, judge, level, mix, skillOf, UI };
 })(typeof window !== 'undefined' ? window : globalThis);

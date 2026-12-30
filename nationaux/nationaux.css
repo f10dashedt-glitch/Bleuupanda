@@ -22,3 +22,4 @@
 @media (min-width: 900px) { .nx-split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } .nx-sheet { position: sticky; top: 5.5rem; max-height: calc(100vh - 6.5rem); overflow-y: auto; } }
 @media (max-width: 480px) { .nx-order li { flex-wrap: wrap; } .nx-order .nx-fr { flex-basis: 100%; } .nx-move { margin-inline-start: auto; } }
 .nx-sheet summary::after, .nx-src summary::after, .nx-other summary::after { content: '+'; margin-inline-start: .5rem; color: var(--blue); } details[open] > summary::after { content: '−' !important; }
+.nx-fig{display:block;width:100%;max-width:460px;height:auto;margin:1rem auto;background:#fff;border-radius:12px}
