@@ -1,33 +1,33 @@
 {
-  "versionName": "1.7.0",
-  "versionCode": 106,
+  "versionName": "1.8.0",
+  "versionCode": 107,
   "minimumVersionCode": 1,
   "releaseDate": "2026-12-30",
-  "title": "Pro in Analyse : les examens nationaux, pas à pas",
+  "title": "Révision 90 minutes : la dernière ligne droite",
   "changelog": [
-    "84 questions d’analyse des examens nationaux 2008 à 2011, Sciences Mathématiques, en 15 exercices.",
-    "Tu écris sur ta feuille, puis BleuPanda vérifie ton raisonnement étape par étape.",
-    "Chaque erreur est expliquée : la cause, une petite question, un rappel, puis tu reprends.",
-    "Des courbes et des corrections détaillées. La source de chaque exercice est indiquée."
+    "Peu de temps avant le contrôle ? Un diagnostic rapide, puis seulement ce qui te manque, dans Pro in Analyse.",
+    "Choisis ton temps, de 15 à 180 minutes, et les leçons que tu as faites.",
+    "84 questions du national : on va droit à la partie utile, avec le piège et la justification à ne pas oublier.",
+    "À la fin, une feuille Flash Final avec tes relations, tes erreurs et des phrases pour justifier."
   ],
-  "downloadUrl": "https://github.com/f10dashedt-glitch/Bleuupanda/releases/download/v1.7.0/BleuPanda-1.7.0.apk",
+  "downloadUrl": "https://github.com/f10dashedt-glitch/Bleuupanda/releases/download/v1.8.0/BleuPanda-1.8.0.apk",
   "translations": {
     "en": {
-      "title": "Pro in Analyse: national exams, step by step",
+      "title": "90-minute revision: the final stretch",
       "changelog": [
-        "84 analysis questions from the 2008 to 2011 national exams, Sciences Mathématiques, in 15 exercises.",
-        "You write on your paper, then BleuPanda checks your reasoning step by step.",
-        "Every mistake is explained: the cause, a short question, a reminder, then you go on.",
-        "Curves and detailed corrections. The source of each exercise is shown."
+        "Not much time before the test? A quick diagnosis, then only what you are missing, in Pro in Analyse.",
+        "Choose your time, from 15 to 180 minutes, and the lessons you have done.",
+        "84 national exam questions: straight to the useful part, with the trap and the justification not to forget.",
+        "At the end, a Flash Final sheet with your relations, your mistakes and sentences to justify."
       ]
     },
     "ar": {
-      "title": "Pro in Analyse: الامتحانات الوطنية خطوة بخطوة",
+      "title": "مراجعة 90 دقيقة: الأمتار الأخيرة",
       "changelog": [
-        "84 سؤالا في التحليل من الامتحانات الوطنية 2008 إلى 2011، شعبة العلوم الرياضية، في 15 تمرينا.",
-        "تكتب على ورقتك، ثم يتحقق BleuPanda من استدلالك مرحلة بمرحلة.",
-        "كل خطأ مشروح: السبب، سؤال قصير، تذكير، ثم تتابع.",
-        "منحنيات وتصحيحات مفصلة. مصدر كل تمرين مذكور."
+        "بقي وقت قليل قبل الفرض؟ تشخيص سريع، ثم ما ينقصك فقط، داخل Pro in Analyse.",
+        "اختر وقتك، من 15 إلى 180 دقيقة، والدروس التي درستها.",
+        "84 سؤالا وطنيا: نمر مباشرة إلى الجزء المفيد، مع الفخ والتبرير الذي لا تنساه.",
+        "في النهاية ورقة Flash Final فيها علاقاتك وأخطاؤك وجمل للتبرير."
       ]
     }
   }
