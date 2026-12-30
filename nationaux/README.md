@@ -34,12 +34,14 @@ Help panel `suites/tutor.js`, number reader `learn/notebook.js`, storage and syn
 
 ## Timed revision
 
-`diag → plan → work → mix → recall → Flash Final`. First version: one exercise (2011N-E4-1, 13 concepts).
+`diag → plan → work → mix → recall → Flash Final`. It covers the 15 exercises (84 questions, 32 concepts). The student chooses the lessons already done: a question is used only if every step belongs to one of them.
 
 - Order of the weak concepts: mistakes recorded (40 %), number of our 84 questions that use the concept (40 %), links with other concepts (20 %); a weak prerequisite goes first. The screen never claims that a question is likely in the exam.
 - Time: 12 minutes a point (4 h for 20 points), corrected by the student's own speed during the session. A choice is made only when an activity ends; when time is over, the student may finish or go to the final sheet.
 - The running session is in `bleuupanda.revision90`, on the device only. Its result is in `rev` of `bleuupanda.nationaux.v1`; the records of the questions are not changed.
-- To cover another exercise: add it to `EX`, its questions to `Q` and its new concepts to `S` in `tools/revision.js`, then run it.
+- The mixed part prefers today's mistakes, concepts not met yet and questions not seen in the last two revisions.
+- `given`: earlier results a question may use when the student jumps to it. `needs`: the questions they come from.
+- After adding an exercise to `data/index.json`: add its questions to `Q` and its new concepts to `S` in `tools/revision.js`, then run it.
 
 ## Artificial intelligence
 

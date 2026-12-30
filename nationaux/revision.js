@@ -17,8 +17,8 @@
   function split(total) { const diag = Math.max(2, Math.round(total / 9)), mix = Math.round(total * 2 / 9), recall = Math.max(2, Math.round(total / 9)); return { diag, work: total - diag - mix - recall, mix, recall }; }
 
   function machine(cfg, exs) {
-    const K = Object.keys(cfg.skills), qs = [], all = exs[0], top = Math.max(...K.map((k) => cfg.bank[k] || 0));
-    exs.forEach((ex) => ex.questions.forEach((q) => qs.push({ id: q.id, ex, q, more: cfg.questions[q.id], keys: q.stages.map((s) => keysOf(ex, s)), main: q.stages.map((s) => N().skillOf(ex, q, s)), min: Math.max(3, q.points * 12) })));   // 4 h for 20 points: 12 minutes a point
+    const K = Object.keys(cfg.skills), qs = [], all = { skills: exs[0].skills, errors: Object.assign({}, ...exs.map((x) => x.errors)) }, top = Math.max(...K.map((k) => cfg.bank[k] || 0));
+    exs.forEach((ex) => ex.questions.forEach((q) => qs.push({ id: q.id, ex, q, more: cfg.questions[q.id], keys: q.stages.map((s) => keysOf(ex, s)), main: q.stages.map((s) => N().skillOf(ex, q, s)), min: Math.max(3, q.points * 12), courses: [...new Set(q.stages.map((s) => all.skills[N().skillOf(ex, q, s)].course))] })));   // 4 h for 20 points: 12 minutes a point
     const find = (id) => qs.find((x) => x.id === id), linked = {}; K.forEach((k) => { const s = new Set(); qs.forEach((x) => x.keys.forEach((l) => { if (l.includes(k)) l.forEach((j) => s.add(j)); })); linked[k] = Math.max(0, s.size - 1); });
     const maxLink = Math.max(1, ...K.map((k) => linked[k]));
     const score = (S, k) => 0.4 * (cfg.bank[k] || 0) / top + 0.4 * Math.min(S.sk[k].r, 3) / 3 + 0.2 * linked[k] / maxLink;
@@ -39,8 +39,12 @@
     const queue = (S) => { const weak = pending(S), order = [], add = (k) => { if (order.includes(k)) return; ((cfg.pre || {})[k] || []).filter((p) => weak.includes(p)).forEach(add); order.push(k); }; weak.forEach(add); return order; };
     const left = (S, now) => (S.total * MIN - ((S.pauseAt || now) - S.t0 - S.paused)) / MIN;
 
-    function begin(total, st, now) {
-      const S = { v: 1, total: minutes(total), t0: now, paused: 0, pauseAt: 0, sk: known(st), mini: {}, done: {}, left: {}, pace: 1, qs: [], errs: [], units: 0, solo: qs.filter((x) => ((st.questions || {})[x.id] || {}).solo).map((x) => x.id), seed: 1 + now % 9973 };
+    /* Lessons chosen by the student: a question is used only if every step belongs to one of them */
+    const open = (courses) => qs.filter((x) => !courses || x.courses.every((c) => courses.includes(c)));
+    function begin(total, st, now, courses) {
+      const past = Object.keys(st.rev || {}).sort((a, b) => b - a).slice(0, 2).flatMap((k) => st.rev[k].qs || []);
+      const S = { v: 2, courses: courses || null, old: past, met: {}, total: minutes(total), t0: now, paused: 0, pauseAt: 0, sk: known(st), mini: {}, done: {}, left: {}, pace: 1, qs: [], errs: [], units: 0, solo: qs.filter((x) => ((st.questions || {})[x.id] || {}).solo).map((x) => x.id), seed: 1 + now % 9973 };
+      const pool = open(S.courses); K.forEach((k) => { if (!pool.some((x) => x.keys.some((l) => l.includes(k))) || (courses && !courses.includes(all.skills[k].course))) S.sk[k].s = 'out'; });
       S.part = split(S.total); S.list = K.filter((k) => S.sk[k].s === 'todo').sort((a, b) => score(S, b) - score(S, a)).slice(0, Math.max(2, Math.floor(S.part.diag * 60 / 45))); S.i = 0;
       S.phase = S.list.length ? 'diag' : 'plan'; return S;
     }
@@ -58,18 +62,23 @@
     const firstMini = (k) => { const e = cfg.skills[k].d; return e ? 'e:' + e : 's:' + k; };
 
     /* Only the steps not done yet; for a weak concept, only those that use it, or that use another weak one */
-    const todo = (S, x) => (S.left[x.id] ? [] : x.keys).map((_, i) => i).filter((i) => !S.done[`${x.id}:${i}`]);
-    const cost = (S, x, n) => (Math.max(2, x.min * n / x.keys.length) + 0.8 * n + 1) * S.pace, card = (S) => CARD * S.pace;   // paper, then the steps and the correction
+    const todo = (S, x) => (S.left[x.id] || (S.courses && !x.courses.every((c) => S.courses.includes(c))) ? [] : x.keys).map((_, i) => i).filter((i) => !S.done[`${x.id}:${i}`]);
+    const cost = (S, x, st) => (Math.max(2, x.min * st.length / x.keys.length) + 0.8 * st.length + 1 + 1.5 * st.filter((i) => S.sk[x.main[i]].s === 'weak').length) * S.pace, card = (S) => CARD * S.pace;   // paper, then the steps, a repair where the concept is weak, and the correction
     /* The student's own speed, measured on what has just been done: the choices that follow use it */
     const learnPace = (S, est, real) => { if (est > 0) S.pace = Math.min(2, Math.max(0.6, S.pace * 0.5 + 0.5 * Math.min(2.5, Math.max(0.4, real / est)))); };
     function apply(S, k) {
       const weak = pending(S);
       return qs.map((x) => { const free = todo(S, x), hit = free.filter((i) => x.keys[i].includes(k)); if (!hit.length) return null; const st = free.filter((i) => hit.includes(i) || weak.includes(x.main[i]));
         const others = new Set(st.map((i) => x.main[i]).filter((j) => j !== k && weak.includes(j))).size, spoil = ((x.more || {}).needs || []).filter((n) => !S.qs.includes(n)).length;
-        return { q: x.id, st, min: cost(S, x, st.length), v: (hit.some((i) => x.main[i] === k) ? 3 : 0) + others + x.q.points - spoil - (S.solo.includes(x.id) ? 1 : 0) }; }).filter(Boolean).sort((a, b) => b.v - a.v);
+        return { q: x.id, st, min: cost(S, x, st), v: (hit.some((i) => x.main[i] === k) ? 3 : 0) + others + x.q.points - Math.min(2, spoil) * 0.5 - (S.solo.includes(x.id) ? 1 : 0) - (S.old.includes(x.id) ? 1 : 0) }; }).filter(Boolean).sort((a, b) => b.v - a.v);
     }
     const unit = (S, o) => { S.units += 1; S.u = Object.assign({ k: '', q: '', st: [], i: 0, tries: 0, why: false, shown: [], idea: false }, o); if (S.u.q && !S.qs.includes(S.u.q)) S.qs.push(S.u.q); S.seed += 7; };
 
+    /* Mixed part: one long question must not take a whole short session; come back to today's mistakes, meet concepts not seen yet, not twice the same kind of question */
+    function worth(S, x, st, past) {
+      const m = [...new Set(st.map((i) => x.main[i]))], share = (f) => m.filter(f).length / Math.max(1, m.length);
+      return x.q.points + 1.5 * share((k) => past.has(k)) + share((k) => S.sk[k].s === 'todo') + share((k) => !S.met[k]) + m.reduce((a, k) => a + (cfg.bank[k] || 0) / top, 0) / Math.max(1, m.length) - (S.solo.includes(x.id) ? 3 : 0) - (S.old.includes(x.id) ? 1.5 : 0) - Math.min(2, ((x.more || {}).needs || []).filter((n) => !S.qs.includes(n)).length) * 0.4;
+    }
     function next(S, now) {
       const L = left(S, now), was = S.u; if (was && was.est && was.step === 'corr' && !was.lost) learnPace(S, was.est, was.from - L); S.u = null;
       if (S.phase === 'work') {
@@ -79,8 +88,8 @@
         S.phase = 'mix';
       }
       if (S.phase === 'mix') {
-        const room = L - S.part.recall, past = S.errs.map((e) => e.k), given = new Set(S.qs.flatMap((id) => (find(id).more || {}).needs || []));
-        const l = qs.map((x) => { const st = todo(S, x), m = cost(S, x, st.length); return { x, st, m, v: x.q.points * 2 + x.main.filter((k) => past.includes(k)).length - (S.solo.includes(x.id) ? 3 : 0) - (given.has(x.id) ? 1 : 0) - ((x.more || {}).needs || []).filter((n) => !S.qs.includes(n)).length }; }).filter((c) => c.st.length && c.m <= room).sort((a, b) => b.v - a.v);
+        const room = L - S.part.recall, past = new Set(S.errs.map((e) => e.k)), given = new Set(S.qs.flatMap((id) => (find(id).more || {}).needs || []));
+        const l = qs.map((x) => { const st = todo(S, x), m = cost(S, x, st); return { x, st, m, v: worth(S, x, st, past) - (given.has(x.id) ? 1 : 0) - Math.max(0, m / Math.max(1, room) - 0.5) };  }).filter((c) => c.st.length && c.m <= room).sort((a, b) => b.v - a.v);
         if (l.length) return unit(S, { q: l[0].x.id, st: l[0].st, est: l[0].m / S.pace, from: L, step: 'paper' });
         return cards(S, L);
       }
@@ -88,7 +97,7 @@
     }
     /* From memory: what was weak or repaired today comes first */
     function cards(S, L) {
-      S.phase = 'recall'; const seen = K.filter((k) => ['weak', 'ok', 'later'].includes(S.sk[k].s)), met = K.filter((k) => !seen.includes(k)).sort((a, b) => score(S, b) - score(S, a));
+      S.phase = 'recall'; const seen = K.filter((k) => ['weak', 'ok', 'later'].includes(S.sk[k].s)), met = K.filter((k) => !seen.includes(k) && S.sk[k].s !== 'out').sort((a, b) => (S.met[b] ? 1 : 0) - (S.met[a] ? 1 : 0) || score(S, b) - score(S, a));
         S.list = seen.concat(met).slice(0, Math.max(4, Math.floor(Math.min(S.part.recall, Math.max(2, L)) / 0.6 / S.pace))); S.i = 0; S.flip = false;
     }
 
@@ -99,7 +108,7 @@
     function pass(S, shown) {
       const u = S.u, { x } = now0(S), i = u.st[u.i], key = x.main[i], hit = u.bad || [];
       if (shown) u.shown.push(...new Set(hit.concat(key))); else S.errs.forEach((e) => { if (e.q === u.q && hit.includes(e.k)) e.ok = true; });
-      S.done[`${x.id}:${i}`] = shown ? 2 : 1; hit.concat(key).forEach((k) => { if (S.sk[k] && !shown && S.sk[k].s !== 'later' && (hit.length || S.sk[k].s === 'weak')) S.sk[k].s = 'ok'; if (S.sk[k] && !shown && S.sk[k].s === 'todo') S.sk[k].s = 'known'; if (S.sk[k] && shown && (hit.includes(k) || S.sk[k].s === 'weak')) S.sk[k].s = 'later'; });
+      S.done[`${x.id}:${i}`] = shown ? 2 : 1; S.met[key] = 1; hit.concat(key).forEach((k) => { if (S.sk[k] && !shown && S.sk[k].s !== 'later' && (hit.length || S.sk[k].s === 'weak')) S.sk[k].s = 'ok'; if (S.sk[k] && !shown && S.sk[k].s === 'todo') S.sk[k].s = 'known'; if (S.sk[k] && shown && (hit.includes(k) || S.sk[k].s === 'weak')) S.sk[k].s = 'later'; });
       u.tries = 0; u.bad = []; u.why = false; u.fb = null; if (u.i < u.st.length - 1) { u.i += 1; u.step = 'stage'; } else u.step = 'corr';
     }
     function close(S) {
@@ -142,29 +151,29 @@
       return '';
     }
     /* What stays after the session: small, never changed afterwards */
-    const summary = (S, now) => { const sk = {}; K.forEach((k) => { sk[k] = S.sk[k].s === 'weak' ? 'later' : S.sk[k].s; }); return { at: now, total: S.total, used: Math.max(1, Math.round(S.total - left(S, now))), sk, errs: S.errs.map((e) => ({ k: e.k, e: e.e, q: e.q, ok: e.ok })), qs: S.qs.slice() }; };
+    const summary = (S, now) => { const sk = {}; K.forEach((k) => { sk[k] = S.sk[k].s === 'weak' ? 'later' : S.sk[k].s; }); return { at: now, courses: S.courses, total: S.total, used: Math.max(1, Math.round(S.total - left(S, now))), sk, errs: S.errs.map((e) => ({ k: e.k, e: e.e, q: e.q, ok: e.ok })), qs: S.qs.slice() }; };
     /* The same shape as a record of engine.js, for BP_AI.context: the help allowed depends on the real step */
     const record = (S) => { const u = S.u; if (!u || !u.q) return null; return { p: u.step === 'corr' ? 'corr' : ['mini', 'paper'].includes(u.step) ? 'think' : 'stage', i: u.st[u.i], err: u.tries, why: u.why, fix: u.step === 'fix' ? { e: u.fe, s: u.fk } : null }; };
-    return { K, qs, find, begin, act, left, pending, queue, score, known, summary, record, mini, firstMini, at: now0, linked, minis };
+    return { K, qs, all, open, find, begin, act, left, pending, queue, score, known, summary, record, mini, firstMini, at: now0, linked, minis };
   }
 
   const UI = {
     fr: { h: 'Révision {n} minutes', tag: 'Dernière ligne droite', entry: 'Il te reste peu de temps avant le contrôle ? On va droit à ce qui te manque.', p: 'Un diagnostic rapide, puis seulement ce qui te manque : un rappel court, une petite question, et la partie utile d’une question du national.', go: 'Commencer', resume: 'Reprendre la révision', drop: 'Abandonner et recommencer', flash: 'Dernière feuille Flash Final', time: 'Temps dont tu disposes', other: 'Autre durée (15 à 180 min)', min: '{n} min',
-      diag: 'Diagnostic', work: 'Points faibles', mix: 'Questions mélangées', recall: 'De mémoire', plan: 'Ton plan', end: 'Flash Final', scope: 'Première version : les questions viennent du national 2011, session normale (exercice 4, partie 1), et couvrent {n} concepts.', rec: 'Déjà repéré dans Pro in Analyse', none: 'Rien d’enregistré pour l’instant : le diagnostic va chercher.', bank: '{n} de nos {t} questions utilisent ce concept',
+      diag: 'Diagnostic', work: 'Points faibles', mix: 'Questions mélangées', recall: 'De mémoire', plan: 'Ton plan', end: 'Flash Final', scope: '{t} questions des nationaux 2008 à 2011, {n} concepts. Choisis les leçons que tu as faites : on ne te posera rien d’autre.', les: 'Leçons à réviser', avail: '{n} questions possibles', few: 'Ajoute une leçon : presque toutes nos questions en mélangent plusieurs.', c_f: 'Continuité et dérivabilité', c_l: 'Logarithme et exponentielle', c_s: 'Suites', rec: 'Déjà repéré dans Pro in Analyse', none: 'Rien d’enregistré pour l’instant : le diagnostic va chercher.', bank: '{n} de nos {t} questions utilisent ce concept',
       left: 'Temps restant', over: 'Temps écoulé', overp: 'Tu peux finir cette question ou passer à la feuille finale.', pause: 'Pause', paused: 'En pause. Le temps ne compte plus.', cont: 'Continuer', track: 'Suivi', t_ok: 'Concepts revus', t_err: 'Erreurs corrigées', t_later: 'À revoir plus tard', t_un: 'Pas testé, faute de temps', nothing: 'Rien pour l’instant', suggest: '{n} min conseillées', skipphase: 'Passer à la partie suivante', skip: 'Passer', tofinal: 'Aller à la feuille finale',
       dq: 'Question {i} sur {n}', dk: 'Je ne sais pas', check: 'Vérifier', pick: 'Choisis une réponse.', bad: 'Je ne sais pas lire ce nombre. Exemple : 2/3', num: 'Ta réponse', numh: 'Tu peux écrire 2/3, √2 ou 1,26.', planp: 'On commence par le plus utile : tes erreurs, le nombre de nos questions qui utilisent le concept, et ses liens avec les autres. Un prérequis fragile passe avant.', all: 'Aucun point faible trouvé. On passe directement aux questions du national.', s_rec: 'Déjà noté', s_diag: 'Vu au diagnostic', s_dk: 'Tu ne savais pas', start: 'C’est parti',
       must: 'À savoir', cond: 'Conditions', small: 'Petite question', ok: 'Exact.', ko: 'Pas encore.', toq: 'Appliquer sur le national', next: 'Continuer', part: 'Seulement la partie utile : {i} étape(s) sur {n}', about: 'environ {n} min sur ta feuille', pts: '{n} pt', think: 'À ta feuille', thinkp: 'Lis l’énoncé et écris ta réponse. Continue dès que tu es prêt.', thinkpart: 'Travaille seulement cette partie :', wrote: 'C’est écrit', idea: 'Voir l’idée clé', ctx: 'Données de l’exercice', given: 'Résultats admis', set: 'Déjà établi', stem: 'Énoncé', why: 'Et la raison ?',
       cause: 'Cause la plus probable', remind: 'Rappel', back: 'Revenir à la question', deep: 'Explication plus détaillée', lesson: 'Ouvrir la leçon', show: 'Voir la réponse et avancer', shown: 'La réponse', shownp: 'On avance. Ce concept est noté « à revoir plus tard ».', prio: 'Priorités', p_c: 'Concept testé', p_i: 'Idée clé', p_t: 'Piège', p_j: 'À justifier sur la copie', corr: 'Correction courte', corrp: 'Compare avec ta feuille.',
       rq: 'Écris la relation de mémoire', rp: 'Écris-la sur ta feuille, puis vérifie.', flip: 'Vérifier', knew: 'Je savais', forgot: 'À revoir', f_p: 'Relis cette feuille juste avant le contrôle. Tu la retrouves ici à tout moment.', f_rel: 'Relations', f_hyp: 'Conditions des théorèmes', f_idea: 'Idées qui reviennent', f_err: 'Mes erreurs', f_model: 'Phrases pour justifier', f_none: 'Aucune erreur pendant cette révision.', in: 'Vu dans', you: 'à toi', fixed: 'corrigée', open: 'à revoir', print: 'Imprimer', again: 'Nouvelle révision', home: 'Pro in Analyse', sum: '{u} min sur {t} · {q} question(s) du national', more: 'Il te reste {n} min : continue avec un autre exercice de Pro in Analyse, ou relis cette feuille.', noflash: 'Pas encore de feuille. Elle se crée à la fin d’une révision.', fr: '' },
     en: { h: '{n}-minute revision', tag: 'Final stretch', entry: 'Not much time before the test? Go straight to what you are missing.', p: 'A quick diagnosis, then only what you are missing: a short reminder, a small question, and the useful part of a national exam question.', go: 'Start', resume: 'Resume the revision', drop: 'Drop it and start again', flash: 'Last Flash Final sheet', time: 'Time you have', other: 'Another length (15 to 180 min)', min: '{n} min',
-      diag: 'Diagnosis', work: 'Weak points', mix: 'Mixed questions', recall: 'From memory', plan: 'Your plan', end: 'Flash Final', scope: 'First version: the questions come from the 2011 national exam, normal session (exercise 4, part 1), and cover {n} concepts.', rec: 'Already noticed in Pro in Analyse', none: 'Nothing recorded yet: the diagnosis will look for it.', bank: '{n} of our {t} questions use this concept',
+      diag: 'Diagnosis', work: 'Weak points', mix: 'Mixed questions', recall: 'From memory', plan: 'Your plan', end: 'Flash Final', scope: '{t} questions from the 2008 to 2011 national exams, {n} concepts. Choose the lessons you have done: nothing else will be asked.', les: 'Lessons to review', avail: '{n} questions possible', few: 'Add a lesson: almost all our questions mix several.', c_f: 'Continuity and derivatives', c_l: 'Logarithm and exponential', c_s: 'Sequences', rec: 'Already noticed in Pro in Analyse', none: 'Nothing recorded yet: the diagnosis will look for it.', bank: '{n} of our {t} questions use this concept',
       left: 'Time left', over: 'Time is up', overp: 'You can finish this question or go to the final sheet.', pause: 'Pause', paused: 'Paused. The clock is stopped.', cont: 'Continue', track: 'Progress', t_ok: 'Concepts reviewed', t_err: 'Mistakes corrected', t_later: 'To review later', t_un: 'Not tested, no time', nothing: 'Nothing yet', suggest: '{n} min suggested', skipphase: 'Go to the next part', skip: 'Skip', tofinal: 'Go to the final sheet',
       dq: 'Question {i} of {n}', dk: 'I don’t know', check: 'Check', pick: 'Choose an answer.', bad: 'I cannot read this number. Example: 2/3', num: 'Your answer', numh: 'You can write 2/3, √2 or 1.26.', planp: 'Most useful first: your mistakes, how many of our questions use the concept, and its links with the others. A weak prerequisite goes first.', all: 'No weak point found. Straight to national exam questions.', s_rec: 'Already recorded', s_diag: 'Seen in the diagnosis', s_dk: 'You did not know', start: 'Let’s go',
       must: 'To know', cond: 'Conditions', small: 'Small question', ok: 'Correct.', ko: 'Not yet.', toq: 'Apply it to the national exam', next: 'Continue', part: 'Only the useful part: {i} step(s) of {n}', about: 'about {n} min on paper', pts: '{n} pt', think: 'On your paper', thinkp: 'Read the question and write your answer. Continue as soon as you are ready.', thinkpart: 'Work on this part only:', wrote: 'It is written', idea: 'See the key idea', ctx: 'Given in the exercise', given: 'Results you may use', set: 'Already established', stem: 'Question', why: 'And the reason?',
       cause: 'Most likely cause', remind: 'Reminder', back: 'Back to the question', deep: 'More detailed explanation', lesson: 'Open the lesson', show: 'See the answer and move on', shown: 'The answer', shownp: 'We move on. This concept is noted “to review later”.', prio: 'Priorities', p_c: 'Concept tested', p_i: 'Key idea', p_t: 'Trap', p_j: 'To justify on paper', corr: 'Short correction', corrp: 'Compare with your paper.',
       rq: 'Write the relation from memory', rp: 'Write it on your paper, then check.', flip: 'Check', knew: 'I knew it', forgot: 'To review', f_p: 'Read this sheet again just before the test. You can find it here at any time.', f_rel: 'Relations', f_hyp: 'Conditions of the theorems', f_idea: 'Ideas that come back', f_err: 'My mistakes', f_model: 'Sentences to justify', f_none: 'No mistake during this revision.', in: 'Seen in', you: 'for you', fixed: 'corrected', open: 'to review', print: 'Print', again: 'New revision', home: 'Pro in Analyse', sum: '{u} min of {t} · {q} national question(s)', more: 'You have {n} min left: go on with another exercise of Pro in Analyse, or read this sheet again.', noflash: 'No sheet yet. It is made at the end of a revision.', fr: 'The mathematics stays in French, as in class.' },
     ar: { h: 'مراجعة {n} دقيقة', tag: 'الأمتار الأخيرة', entry: 'بقي وقت قليل قبل الفرض؟ نمر مباشرة إلى ما ينقصك.', p: 'تشخيص سريع، ثم ما ينقصك فقط: تذكير قصير، سؤال صغير، والجزء المفيد من سؤال وطني.', go: 'ابدأ', resume: 'تابع المراجعة', drop: 'اتركها وابدأ من جديد', flash: 'آخر ورقة Flash Final', time: 'الوقت المتوفر لديك', other: 'مدة أخرى (من 15 إلى 180 دقيقة)', min: '{n} د',
-      diag: 'التشخيص', work: 'نقاط الضعف', mix: 'أسئلة مختلطة', recall: 'من الذاكرة', plan: 'خطتك', end: 'Flash Final', scope: 'النسخة الأولى: الأسئلة من وطني 2011، الدورة العادية (التمرين 4، الجزء 1)، وتغطي {n} مفهوما.', rec: 'مسجل من قبل في Pro in Analyse', none: 'لا شيء مسجل بعد: التشخيص سيبحث.', bank: '{n} من أسئلتنا الـ{t} تستعمل هذا المفهوم',
+      diag: 'التشخيص', work: 'نقاط الضعف', mix: 'أسئلة مختلطة', recall: 'من الذاكرة', plan: 'خطتك', end: 'Flash Final', scope: '{t} سؤالا من وطنيات 2008 إلى 2011، و{n} مفهوما. اختر الدروس التي درستها: لن نسألك عن غيرها.', les: 'الدروس التي تراجعها', avail: 'الأسئلة الممكنة: {n}', few: 'أضف درسا: أغلب أسئلتنا تمزج عدة دروس.', c_f: 'الاتصال والاشتقاق', c_l: 'اللوغاريتم والأسية', c_s: 'المتتاليات', rec: 'مسجل من قبل في Pro in Analyse', none: 'لا شيء مسجل بعد: التشخيص سيبحث.', bank: '{n} من أسئلتنا الـ{t} تستعمل هذا المفهوم',
       left: 'الوقت المتبقي', over: 'انتهى الوقت', overp: 'يمكنك إنهاء هذا السؤال أو المرور إلى الورقة النهائية.', pause: 'توقف', paused: 'متوقف. الوقت لا يحسب.', cont: 'تابع', track: 'المتابعة', t_ok: 'مفاهيم راجعتها', t_err: 'أخطاء صححتها', t_later: 'تراجع لاحقا', t_un: 'لم يختبر لضيق الوقت', nothing: 'لا شيء بعد', suggest: '{n} د مقترحة', skipphase: 'مر إلى الجزء التالي', skip: 'تجاوز', tofinal: 'إلى الورقة النهائية',
       dq: 'السؤال {i} من {n}', dk: 'لا أعرف', check: 'تحقق', pick: 'اختر جوابا.', bad: 'لم أستطع قراءة هذا العدد. مثال: 2/3', num: 'جوابك', numh: 'يمكنك كتابة 2/3 أو √2 أو 1,26.', planp: 'نبدأ بالأكثر فائدة: أخطاؤك، وعدد أسئلتنا التي تستعمل المفهوم، وارتباطه بالمفاهيم الأخرى. وما يحتاجه مفهوم آخر يأتي قبله.', all: 'لم نجد نقطة ضعف. نمر مباشرة إلى أسئلة الوطني.', s_rec: 'مسجل من قبل', s_diag: 'ظهر في التشخيص', s_dk: 'لم تكن تعرفه', start: 'هيا بنا',
       must: 'ما يجب معرفته', cond: 'الشروط', small: 'سؤال صغير', ok: 'صحيح.', ko: 'ليس بعد.', toq: 'طبق على الوطني', next: 'تابع', part: 'الجزء المفيد فقط: {i} من {n} مراحل', about: 'حوالي {n} د على ورقتك', pts: '{n} ن', think: 'إلى ورقتك', thinkp: 'اقرأ السؤال واكتب جوابك. تابع متى كنت جاهزا.', thinkpart: 'اشتغل على هذا الجزء فقط:', wrote: 'كتبت الجواب', idea: 'أظهر الفكرة الأساسية', ctx: 'معطيات التمرين', given: 'نتائج مقبولة', set: 'نتيجة ثابتة', stem: 'السؤال', why: 'وما السبب؟',
@@ -175,12 +184,12 @@
   /* ───────── Screens ─────────
      h: { lang, typeset, state (Pro in Analyse records), save, live: { get, set } (the running session, kept on this device only), native } */
   function create(h, cfg, exs) {
-    const M = machine(cfg, exs), SK = exs[0].skills, lang = () => (h.lang() === 'ary' ? 'ar' : UI[h.lang()] ? h.lang() : 'fr');
+    const M = machine(cfg, exs), SK = exs[0].skills, PACK = { f: ['continuite', 'derivabilite'], l: ['logarithme'], s: ['suites'] }, chosen = () => { const l = Object.keys(PACK).filter((k) => packs[k]); return l.length === 3 ? null : l.flatMap((k) => PACK[k]); }, lang = () => (h.lang() === 'ary' ? 'ar' : UI[h.lang()] ? h.lang() : 'fr');
     const t = (k, v) => { let s = UI[lang()][k]; Object.keys(v || {}).forEach((x) => { s = s.split(`{${x}}`).join(v[x]); }); return s; };
     const F = (s, tag) => `<${tag || 'div'} lang="fr" dir="ltr" class="nx-fr">${s}</${tag || 'div'}>`, num = (n) => (lang() === 'en' ? String(n) : String(n).replace('.', ','));
     const btn = (a, s, ghost) => `<button type="button" class="button ${ghost ? 'su-button-ghost' : 'button-primary'}" data-r="${a}">${s}</button>`, fb = (kind, html) => `<div class="su-fb su-fb-${kind}" role="status" tabindex="-1" id="nx-fb">${html}</div>`;
-    let S = h.live.get(), msg = '', total = 90, ord = null, host = null;
-    if (S && (S.v !== 1 || !S.sk || M.K.some((k) => !S.sk[k]) || S.qs.some((q) => !M.find(q)))) S = null;
+    let S = h.live.get(), msg = '', total = 90, ord = null, host = null, packs = { f: true, l: true, s: true };
+    if (S && (S.v !== 2 || !S.sk || M.K.some((k) => !S.sk[k]) || S.qs.some((q) => !M.find(q)))) S = null;
     const keep = () => h.live.set(S), link = (k) => `../${SK[k].course}/index.html#/session/${SK[k].c}`, les = (k) => `<a class="text-link" href="${link(k)}">${t('lesson')} : ${F(SK[k].title, 'span')}</a>`;
     function mark(k, bad) { const s = SK[k], id = `${s.course}.${s.c}`, m = h.state().skills, x = m[id] || (m[id] = { n: 0, w: 0, course: s.course, c: s.c }); x.n += 1; if (bad) x.w += 1; x.at = Date.now(); h.save(); }
 
@@ -191,6 +200,7 @@
       return `<div class="su-options" role="group">${o.map((i, k) => `<label class="su-option"><input type="${multi ? 'checkbox' : 'radio'}" name="rv" value="${i}"><span class="su-letter">${st.lines ? k + 1 : multi ? '' : 'ABCD'[k]}</span>${F(l[i].t, 'span')}</label>`).join('')}</div>`;
     }
     const note = () => (msg ? `<p class="su-fb su-fb-warn" role="status">${msg}</p>` : '');
+    const fault = (e) => { const x = e.q && M.find(e.q); return (x ? x.ex : M.all).errors[e.e]; };                  // an exercise may have its own mistakes
     const answer = (st) => (st.show ? st.show : st.type === 'ordre' ? `<ol>${st.items.map((x) => `<li>${x}</li>`).join('')}</ol>` : `<ul>${(st.lines || st.o).filter((o) => o.ok || o.need).map((o) => `<li>${o.t}</li>`).join('')}</ul>`);
     const rel = (k) => `${F(cfg.skills[k].rel)}${cfg.skills[k].hyp ? `<p class="rv-hyp"><b>${t('cond')}</b> · ${F(cfg.skills[k].hyp, 'span')}</p>` : ''}`;
 
@@ -198,7 +208,7 @@
     const clock = () => { const s = Math.max(0, Math.ceil(M.left(S, Date.now()) * 60)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
     const names = (l) => (l.length ? `<ul>${l.map((k) => `<li>${F(SK[k].title, 'span')}</li>`).join('')}</ul>` : `<p class="su-muted">${t('nothing')}</p>`), by = (s) => M.K.filter((k) => S.sk[k].s === s);
     function bar() {
-      const P = ['diag', 'work', 'mix', 'recall'], p = S.phase === 'plan' ? 'work' : S.phase, fixed = [...new Set(S.errs.filter((e) => e.ok).map((e) => e.e))].map((e) => exs.map((x) => x.errors[e]).find(Boolean)).filter(Boolean);
+      const P = ['diag', 'work', 'mix', 'recall'], p = S.phase === 'plan' ? 'work' : S.phase, fixed = [...new Map(S.errs.filter((e) => e.ok).map((e) => [e.e, fault(e)])).values()];
       return `<div class="rv-bar"><div class="rv-line"><p><span class="su-muted">${t('left')}</span><strong id="rv-time" role="timer" aria-live="off" dir="ltr">${clock()}</strong></p><p class="rv-now"><b>${t(p)}</b><span class="su-muted">${t('suggest', { n: S.part[p] })}</span></p>${btn('pause', t('pause'), 1)}</div>
         <ol class="rv-steps" aria-hidden="true">${P.map((x) => `<li class="${x === p ? 'is-on' : P.indexOf(x) < P.indexOf(p) ? 'is-past' : ''}" style="flex:${S.part[x]}"></li>`).join('')}</ol>
         <p class="su-note su-note-lock" id="rv-over" hidden>${t('over')}. ${t('overp')} <button type="button" class="rv-link" data-r="finish">${t('tofinal')}</button></p>
@@ -206,14 +216,15 @@
     }
 
     function setup() {
-      const p = M.known(h.state()), w = M.K.filter((k) => p[k].s === 'weak').sort((a, b) => M.score({ sk: p }, b) - M.score({ sk: p }, a)), part = split(total), last = Object.keys(h.state().rev || {}).length;
+      const p = M.known(h.state()), w = M.K.filter((k) => p[k].s === 'weak').sort((a, b) => M.score({ sk: p }, b) - M.score({ sk: p }, a)), part = split(total), free = M.open(chosen()).length, last = Object.keys(h.state().rev || {}).length;
       return `<header class="nx-head"><a class="text-link" href="#/">${t('home')}</a><p class="su-muted">${t('tag')}</p><h1 class="su-h1" tabindex="-1">${t('h', { n: total })}</h1><p>${t('p')}</p>${t('fr') ? `<p class="su-muted">${t('fr')}</p>` : ''}</header>
         ${S ? `<div class="su-panel"><p><b>${t(S.phase)}</b> · ${t('left')} : <span dir="ltr">${clock()}</span></p><div class="su-actions">${btn('back', t('resume'))}${btn('drop', t('drop'), 1)}</div></div>` : `
         <section class="su-panel"><h2 class="su-h2">${t('time')}</h2><div class="rv-times" role="group" aria-label="${t('time')}">${[30, 45, 60, 90, 120].map((n) => `<button type="button" data-r="time:${n}" aria-pressed="${n === total}">${t('min', { n })}</button>`).join('')}</div>
         <label class="nx-num"><span>${t('other')}</span><input type="number" id="rv-total" min="15" max="180" step="5" value="${total}" inputmode="numeric" dir="ltr"></label>
-        <ul class="rv-plan">${['diag', 'work', 'mix', 'recall'].map((k) => `<li><span>${t(k)}</span><b>${t('min', { n: part[k] })}</b></li>`).join('')}</ul><div class="su-actions">${btn('go', t('go'))}</div></section>`}
+        <h2 class="su-h2 rv-gap">${t('les')}</h2><div class="nx-crit">${Object.keys(PACK).map((k) => `<label><input type="checkbox" data-pack="${k}"${packs[k] ? ' checked' : ''}><span>${t('c_' + k)}</span></label>`).join('')}</div><p class="${free < 4 ? 'su-note su-note-lock' : 'su-muted'}" role="status">${t('avail', { n: free })}${free < 4 ? '. ' + t('few') : ''}</p>
+        <ul class="rv-plan">${['diag', 'work', 'mix', 'recall'].map((k) => `<li><span>${t(k)}</span><b>${t('min', { n: part[k] })}</b></li>`).join('')}</ul><div class="su-actions">${free < 4 ? '' : btn('go', t('go'))}</div></section>`}
         ${last ? `<p class="rv-gap"><a class="text-link" href="#/revision/flash">${t('flash')}</a></p>` : ''}
-        <section class="rv-gap"><h2 class="su-h2">${t('rec')}</h2>${w.length ? why(w, p) : `<p class="su-muted">${t('none')}</p>`}</section><p class="su-note rv-gap">${t('scope', { n: M.K.length })}</p>`;
+        <section class="rv-gap"><h2 class="su-h2">${t('rec')}</h2>${w.length ? why(w, p) : `<p class="su-muted">${t('none')}</p>`}</section><p class="su-note rv-gap">${t('scope', { n: M.K.length, t: M.qs.length })}</p>`;
     }
     const why = (l, p) => `<ol class="rv-weak">${l.map((k) => `<li><b>${F(SK[k].title, 'span')}</b><small>${p[k].src ? t('s_' + p[k].src) + ' · ' : ''}${t('bank', { n: cfg.bank[k], t: cfg.all })}</small></li>`).join('')}</ol>`;
 
@@ -247,14 +258,14 @@
 
     function flash() {
       const R = h.state().rev || {}, id = Object.keys(R).sort((a, b) => b - a)[0], r = R[id]; if (!r) return `<header class="nx-head"><a class="text-link" href="#/revision">${t('again')}</a><h1 class="su-h1" tabindex="-1">${t('end')}</h1><p>${t('noflash')}</p></header>`;
-      const errs = r.errs.filter((e, i) => e.e && r.errs.findIndex((o) => o.e === e.e) === i).map((e) => Object.assign({ x: exs.map((x) => x.errors[e.e]).find(Boolean), fixed: r.errs.filter((o) => o.e === e.e).every((o) => o.ok) }, e)).filter((e) => e.x);
-      const mine = M.K.filter((k) => ['ok', 'later'].includes(r.sk[k]) || errs.some((e) => e.k === k)), met = M.K.filter((k) => !mine.includes(k) && r.qs.some((q) => M.find(q) && M.find(q).main.includes(k))), order = mine.concat(met), full = order.concat(M.K.filter((k) => !order.includes(k))), later = M.K.filter((k) => r.sk[k] === 'later'), un = M.K.filter((k) => r.sk[k] === 'todo');
+      const errs = r.errs.filter((e, i) => e.e && r.errs.findIndex((o) => o.e === e.e) === i).map((e) => Object.assign({ x: (!e.q || M.find(e.q)) && fault(e), fixed: r.errs.filter((o) => o.e === e.e).every((o) => o.ok) }, e)).filter((e) => e.x);
+      const mine = M.K.filter((k) => ['ok', 'later'].includes(r.sk[k]) || errs.some((e) => e.k === k)), met = M.K.filter((k) => !mine.includes(k) && r.qs.some((q) => M.find(q) && M.find(q).main.includes(k))), order = mine.concat(met), full = order.concat(M.K.filter((k) => !order.includes(k) && r.sk[k] && r.sk[k] !== 'out').sort((a, b) => cfg.bank[b] - cfg.bank[a]).slice(0, Math.max(0, 10 - order.length))), ideas = cfg.ideas.map((i) => ({ i, n: i.in.filter((q) => r.qs.includes(q)).length })).sort((a, b) => b.n - a.n).slice(0, 5).map((x) => x.i), later = M.K.filter((k) => r.sk[k] === 'later'), un = M.K.filter((k) => r.sk[k] === 'todo');
       const row = (k, s) => `<li>${mine.includes(k) ? `<em>${t('you')}</em> ` : ''}<b>${F(SK[k].title, 'span')}</b>${F(s)}</li>`, tag = (q) => { const e = (h.index() || []).find((x) => x.questions.some((y) => y.id === q)); return e ? `${e.year} ${e.session} ${e.questions.find((y) => y.id === q).num}` : ''; }, spare = r.total - r.used;
       return `<article class="rv-flash"><header class="nx-head"><a class="text-link" href="#/revision">${t('again')}</a><h1 class="su-h1" tabindex="-1">${t('end')}</h1><p class="su-muted">${t('sum', { u: r.used, t: r.total, q: r.qs.length })}</p><p>${t('f_p')}</p>${spare >= 10 && Date.now() - r.at < 36e5 ? `<p class="su-note">${t('more', { n: spare })}</p>` : ''}</header>
         <section><h2 class="su-h2">${t('f_err')}</h2>${errs.length ? `<ul class="rv-list">${errs.map((e) => `<li><em class="${e.fixed ? 'is-ok' : ''}">${t(e.fixed ? 'fixed' : 'open')}</em> <b>${F(e.x.type, 'span')}</b>${F(cfg.skills[e.k] ? cfg.skills[e.k].rel : SK[e.k].rappel)}</li>`).join('')}</ul>` : `<p class="su-muted">${t('f_none')}</p>`}</section>
         <section><h2 class="su-h2">${t('f_rel')}</h2><ul class="rv-list">${full.map((k) => row(k, cfg.skills[k].rel)).join('')}</ul></section>
         <section><h2 class="su-h2">${t('f_hyp')}</h2><ul class="rv-list">${full.filter((k) => cfg.skills[k].hyp).map((k) => row(k, cfg.skills[k].hyp)).join('')}</ul></section>
-        <section><h2 class="su-h2">${t('f_idea')}</h2><ul class="rv-list">${cfg.ideas.map((i) => `<li>${F(i.t)}<small class="su-muted">${t('in')} : ${F(i.in.map(tag).join(' · '), 'span')}</small></li>`).join('')}</ul></section>
+        <section><h2 class="su-h2">${t('f_idea')}</h2><ul class="rv-list">${ideas.map((i) => `<li>${F(i.t)}<small class="su-muted">${t('in')} : ${F(i.in.map(tag).join(' · '), 'span')}</small></li>`).join('')}</ul></section>
         <section><h2 class="su-h2">${t('f_model')}</h2><ul class="rv-list">${(order.length ? order : full).map((k) => row(k, cfg.skills[k].model)).join('')}</ul></section>
         ${later.length || un.length ? `<section class="rv-screen"><h2 class="su-h2">${t('t_later')}</h2><ul class="rv-list">${later.map((k) => `<li>${les(k)}</li>`).join('')}${un.map((k) => `<li>${les(k)} <small class="su-muted">${t('t_un')}</small></li>`).join('')}</ul></section>` : ''}
         <div class="su-actions rv-screen">${h.native ? '' : btn('print', t('print'))}<a class="button su-button-ghost" href="#/">${t('home')}</a></div></article>`;
@@ -275,8 +286,9 @@
     function act(name) {
       const [a, b] = name.split(':'), now = Date.now(), FOCUS = '#nx-fb, .nx-work h2, h1';
       if (a === 'time') { total = minutes(b); page = 'setup'; return `[data-r="time:${total}"]`; }
+      if (a === 'pack') { packs[b] = !packs[b]; page = 'setup'; return `[data-pack="${b}"]`; }
       if (a === 'print') { root.print(); return ''; }
-      if (a === 'go') { const i = host.querySelector('#rv-total'); total = minutes(i.value); S = M.begin(total, h.state(), now); ord = null; page = 'on'; keep(); return FOCUS; }
+      if (a === 'go') { const i = host.querySelector('#rv-total'); total = minutes(i.value); S = M.begin(total, h.state(), now, chosen()); ord = null; page = 'on'; keep(); return FOCUS; }
       if (a === 'back') { M.act(S, 'resume', null, now); page = 'on'; keep(); return FOCUS; }
       if (a === 'drop') { S = null; keep(); page = 'setup'; return 'h1'; }
       if (a === 'up' || a === 'down') { const i = Number(b), j = a === 'up' ? i - 1 : i + 1; [ord[i], ord[j]] = [ord[j], ord[i]]; return `[data-r="${a}:${j}"]:not([disabled]), [data-r="${a === 'up' ? 'down' : 'up'}:${j}"]`; }
@@ -291,8 +303,9 @@
     }
     /* The part to work on comes right under the clock: on a phone the statement is above it, one gesture away */
     function place() { const w = host.querySelector('.nx-split .nx-work'), b = host.querySelector('.rv-bar'), top = w && S && S.u && S.u.step !== 'paper' ? w.getBoundingClientRect().top + root.scrollY - b.offsetHeight - 18 : 0; root.scrollTo({ top: Math.max(0, top), behavior: 'instant' }); }
-    const entry = () => `<a class="rv-entry" href="#/revision"><small>${t('tag')}</small><strong>${t('h', { n: S ? S.total : 90 })}</strong><span>${S ? t('resume') : t('entry')}</span></a>`;
-    return { draw, act, tick, place, entry, live: () => S, M };
+    return { draw, act, tick, place };
   }
-  root.BP_REVISION = { machine, create, split, minutes, keysOf, UI };
+  /* The link on the list of exercises: nothing to load for it */
+  function entry(lang, S) { const l = lang === 'ary' ? 'ar' : UI[lang] ? lang : 'fr', t = (k, v) => UI[l][k].replace('{n}', v); return `<a class="rv-entry" href="#/revision"><small>${t('tag')}</small><strong>${t('h', S ? S.total : 90)}</strong><span>${S ? t('resume') : t('entry')}</span></a>`; }
+  root.BP_REVISION = { machine, create, entry, split, minutes, keysOf, UI };
 })(typeof window !== 'undefined' ? window : globalThis);

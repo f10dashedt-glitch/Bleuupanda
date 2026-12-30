@@ -1,11 +1,28 @@
 {
  "v": 1,
  "exercises": [
-  "2011N-E4-1"
+  "2008N-E4-I",
+  "2008R-E4-I",
+  "2008R-E4-II",
+  "2009N-P-I",
+  "2009N-P-III",
+  "2009R-P-I",
+  "2009R-P-II",
+  "2010N-E4-I",
+  "2010N-E4-II",
+  "2010R-P-I",
+  "2010R-P-III",
+  "2011N-E4-1",
+  "2011N-E4-2",
+  "2011R-E4",
+  "2011R-E5"
  ],
  "all": 84,
  "bank": {
   "branche": 6,
+  "expo": 15,
+  "ineg": 12,
+  "derexp": 4,
   "mono": 26,
   "limop": 14,
   "tvi": 12,
@@ -14,10 +31,26 @@
   "demi": 9,
   "asym": 10,
   "limln": 12,
+  "contpt": 4,
+  "nombre": 6,
+  "rolle": 2,
+  "squeeze": 7,
+  "taf": 3,
   "oper": 12,
+  "compo": 2,
   "lncomp": 17,
+  "inclusion": 2,
+  "rec": 2,
+  "conv": 10,
+  "geom": 1,
+  "contg": 3,
   "lnalg": 15,
-  "inflexion": 3
+  "ordre": 6,
+  "limexp": 2,
+  "rang": 3,
+  "inflexion": 3,
+  "recip": 7,
+  "somme": 1
  },
  "pre": {
   "mono": [
@@ -42,6 +75,36 @@
   ],
   "limln": [
    "lncomp"
+  ],
+  "compo": [
+   "oper"
+  ],
+  "derexp": [
+   "oper"
+  ],
+  "recip": [
+   "image"
+  ],
+  "conv": [
+   "mono"
+  ],
+  "taf": [
+   "hyp"
+  ],
+  "rolle": [
+   "hyp"
+  ],
+  "inclusion": [
+   "image"
+  ],
+  "squeeze": [
+   "ineg"
+  ],
+  "nombre": [
+   "limop"
+  ],
+  "contg": [
+   "contpt"
   ]
  },
  "skills": {
@@ -118,27 +181,150 @@
    "rel": "$g$ continue sur $[a,b]$ et $k$ compris entre $g(a)$ et $g(b)$ : $g(x)=k$ a au moins une solution dans $[a,b]$",
    "hyp": "Existence : continuité sur un intervalle et valeur atteinte. Unicité : stricte monotonie en plus.",
    "model": "« $f$ est continue et strictement décroissante sur $I$ et $k\\in f(I)$, donc l’équation $f(x)=k$ admet une solution unique dans $I$. »"
+  },
+  "compo": {
+   "d": "domaine",
+   "rel": "$\\left(\\ln u\\right)'=\\dfrac{u'}u$",
+   "hyp": "$u$ dérivable et strictement positive sur $I$.",
+   "model": "« $u$ est dérivable et strictement positive sur $I$, donc $\\ln(u)$ est dérivable sur $I$ et $(\\ln u)'=\\dfrac{u'}u$. »"
+  },
+  "ineg": {
+   "d": "inverse",
+   "rel": "Si $0\\lt a\\leq b$, alors $0\\lt\\dfrac1b\\leq\\dfrac1a$. Multiplier par un nombre négatif change le sens",
+   "model": "« Les deux nombres sont strictement positifs, donc le passage à l’inverse change le sens de l’inégalité. »"
+  },
+  "inclusion": {
+   "d": "egalite",
+   "rel": "$\\varphi(J)\\subset J$ : pour tout $x$ de $J$, $\\varphi(x)\\in J$",
+   "model": "« $\\varphi$ est continue et croissante sur $J=[a,b]$, donc $\\varphi(J)=[\\varphi(a),\\varphi(b)]$, et cet intervalle est inclus dans $J$. »"
+  },
+  "rec": {
+   "d": "heredite",
+   "rel": "Premier rang, puis : vraie pour un $n$ fixé $\\Rightarrow$ vraie pour $n+1$",
+   "model": "« Soit $n\\in\\mathbb N$. Supposons la propriété vraie au rang $n$, et montrons-la au rang $n+1$. »"
+  },
+  "taf": {
+   "d": "quelconque",
+   "rel": "Il existe $c\\in\\left]a,b\\right[$ tel que $g(b)-g(a)=g'(c)(b-a)$",
+   "hyp": "$g$ continue sur $[a,b]$ et dérivable sur $\\left]a,b\\right[$.",
+   "model": "« $g$ est continue sur $[a,b]$ et dérivable sur $\\left]a,b\\right[$, donc il existe $c\\in\\left]a,b\\right[$ tel que $g(b)-g(a)=g'(c)(b-a)$. »"
+  },
+  "rolle": {
+   "d": "rolle",
+   "rel": "Il existe $c\\in\\left]a,b\\right[$ tel que $g'(c)=0$",
+   "hyp": "$g$ continue sur $[a,b]$, dérivable sur $\\left]a,b\\right[$, et $g(a)=g(b)$.",
+   "model": "« $g$ est continue sur $[a,b]$, dérivable sur $\\left]a,b\\right[$ et $g(a)=g(b)$, donc il existe $c\\in\\left]a,b\\right[$ tel que $g'(c)=0$. »"
+  },
+  "squeeze": {
+   "d": "pointfixe",
+   "rel": "Si $0\\leq|u_n-\\ell|\\leq v_n$ et $v_n\\to0$, alors $u_n\\to\\ell$",
+   "hyp": "Encadrement des deux côtés, avec la même limite aux deux bouts.",
+   "model": "« Les deux suites qui encadrent $(u_n)$ ont la même limite $\\ell$, donc $(u_n)$ converge et $\\lim u_n=\\ell$. »"
+  },
+  "geom": {
+   "d": "puissance",
+   "rel": "Si $-1\\lt q\\lt1$, alors $\\lim q^n=0$",
+   "hyp": "$-1\\lt q\\lt1$, à écrire.",
+   "model": "« $-1\\lt q\\lt1$, donc $\\lim\\limits_{n\\to+\\infty}q^n=0$. »"
+  },
+  "conv": {
+   "d": "bornee",
+   "rel": "Croissante et majorée $\\Rightarrow$ convergente. Décroissante et minorée $\\Rightarrow$ convergente",
+   "hyp": "Il faut les deux : la monotonie et la borne du bon côté.",
+   "model": "« $(u_n)$ est croissante et majorée par $M$, donc elle est convergente. »"
+  },
+  "contpt": {
+   "d": "",
+   "rel": "$g$ continue en $a$ : $\\lim\\limits_{x\\to a}g(x)=g(a)$",
+   "model": "« $\\lim\\limits_{x\\to a}f(x)=f(a)$, donc $f$ est continue en $a$. »"
+  },
+  "nombre": {
+   "d": "",
+   "rel": "$g'(a)=\\lim\\limits_{x\\to a}\\dfrac{g(x)-g(a)}{x-a}$",
+   "hyp": "Cette limite doit être un réel.",
+   "model": "« Le taux d’accroissement tend vers le réel $m$ quand $x\\to a$, donc $f$ est dérivable en $a$ et $f'(a)=m$. »"
+  },
+  "expo": {
+   "d": "croissance",
+   "rel": "$\\lim\\limits_{x\\to+\\infty}x^ne^{-x}=0$, $\\;e^x\\gt0$, $\\;x\\mapsto e^x$ strictement croissante",
+   "model": "« L’exponentielle est strictement croissante, donc $a\\lt b\\iff e^a\\lt e^b$. »"
+  },
+  "derexp": {
+   "d": "derexpo",
+   "rel": "$\\left(e^u\\right)'=u'e^u$",
+   "hyp": "$u$ dérivable sur $I$.",
+   "model": "« $e^{u(x)}\\gt0$, donc la dérivée a le signe du facteur qui reste. »"
+  },
+  "rang": {
+   "d": "",
+   "rel": "$g_{n+1}(u_n)$ : on change l’indice de la fonction, pas celui de la suite",
+   "model": "« Par définition, $f_n(u_n)=k$ pour tout $n$, donc $f_{n+1}(u_{n+1})=k$. »"
+  },
+  "ordre": {
+   "d": "strict",
+   "rel": "Si $a\\lt u_n\\lt b$ et $u_n\\to\\ell$, alors $a\\leq\\ell\\leq b$",
+   "model": "« Pour tout $n$, $a\\lt u_n\\lt b$, donc à la limite $a\\leq\\ell\\leq b$. »"
+  },
+  "recip": {
+   "d": "inversef",
+   "rel": "$g^{-1}(y)=x\\iff g(x)=y$. Même sens de variation, courbes symétriques par rapport à $y=x$",
+   "hyp": "$g$ continue et strictement monotone sur $I$ : bijection de $I$ vers $g(I)$.",
+   "model": "« $f$ est continue et strictement croissante sur $I$, donc c’est une bijection de $I$ vers $J=f(I)$. »"
+  },
+  "somme": {
+   "d": "",
+   "rel": "$1+q+\\dots+q^{N-1}=\\dfrac{1-q^N}{1-q}$ : il y a $N$ termes",
+   "hyp": "$q\\neq1$.",
+   "model": "« C’est la somme de $N$ termes consécutifs d’une suite géométrique de raison $q\\neq1$. »"
+  },
+  "contg": {
+   "d": "",
+   "rel": "Continue à gauche en $a$ : $\\lim\\limits_{x\\to a^-}g(x)=g(a)$. À droite : $\\lim\\limits_{x\\to a^+}g(x)=g(a)$",
+   "model": "« $\\lim\\limits_{x\\to a^-}f(x)=f(a)$, donc $f$ est continue à gauche en $a$. »"
+  },
+  "limexp": {
+   "d": "",
+   "rel": "$\\lim\\limits_{x\\to0}\\dfrac{e^x-1}x=1$, $\\;\\lim\\limits_{x\\to+\\infty}\\dfrac{e^x}{x^n}=+\\infty$",
+   "model": "« On fait apparaître la limite usuelle $\\dfrac{e^x-1}x\\to1$ quand $x\\to0$. »"
   }
  },
  "shared": {
   "cont": 1,
+  "domaine": 1,
+  "derivee": 1,
+  "inverse": 1,
+  "egalite": 1,
   "superflu": 1,
+  "heredite": 1,
   "tvitaf": 1,
+  "rolle": 1,
   "derivable": 1,
   "bords": 1,
+  "quelconque": 1,
+  "arrondi": 1,
+  "bornee": 1,
+  "pointfixe": 1,
+  "puissance": 1,
+  "majorant": 1,
   "oublicont": 1,
   "signes": 1,
   "unicite": 1,
   "encadre": 1,
   "exemple": 1,
+  "strict": 1,
   "indet": 1,
+  "croissance": 1,
   "axes": 1,
+  "derexpo": 1,
+  "evaluer": 1,
   "trace": 1,
   "quotient": 1,
   "union": 1,
   "antecedents": 1,
+  "minorant": 1,
   "lnzero": 1,
   "inflsigne": 1,
+  "inversef": 1,
   "lnresol": 1,
   "gvar": 1,
   "sensdec": 1,
@@ -150,6 +336,572 @@
   "fonctionmax": 1
  },
  "questions": {
+  "2008N-E4-I-1a": {
+   "c": "Asymptote oblique",
+   "trap": "Conclure sans parler de l’exposant, ou confondre $e^{-x^2}$ et $\\left(e^{-x}\\right)^2$.",
+   "just": "$-x^2\\to-\\infty$, donc $e^{-x^2}\\to0$. La différence $f(x)-2x$ tend vers $0$ : c’est ce qui donne l’asymptote."
+  },
+  "2008N-E4-I-1b": {
+   "c": "Dériver $e^u$ et dresser un tableau",
+   "trap": "Oublier le facteur $-2x$ dans la dérivée de $e^{-x^2}$.",
+   "just": "$x\\geq0$ et $e^{-x^2}\\gt0$, donc $f'(x)\\geq2\\gt0$."
+  },
+  "2008N-E4-I-1c": {
+   "needs": [
+    "2008N-E4-I-1b"
+   ],
+   "c": "Existence et unicité d’un zéro",
+   "trap": "Donner l’existence sans l’unicité, ou placer $\\alpha$ sans calculer $f(1)$.",
+   "just": "Continue et strictement croissante, et $0$ appartient à l’image. Puis $f(0)\\lt0\\lt f(1)$."
+  },
+  "2008N-E4-I-1d": {
+   "needs": [
+    "2008N-E4-I-1b",
+    "2008N-E4-I-1c"
+   ],
+   "c": "Signe d’une fonction à partir de ses variations",
+   "trap": "Étudier le signe de $f'$ au lieu de celui de $f$.",
+   "just": "$x\\lt\\alpha$ donne $f(x)\\lt f(\\alpha)=0$, par stricte croissance."
+  },
+  "2008N-E4-I-2": {
+   "needs": [
+    "2008N-E4-I-1a",
+    "2008N-E4-I-1b",
+    "2008N-E4-I-1c"
+   ],
+   "given": "$f$ est strictement croissante sur $\\mathbb R_+$, $f(0)=-1$, $f'(0)=2$, $f(\\alpha)=0$. La droite $y=2x$ est asymptote en $+\\infty$ et $(C)$ est au-dessous.",
+   "c": "Construire une courbe à partir de l’étude",
+   "trap": "Faire partir la courbe de l’origine, ou lui faire couper son asymptote.",
+   "just": "Rien à démontrer, mais tout doit se voir : départ $(0,-1)$, demi-tangente de pente $2$, zéro, asymptote."
+  },
+  "2008R-E4-I-1": {
+   "c": "Continuité en un point donné à part",
+   "trap": "Utiliser $\\dfrac{\\ln(1+X)}X\\to1$ avec deux $X$ différents : $2x$ en haut et $x$ en bas.",
+   "just": "$\\lim\\limits_{x\\to0}f(x)=2$ <strong>et</strong> $f(0)=2$ : l’égalité des deux prouve la continuité."
+  },
+  "2008R-E4-I-2a": {
+   "c": "Théorème de Rolle",
+   "trap": "Appliquer Rolle sans écrire ses trois hypothèses, ou supposer $a\\gt0$ alors que $a$ peut être négatif.",
+   "just": "Continuité sur le segment, dérivabilité à l’intérieur, $h_a(0)=h_a(a)$. Puis $b\\neq0$ avant de diviser."
+  },
+  "2008R-E4-I-2b": {
+   "needs": [
+    "2008R-E4-I-2a"
+   ],
+   "c": "Nombre dérivé par la définition",
+   "trap": "Traiter $b$ comme un nombre fixe. Il dépend de $a$.",
+   "just": "$0\\lt|b|\\lt|a|$, donc $b\\to0$ quand $a\\to0$."
+  },
+  "2008R-E4-I-3a": {
+   "c": "Dérivée d’un quotient avec $\\ln(u)$",
+   "trap": "Oublier le facteur $2$ dans la dérivée de $\\ln(1+2x)$.",
+   "just": "$f$ est un quotient de fonctions dérivables, et $x\\neq0$."
+  },
+  "2008R-E4-I-3b": {
+   "c": "Signe d’une fonction par ses variations",
+   "trap": "S’arrêter au signe de $g'$. Il donne les variations, pas encore le signe de $g$.",
+   "just": "$g$ est strictement croissante puis strictement décroissante, et son maximum est $g(0)=0$."
+  },
+  "2008R-E4-I-3c": {
+   "needs": [
+    "2008R-E4-I-2b",
+    "2008R-E4-I-3a",
+    "2008R-E4-I-3b"
+   ],
+   "given": "Pour $x\\neq0$ : $f'(x)=\\dfrac{g(x)}{x^2(1+2x)}$ et $g(x)\\lt0$. De plus $f'(0)=-2$.",
+   "c": "Variations sur tout un intervalle",
+   "trap": "Oublier le point $0$ et conclure seulement sur $I\\setminus\\{0\\}$, qui n’est pas un intervalle.",
+   "just": "$x^2(1+2x)\\gt0$ sur $I\\setminus\\{0\\}$, et $f'(0)=-2\\lt0$."
+  },
+  "2008R-E4-I-4a": {
+   "c": "Limites et asymptotes",
+   "trap": "Oublier que $\\dfrac1x\\to-2$, un nombre négatif : le signe de la limite change.",
+   "just": "Les signes des deux facteurs près de $-\\dfrac12$, puis la limite usuelle $\\dfrac{\\ln X}X\\to0$ avec $X=1+2x$."
+  },
+  "2008R-E4-I-4b": {
+   "needs": [
+    "2008R-E4-I-3c"
+   ],
+   "given": "$f$ est strictement décroissante sur $I$.",
+   "c": "Existence et unicité d’une solution",
+   "trap": "Croire que le TVI donne l’unicité. Elle vient de la stricte monotonie.",
+   "just": "$f$ est continue et strictement décroissante sur $[1,2]$, et $f(2)\\lt1\\lt f(1)$."
+  },
+  "2008R-E4-I-4c": {
+   "needs": [
+    "2008R-E4-I-2b",
+    "2008R-E4-I-3c",
+    "2008R-E4-I-4a"
+   ],
+   "given": "Asymptotes $x=-\\dfrac12$ et $y=0$. $f$ est strictement décroissante sur $I$, $f(0)=2$ et $f'(0)=-2$.",
+   "c": "Construire une courbe à partir de l’étude",
+   "trap": "Oublier la tangente au point $(0,2)$, ou faire passer la courbe sous l’axe des abscisses.",
+   "just": "Rien à démontrer, mais tout doit se voir : deux asymptotes, $(0,2)$ avec sa tangente, $(\\alpha,1)$."
+  },
+  "2008R-E4-II-1a": {
+   "c": "Dériver $\\ln(u)$ et encadrer",
+   "trap": "Encadrer $\\dfrac2{1+2x}$ sans changer le sens en passant à l’inverse.",
+   "just": "$1+2x\\gt0$ sur $I$ pour dériver. Puis $1+2x\\geq3\\gt0$ avant l’inverse."
+  },
+  "2008R-E4-II-1b": {
+   "c": "Image d’un segment et intervalle stable",
+   "trap": "Calculer seulement $\\varphi(1)$ et $\\varphi(\\alpha)$, sans dire que $\\varphi$ est continue et croissante.",
+   "just": "$\\varphi$ est continue et croissante sur $J$, et $\\ln3\\gt1$ car $3\\gt e$."
+  },
+  "2008R-E4-II-2a": {
+   "needs": [
+    "2008R-E4-II-1b"
+   ],
+   "given": "$\\varphi(J)\\subset J$, avec $\\varphi(x)=\\ln(1+2x)$ et $J=[1,\\alpha]$.",
+   "c": "Raisonnement par récurrence",
+   "trap": "Supposer $u_n\\in J$ « pour tout $n$ » : c’est ce qu’on veut démontrer.",
+   "just": "$u_{n+1}=\\varphi(u_n)$ avec $u_n\\in J$, et $\\varphi(J)\\subset J$."
+  },
+  "2008R-E4-II-2b": {
+   "needs": [
+    "2008R-E4-II-1a",
+    "2008R-E4-II-1b",
+    "2008R-E4-II-2a"
+   ],
+   "given": "$u_{n+1}=\\varphi(u_n)$, $\\varphi(\\alpha)=\\alpha$, $u_n\\in[1,\\alpha]$, et $0\\lt\\varphi'(x)\\leq\\dfrac23$ pour $x\\geq1$.",
+   "c": "Accroissements finis et récurrence",
+   "trap": "Oublier le cas $u_n=\\alpha$, où l’intervalle est réduit à un point.",
+   "just": "$\\varphi$ continue sur $[u_n,\\alpha]$, dérivable sur $\\left]u_n,\\alpha\\right[$, et $c\\gt u_n\\geq1$."
+  },
+  "2008R-E4-II-2c": {
+   "needs": [
+    "2008R-E4-II-2b"
+   ],
+   "c": "Limite par encadrement",
+   "trap": "Dire que la suite tend vers $0$ : c’est l’écart $|u_n-\\alpha|$ qui tend vers $0$.",
+   "just": "$-1\\lt\\dfrac23\\lt1$, donc $\\left(\\dfrac23\\right)^n\\to0$. Et l’encadrement commence par $0\\leq$."
+  },
+  "2009N-P-I-1a": {
+   "c": "Continuité à droite et limite usuelle de $\\ln$",
+   "trap": "Donner la valeur $0$ à $0\\times\\infty$ sans transformer.",
+   "just": "$t\\ln t\\to0$ quand $t\\to0^+$, puis la limite est égale à $f_n(0)=0$."
+  },
+  "2009N-P-I-1b": {
+   "c": "Dérivabilité à droite en un point donné à part",
+   "trap": "Lire une limite infinie comme une dérivée.",
+   "just": "Le taux d’accroissement tend vers $+\\infty$ : ce n’est pas un réel, donc $f_n$ n’est pas dérivable à droite en $0$."
+  },
+  "2009N-P-I-1c": {
+   "c": "Limites en $+\\infty$",
+   "trap": "Oublier que le carré rend $(1-\\ln x)^2$ positif : $f_1$ et $f_2$ n’ont pas la même limite.",
+   "just": "$1-\\ln x\\to-\\infty$, puis la règle des signes dans le produit."
+  },
+  "2009N-P-I-2a": {
+   "c": "Dérivée d’un produit et variations",
+   "trap": "Oublier le terme $x\\times\\left(-\\dfrac1x\\right)$ en dérivant le produit.",
+   "just": "$-\\ln x\\gt0\\iff x\\lt1$. La continuité à droite en $0$ permet de prendre $[0,1]$."
+  },
+  "2009N-P-I-2b": {
+   "c": "Signe d’une dérivée factorisée",
+   "trap": "Développer la dérivée. Factorisée par $1-\\ln x$, elle montre tout de suite les deux zéros.",
+   "just": "Le signe du produit $(\\ln x-1)(\\ln x+1)$ sur trois intervalles, séparés par $\\dfrac1e$ et $e$."
+  },
+  "2009N-P-I-3a": {
+   "c": "Position relative de deux courbes",
+   "trap": "Oublier un point commun : l’origine $O$ en est un aussi.",
+   "just": "Pour $x\\gt0$, le signe de $\\ln x\\,(\\ln x-1)$ sur chaque intervalle."
+  },
+  "2009N-P-I-3b": {
+   "needs": [
+    "2009N-P-I-1b",
+    "2009N-P-I-2a",
+    "2009N-P-I-2b",
+    "2009N-P-I-3a"
+   ],
+   "given": "En $O$ : demi-tangente verticale aux deux courbes. $f_1$ croît sur $[0,1]$, décroît ensuite, $f_1(1)=1$. $f_2$ croît sur $\\left[0,\\dfrac1e\\right]$, décroît sur $\\left[\\dfrac1e,e\\right]$, croît ensuite, $f_2\\left(\\dfrac1e\\right)=\\dfrac4e$ et $f_2(e)=0$. Points communs : $O$, $(1,1)$ et $(e,0)$.",
+   "c": "Construire deux courbes dans un même repère",
+   "trap": "Échanger la position des courbes : $(C_2)$ est au-dessous de $(C_1)$ seulement entre $1$ et $e$.",
+   "just": "Rien à démontrer, mais tout doit se voir : demi-tangentes en $O$, sommets, points communs, inflexion en $A$."
+  },
+  "2009N-P-III-1b": {
+   "c": "Signe d’une différence",
+   "trap": "Écrire une inégalité stricte : il y a égalité en $1$ et en $e$.",
+   "just": "Sur $[1,e]$ : $0\\leq\\ln x\\leq1$, donc $\\ln x\\geq0$ et $1-\\ln x\\geq0$."
+  },
+  "2009R-P-I-1a": {
+   "c": "Dérivée avec $e^{-x}$ et variations",
+   "trap": "Se tromper de sens en résolvant $e^{-x}\\gt\\dfrac12$.",
+   "just": "$\\ln$ est strictement croissante : $-x\\gt-\\ln2$, donc $x\\lt\\ln2$."
+  },
+  "2009R-P-I-1b": {
+   "needs": [
+    "2009R-P-I-1a"
+   ],
+   "c": "Compléter un tableau de variations",
+   "trap": "Chercher une forme indéterminée en $+\\infty$ : il n’y en a pas ici.",
+   "just": "$e^{-x}\\to0$, donc $2(1-e^{-x})\\to2$, et $-x\\to-\\infty$."
+  },
+  "2009R-P-I-2a": {
+   "needs": [
+    "2009R-P-I-1a"
+   ],
+   "c": "Existence et unicité d’une solution",
+   "trap": "Mal calculer $e^{-\\ln4}$ : il vaut $\\dfrac14$.",
+   "just": "$g$ est continue et strictement décroissante sur $[\\ln4,\\ln6]$, et $g(\\ln6)\\lt0\\lt g(\\ln4)$."
+  },
+  "2009R-P-I-2b": {
+   "needs": [
+    "2009R-P-I-1a",
+    "2009R-P-I-2a"
+   ],
+   "given": "$g$ croît sur $[0,\\ln2]$, décroît sur $[\\ln2,+\\infty[$, et $g(0)=0$.",
+   "c": "Signe d’une fonction par ses variations",
+   "trap": "Oublier que $g$ s’annule aussi en $0$.",
+   "just": "La stricte monotonie sur chaque intervalle, avec $g(0)=0$ et $g(\\alpha)=0$."
+  },
+  "2009R-P-I-3a": {
+   "needs": [
+    "2009R-P-I-2a",
+    "2009R-P-I-2b"
+   ],
+   "c": "Encadrer une suite par récurrence",
+   "trap": "Perdre le sens des inégalités : $x\\mapsto e^{-x}$ est décroissante.",
+   "just": "$2(1-e^{-\\alpha})=\\alpha$ à droite, et $2(1-e^{-1})\\geq1$ à gauche."
+  },
+  "2009R-P-I-3b": {
+   "c": "Relier une suite et une fonction",
+   "trap": "Commencer une récurrence, alors qu’un calcul direct suffit.",
+   "just": "On remplace $u_{n+1}$ par sa définition, puis on reconnaît $g(u_n)$."
+  },
+  "2009R-P-I-3c": {
+   "needs": [
+    "2009R-P-I-3a",
+    "2009R-P-I-3b"
+   ],
+   "c": "Monotonie d’une suite",
+   "trap": "Écrire $g(u_n)\\gt0$ sans dire où se trouve $u_n$.",
+   "just": "$1\\leq u_n\\lt\\alpha$, donc $u_n\\in\\left]0,\\alpha\\right[$, où $g\\gt0$."
+  },
+  "2009R-P-I-3d": {
+   "needs": [
+    "2009R-P-I-3a",
+    "2009R-P-I-3c"
+   ],
+   "c": "Convergence puis limite d’une suite",
+   "trap": "Prendre le majorant $\\alpha$ comme limite sans résoudre $g(\\ell)=0$.",
+   "just": "Croissante et majorée. Puis la continuité pour passer à la limite, et $\\ell\\geq1$ pour éliminer $0$."
+  },
+  "2009R-P-II-1": {
+   "c": "Limites usuelles de l’exponentielle",
+   "trap": "En $0^+$, perdre le signe moins : $1-e^x=-(e^x-1)$.",
+   "just": "$\\dfrac{e^x}{x^n}\\to+\\infty$ en $+\\infty$, et $\\dfrac{e^x-1}x\\to1$ en $0$."
+  },
+  "2009R-P-II-2a": {
+   "c": "Utiliser l’équation vérifiée par $\\alpha$",
+   "trap": "Prendre l’inverse ou simplifier sans dire que $2-\\alpha\\neq0$ et $\\alpha\\neq0$.",
+   "just": "$g(\\alpha)=0$ donne $e^{-\\alpha}=\\dfrac{2-\\alpha}2\\gt0$, donc $2-\\alpha\\gt0$."
+  },
+  "2009R-P-II-2b": {
+   "c": "Dérivée d’un quotient avec $e^x$",
+   "trap": "Inverser les deux termes du numérateur, ou oublier de simplifier par $x$.",
+   "just": "Pour $x\\gt0$ : $e^x\\gt0$ et $x^3\\gt0$, donc $f'(x)$ a le signe de $g(x)$."
+  },
+  "2009R-P-II-3": {
+   "needs": [
+    "2009R-P-II-1",
+    "2009R-P-II-2a",
+    "2009R-P-II-2b"
+   ],
+   "given": "$f(x)\\to-\\infty$ en $0^+$ et en $+\\infty$, $\\dfrac{f(x)}x\\to-\\infty$ en $+\\infty$. $f$ croît sur $\\left]0,\\alpha\\right]$, décroît ensuite, et $f(\\alpha)=\\dfrac1{\\alpha(\\alpha-2)}$.",
+   "c": "Construire une courbe à partir de l’étude",
+   "trap": "Faire couper l’axe des abscisses : $1-e^x\\lt0$ pour $x\\gt0$, donc $f(x)\\lt0$.",
+   "just": "Rien à démontrer, mais tout doit se voir : asymptote $x=0$, maximum à tangente horizontale, direction $(Oy)$."
+  },
+  "2010N-E4-I-1": {
+   "c": "Limite avec exponentielle",
+   "trap": "Conclure directement sur $\\infty\\times0$.",
+   "just": "La limite usuelle $Xe^{-X}\\to0$ avec $X=x^2$, et $\\dfrac4x\\to0$."
+  },
+  "2010N-E4-I-2": {
+   "c": "Dérivée d’un produit avec $e^u$",
+   "trap": "Oublier le facteur $-2x$ en dérivant $e^{-x^2}$.",
+   "just": "$e^{-x^2}\\gt0$, donc $f'(x)$ a le signe de $1-2x^2$, et on garde $x\\geq0$."
+  },
+  "2010N-E4-I-3": {
+   "needs": [
+    "2010N-E4-I-1",
+    "2010N-E4-I-2"
+   ],
+   "given": "$f'(x)=4(1-2x^2)e^{-x^2}$. $f$ croît sur $\\left[0,\\dfrac{\\sqrt2}2\\right]$, décroît ensuite, avec un maximum $\\approx1{,}72$. $f(x)\\to0$ en $+\\infty$.",
+   "c": "Demi-tangente et courbe",
+   "trap": "Oublier $x\\geq0$ dans l’équation de la demi-tangente.",
+   "just": "$f(0)=0$ et $f'(0)=4$ donnent $y=4x$, avec $x\\geq0$."
+  },
+  "2010N-E4-II-1a": {
+   "c": "Comparer deux exponentielles",
+   "trap": "Oublier que multiplier par $-1$ change le sens.",
+   "just": "$x\\gt1$ donne $x^2\\gt x$. L’exponentielle est strictement croissante."
+  },
+  "2010N-E4-II-1b": {
+   "needs": [
+    "2010N-E4-II-1a"
+   ],
+   "given": "Pour tout $x\\gt1$ : $e^{-x^2}\\lt e^{-x}$.",
+   "c": "Limite par encadrement",
+   "trap": "Écrire seulement la majoration. Il manque $0\\lt f_n(x)$.",
+   "just": "$x^ne^{-x}\\to0$ en $+\\infty$, puis le théorème des gendarmes."
+  },
+  "2010N-E4-II-2": {
+   "c": "Variations avec un paramètre $n$",
+   "trap": "Oublier la dérivée de $e^{-x^2}$, ou ne pas factoriser par $x^{n-1}$.",
+   "just": "Pour $x\\gt0$ : $4x^{n-1}e^{-x^2}\\gt0$, donc $f_n'(x)$ a le signe de $n-2x^2$."
+  },
+  "2010N-E4-II-3": {
+   "needs": [
+    "2010N-E4-II-2"
+   ],
+   "given": "$f_n$ est strictement croissante sur $\\left[0,\\sqrt{\\dfrac n2}\\right]$.",
+   "c": "Existence et unicité d’une solution",
+   "trap": "Utiliser la croissance sur $[0,1]$ sans la justifier avec $n\\geq2$.",
+   "just": "$\\sqrt{\\dfrac n2}\\geq1$. $f_n$ est continue, et $f_n(0)=0\\lt1\\lt\\dfrac4e=f_n(1)$."
+  },
+  "2010N-E4-II-4a": {
+   "needs": [
+    "2010N-E4-II-3"
+   ],
+   "given": "$u_n$ est l’unique réel de $\\left]0,1\\right[$ tel que $f_n(u_n)=1$.",
+   "c": "Indice de la fonction et indice de la suite",
+   "trap": "Écrire $f_{n+1}(u_n)=1$. C’est $f_{n+1}(u_{n+1})$ qui vaut $1$.",
+   "just": "$u_n^{\\,n+1}=u_n\\times u_n^{\\,n}$, puis $f_n(u_n)=1$."
+  },
+  "2010N-E4-II-4b": {
+   "needs": [
+    "2010N-E4-II-3",
+    "2010N-E4-II-4a"
+   ],
+   "given": "$u_n\\in\\left]0,1\\right[$, $f_n(u_n)=1$, et $f_n$ est strictement croissante sur $[0,1]$ pour tout $n\\geq2$.",
+   "c": "Monotonie et convergence d’une suite définie par une équation",
+   "trap": "Comparer $u_n$ et $u_{n+1}$ avec deux fonctions différentes. On prend la même : $f_{n+1}$.",
+   "just": "La stricte croissance de $f_{n+1}$ sur $[0,1]$. Puis : croissante et majorée par $1$."
+  },
+  "2010N-E4-II-5a": {
+   "needs": [
+    "2010N-E4-II-3",
+    "2010N-E4-II-4b"
+   ],
+   "given": "$(u_n)$ est strictement croissante et $0\\lt u_n\\lt1$ pour tout $n\\geq2$.",
+   "c": "Passer à la limite dans une inégalité",
+   "trap": "Passer à la limite dans $0\\lt u_n$ : on obtient seulement $\\ell\\geq0$.",
+   "just": "$u_n\\geq u_2\\gt0$ pour tout $n\\geq2$, donc $\\ell\\geq u_2\\gt0$."
+  },
+  "2010N-E4-II-5b": {
+   "needs": [
+    "2010N-E4-II-3"
+   ],
+   "given": "$u_n$ est l’unique réel de $\\left]0,1\\right[$ tel que $f_n(u_n)=1$.",
+   "c": "Appliquer $\\ln$ à une égalité, puis encadrer",
+   "trap": "Oublier $\\ln4$ en appliquant $\\ln$ au produit.",
+   "just": "$0\\lt u_n\\lt1$ donne $0\\lt u_n^2\\lt1$. Puis on divise par $n\\gt0$."
+  },
+  "2010N-E4-II-5c": {
+   "needs": [
+    "2010N-E4-II-5a",
+    "2010N-E4-II-5b"
+   ],
+   "given": "$0\\lt\\ell\\leq1$ et, pour tout $n\\geq2$ : $-\\dfrac{\\ln4}n\\lt\\ln(u_n)\\lt\\dfrac1n-\\dfrac{\\ln4}n$.",
+   "c": "Encadrement et continuité de $\\ln$",
+   "trap": "Écrire $\\ln(u_n)\\to\\ln(\\ell)$ sans rappeler $\\ell\\gt0$.",
+   "just": "Les gendarmes donnent $\\ln(u_n)\\to0$. La continuité de $\\ln$ en $\\ell\\gt0$ donne $\\ln(\\ell)=0$."
+  },
+  "2010R-P-I-1": {
+   "c": "Continuité à gauche",
+   "trap": "Écrire $\\ln(1-x)\\to-\\infty$ sans dire que $1-x\\to0^+$.",
+   "just": "$\\lim\\limits_{x\\to1^-}f(x)=0$ et $f(1)=0$ : les deux sont égaux."
+  },
+  "2010R-P-I-2": {
+   "c": "Dérivabilité à gauche",
+   "trap": "Perdre le signe : $x-1=-X$ quand on pose $X=1-x$.",
+   "just": "$X-X\\ln X\\to0$ en restant positif, donc le taux tend vers $-\\infty$ : pas dérivable."
+  },
+  "2010R-P-I-3": {
+   "c": "Dériver $\\dfrac1u$ et inclure une borne",
+   "trap": "Oublier le signe moins dans la dérivée de $\\ln(1-x)$, qui vaut $\\dfrac{-1}{1-x}$.",
+   "just": "$f'\\lt0$ sur $[0,1[$. La continuité à gauche en $1$ permet de conclure sur $[0,1]$."
+  },
+  "2010R-P-I-4a": {
+   "needs": [
+    "2010R-P-I-3"
+   ],
+   "given": "Pour $x\\in[0,1[$ : $f'(x)=\\dfrac{-1}{(1-x)\\left(1-\\ln(1-x)\\right)^2}$.",
+   "c": "Point d’inflexion unique",
+   "trap": "S’arrêter à $f''(x)=0$ sans vérifier le changement de signe.",
+   "just": "Le signe de $f''(x)$ est celui de $1+\\ln(1-x)$, qui change une seule fois, en $\\dfrac{e-1}e$."
+  },
+  "2010R-P-I-4b": {
+   "needs": [
+    "2010R-P-I-2",
+    "2010R-P-I-3",
+    "2010R-P-I-4a"
+   ],
+   "given": "$f$ est strictement décroissante sur $[0,1]$, $f(0)=1$, $f(1)=0$, $f'(0)=-1$. Demi-tangente verticale en $(1,0)$. Point d’inflexion d’abscisse $\\dfrac{e-1}e$.",
+   "c": "Construire une courbe à partir de l’étude",
+   "trap": "Oublier la demi-tangente verticale en $(1,0)$, ou l’unité de $2$ cm.",
+   "just": "Rien à démontrer, mais tout doit se voir : les deux demi-tangentes et le point d’inflexion."
+  },
+  "2010R-P-I-5": {
+   "needs": [
+    "2010R-P-I-1",
+    "2010R-P-I-3"
+   ],
+   "given": "$f$ est continue et strictement décroissante sur $[0,1]$, $f(0)=1$ et $f(1)=0$.",
+   "c": "Résoudre $f(x)=x$",
+   "trap": "Appliquer le TVI à $f$. Il faut l’appliquer à $k(x)=f(x)-x$.",
+   "just": "$k$ est continue et strictement décroissante, comme somme de $f$ et de $x\\mapsto-x$, et $k(1)\\lt0\\lt k(0)$."
+  },
+  "2010R-P-I-6a": {
+   "needs": [
+    "2010R-P-I-1",
+    "2010R-P-I-3"
+   ],
+   "given": "$f$ est continue et strictement décroissante sur $[0,1]$, $f(0)=1$ et $f(1)=0$.",
+   "c": "Théorème de la bijection",
+   "trap": "Écrire $f(I)=[f(0),f(1)]$ : $f$ est décroissante, les bornes s’échangent.",
+   "just": "$f$ est continue <strong>et</strong> strictement monotone sur $I$."
+  },
+  "2010R-P-I-6b": {
+   "needs": [
+    "2010R-P-I-6a"
+   ],
+   "given": "$f$ est une bijection de $I=[0,1]$ vers $I$.",
+   "c": "Expression de la fonction réciproque",
+   "trap": "Oublier le cas $x=0$ : on divise par $x$ dans le calcul.",
+   "just": "$f(1)=0$ donne $f^{-1}(0)=1$. Pour $x\\neq0$, chaque étape est une équivalence."
+  },
+  "2010R-P-III-2a": {
+   "c": "Sens de variation d’un produit",
+   "trap": "Dire $p'\\lt0$ sur tout $J$ : $p'(0)=0$.",
+   "just": "$p'\\lt0$ sur $\\left]0,1\\right[$ et $p$ est continue en $0$ : $p$ est strictement décroissante sur $[0,1[$."
+  },
+  "2010R-P-III-2b": {
+   "needs": [
+    "2010R-P-III-2a"
+   ],
+   "c": "Sens de variation de l’inverse d’une fonction",
+   "trap": "Prendre l’inverse sans parler du signe de $p$.",
+   "just": "$1-t\\gt0$ et $1-\\ln(1-t)\\geq1$, donc $p(t)\\gt0$ sur $J$."
+  },
+  "2011N-E4-2-1": {
+   "c": "Minorer une suite et trouver sa limite",
+   "trap": "Oublier d’utiliser $b_n\\gt e$ : c’est ce qui donne $\\ln(b_n)\\gt1$.",
+   "just": "$b_n\\geq n$ et $n\\to+\\infty$, donc $b_n\\to+\\infty$ par comparaison."
+  },
+  "2011N-E4-2-2a": {
+   "c": "Monotonie d’une suite définie par une équation",
+   "trap": "Garder l’ordre des images : $f$ est décroissante sur $\\left]1,e\\right]$, donc l’ordre change.",
+   "just": "$a_n$ et $a_{n+1}$ sont dans $\\left]1,e\\right]$. Puis : décroissante et minorée par $1$."
+  },
+  "2011N-E4-2-2b": {
+   "c": "Encadrement et limite",
+   "trap": "Conclure $a_n\\to0$ parce que $\\ln(a_n)\\to0$. La limite de $a_n$ est $e^0=1$.",
+   "just": "Les gendarmes pour $\\ln(a_n)$, puis la continuité de l’exponentielle."
+  },
+  "2011N-E4-2-2c": {
+   "needs": [
+    "2011N-E4-2-2b"
+   ],
+   "c": "Limite de $a_n^{\\,n}$",
+   "trap": "Répondre $1$ parce que $a_n\\to1$ : l’exposant $n$ tend vers $+\\infty$.",
+   "just": "$a_n$ est solution de $(E)$, donc $a_n^{\\,n}=e^{a_n}$, et l’exponentielle est continue en $1$."
+  },
+  "2011R-E4-1": {
+   "c": "Limites et branche infinie",
+   "trap": "Annoncer l’asymptote $y=x$ parce que $\\dfrac{f(x)}x\\to1$, alors que $f(x)-x\\to+\\infty$.",
+   "just": "$\\dfrac{\\ln x}x\\to0$ en $+\\infty$, et $f(x)-x=\\ln x$."
+  },
+  "2011R-E4-2a": {
+   "c": "Tableau de variations",
+   "trap": "Oublier le domaine : $f$ n’est définie que pour $x\\gt0$.",
+   "just": "$x\\gt0$, donc $1+\\dfrac1x\\gt0$."
+  },
+  "2011R-E4-2b": {
+   "needs": [
+    "2011R-E4-1",
+    "2011R-E4-2a"
+   ],
+   "given": "$f$ est strictement croissante sur $\\left]0,+\\infty\\right[$, de limite $-\\infty$ en $0^+$ et $+\\infty$ en $+\\infty$.",
+   "c": "Théorème de la bijection",
+   "trap": "Oublier la continuité, ou donner $J$ sans citer les deux limites.",
+   "just": "$f$ est continue et strictement croissante sur $\\left]0,+\\infty\\right[$, et $J$ se lit avec les limites aux bornes."
+  },
+  "2011R-E4-3": {
+   "needs": [
+    "2011R-E4-1",
+    "2011R-E4-2b"
+   ],
+   "given": "$f$ est une bijection strictement croissante de $\\left]0,+\\infty\\right[$ vers $\\mathbb R$. $(C)$ a pour asymptote $x=0$ et une branche parabolique de direction $y=x$.",
+   "c": "Courbe d’une fonction et de sa réciproque",
+   "trap": "Prendre la symétrie par rapport à un axe. C’est par rapport à la droite $y=x$.",
+   "just": "Rien à démontrer, mais tout doit se voir : la droite $y=x$, les points symétriques, les deux asymptotes."
+  },
+  "2011R-E4-5a": {
+   "needs": [
+    "2011R-E4-2b"
+   ],
+   "given": "$f:x\\mapsto x+\\ln x$ est une bijection de $\\left]0,+\\infty\\right[$ vers $\\mathbb R$.",
+   "c": "Équation et bijection",
+   "trap": "Refaire toute l’étude, alors que la bijection donne directement l’existence et l’unicité.",
+   "just": "$(E_n)\\iff f(x)=n$, et $n\\in\\mathbb R=f\\left(\\left]0,+\\infty\\right[\\right)$."
+  },
+  "2011R-E4-5b": {
+   "needs": [
+    "2011R-E4-2b",
+    "2011R-E4-5a"
+   ],
+   "given": "$f(x)=x+\\ln x$. $f^{-1}$ est strictement croissante sur $\\mathbb R$, de limite $+\\infty$ en $+\\infty$.",
+   "c": "Suite définie par une réciproque",
+   "trap": "Résoudre $x+\\ln x=1$ par le calcul. Il suffit de remarquer que $f(1)=1$.",
+   "just": "$x_1=1$ par unicité. Puis $x_n=f^{-1}(n)$ et la limite de $f^{-1}$ en $+\\infty$."
+  },
+  "2011R-E4-6a": {
+   "needs": [
+    "2011R-E4-2a",
+    "2011R-E4-5a"
+   ],
+   "given": "$f:x\\mapsto x+\\ln x$ est strictement croissante sur $\\left]0,+\\infty\\right[$.",
+   "c": "Comparer des antécédents",
+   "trap": "Comparer $x_n$ et $n$ directement, sans passer par leurs images.",
+   "just": "$n\\geq1$ donne $\\ln n\\geq0$. Puis $f(x_n)\\leq f(n)$ et $f$ strictement croissante."
+  },
+  "2011R-E4-6b": {
+   "needs": [
+    "2011R-E4-6a"
+   ],
+   "c": "Encadrer une suite avec $\\ln$",
+   "trap": "Oublier de changer le sens en passant de $\\ln(x_n)$ à $-\\ln(x_n)$.",
+   "just": "$0\\lt x_n\\leq n$ et $\\ln$ est strictement croissante, donc $\\ln(x_n)\\leq\\ln n$."
+  },
+  "2011R-E4-6c": {
+   "needs": [
+    "2011R-E4-6b"
+   ],
+   "c": "Limites par encadrement",
+   "trap": "Diviser par $n-\\ln n$ sans dire que ce nombre est strictement positif.",
+   "just": "$n-\\ln n\\gt0$, et $\\dfrac{\\ln n}n\\to0$. Puis le théorème des gendarmes."
+  },
+  "2011R-E5-1": {
+   "c": "Existence et unicité avec un paramètre $n$",
+   "trap": "Oublier où sert $n\\geq2$ : pour $n=1$, $f_1(1)=0$ et la solution n’est pas dans $\\left]0,1\\right[$.",
+   "just": "$f_n$ est continue et strictement croissante sur $[0,1]$, et $f_n(0)\\lt0\\lt f_n(1)$."
+  },
+  "2011R-E5-2": {
+   "needs": [
+    "2011R-E5-1"
+   ],
+   "given": "$f_n$ est strictement croissante sur $[0,1]$ pour tout $n\\geq2$.",
+   "c": "Monotonie et convergence d’une suite définie par une équation",
+   "trap": "Comparer $\\alpha_n$ et $\\alpha_{n+1}$ avec deux fonctions différentes. On prend la même : $f_{n+1}$.",
+   "just": "$f_{n+1}(\\alpha_n)\\gt0=f_{n+1}(\\alpha_{n+1})$ et $f_{n+1}$ strictement croissante. Puis : décroissante et minorée par $0$."
+  },
+  "2011R-E5-3a": {
+   "c": "Somme de termes géométriques",
+   "trap": "Se tromper sur le nombre de termes : de $t^0$ à $t^{n-1}$, il y en a $n$.",
+   "just": "$t\\neq1$, pour utiliser la formule et diviser par $1-t$."
+  },
   "2011N-E4-1-1": {
    "c": "Passer d’une équation à une fonction avec $\\ln$",
    "trap": "Diviser par $\\ln x$ sans dire pourquoi il n’est pas nul.",
@@ -236,6 +988,32 @@
     "2009R-P-I-2a",
     "2010N-E4-II-3",
     "2010R-P-I-5"
+   ]
+  },
+  {
+   "t": "Une suite définie par une équation $f_n(u_n)=k$ : comparer les images par une même fonction, puis revenir aux antécédents.",
+   "in": [
+    "2010N-E4-II-4b",
+    "2011N-E4-2-2a",
+    "2011R-E4-6a",
+    "2011R-E5-2"
+   ]
+  },
+  {
+   "t": "Limite d’une suite : encadrer, puis citer les gendarmes.",
+   "in": [
+    "2008R-E4-II-2c",
+    "2010N-E4-II-5c",
+    "2011N-E4-2-2b",
+    "2011R-E4-6c"
+   ]
+  },
+  {
+   "t": "Le signe d’une fonction peut se lire dans ses variations, à partir d’un zéro connu.",
+   "in": [
+    "2008N-E4-I-1d",
+    "2008R-E4-I-3b",
+    "2009R-P-I-2b"
    ]
   },
   {
