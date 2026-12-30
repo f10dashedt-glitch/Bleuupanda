@@ -1,32 +1,32 @@
 {
-  "versionName": "1.6.0",
-  "versionCode": 105,
+  "versionName": "1.7.0",
+  "versionCode": 106,
   "minimumVersionCode": 1,
-  "releaseDate": "2026-12-29",
-  "title": "La chimie arrive dans BleuPanda",
+  "releaseDate": "2026-12-30",
+  "title": "Pro in Analyse : les examens nationaux, pas à pas",
   "changelog": [
-    "Trois nouvelles leçons de chimie : transformations limitées, état d’équilibre, acide-base et dosage, 19 concepts.",
-    "Dosages : trouve l’équivalence et choisis ton indicateur coloré, avec des simulations.",
-    "Nombres complexes : nouveaux exercices sur la forme trigonométrique.",
-    "Corrigé : l’exercice 1 du circuit RLC suit maintenant la correction faite en classe."
+    "84 questions d’analyse des examens nationaux 2008 à 2011, Sciences Mathématiques, en 15 exercices.",
+    "Tu écris sur ta feuille, puis BleuPanda vérifie ton raisonnement étape par étape.",
+    "Chaque erreur est expliquée : la cause, une petite question, un rappel, puis tu reprends.",
+    "Des courbes et des corrections détaillées. La source de chaque exercice est indiquée."
   ],
   "translations": {
     "en": {
-      "title": "Chemistry comes to BleuPanda",
+      "title": "Pro in Analyse: national exams, step by step",
       "changelog": [
-        "Three new chemistry lessons: limited transformations, equilibrium state, acid-base and titration, 19 concepts.",
-        "Titrations: find the equivalence point and choose your coloured indicator, with simulations.",
-        "Complex numbers: new exercises on the trigonometric form.",
-        "Fixed: exercise 1 of the RLC circuit now follows the correction done in class."
+        "84 analysis questions from the 2008 to 2011 national exams, Sciences Mathématiques, in 15 exercises.",
+        "You write on your paper, then BleuPanda checks your reasoning step by step.",
+        "Every mistake is explained: the cause, a short question, a reminder, then you go on.",
+        "Curves and detailed corrections. The source of each exercise is shown."
       ]
     },
     "ar": {
-      "title": "الكيمياء تصل إلى BleuPanda",
+      "title": "Pro in Analyse: الامتحانات الوطنية خطوة بخطوة",
       "changelog": [
-        "ثلاثة دروس كيمياء جديدة: التحولات المحدودة، حالة التوازن، الحمض والقاعدة والمعايرة، 19 مفهوما.",
-        "المعايرة: أوجد نقطة التكافؤ واختر الكاشف الملون المناسب، مع محاكاة.",
-        "الأعداد العقدية: تمارين جديدة حول الشكل المثلثي.",
-        "تم الإصلاح: التمرين 1 في دارة RLC يتبع الآن التصحيح المنجز في القسم."
+        "84 سؤالا في التحليل من الامتحانات الوطنية 2008 إلى 2011، شعبة العلوم الرياضية، في 15 تمرينا.",
+        "تكتب على ورقتك، ثم يتحقق BleuPanda من استدلالك مرحلة بمرحلة.",
+        "كل خطأ مشروح: السبب، سؤال قصير، تذكير، ثم تتابع.",
+        "منحنيات وتصحيحات مفصلة. مصدر كل تمرين مذكور."
       ]
     }
   }

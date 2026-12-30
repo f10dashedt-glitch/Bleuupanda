@@ -2,6 +2,15 @@
 
 `node tools/release.js` adds the newest one here.
 
+## 1.7.0 (106), 2026-12-30
+
+Pro in Analyse : les examens nationaux, pas à pas
+
+- 84 questions d’analyse des examens nationaux 2008 à 2011, Sciences Mathématiques, en 15 exercices.
+- Tu écris sur ta feuille, puis BleuPanda vérifie ton raisonnement étape par étape.
+- Chaque erreur est expliquée : la cause, une petite question, un rappel, puis tu reprends.
+- Des courbes et des corrections détaillées. La source de chaque exercice est indiquée.
+
 ## 1.6.0 (105), 2026-12-29
 
 La chimie arrive dans BleuPanda
