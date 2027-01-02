@@ -10,6 +10,7 @@ A Mushaf to read, with reading plans and a notebook for the stylus. Static files
 - `app/shape.js` measures words containing every sign before showing anything: an old WebView or browser that draws the official font incorrectly gets a message instead of the Mushaf.
 - The meanings (`data/muyassar.json`) are "al-Tafsir al-Muyassar" 3.0 of the Complex, copied by `tools/build-tafsir.py` and checked by SHA-256 like the text. They follow Hafs; `warsh` gives the ayat of Hafs that share words with each ayah of Warsh.
 - The meanings of words (`data/words.json`) are "al-Muyassar fi Gharib al-Quran" of the Complex, copied by `tools/build-words.py` from its Word file (SHA-256 checked). The tool only computes on which words of the Mushaf each phrase lies; three phrases are placed by hand (2:72, 30:50, 35:43). For Warsh, the last number is 1 when the word is not read alike, and the word of Hafs is then shown.
+- Tajweed (`data/tajweed.json`) is "al-Tajweed al-Muyassar" of the Complex, copied by `tools/build-tajweed.py` from its Word file (SHA-256 checked), without the forewords, the chapter of hadiths, the bibliography and the index. The book is for Hafs: in Warsh every screen says so, and examples open on the Hafs Mushaf. Its 762 references are all tied to their words. One honorific sign (U+F043, in the chapter of al-isti'adha) could not be read with certainty and is left out.
 - No handwriting or typing on a page of the Mushaf: `reader.js` gives a sheet of ink only to the notebook and to the sticky notes (`sticky.js`).
 - Nobody, and no AI, types or corrects Quranic text in this folder. The fonts must stay unchanged (licence in `fonts/LICENSE.txt`).
 - Warsh has 6214 ayat and Hafs 6236: a place always carries its riwaya (`warsh:2:253`).
@@ -25,7 +26,7 @@ A Mushaf to read, with reading plans and a notebook for the stylus. Static files
 | Part of the brief | Needed first |
 |---|---|
 | Morphology, roots, i'rab, rhetoric, Darija | a source we may use, and a specialist who reviews it |
-| Tajweed and makharij | lessons reviewed for Warsh and for Hafs, recorded examples |
+| Tajweed of Warsh, recorded examples of makharij | a published reference for Warsh, and a specialist; recordings with permission |
 | Waqf and ibtida | a published reference; the plans only use ends of surahs and ruku |
 | Duas, children's stories, exploration map | list of references and texts, reviewed |
 | Recitation audio, microphone, cloud synchronization | rights of a recitation; a Firebase project |
