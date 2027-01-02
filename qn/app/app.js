@@ -21,22 +21,39 @@
   const meanings = async () => { const m = await window.QN_MEANING.load('../data/'); document.fonts.load('20px "QN-hafs"').catch(() => {}); return m; };
   const explain = (list) => list.map((s) => { const p = el('p'); p.lang = 'ar'; p.dir = 'rtl'; window.QN_MEANING.parts(s).forEach(([x, aya]) => p.append(aya ? el('span', 'mean-q', x) : x)); return p; });
   const credit = () => el('p', 'muted small', t('meanSrc') + (q.r === 'warsh' ? ' ' + t('meanWarsh') : ''));
+  /* ───── Words: the official explanations, one line for each phrase ───── */
+  const glossary = () => window.QN_GHARIB.load('../data/'), G = window.QN_GHARIB, wordCredit = () => el('p', 'muted small', t('wordSrc') + (q.r === 'warsh' ? ' ' + t('wordWarsh') : ''));
+  function wordRow(o) {
+    const d = el('div', 'gh'), h = el('span', 'ay gh-w ' + q.r, G.text(q, o)), p = el('p', 'gh-y'); d.lang = 'ar'; d.dir = 'rtl'; d.dataset.i = o.i; G.parts(o.why).forEach(([x, aya]) => p.append(aya ? el('span', 'mean-q', x) : x)); d.append(h, p);
+    if (o.other) { const s = el('small', 'muted', 'الشرح على لفظ حفص: '); s.append(el('span', 'mean-q', o.phrase)); d.append(s); }
+    if (o.n === 1) d.append(btn(t('sameWord'), () => same(o), 'link')); return d;
+  }
+  function same(o) {
+    const l = G.places(q, X.plain, o.a, o.i), n = l.reduce((s, x) => s + x[1], 0), row = el('div', 'row'); row.append(btn(t('close'), () => d.close(), 'btn-main'));
+    const d = dialog([el('h2', 'ay ' + q.r, G.text(q, o)), el('p', '', `${t('sameCount')} ${n} · ${t('sameAyat')} ${l.length}`), el('p', 'muted small', t('sameNote')), ...l.slice(0, 60).map(([a]) => { const b = el('button', 'hit'); b.type = 'button'; b.append(el('b', '', ref(a)), quote(a)); b.onclick = () => { d.close(); if (a !== o.a) ayah(a); }; return b; }), ...(l.length > 60 ? [el('p', 'muted small', t('firstOnly'))] : []), row], 'dlg-me'); d.scrollTop = 0;
+  }
   async function meaning(from, to) {
     let m; try { m = await meanings(); } catch (e) { toast(t('meanFail')); return; }
-    const a0 = q.ayat[from], a1 = q.ayat[to], list = window.QN_MEANING.group(m, q, from, to).map(([a, b, x]) => { const d = el('section', 'mean'); d.append(el('h3', '', ref(a) + (b > a ? ` - ${q.ayat[b].n}` : ''))); for (let i = a; i <= b; i += 1) d.append(quote(i)); d.append(...explain(x)); return d; }), row = el('div', 'row'); row.append(btn(t('close'), () => d.close(), 'btn-main'));
-    const d = dialog([el('h2', '', `${t('meaning')} · ${ref(from)}${to > from ? ` - ${a0.s === a1.s ? a1.n : ref(to)}` : ''}`), credit(), ...list, row], 'dlg-me'); d.scrollTop = 0;
+    const a0 = q.ayat[from], a1 = q.ayat[to], tabs = el('div', 'tabs'), gl = el('div', 'ghs'), box = el('div', 'means'), list = window.QN_MEANING.group(m, q, from, to).map(([a, b, x]) => { const d = el('section', 'mean'); d.append(el('h3', '', ref(a) + (b > a ? ` - ${q.ayat[b].n}` : ''))); for (let i = a; i <= b; i += 1) d.append(quote(i)); d.append(...explain(x)); return d; }), row = el('div', 'row'); row.append(btn(t('close'), () => d.close(), 'btn-main'));
+    const d = dialog([el('h2', '', `${t('meaning')} · ${ref(from)}${to > from ? ` - ${a0.s === a1.s ? a1.n : ref(to)}` : ''}`), tabs, box, row], 'dlg-me'); d.scrollTop = 0;
+    const pick = async (k) => { tabs.replaceChildren(...['meaning', 'words'].map((x) => { const b = btn(t(x), () => pick(x), 'tab'); b.setAttribute('aria-pressed', x === k); return b; })); if (k === 'meaning') { box.replaceChildren(credit(), ...list); return; } box.replaceChildren(wordCredit(), gl); if (gl.firstChild) return; let w; try { w = await glossary(); } catch (e) { gl.append(el('p', 'muted', t('wordFail'))); return; } for (let a = from; a <= to; a += 1) { const r = G.of(w, q, a); if (r.length) gl.append(el('h3', '', ref(a)), ...r.map(wordRow)); } if (!gl.firstChild) gl.append(el('p', 'muted', t('wordNone'))); }; pick('meaning');
   }
 
   const library = window.QN_LIBRARY({ t, lang, state, save, el, btn, quote, ref, key, credit, text: X, q: () => q, ayah: (a) => ayah(a), meaning: (a, b) => meaning(a, b) });
 
   /* ───── An ayah: colour, bookmark, stop, note ───── */
   function ayah(a) {
-    const k = key(a), kids = [el('h2', '', ref(a)), quote(a)], colors = el('div', 'dots'), row = el('div', 'row'), mean = el('div', 'mean'); mean.append(el('h3', '', t('meaning')), el('p', 'muted', '…'));
+    const k = key(a), said = quote(a), gl = el('div', 'ghs'), kids = [el('h2', '', ref(a)), said], colors = el('div', 'dots'), row = el('div', 'row'), mean = el('div', 'mean'); mean.append(el('h3', '', t('meaning')), el('p', 'muted', '…'));
     meanings().then((m) => mean.replaceChildren(el('h3', '', t('meaning')), ...explain(window.QN_MEANING.of(m, q, a)), credit())).catch(() => mean.replaceChildren(el('h3', '', t('meaning')), el('p', 'muted', t('meanFail'))));
+    /* A word with an explanation is underlined: touching it shows its line. */
+    gl.append(el('h3', '', t('words')), el('p', 'muted', '…')); glossary().then((w) => {
+      const r = G.of(w, q, a); if (!r.length) { gl.replaceChildren(el('h3', '', t('words')), el('p', 'muted', t('wordNone')), wordCredit()); return; } gl.replaceChildren(el('h3', '', t('words')), ...r.map(wordRow), wordCredit());
+      said.replaceChildren(...q.ayat[a].w.flatMap((x, i) => { const v = x.replace(/[ \u00a0]*\u06dd[\u0660-\u0669]+/, ''), o = r.find((z) => i >= z.i && i < z.i + z.n); if (!o) return [v, ' ']; const b = el('span', 'gh-in', v); b.onclick = () => { gl.querySelectorAll('.gh-on').forEach((z) => z.classList.remove('gh-on')); const line = gl.querySelectorAll('.gh')[r.indexOf(o)]; line.classList.add('gh-on'); line.scrollIntoView({ block: 'center' }); }; return [b, ' ']; }));
+    }).catch(() => gl.replaceChildren(el('h3', '', t('words')), el('p', 'muted', t('wordFail'))));
     const paint = () => { colors.replaceChildren(...I.LIGHT.map((c, i) => { const b = el('button', 'dot'); b.type = 'button'; b.style.background = c; b.setAttribute('aria-label', t('color') + ' ' + (i + 1)); b.setAttribute('aria-pressed', state.marks[k] === i); b.onclick = () => { state.marks[k] = i; save(); paint(); }; return b; }), (() => { const b = el('button', 'dot dot-no'); b.type = 'button'; b.innerHTML = icon('x'); b.setAttribute('aria-label', t('noColor')); b.onclick = () => { delete state.marks[k]; save(); paint(); }; return b; })()); };
     const keep = () => { const on = state.saved.some((b) => b.k === k), b = btn(t(on ? 'saved' : 'save'), () => { state.saved = on ? state.saved.filter((x) => x.k !== k) : state.saved.concat({ k, t: Date.now() }); save(); row.replaceChild(keep(), b); }, on ? 'btn-on' : ''); b.setAttribute('aria-pressed', on); return b; };
     const f = el('textarea'); f.id = 'note'; f.rows = 4; f.maxLength = 20000; f.dir = 'auto'; f.value = state.notes[k] || ''; f.oninput = () => { if (f.value.trim()) state.notes[k] = f.value; else delete state.notes[k]; save(); }; const lb = el('label', '', t('note')); lb.htmlFor = 'note';
-    paint(); row.append(keep(), btn(t('stop'), () => { state.last[q.r] = { a, t: Date.now(), put: true }; save(); toast(t('stopDone')); d.close(); }), btn(t('close'), () => d.close(), 'btn-main')); const tops = el('div'); tops.hidden = true; library.of(a).then((x) => { if (x) { tops.append(x); tops.hidden = false; } }).catch(() => {}); kids.push(colors, mean, tops, lb, f, row);
+    paint(); row.append(keep(), btn(t('stop'), () => { state.last[q.r] = { a, t: Date.now(), put: true }; save(); toast(t('stopDone')); d.close(); }), btn(t('close'), () => d.close(), 'btn-main')); const tops = el('div'); tops.hidden = true; library.of(a).then((x) => { if (x) { tops.append(x); tops.hidden = false; } }).catch(() => {}); kids.push(colors, gl, mean, tops, lb, f, row);
     const d = dialog(kids, 'dlg-ay'); d.addEventListener('close', () => { if (reader) reader.refresh(); else route(); });
   }
   async function pdf(pages) {
@@ -104,7 +121,7 @@
     out.push(choice(t('riwaya'), q.r, [['warsh', t('warsh')], ['hafs', t('hafs')]], (r) => riwaya(r).then(route).catch(broken)), choice(t('lang'), lang(), [['ar', 'العربية'], ['fr', 'Français'], ['en', 'English']], (x) => { s.lang = x; }), choice(t('look'), s.theme, ['paper', 'white', 'night'].map((x) => [x, t(x)]), (x) => { s.theme = x; }), choice(t('turn'), s.turn, yn, (x) => { s.turn = x; }), choice(t('finger'), s.finger, [['auto', t('auto')], ['yes', t('yes')], ['no', t('no')]], (x) => { s.finger = x; }), choice(t('sound'), s.sound, yn, (x) => { s.sound = x; })); if (s.sound) out.push(lv, v);
     const file = el('input'); file.type = 'file'; file.accept = '.json,application/json'; file.hidden = true; file.onchange = async () => { let b; try { b = restore(await file.files[0].text()); } catch (e) { toast(t('bringBad')); return; } if (await ask(`${t('bringAsk')} ${b.saved} ${t('savedList')} · ${b.notes} ${t('notes')} · ${b.sheets} ${t('inkList')}`, t('bring'))) { try { await b.write(); location.hash = '#/'; location.reload(); } catch (e) { toast(t('inkFail')); } } };
     const r = el('div', 'row'); r.append(btn(t('make'), async () => { try { await window.QN_PDF.give(new Blob([await backup()], { type: 'application/json' }), `bleupanda-qn-${new Date().toISOString().slice(0, 10)}.json`); } catch (e) { if (!/cancel/i.test(e.message)) toast(t('pdfFail')); } }), btn(t('bring'), () => file.click()), file); out.push(el('h2', '', t('keep')), el('p', 'muted', t('keepWhy')), r);
-    const src = (k, url, label) => { const p = el('p', 'muted', t(k) + ' '), a = el('a', '', label); a.href = url; a.target = '_blank'; a.rel = 'noopener'; p.append(a); return p; }; out.push(el('h2', '', t('src')), src('srcText', 'https://qurancomplex.gov.sa/quran-developer-platform', 'qurancomplex.gov.sa'), src('srcMean', 'https://qurancomplex.gov.sa/quran-developer-platform', 'qurancomplex.gov.sa'), src('srcTanzil', 'https://tanzil.net', 'tanzil.net'), src('srcPen', 'https://github.com/steveruizok/perfect-freehand', 'GitHub'), el('p', 'card flat', t('limit')));
+    const src = (k, url, label) => { const p = el('p', 'muted', t(k) + ' '), a = el('a', '', label); a.href = url; a.target = '_blank'; a.rel = 'noopener'; p.append(a); return p; }; out.push(el('h2', '', t('src')), src('srcText', 'https://qurancomplex.gov.sa/quran-developer-platform', 'qurancomplex.gov.sa'), src('srcMean', 'https://qurancomplex.gov.sa/quran-developer-platform', 'qurancomplex.gov.sa'), src('srcWords', 'https://qurancomplex.gov.sa/quran-developer-platform', 'qurancomplex.gov.sa'), src('srcTanzil', 'https://tanzil.net', 'tanzil.net'), src('srcPen', 'https://github.com/steveruizok/perfect-freehand', 'GitHub'), el('p', 'card flat', t('limit')));
     if (CODE) out.push(el('p', 'muted', `${t('version')} ${CODE.versionName} (${CODE.versionCode})`)); if (native) out.push(btn(t('check'), async () => { try { news = await window.QN_UPDATE.look(CODE.versionCode); if (news) location.hash = '#/'; else toast(t('last')); } catch (e) { toast(t('checkFail')); } })); return out;
   }
   function welcome() {
@@ -130,5 +147,5 @@
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     if (native) { C.Plugins.App.addListener('backButton', () => { const d = document.querySelector('dialog[open]'); if (d) d.close(); else if (location.hash && location.hash !== '#/') location.hash = '#/'; else C.Plugins.App.exitApp(); }); window.QN_UPDATE.look(CODE.versionCode).then((n) => { news = n; if (n && !reader && state.r && /^(#\/)?$/.test(location.hash)) route(); }).catch(() => {}); } else if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => {});
   })();
-  window.QN = { state, now: () => (reader ? reader.now() : null), q: () => q, reader: () => reader, sound, ref };
+  window.QN = { state, now: () => (reader ? reader.now() : null), q: () => q, reader: () => reader, sound, ref, ayah };
 })();
