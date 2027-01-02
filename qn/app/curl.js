@@ -26,5 +26,7 @@
     }
     return { to };
   }
-  const api = { fold, sheet }; if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.QN_CURL = api;
+  /* The speed of the finger (px per ms): what it did more than about 60 ms ago is forgotten, so a finger that stops or goes back decides. */
+  const speed = (v, dx, dt) => { const w = Math.exp(-dt / 40); return v * w + (dx / Math.max(1, dt)) * (1 - w); };
+  const api = { fold, sheet, speed }; if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.QN_CURL = api;
 })(typeof window !== 'undefined' ? window : globalThis);

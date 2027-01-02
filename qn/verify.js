@@ -39,7 +39,7 @@ ok(X.move(Q.hafs, Q.warsh, Q.hafs.at(1, 255)) === Q.warsh.at(1, 253), 'Ayat al-K
 }
 /* the fold of the paper: it never stretches and never leaves the spine */
 {
-  const { fold } = require('./app/curl.js'); for (const edge of [0, 1200]) for (const low of [true, false]) for (const dy of [-400, 0, 400]) for (let x = 0; x <= 1200; x += 40) { const f = fold({ W: 600, H: 960, edge, spine: 600, low }, x, dy), cy = low ? 960 : 0, px = 2 * f.mx - edge, py = 2 * f.my - cy; ok([f.mx, f.my, f.nx, f.ny].every(Number.isFinite) && Math.hypot(px - 600, py - cy) <= 601, `the paper stretches: ${edge} ${x} ${dy}`); }
+  const { fold, speed } = require('./app/curl.js'); ok(speed(0, 400, 200) > 1.9 && speed(3, 0, 300) < 0.01 && speed(3, -40, 100) < 0 && speed(2, 20, 10) > 1, 'speed of the finger'); for (const edge of [0, 1200]) for (const low of [true, false]) for (const dy of [-400, 0, 400]) for (let x = 0; x <= 1200; x += 40) { const f = fold({ W: 600, H: 960, edge, spine: 600, low }, x, dy), cy = low ? 960 : 0, px = 2 * f.mx - edge, py = 2 * f.my - cy; ok([f.mx, f.my, f.nx, f.ny].every(Number.isFinite) && Math.hypot(px - 600, py - cy) <= 601, `the paper stretches: ${edge} ${x} ${dy}`); }
 }
 /* what is read from the device or from a backup */
 [null, 5, [], {}, { set: 7, last: [], marks: 'x', saved: {}, notes: null, plan: [] }, { r: 'x', plan: { r: 'warsh', days: 1e9, done: [] } }].forEach((x) => ok(JSON.stringify(S.clean(x)) === JSON.stringify(S.EMPTY), 'broken state'));

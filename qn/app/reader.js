@@ -88,17 +88,21 @@
     let d = null, hold = 0, penAt = -1e9; ['pointerdown', 'pointermove', 'pointerup'].forEach((n) => stage.addEventListener(n, (e) => { if (e.pointerType === 'pen') penAt = performance.now(); }, true));
     const palm = (e) => mode === 'study' && e.pointerType === 'touch' && performance.now() - penAt < 1000;   // the hand that holds the pen must not turn the page
     const word = (x, y) => { const e = document.elementsFromPoint(x, y).find((n) => n.classList && n.classList.contains('w')); return e ? +e.dataset.a : -1; };
-    stage.addEventListener('pointerdown', (e) => { if ((e.pointerType === 'mouse' && e.button) || palm(e)) return; if (d) { if (d.air) { d = null; land(false, 220); } d = null; clearTimeout(hold); return; } if (air) { if (!air.end) return; air.end(); } d = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), px: e.clientX, v: 0 }; clearTimeout(hold); hold = setTimeout(() => { if (!d) return; const a = word(d.x, d.y); if (a >= 0) { d = null; o.ayah(a); } }, 480); });
+    stage.addEventListener('pointerdown', (e) => { if ((e.pointerType === 'mouse' && e.button) || palm(e)) return; if (d) { if (d.air) { d = null; land(false, 220); } d = null; clearTimeout(hold); return; } if (air) { if (!air.end) return; air.end(); } d = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp || performance.now(), px: e.clientX, v: 0 }; clearTimeout(hold); hold = setTimeout(() => { if (!d) return; const a = word(d.x, d.y); if (a >= 0) { d = null; o.ayah(a); } }, 480); });
+    const drag = (e) => {
+      const a = d.air, x = e.clientX - d.x, now = e.timeStamp || performance.now(); if (now - d.t > 0) { d.v = window.QN_CURL.speed(d.v, e.clientX - d.px, now - d.t); d.px = e.clientX; d.t = now; }
+      const gone = Math.max(0, (x - d.x0) * (a.m.on ? 1 : -1)) * (two ? 1.35 : 1.75); a.set(a.back0 ? a.full - gone : gone, (e.clientY - d.y) * 0.6);
+    };
     stage.addEventListener('pointermove', (e) => { if (d && e.pointerId === d.id && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 12) clearTimeout(hold);
-      if (!d || e.pointerId !== d.id) return; const x = e.clientX - d.x, y = e.clientY - d.y, now = performance.now();
+      if (!d || e.pointerId !== d.id) return; const x = e.clientX - d.x, y = e.clientY - d.y;
       if (!d.air && !d.no && Math.hypot(x, y) > 12) {
         if (Math.abs(x) < Math.abs(y) * 1.2 || !paper() || busy) { d.no = true; return; } const m = move(x > 0 ? forward() : backward()); if (m.to === p || m.same) { d.no = true; return; }
-        const r = stage.getBoundingClientRect(), all = W * RATIO, top = r.top + Math.max(0, (r.height - all) / 2) - stage.scrollTop; stage.setPointerCapture(e.pointerId); d.air = lift(m, d.y - top > all * 0.4); d.x0 = x;
+        const r = stage.getBoundingClientRect(), all = W * RATIO, top = r.top + Math.max(0, (r.height - all) / 2) - stage.scrollTop; stage.setPointerCapture(e.pointerId); d.air = lift(m, d.y - top > all * 0.4); d.x0 = Math.sign(x) * 12;   // a slow device may give the whole movement at once
       }
-      if (d.air) { if (now - d.t > 8) { d.v = d.v * 0.6 + (e.clientX - d.px) / (now - d.t) * 0.4; d.px = e.clientX; d.t = now; } const go = Math.abs(x - d.x0) * (d.air.m.on === x > 0 ? 1 : 0) * (two ? 1.35 : 1.75); d.air.set(d.air.back0 ? d.air.full - go : go, y * 0.6); }
+      if (d.air) drag(e);
     });
     stage.addEventListener('pointerup', (e) => {
-      clearTimeout(hold); if (!d || e.pointerId !== d.id) return; const a = d.air, v = performance.now() - d.t > 90 ? 0 : d.v; if (a) { d = null; const way = a.m.on ? 1 : -1, part = a.back0 ? 1 - a.x / a.full : a.x / a.full, done = v * way > 0.25 || (v * way > -0.25 && part > 0.24), left = done ? 1 - part : part; land(done, Math.max(170, Math.min(520, (two ? 620 : 520) * left / Math.max(1, Math.abs(v) * 0.9)))); return; }
+      clearTimeout(hold); if (!d || e.pointerId !== d.id) return; const a = d.air; if (a) { drag(e); const v = d.v; d = null; const way = a.m.on ? 1 : -1, part = a.back0 ? 1 - a.x / a.full : a.x / a.full, done = v * way > 0.25 || (v * way > -0.25 && part > 0.24), left = done ? 1 - part : part; land(done, Math.max(170, Math.min(520, (two ? 620 : 520) * left / Math.max(1, Math.abs(v) * 0.9)))); return; }
       if (palm(e)) { d = null; return; } const x = e.clientX - d.x, y = e.clientY - d.y; d = null;
       if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.4) { if (x > 0) fore(); else aft(); return; } if (Math.hypot(x, y) > 12) return;
       if (mode === 'study') { if (tool === 'hand') { const a = word(e.clientX, e.clientY); if (a >= 0) o.ayah(a); } return; } clearTimeout(calm); bars = !bars; show();
