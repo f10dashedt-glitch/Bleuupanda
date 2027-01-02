@@ -1,26 +1,26 @@
 {
-  "versionName": "1.5.0",
-  "versionCode": 6,
+  "versionName": "1.6.0",
+  "versionCode": 7,
   "date": "2027-01-02",
   "news": {
     "ar": [
-      "حركة اللسان ومجرى الهواء: رسم متحرك لكل حرف يبيّن أين يلامس اللسان، ومتى ينحبس الصوت أو يجري، ومتى يجري النفس.",
-      "أوقف الحركة أو أبطئها أو اسحب الشريط لترى كل لحظة.",
-      "بجانب الرسم نص المخرج من «التجويد الميسر» وصفات الحرف مع تعريفها.",
-      "الرسم تقريبي ولم يراجعه مختص بعد، والضبط يكون بالسماع من شيخ متقن."
+      "تجويد رواية ورش: 16 درساً من المد والتقليل إلى ترقيق الراء وتغليظ اللام.",
+      "كل قاعدة معها أبياتها من «الدرر اللوامع» لابن بري التازي، مرجع المغاربة في قراءة نافع.",
+      "119 مثالاً من مصحف ورش: اضغط على المثال لترى آيته.",
+      "الشرح المختصر من إعدادنا ولم يراجعه مختص بعد؛ اعرضه على شيخك."
     ],
     "fr": [
-      "La langue et l’air en mouvement : un dessin animé pour chaque lettre montre où la langue touche, quand le son s’arrête ou passe, et quand le souffle passe.",
-      "Mets en pause, ralentis ou fais glisser la barre pour voir chaque instant.",
-      "À côté : le point de sortie selon « al-Tajwid al-Muyassar » et les caractères de la lettre avec leur définition (en arabe).",
-      "Le dessin est approximatif et n’est pas encore relu par un spécialiste ; la justesse s’apprend à l’écoute d’un maître."
+      "Tajwid de Warsh : 16 leçons, des allongements et du taqlil jusqu’au ra léger et au lam appuyé.",
+      "Chaque règle vient avec ses vers de « al-Durar al-Lawami‘ » d’Ibn Barri de Taza, la référence du Maroc pour la lecture de Nafi‘ (en arabe).",
+      "119 exemples du Mushaf de Warsh : touche un exemple pour voir son ayah.",
+      "La courte explication est de nous et n’est pas encore relue par un spécialiste : vérifie-la avec ton maître."
     ],
     "en": [
-      "The tongue and the air in motion: an animated drawing for each letter shows where the tongue touches, when the sound stops or runs, and when the breath runs.",
-      "Pause, slow down, or drag the bar to see each moment.",
-      "Beside it: the place of the letter from “al-Tajweed al-Muyassar” and its qualities with their definitions (in Arabic).",
-      "The drawing is approximate and not yet reviewed by a specialist; precision is learned by listening to a teacher."
+      "Tajweed of Warsh: 16 lessons, from the long vowels and taqlil to the light ra and the heavy lam.",
+      "Each rule comes with its verses from “al-Durar al-Lawami‘” of Ibn Barri of Taza, the reference of Morocco for the reading of Nafi‘ (in Arabic).",
+      "119 examples from the Mushaf of Warsh: touch one to see its ayah.",
+      "The short explanation is ours and not yet reviewed by a specialist: check it with your teacher."
     ]
   },
-  "url": "https://github.com/f10dashedt-glitch/Bleuupanda/releases/download/qn-v1.5.0/BleuPanda-Qn-1.5.0.apk"
+  "url": "https://github.com/f10dashedt-glitch/Bleuupanda/releases/download/qn-v1.6.0/BleuPanda-Qn-1.6.0.apk"
 }
