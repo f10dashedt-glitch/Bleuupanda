@@ -62,6 +62,14 @@ ok(S.clean({ plan: { r: 'hafs', days: 3, t: 1, done: [], n: 5 } }).plan.n === 5 
   }); });
   ok(n.r === 762 && n.tied === 762 && n.t === 1, `tajweed: references ${JSON.stringify(n)}`); ok(T.search(d, X.plain, 'الإقلاب').length > 2 && !T.search(d, X.plain, 'زززز').length, 'tajweed: search');
 }
+/* tajweed of Warsh: every rule rests on verses, and the Mushaf of Warsh carries the sign of the rule on its examples */
+{
+  const T = require('./app/tajweed.js'), b = fs.readFileSync(at('data/warsh-tajweed.json')), d = JSON.parse(b), q = Q.warsh, src = JSON.parse(fs.readFileSync(at('tools/ibn-barri.json'))); ok(sha(b) === T.WSHA, 'warsh: the file changed'); ok(d.lessons.length === 16 && d.source.status === 'review', 'warsh: lessons'); let n = 0;
+  Object.entries(d.verses).forEach(([k, v]) => ok(v.length === 2 && v[0] && v[1] && v.join() === src[k].join(), `warsh: verse ${k}`));
+  d.lessons.forEach((l) => l.points.forEach(([say, vs, ex]) => { ok(say && vs.length && vs.every((v) => d.verses[v]), `warsh: ${say} has no verse`); ex.forEach(([a, i, m]) => { n += 1; ok(q.ayat[a] && i + m <= q.ayat[a].w.length, `warsh: ${say} place`); }); })); ok(n === 119, 'warsh: examples');
+  const said = (l, p) => d.lessons[l].points[p][2].map(([a, i, m]) => q.ayat[a].w.slice(i, i + m).join(' ')), all = (l, p, re, what) => said(l, p).forEach((w) => ok(re.test(w), `warsh: ${what}: ${w}`)), none = (l, p, re, what) => said(l, p).forEach((w) => ok(!re.test(w), `warsh: ${what}: ${w}`));
+  all(1, 0, /\u0645\u064f\u06e5\u0653/, 'the m of plurals is lengthened'); none(1, 1, /\u06e5/, 'no waw before a joined hamza'); all(12, 0, /\u065c/, 'taqlil has its dot'); none(12, 2, /\u065c/, 'no taqlil'); all(12, 3, /\u065c/, 'taqlil at the end of ayat'); all(12, 4, /\u065c/, 'taqlil before ra'); all(12, 6, /\u065c/, 'imala of taha'); none(8, 0, /[\u0621\u0623-\u0626\u0654]/, 'the silent hamza is a long vowel'); all(8, 1, /[\u0624\u0626\u0654\u0621]/, 'the hamza stays'); all(10, 0, /\u0651/, 'dal in dad and dha'); all(10, 1, /\u0651/, 'ta in dha'); all(15, 0, /[\u06e6\u06d2]/, 'the added ya');
+}
 /* the drawing of the mouth: each letter on the place and with the qualities that the book gives */
 {
   const M = require('./app/mouth.js'), d = JSON.parse(fs.readFileSync(at('data/tajweed.json'))), say = (b) => b[1].map((x) => x[1]).join('').replace(/[\u064b-\u0652\u0670]/g, ''), L = M.PLACES.flatMap(([p, l]) => l.map((x) => [p, x[0]])), gap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]); ok(M.PLACES.length === 3 + 3 + 10 + 2 + 1 && L.length === 32, 'mouth: places'); ok(Object.keys(M.P).length === 32, 'mouth: letters');
