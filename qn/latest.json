@@ -1,29 +1,26 @@
 {
-  "versionName": "1.2.0",
-  "versionCode": 3,
+  "versionName": "1.3.0",
+  "versionCode": 4,
   "date": "2027-01-02",
   "news": {
     "ar": [
-      "صفحة المصحف لم يعد يُكتب عليها. اكتب على أوراق لاصقة تحركها وتطويها وتحذفها، أو في الدفتر. وما كتبته من قبل على الصفحات محفوظ في ورقة لاصقة على الصفحة نفسها.",
-      "ليس عندك قلم؟ اكتب بلوحة المفاتيح على الورقة اللاصقة أو في الدفتر.",
-      "نافذة كتابة مكبرة لمن يكتب بقلم لمس عادي: تكتب بخط كبير فيظهر صغيراً في مكانه، وتتقدم وحدها مع الكتابة.",
-      "مكتبة الموضوعات القرآنية: 54 موضوعاً في الأسرة والمال والعبادة والأخلاق والمجتمع والإيمان، مع بحث ومفضلة وملاحظات.",
-      "افتح كل آية من موضوعها في المصحف دون أن يضيع مكان قراءتك. تصنيف الآيات أولي ولم يراجعه مختص بعد، وهذا مكتوب في كل موضوع."
+      "معاني الكلمات: 11385 لفظاً مشروحاً من «الميسر في غريب القرآن الكريم» لمجمع الملك فهد، كما نشره، دون إنترنت.",
+      "افتح آية واضغط على كلمة تحتها خط ليظهر شرحها، أو اقرأ معاني كلمات الصفحة كلها من زر المعنى.",
+      "حيث يختلف لفظ ورش يظهر لفظ حفص الذي عليه الشرح.",
+      "اسأل أين تكررت حروف الكلمة في القرآن، وافتح كل آية منها."
     ],
     "fr": [
-      "On n’écrit plus sur la page du Mushaf. Écris sur des notes adhésives à déplacer, plier ou supprimer, ou dans le carnet. Ce que tu avais écrit sur les pages est gardé sur une note, à la même page.",
-      "Pas de stylet ? Écris au clavier sur la note adhésive ou dans le carnet.",
-      "Une fenêtre d’écriture agrandie pour un simple stylet tactile : tu écris en grand, le texte apparaît en petit à sa place, et la fenêtre avance toute seule.",
-      "Bibliothèque des thèmes du Coran : 54 thèmes sur la famille, l’argent, l’adoration, le caractère, la société et la foi, avec recherche, favoris et notes.",
-      "Ouvre chaque ayah d’un thème dans le Mushaf sans perdre ta page. Le classement est provisoire, pas encore relu par un spécialiste, et chaque thème le dit."
+      "Le sens des mots : 11 385 expressions expliquées dans « al-Muyassar fi Gharib al-Quran » du Complexe du Roi Fahd, telles que publiées (en arabe), sans internet.",
+      "Ouvre une ayah et touche un mot souligné pour lire son explication, ou lis les mots de toute la page avec le bouton Sens.",
+      "Quand Warsh se lit autrement, le mot de Hafs que l’explication suit est montré.",
+      "Cherche où les lettres d’un mot reviennent dans le Coran et ouvre chaque ayah."
     ],
     "en": [
-      "The page of the Mushaf is no longer written on. Write on sticky notes that you move, fold or delete, or in the notebook. What you had written on the pages is kept on a sticky note of the same page.",
-      "No pen? Write with the keyboard on the sticky note or in the notebook.",
-      "A magnified writing window for a simple touch pen: write large, it appears small in its place, and the window moves on by itself.",
-      "Library of Quranic topics: 54 topics on family, money, worship, character, society and faith, with search, favourites and notes.",
-      "Open each ayah of a topic in the Mushaf without losing your place. The classification is preliminary, not yet reviewed by a specialist, and every topic says so."
+      "The meaning of words: 11,385 phrases explained in “al-Muyassar fi Gharib al-Quran” of the King Fahd Complex, as published (in Arabic), without internet.",
+      "Open an ayah and touch an underlined word to read its explanation, or read the words of the whole page with the Meaning button.",
+      "Where Warsh is read differently, the word of Hafs that the explanation follows is shown.",
+      "See where the letters of a word appear again in the Quran, and open each ayah."
     ]
   },
-  "url": "https://github.com/f10dashedt-glitch/Bleuupanda/releases/download/qn-v1.2.0/BleuPanda-Qn-1.2.0.apk"
+  "url": "https://github.com/f10dashedt-glitch/Bleuupanda/releases/download/qn-v1.3.0/BleuPanda-Qn-1.3.0.apk"
 }
