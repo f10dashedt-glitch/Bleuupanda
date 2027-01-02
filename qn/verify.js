@@ -62,6 +62,16 @@ ok(S.clean({ plan: { r: 'hafs', days: 3, t: 1, done: [], n: 5 } }).plan.n === 5 
   }); });
   ok(n.r === 762 && n.tied === 762 && n.t === 1, `tajweed: references ${JSON.stringify(n)}`); ok(T.search(d, X.plain, 'الإقلاب').length > 2 && !T.search(d, X.plain, 'زززز').length, 'tajweed: search');
 }
+/* the drawing of the mouth: each letter on the place and with the qualities that the book gives */
+{
+  const M = require('./app/mouth.js'), d = JSON.parse(fs.readFileSync(at('data/tajweed.json'))), say = (b) => b[1].map((x) => x[1]).join('').replace(/[\u064b-\u0652\u0670]/g, ''), L = M.PLACES.flatMap(([p, l]) => l.map((x) => [p, x[0]])), gap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]); ok(M.PLACES.length === 3 + 3 + 10 + 2 + 1 && L.length === 32, 'mouth: places'); ok(Object.keys(M.P).length === 32, 'mouth: letters');
+  L.forEach(([p, n]) => {
+    const i = M.place(d, p), b = d.chapters[7].blocks[i], tr = M.traits(d, n), x = M.P[n], m = 2.3, s = M.pose(n, m, tr), stop = tr.includes('الشدة'); ok(i >= 0, `mouth: ${n} has no place in the book`); const w = n.split(' ')[0].slice(2); ok(say(b).includes(n === 'الياء المدية' ? 'ياء' : n === 'الغنة' ? 'غنة' : w), `mouth: ${n} is not named in its place`); ok(n === 'الغنة' || M.row(d, n), `mouth: ${n} is not in the table`); tr.forEach((t) => ok(n === 'الغنة' || M.meaning(d, t), `mouth: ${t} has no definition`));
+    const way = [...Array(26).keys()].map((k) => M.drop(n, 0, k, m, tr)).filter((u) => u !== null); ok(way.length > 3, `mouth: ${n} no sound`); ok(!!way.some((u) => u > (x.by || 3) + 0.3) === !stop, `mouth: ${n} the sound ${stop ? 'must stop' : 'must run'}`);
+    ok([...Array(300).keys()].some((k) => M.drop(n, 1, k % 30, k / 75, tr) !== null) === tr.includes('الهمس'), `mouth: ${n} breath`); ok(!!x.nose === (n === 'الغنة' || tr.includes('الغنة')), `mouth: ${n} nose`);
+    if (tr.includes('الاستعلاء')) ok(s.tongue[3][1] < 185, `mouth: ${n} the back of the tongue rises`); if (tr.includes('الإطباق')) ok(s.tongue[2][1] < 180, `mouth: ${n} the tongue is pressed to the palate`); if (stop && x.by > 2 && x.by < 6) ok(Math.min(...s.tongue.map((t) => gap(t, x.at))) < 3, `mouth: ${n} does not touch`); ok(gap(M.pose(n, 0, tr).tongue[0], M.REST.t[0]) < 0.01, `mouth: ${n} starts at rest`);
+  });
+}
 /* the library of topics: every reference exists, every reason is a sentence of the official explanation, nothing is called verified without a name */
 {
   const T = require('./app/topics.js'), raw = fs.readFileSync(at('data/topics.json'), 'utf8'), d = JSON.parse(raw), m = JSON.parse(fs.readFileSync(at('data/muyassar.json'))), cats = new Set(d.cats.map((c) => c.id)), ids = new Set(d.topics.map((x) => x.id)), start = d.ayat.map((_, i) => d.ayat.slice(0, i).reduce((x, y) => x + y, 0));

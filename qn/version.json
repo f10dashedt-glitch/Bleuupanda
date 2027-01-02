@@ -1,25 +1,25 @@
 {
-  "versionName": "1.4.0",
-  "versionCode": 5,
+  "versionName": "1.5.0",
+  "versionCode": 6,
   "date": "2027-01-02",
   "news": {
     "ar": [
-      "قسم التجويد: 24 درساً من كتاب «التجويد الميسر» لمجمع الملك فهد، بنصه كما نشره، دون إنترنت.",
-      "اضغط على رقم الآية بجانب المثال لترى كلماته مظللة في آيتها من المصحف.",
-      "بحث في الدروس، وجدول صفات الحروف، وحواشي الكتاب.",
-      "الكتاب على رواية حفص من طريق الشاطبية، والتطبيق ينبه قارئ ورش إلى ذلك."
+      "حركة اللسان ومجرى الهواء: رسم متحرك لكل حرف يبيّن أين يلامس اللسان، ومتى ينحبس الصوت أو يجري، ومتى يجري النفس.",
+      "أوقف الحركة أو أبطئها أو اسحب الشريط لترى كل لحظة.",
+      "بجانب الرسم نص المخرج من «التجويد الميسر» وصفات الحرف مع تعريفها.",
+      "الرسم تقريبي ولم يراجعه مختص بعد، والضبط يكون بالسماع من شيخ متقن."
     ],
     "fr": [
-      "Le tajwid : 24 leçons du livre « al-Tajwid al-Muyassar » du Complexe du Roi Fahd, telles que publiées (en arabe), sans internet.",
-      "Touche la référence d’un exemple pour voir ses mots surlignés dans leur ayah.",
-      "Recherche dans les leçons, tableau des caractères des lettres et notes du livre.",
-      "Le livre suit Hafs, par la voie d’al-Shatibiyya ; l’application le rappelle à qui lit selon Warsh."
+      "La langue et l’air en mouvement : un dessin animé pour chaque lettre montre où la langue touche, quand le son s’arrête ou passe, et quand le souffle passe.",
+      "Mets en pause, ralentis ou fais glisser la barre pour voir chaque instant.",
+      "À côté : le point de sortie selon « al-Tajwid al-Muyassar » et les caractères de la lettre avec leur définition (en arabe).",
+      "Le dessin est approximatif et n’est pas encore relu par un spécialiste ; la justesse s’apprend à l’écoute d’un maître."
     ],
     "en": [
-      "Tajweed: 24 lessons of the book “al-Tajweed al-Muyassar” of the King Fahd Complex, as published (in Arabic), without internet.",
-      "Touch the reference of an example to see its words highlighted in their ayah.",
-      "Search in the lessons, the table of the qualities of letters, and the notes of the book.",
-      "The book follows Hafs, by the way of al-Shatibiyya; the app tells this to readers of Warsh."
+      "The tongue and the air in motion: an animated drawing for each letter shows where the tongue touches, when the sound stops or runs, and when the breath runs.",
+      "Pause, slow down, or drag the bar to see each moment.",
+      "Beside it: the place of the letter from “al-Tajweed al-Muyassar” and its qualities with their definitions (in Arabic).",
+      "The drawing is approximate and not yet reviewed by a specialist; precision is learned by listening to a teacher."
     ]
   }
 }
