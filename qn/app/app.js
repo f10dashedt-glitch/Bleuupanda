@@ -27,6 +27,8 @@
     const d = dialog([el('h2', '', `${t('meaning')} · ${ref(from)}${to > from ? ` - ${a0.s === a1.s ? a1.n : ref(to)}` : ''}`), credit(), ...list, row], 'dlg-me'); d.scrollTop = 0;
   }
 
+  const library = window.QN_LIBRARY({ t, lang, state, save, el, btn, quote, ref, key, credit, text: X, q: () => q, ayah: (a) => ayah(a), meaning: (a, b) => meaning(a, b) });
+
   /* ───── An ayah: colour, bookmark, stop, note ───── */
   function ayah(a) {
     const k = key(a), kids = [el('h2', '', ref(a)), quote(a)], colors = el('div', 'dots'), row = el('div', 'row'), mean = el('div', 'mean'); mean.append(el('h3', '', t('meaning')), el('p', 'muted', '…'));
@@ -34,22 +36,28 @@
     const paint = () => { colors.replaceChildren(...I.LIGHT.map((c, i) => { const b = el('button', 'dot'); b.type = 'button'; b.style.background = c; b.setAttribute('aria-label', t('color') + ' ' + (i + 1)); b.setAttribute('aria-pressed', state.marks[k] === i); b.onclick = () => { state.marks[k] = i; save(); paint(); }; return b; }), (() => { const b = el('button', 'dot dot-no'); b.type = 'button'; b.innerHTML = icon('x'); b.setAttribute('aria-label', t('noColor')); b.onclick = () => { delete state.marks[k]; save(); paint(); }; return b; })()); };
     const keep = () => { const on = state.saved.some((b) => b.k === k), b = btn(t(on ? 'saved' : 'save'), () => { state.saved = on ? state.saved.filter((x) => x.k !== k) : state.saved.concat({ k, t: Date.now() }); save(); row.replaceChild(keep(), b); }, on ? 'btn-on' : ''); b.setAttribute('aria-pressed', on); return b; };
     const f = el('textarea'); f.id = 'note'; f.rows = 4; f.maxLength = 20000; f.dir = 'auto'; f.value = state.notes[k] || ''; f.oninput = () => { if (f.value.trim()) state.notes[k] = f.value; else delete state.notes[k]; save(); }; const lb = el('label', '', t('note')); lb.htmlFor = 'note';
-    paint(); row.append(keep(), btn(t('stop'), () => { state.last[q.r] = { a, t: Date.now(), put: true }; save(); toast(t('stopDone')); d.close(); }), btn(t('close'), () => d.close(), 'btn-main')); kids.push(colors, mean, lb, f, row);
+    paint(); row.append(keep(), btn(t('stop'), () => { state.last[q.r] = { a, t: Date.now(), put: true }; save(); toast(t('stopDone')); d.close(); }), btn(t('close'), () => d.close(), 'btn-main')); const tops = el('div'); tops.hidden = true; library.of(a).then((x) => { if (x) { tops.append(x); tops.hidden = false; } }).catch(() => {}); kids.push(colors, mean, tops, lb, f, row);
     const d = dialog(kids, 'dlg-ay'); d.addEventListener('close', () => { if (reader) reader.refresh(); else route(); });
   }
   async function pdf(pages) {
     toast(t('pdfWait')); try {
-      const list = []; for (const p of pages) list.push({ p, ink: await ink.get(`${q.r}:${p + 1}`), book: await ink.get(`nb:${q.r}:${p + 1}`), notes: q.ayat.flatMap((x, a) => (x.page === p && state.notes[key(a)] ? [[`سورة ${q.surahs[x.s].ar} ${window.QN_PAGE.AR(x.n)}`, state.notes[key(a)]]] : [])) });
+      const list = []; for (const p of pages) list.push({ p, sticks: await Promise.all((state.sticks[`${q.r}:${p + 1}`] || []).map(async (n) => ({ n, ink: await ink.get('st:' + n.id) }))), book: await ink.get(`nb:${q.r}:${p + 1}`), typed: state.typed[`${q.r}:${p + 1}`] || '', notes: q.ayat.flatMap((x, a) => (x.page === p && state.notes[key(a)] ? [[`سورة ${q.surahs[x.s].ar} ${window.QN_PAGE.AR(x.n)}`, state.notes[key(a)]]] : [])) });
       await window.QN_PDF.give(await window.QN_PDF.make(q, list, (a) => state.marks[key(a)]), `BleuPanda-Qn-${q.r}-${pages.map((p) => p + 1).slice(0, 3).join('-')}.pdf`);
     } catch (e) { if (!/cancel/i.test(e.message)) toast(t('pdfFail')); }
   }
 
+  /* Version 1.0 let one write on the page of the Mushaf. That handwriting is kept, on a sticky note of the same page. */
+  async function offThePage() {
+    for (const k of (await ink.keys()).filter((x) => /^(warsh|hafs):\d+$/.test(x))) { const s = await ink.get(k); if (s.length) { const n = { ...window.QN_STICKY.fresh(0), w: 0.6, h: window.QN_PAGE.RATIO, min: true }; await ink.put('st:' + n.id, s); (state.sticks[k] = state.sticks[k] || []).push(n); if (!save()) return; } await ink.put(k, []); }
+  }
   /* ───── Screens ───── */
   const read = (a, study) => { if (a !== undefined) state.last[q.r] = { a, t: Date.now(), put: true }; save(); location.hash = '#/read' + (study ? '/study' : ''); };
   function jump() { const i = el('input'); i.type = 'number'; i.min = 1; i.max = 604; i.inputMode = 'numeric'; i.id = 'gp'; const l = el('label', '', t('goPage') + ' (1–604)'); l.htmlFor = 'gp'; const f = el('form', 'row'); f.append(i, (() => { const b = btn(t('open'), null, 'btn-main'); b.type = 'submit'; return b; })()); f.onsubmit = (e) => { e.preventDefault(); const n = +i.value; if (n >= 1 && n <= 604) { d.close(); reader.go(n - 1); } }; const d = dialog([l, f]); i.focus(); }
-  function openReader(study) {
+  /* From a topic: the Mushaf opens at the passage, and the place of the daily reading does not move. */
+  async function visit(id, from, to) { const title = await library.name(id); openReader(false, { from, to, title, back: '#/topic/' + id }); }
+  function openReader(study, guest) {
     const l = state.last[q.r] || { a: 0 }; app.replaceChildren(el('div')); document.body.classList.add('reading');
-    reader = window.QN_READER.open(app.firstChild, { q, state, save, t, ink, sound, pen, native, key, name, toast, ayah, meaning, pdf, jump, part: nextPart, leave: () => { location.hash = '#/'; }, finish() { const n = nextPart(); state.plan.done.push(n[2]); save(); const m = nextPart(); toast(m ? `${t('planNow')}: ${ref(m[0])}` : t('planEnd')); } }, q.ayat[l.a].page, study);
+    reader = window.QN_READER.open(app.firstChild, { guest, q, state, save, t, ink, sound, pen, native, key, name, toast, ask, ayah, meaning, pdf, jump, part: nextPart, leave: () => { location.hash = guest ? guest.back : '#/'; }, finish() { const n = nextPart(); state.plan.done.push(n[2]); save(); const m = nextPart(); toast(m ? `${t('planNow')}: ${ref(m[0])}` : t('planEnd')); } }, q.ayat[guest ? guest.from : l.a].page, study);
     if (!localStorage.getItem('bleupandaqn.hint')) { const h = el('div', 'hint'); h.append(el('p', '', t('hint')), btn(t('ok'), () => { h.remove(); localStorage.setItem('bleupandaqn.hint', '1'); }, 'btn-main')); app.firstChild.append(h); }
   }
   function home() {
@@ -81,9 +89,9 @@
   }
   async function marks() {
     const out = [el('h1', '', t('marks'))], of = (k) => { const [r, s, n] = k.split(':'); return r === q.r ? q.at(s - 1, +n) : -1; }, line = (a, text, drop) => { const d = el('div', 'hit'), b = el('button', 'hit-go'); b.type = 'button'; b.append(el('b', '', ref(a)), text ? el('p', 'note', text) : quote(a)); b.onclick = () => read(a); d.append(b); if (drop) d.append(button('x', t('remove'), drop)); return d; };
-    const S = state.saved.map((b) => of(b.k)).filter((a) => a >= 0).sort((a, b) => a - b), N = Object.keys(state.notes).map(of).filter((a) => a >= 0).sort((a, b) => a - b); let K = []; try { K = await ink.keys(); } catch (e) { toast(t('inkFail')); } const P = [...new Set(K.map((k) => k.replace('nb:', '')).filter((k) => k.startsWith(q.r + ':')).map((k) => +k.split(':')[1]))].sort((a, b) => a - b);
-    if (!S.length && !N.length && !P.length) out.push(el('p', 'muted', t('empty')));
-    if (S.length) out.push(el('h2', '', t('savedList')), ...S.map((a) => line(a, '', () => { state.saved = state.saved.filter((b) => b.k !== key(a)); save(); route(); }))); if (N.length) out.push(el('h2', '', t('notes')), ...N.map((a) => line(a, state.notes[key(a)])));
+    const S = state.saved.map((b) => of(b.k)).filter((a) => a >= 0).sort((a, b) => a - b), N = Object.keys(state.notes).map(of).filter((a) => a >= 0).sort((a, b) => a - b); let K = []; try { K = await ink.keys(); } catch (e) { toast(t('inkFail')); } const P = [...new Set(K.map((k) => k.replace('nb:', '')).concat(Object.keys(state.sticks), Object.keys(state.typed)).filter((k) => k.startsWith(q.r + ':')).map((k) => +k.split(':')[1]))].sort((a, b) => a - b);
+    const M = await library.mine().catch(() => []); if (!S.length && !N.length && !P.length && !M.length) out.push(el('p', 'muted', t('empty')));
+    out.push(...M); if (S.length) out.push(el('h2', '', t('savedList')), ...S.map((a) => line(a, '', () => { state.saved = state.saved.filter((b) => b.k !== key(a)); save(); route(); }))); if (N.length) out.push(el('h2', '', t('notes')), ...N.map((a) => line(a, state.notes[key(a)])));
     if (P.length) { const g = el('div', 'row'); P.forEach((p) => g.append(btn(`${t('page')} ${p}`, () => { const a = q.ayat.findIndex((x) => x.page === p - 1); read(a < 0 ? q.pages[p - 1].from : a, true); }))); out.push(el('h2', '', t('inkList')), g); }
     const pages = [...new Set([...P.map((p) => p - 1), ...N.map((a) => q.ayat[a].page)])].sort((a, b) => a - b); if (pages.length) out.push(btn(t('pdf'), () => pdf(pages), 'btn-main')); return out;
   }
@@ -110,14 +118,15 @@
   /* Recent Android draws the page under the clock; older Android keeps a band there, always light (styles.xml). */
   const under = () => { const e = el('i'); e.style.cssText = 'position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top)'; document.body.append(e); const h = parseFloat(getComputedStyle(e).paddingTop); e.remove(); return h > 0; };
     const me = ++turn, d = document.documentElement; d.lang = lang(); d.dir = lang() === 'ar' ? 'rtl' : 'ltr'; d.dataset.theme = state.set.theme; if (native) try { C.Plugins.SystemBars.setStyle({ style: state.set.theme === 'night' && under() ? 'DARK' : 'LIGHT' }); } catch (e) { /* only the colour of the clock */ } document.querySelectorAll('dialog').forEach((x) => x.close()); if (reader) { reader.close(); reader = null; } document.body.classList.remove('reading');
-    if (!state.r) { welcome(); return; } const h = location.hash; if (h.startsWith('#/read')) { openReader(h.endsWith('study')); return; }
-    const at = { '#/plan': plan, '#/marks': marks, '#/set': set }[h] || home, kids = await at(); if (me !== turn) return;
-    const nav = el('nav', 'nav'); [['#/', 'mushaf', 'book'], ['#/plan', 'plan', 'check'], ['#/marks', 'marks', 'note'], ['#/set', 'set', 'size']].forEach(([u, k, ic]) => { const a = el('a'); a.href = u; a.innerHTML = icon(ic); a.append(el('span', '', t(k))); if (({ '#/plan': 1, '#/marks': 1, '#/set': 1 }[h] ? h : '#/') === u) a.setAttribute('aria-current', 'page'); nav.append(a); });
+    if (!state.r) { welcome(); return; } const h = location.hash; if (h.startsWith('#/read')) { openReader(h.endsWith('study')); return; } const v = /^#\/visit\/([a-z0-9]+)\/(\d+)-(\d+)$/.exec(h); if (v && +v[2] <= +v[3] && +v[3] < q.ayat.length) { app.dataset.at = h; await visit(v[1], +v[2], +v[3]).catch(() => { location.hash = '#/topics'; }); return; }
+    const tp = /^#\/(topics?)(?:\/([a-z0-9]+))?$/.exec(h), at = tp ? () => library[tp[1] === 'topic' ? 'topic' : 'screen'](tp[2] || '').catch(() => [el('p', 'card', t('libFail'))]) : { '#/plan': plan, '#/marks': marks, '#/set': set }[h] || home, kids = await at(); if (me !== turn) return;
+    const nav = el('nav', 'nav'); [['#/', 'mushaf', 'book'], ['#/topics', 'topics', 'topic'], ['#/plan', 'plan', 'check'], ['#/marks', 'marks', 'note'], ['#/set', 'set', 'size']].forEach(([u, k, ic]) => { const a = el('a'); a.href = u; a.innerHTML = icon(ic); a.append(el('span', '', t(k))); if (({ '#/plan': 1, '#/marks': 1, '#/set': 1 }[h] ? h : tp ? '#/topics' : '#/') === u) a.setAttribute('aria-current', 'page'); nav.append(a); });
     const same = app.dataset.at === h, y = scrollY, box = el('div', 'box'); box.append(...kids); app.replaceChildren(box, nav); app.dataset.at = h; scrollTo(0, same ? y : 0);
   }
   addEventListener('hashchange', route);
   (async () => {
     app.append(el('p', 'wait', t('wait'))); if (state.r) { try { q = await mushaf(state.r); } catch (e) { broken(e); return; } } await route();
+    await offThePage().catch(() => {});
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     if (native) { C.Plugins.App.addListener('backButton', () => { const d = document.querySelector('dialog[open]'); if (d) d.close(); else if (location.hash && location.hash !== '#/') location.hash = '#/'; else C.Plugins.App.exitApp(); }); window.QN_UPDATE.look(CODE.versionCode).then((n) => { news = n; if (n && !reader && state.r && /^(#\/)?$/.test(location.hash)) route(); }).catch(() => {}); } else if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => {});
   })();

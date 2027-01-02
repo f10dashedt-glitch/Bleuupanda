@@ -9,8 +9,15 @@ A Mushaf to read, with reading plans and a notebook for the stylus. Static files
 - `tools/android-check.js` reads the 604 pages really shown on Android and compares them too.
 - `app/shape.js` measures words containing every sign before showing anything: an old WebView or browser that draws the official font incorrectly gets a message instead of the Mushaf.
 - The meanings (`data/muyassar.json`) are "al-Tafsir al-Muyassar" 3.0 of the Complex, copied by `tools/build-tafsir.py` and checked by SHA-256 like the text. They follow Hafs; `warsh` gives the ayat of Hafs that share words with each ayah of Warsh.
+- No handwriting or typing on a page of the Mushaf: `reader.js` gives a sheet of ink only to the notebook and to the sticky notes (`sticky.js`).
 - Nobody, and no AI, types or corrects Quranic text in this folder. The fonts must stay unchanged (licence in `fonts/LICENSE.txt`).
 - Warsh has 6214 ayat and Hafs 6236: a place always carries its riwaya (`warsh:2:253`).
+
+## The library of topics
+
+`data/topics.json` is edited by hand: categories, topics, references. No text of the Quran in it, only numbers in the numbering of Hafs (Warsh is computed). To add a topic, copy one and change `id`, `cats`, `title` [ar, fr, en], `about`, `keys` (words for the search), `related`, `refs`. In a reference: `s` surah, `a`-`b` ayat, `type` (`direct`, `guidance`, `context`), `why` a sentence copied exactly from the explanation of ayah `at`. A new category goes in `cats`, with its icon in `library.js`. `node qn/verify.js` refuses a wrong place, an invented reason or an unknown relation. When the file changes, raise `?v=` in `topics.js`.
+
+`status`: `draft` is never shown; `review` is shown with "preliminary, not reviewed"; `verified` and `published` need `by`, the name of the specialist who reviewed it. On 2027-01-02 everything is `review`: the 498 references were proposed with the help of AI and compared with the official explanation, not by a specialist.
 
 ## Not done, and what each needs
 

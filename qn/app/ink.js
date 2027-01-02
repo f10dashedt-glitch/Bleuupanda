@@ -46,13 +46,15 @@
   function sheet(el, o) {
     const base = document.createElement('canvas'), live = document.createElement('canvas'); base.className = 'ink'; live.className = 'ink ink-live'; el.append(base, live);
     const B = base.getContext('2d'), V = live.getContext('2d', { desynchronized: true }); let W = 1, H = 1, D = 1, cur = null, id = null, rub = null, frame = 0, penAt = -1e9; const undo = [], redo = []; let S = o.strokes;
-    const draw = () => { B.setTransform(D, 0, 0, D, 0, 0); B.clearRect(0, 0, W, H); S.forEach((k) => k.t === 'mark' && paint(B, k, W, true)); S.forEach((k) => k.t !== 'mark' && paint(B, k, W, true)); };
+    /* What part of the paper this sheet shows: all of it, or the small area of the magnified window. k: pixels for one width of paper. */
+    const view = () => (o.view ? o.view(W) : { x: 0, y: 0, k: W }), look = (c) => { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height); const v = view(); c.setTransform(D, 0, 0, D, -v.x * v.k * D, -v.y * v.k * D); return v.k; };
+    const draw = () => { const u = look(B); S.forEach((k) => k.t === 'mark' && paint(B, k, u, true)); S.forEach((k) => k.t !== 'mark' && paint(B, k, u, true)); };
     const size = () => { const r = el.getBoundingClientRect(); W = el.offsetWidth || r.width; H = el.offsetHeight || r.height; D = Math.min(3, root.devicePixelRatio || 1); [base, live].forEach((c) => { c.width = Math.round(W * D); c.height = Math.round(H * D); }); draw(); };
-    const at = (e) => { const r = live.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.width]; };
+    const at = (e) => { const r = live.getBoundingClientRect(); const v = view(), m = W / r.width / v.k; return [(e.clientX - r.left) * m + v.x, (e.clientY - r.top) * m + v.y]; };
     const change = (next) => { undo.push(S); if (undo.length > 100) undo.shift(); redo.length = 0; S = next; draw(); o.save(S); };
-    const show = () => { frame = 0; V.setTransform(D, 0, 0, D, 0, 0); V.clearRect(0, 0, W, H); if (cur) paint(V, cur, W, false); };
+    const show = () => { frame = 0; const u = look(V); if (cur) paint(V, cur, u, false); };
     /* A palm or a finger must not write while a stylus is used. */
-    const allowed = (e) => e.pointerType === 'pen' || (e.pointerType === 'mouse' ? e.button === 0 : o.finger() && performance.now() - penAt > 800);
+    const allowed = (e) => e.pointerType === 'pen' || (e.pointerType === 'mouse' ? e.button === 0 : o.finger() && performance.now() - penAt > 800 && !(Math.max(e.width, e.height) > 60));   // a contact that large is a palm
     const add = (e) => { const [x, y] = at(e), q = cur.p, n = q.length; if (n && Math.hypot(x - q[n - 3], y - q[n - 2]) < 0.0006) return; q.push(round(x), round(y), e.pointerType === 'pen' ? round(e.pressure || 0.5) : 0.5); };
     live.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'pen') { penAt = performance.now(); if (id !== null && cur && cur.by === 'touch') { cur = null; id = null; show(); } o.pen(); }
@@ -76,7 +78,7 @@
     };
     live.addEventListener('pointerup', (e) => end(e, true)); live.addEventListener('pointercancel', (e) => end(e, e.pointerType === 'pen'));
     const step = (from, to) => { if (!from.length) return; to.push(S); S = from.pop(); draw(); o.save(S); };
-    size(); return { size, draw, undo: () => step(undo, redo), redo: () => step(redo, undo), can: () => [undo.length > 0, redo.length > 0], clear: () => S.length && change([]), strokes: () => S, on: (v) => { live.style.pointerEvents = v ? 'auto' : 'none'; } };
+    size(); return { size, draw, take: change, swap: (v) => { S = v; draw(); }, busy: () => id !== null, undo: () => step(undo, redo), redo: () => step(redo, undo), can: () => [undo.length > 0, redo.length > 0], clear: () => S.length && change([]), strokes: () => S, on: (v) => { live.style.pointerEvents = v ? 'auto' : 'none'; } };
   }
   root.QN_INK = { COLORS, LIGHT, SIZE, sound, sheet, paint };
 })(window);
