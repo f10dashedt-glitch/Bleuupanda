@@ -1,26 +1,26 @@
 {
-  "versionName": "1.3.0",
-  "versionCode": 4,
+  "versionName": "1.4.0",
+  "versionCode": 5,
   "date": "2027-01-02",
   "news": {
     "ar": [
-      "معاني الكلمات: 11385 لفظاً مشروحاً من «الميسر في غريب القرآن الكريم» لمجمع الملك فهد، كما نشره، دون إنترنت.",
-      "افتح آية واضغط على كلمة تحتها خط ليظهر شرحها، أو اقرأ معاني كلمات الصفحة كلها من زر المعنى.",
-      "حيث يختلف لفظ ورش يظهر لفظ حفص الذي عليه الشرح.",
-      "اسأل أين تكررت حروف الكلمة في القرآن، وافتح كل آية منها."
+      "قسم التجويد: 24 درساً من كتاب «التجويد الميسر» لمجمع الملك فهد، بنصه كما نشره، دون إنترنت.",
+      "اضغط على رقم الآية بجانب المثال لترى كلماته مظللة في آيتها من المصحف.",
+      "بحث في الدروس، وجدول صفات الحروف، وحواشي الكتاب.",
+      "الكتاب على رواية حفص من طريق الشاطبية، والتطبيق ينبه قارئ ورش إلى ذلك."
     ],
     "fr": [
-      "Le sens des mots : 11 385 expressions expliquées dans « al-Muyassar fi Gharib al-Quran » du Complexe du Roi Fahd, telles que publiées (en arabe), sans internet.",
-      "Ouvre une ayah et touche un mot souligné pour lire son explication, ou lis les mots de toute la page avec le bouton Sens.",
-      "Quand Warsh se lit autrement, le mot de Hafs que l’explication suit est montré.",
-      "Cherche où les lettres d’un mot reviennent dans le Coran et ouvre chaque ayah."
+      "Le tajwid : 24 leçons du livre « al-Tajwid al-Muyassar » du Complexe du Roi Fahd, telles que publiées (en arabe), sans internet.",
+      "Touche la référence d’un exemple pour voir ses mots surlignés dans leur ayah.",
+      "Recherche dans les leçons, tableau des caractères des lettres et notes du livre.",
+      "Le livre suit Hafs, par la voie d’al-Shatibiyya ; l’application le rappelle à qui lit selon Warsh."
     ],
     "en": [
-      "The meaning of words: 11,385 phrases explained in “al-Muyassar fi Gharib al-Quran” of the King Fahd Complex, as published (in Arabic), without internet.",
-      "Open an ayah and touch an underlined word to read its explanation, or read the words of the whole page with the Meaning button.",
-      "Where Warsh is read differently, the word of Hafs that the explanation follows is shown.",
-      "See where the letters of a word appear again in the Quran, and open each ayah."
+      "Tajweed: 24 lessons of the book “al-Tajweed al-Muyassar” of the King Fahd Complex, as published (in Arabic), without internet.",
+      "Touch the reference of an example to see its words highlighted in their ayah.",
+      "Search in the lessons, the table of the qualities of letters, and the notes of the book.",
+      "The book follows Hafs, by the way of al-Shatibiyya; the app tells this to readers of Warsh."
     ]
   },
-  "url": "https://github.com/f10dashedt-glitch/Bleuupanda/releases/download/qn-v1.3.0/BleuPanda-Qn-1.3.0.apk"
+  "url": "https://github.com/f10dashedt-glitch/Bleuupanda/releases/download/qn-v1.4.0/BleuPanda-Qn-1.4.0.apk"
 }
