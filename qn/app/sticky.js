@@ -50,6 +50,7 @@
     let pen = null; pen = root.QN_INK.sheet(win, { strokes: o.sheet.strokes(), sound: o.sound, tool: o.tool, finger: () => true, big: true, pen() {}, view: (W) => ({ x: v.x, y: v.y, k: W / v.w }), save: (S) => {
       const n = S.length, k = S[n - 1]; o.sheet.take(S); clearTimeout(timer); if (!o.state.auto || !k || k.t === 'mark') return; const q = k.p, x = (q[q.length - 3] - v.x) / v.w; if (dir() > 0 ? x > 0.72 : x < 0.28) timer = setTimeout(() => { if (!dead && !pen.busy()) aim(step(v, dir(), paper)); }, 650);
     } });
+    pen.on(true);
     win.addEventListener('pointerdown', () => clearTimeout(timer), true);
     let d = null; map.addEventListener('pointerdown', (e) => { e.stopPropagation(); e.preventDefault(); d = e.pointerId; try { map.setPointerCapture(d); } catch (x) { /* a test event */ } at(e); }); const at = (e) => { const r = map.getBoundingClientRect(), k = r.width; Object.assign(v, { x: (e.clientX - r.left) / k - v.w / 2, y: (e.clientY - r.top) / k - v.h / 2 }); fit(); go(v); }; map.addEventListener('pointermove', (e) => { if (e.pointerId === d) at(e); }); ['pointerup', 'pointercancel'].forEach((k) => map.addEventListener(k, () => { d = null; }));
     const flag = (n, label, k) => { const b = button(n, label, () => { o.state[k] = !o.state[k]; o.save(); tools(); aim(v); }, 'tool'); b.setAttribute('aria-pressed', o.state[k]); return b; };
