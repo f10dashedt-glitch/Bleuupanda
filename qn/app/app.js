@@ -13,17 +13,28 @@
   const ask = (text, yes) => new Promise((ok) => { let v = false; const d = dialog([el('p', '', text), (() => { const r = el('div', 'row'); r.append(btn(yes, () => { v = true; d.close(); }, 'btn-main'), btn(t('close'), () => d.close())); return r; })()]); d.addEventListener('close', () => ok(v)); });
 
   /* ───── Plan ───── */
-  const cuts = new Map(), planOf = (p) => { const k = p.r + p.days; if (!cuts.has(k)) cuts.set(k, L.make(q, p.days)); return cuts.get(k); };
+  const cuts = new Map(), planOf = (p) => { const k = `${p.r}:${p.days}:${p.n || 0}`; if (!cuts.has(k)) cuts.set(k, L.make(q, p.days, p.n)); return cuts.get(k); };
   const mine = () => state.plan && state.plan.r === q.r ? state.plan : null;
   const nextPart = () => { const p = mine(); if (!p) return null; const all = planOf(p); for (let d = 0; d < all.length; d += 1) for (let k = 0; k < all[d].parts.length; k += 1) if (!p.done.includes(`${d}:${k}`)) return [...all[d].parts[k], `${d}:${k}`, d, k]; return null; };
 
+  /* ───── Meaning: the official text, or a message ───── */
+  const meanings = async () => { const m = await window.QN_MEANING.load('../data/'); document.fonts.load('20px "QN-hafs"').catch(() => {}); return m; };
+  const explain = (list) => list.map((s) => { const p = el('p'); p.lang = 'ar'; p.dir = 'rtl'; window.QN_MEANING.parts(s).forEach(([x, aya]) => p.append(aya ? el('span', 'mean-q', x) : x)); return p; });
+  const credit = () => el('p', 'muted small', t('meanSrc') + (q.r === 'warsh' ? ' ' + t('meanWarsh') : ''));
+  async function meaning(from, to) {
+    let m; try { m = await meanings(); } catch (e) { toast(t('meanFail')); return; }
+    const a0 = q.ayat[from], a1 = q.ayat[to], list = window.QN_MEANING.group(m, q, from, to).map(([a, b, x]) => { const d = el('section', 'mean'); d.append(el('h3', '', ref(a) + (b > a ? ` - ${q.ayat[b].n}` : ''))); for (let i = a; i <= b; i += 1) d.append(quote(i)); d.append(...explain(x)); return d; }), row = el('div', 'row'); row.append(btn(t('close'), () => d.close(), 'btn-main'));
+    const d = dialog([el('h2', '', `${t('meaning')} · ${ref(from)}${to > from ? ` - ${a0.s === a1.s ? a1.n : ref(to)}` : ''}`), credit(), ...list, row], 'dlg-me'); d.scrollTop = 0;
+  }
+
   /* ───── An ayah: colour, bookmark, stop, note ───── */
   function ayah(a) {
-    const k = key(a), kids = [el('h2', '', ref(a)), quote(a)], colors = el('div', 'dots'), row = el('div', 'row');
+    const k = key(a), kids = [el('h2', '', ref(a)), quote(a)], colors = el('div', 'dots'), row = el('div', 'row'), mean = el('div', 'mean'); mean.append(el('h3', '', t('meaning')), el('p', 'muted', '…'));
+    meanings().then((m) => mean.replaceChildren(el('h3', '', t('meaning')), ...explain(window.QN_MEANING.of(m, q, a)), credit())).catch(() => mean.replaceChildren(el('h3', '', t('meaning')), el('p', 'muted', t('meanFail'))));
     const paint = () => { colors.replaceChildren(...I.LIGHT.map((c, i) => { const b = el('button', 'dot'); b.type = 'button'; b.style.background = c; b.setAttribute('aria-label', t('color') + ' ' + (i + 1)); b.setAttribute('aria-pressed', state.marks[k] === i); b.onclick = () => { state.marks[k] = i; save(); paint(); }; return b; }), (() => { const b = el('button', 'dot dot-no'); b.type = 'button'; b.innerHTML = icon('x'); b.setAttribute('aria-label', t('noColor')); b.onclick = () => { delete state.marks[k]; save(); paint(); }; return b; })()); };
     const keep = () => { const on = state.saved.some((b) => b.k === k), b = btn(t(on ? 'saved' : 'save'), () => { state.saved = on ? state.saved.filter((x) => x.k !== k) : state.saved.concat({ k, t: Date.now() }); save(); row.replaceChild(keep(), b); }, on ? 'btn-on' : ''); b.setAttribute('aria-pressed', on); return b; };
     const f = el('textarea'); f.id = 'note'; f.rows = 4; f.maxLength = 20000; f.dir = 'auto'; f.value = state.notes[k] || ''; f.oninput = () => { if (f.value.trim()) state.notes[k] = f.value; else delete state.notes[k]; save(); }; const lb = el('label', '', t('note')); lb.htmlFor = 'note';
-    paint(); row.append(keep(), btn(t('stop'), () => { state.last[q.r] = { a, t: Date.now(), put: true }; save(); toast(t('stopDone')); d.close(); }), btn(t('close'), () => d.close(), 'btn-main')); kids.push(colors, lb, f, row);
+    paint(); row.append(keep(), btn(t('stop'), () => { state.last[q.r] = { a, t: Date.now(), put: true }; save(); toast(t('stopDone')); d.close(); }), btn(t('close'), () => d.close(), 'btn-main')); kids.push(colors, mean, lb, f, row);
     const d = dialog(kids, 'dlg-ay'); d.addEventListener('close', () => { if (reader) reader.refresh(); else route(); });
   }
   async function pdf(pages) {
@@ -38,7 +49,7 @@
   function jump() { const i = el('input'); i.type = 'number'; i.min = 1; i.max = 604; i.inputMode = 'numeric'; i.id = 'gp'; const l = el('label', '', t('goPage') + ' (1–604)'); l.htmlFor = 'gp'; const f = el('form', 'row'); f.append(i, (() => { const b = btn(t('open'), null, 'btn-main'); b.type = 'submit'; return b; })()); f.onsubmit = (e) => { e.preventDefault(); const n = +i.value; if (n >= 1 && n <= 604) { d.close(); reader.go(n - 1); } }; const d = dialog([l, f]); i.focus(); }
   function openReader(study) {
     const l = state.last[q.r] || { a: 0 }; app.replaceChildren(el('div')); document.body.classList.add('reading');
-    reader = window.QN_READER.open(app.firstChild, { q, state, save, t, ink, sound, pen, native, key, name, toast, ayah, pdf, jump, part: nextPart, leave: () => { location.hash = '#/'; }, finish() { const n = nextPart(); state.plan.done.push(n[2]); save(); const m = nextPart(); toast(m ? `${t('planNow')}: ${ref(m[0])}` : t('planEnd')); } }, q.ayat[l.a].page, study);
+    reader = window.QN_READER.open(app.firstChild, { q, state, save, t, ink, sound, pen, native, key, name, toast, ayah, meaning, pdf, jump, part: nextPart, leave: () => { location.hash = '#/'; }, finish() { const n = nextPart(); state.plan.done.push(n[2]); save(); const m = nextPart(); toast(m ? `${t('planNow')}: ${ref(m[0])}` : t('planEnd')); } }, q.ayat[l.a].page, study);
     if (!localStorage.getItem('bleupandaqn.hint')) { const h = el('div', 'hint'); h.append(el('p', '', t('hint')), btn(t('ok'), () => { h.remove(); localStorage.setItem('bleupandaqn.hint', '1'); }, 'btn-main')); app.firstChild.append(h); }
   }
   function home() {
@@ -63,8 +74,9 @@
     if (state.plan && !p) out.push(el('p', 'card flat', `${t('planOther')} ${t(state.plan.r)}`));
     if (!p) { const g = el('div', 'row'); L.DAYS.forEach((d) => g.append(btn(`${d} ${t(d > 10 ? 'dayUnit' : 'days')}`, () => start(d), 'btn-big'))); const f = el('form', 'row'), i = el('input'); i.type = 'number'; i.min = 1; i.max = 120; i.setAttribute('aria-label', t('other')); i.placeholder = t('other'); const b = btn('OK'); b.type = 'submit'; f.append(i, b); f.onsubmit = (e) => { e.preventDefault(); const n = +i.value; if (Number.isInteger(n) && n >= 1 && n <= 120) start(n); }; out.push(el('h2', '', t('planPick')), g, f); return out; }
     const all = planOf(p), n = nextPart(); out.push(el('p', 'muted', t('noHurry'))); if (!n) out.push(el('p', 'card flat', t('planEnd')));
+    out.push(choice(t('sittings'), p.n || 0, L.SITTINGS.map((x) => [x, x ? String(x) : t('byLength')]), (x) => { const old = planOf(p), next = { ...p, n: x }; if (!x) delete next.n; next.done = L.keep(old, p.done, planOf(next)); state.plan = next; }), el('p', 'muted small', t('sittingsWhy')));
     all.forEach((d, i) => { const s = el('details', 'card flat'), done = d.parts.filter((_, k) => p.done.includes(`${i}:${k}`)).length; s.open = !!n && n[3] === i; const h = el('summary'); h.append(el('b', '', `${t('day')} ${i + 1}`), ` · ${ref(d.from)} – ${ref(d.to)} · ${L.pages(q, d.from, d.to)} ${t('pages')}${done ? ` · ${done}/${d.parts.length}` : ''}`); s.append(h);
-      d.parts.forEach(([a, b], k) => { const id = `${i}:${k}`, r = el('div', 'part'), c = el('input'); c.type = 'checkbox'; c.checked = p.done.includes(id); c.id = 'd' + id; c.setAttribute('aria-label', `${t('sitting')} ${k + 1}: ${t('done')}`); c.onchange = () => { p.done = c.checked ? p.done.concat(id) : p.done.filter((x) => x !== id); save(); }; const l = el('label', '', `${ref(a)} – ${ref(b)} (${L.pages(q, a, b)} ${t('pages')})`); l.htmlFor = c.id; r.append(c, l, btn(t('open'), () => read(a))); s.append(r); }); out.push(s); });
+      d.parts.forEach(([a, b], k) => { const id = `${i}:${k}`, r = el('div', 'part'), c = el('input'); c.type = 'checkbox'; c.checked = p.done.includes(id); c.id = 'd' + id; c.setAttribute('aria-label', `${t('sitting')} ${k + 1}: ${t('done')}`); c.onchange = () => { p.done = c.checked ? p.done.concat(id) : p.done.filter((x) => x !== id); save(); }; const at = p.n === 5 && d.parts.length === 5 ? t('prayers').split('|')[k] : `${t('sitting')} ${k + 1}`, l = el('label'); l.append(el('b', '', at), ` · ${ref(a)} – ${ref(b)} (${L.pages(q, a, b)} ${t('pages')})`, el('small', 'muted', t(L.why(q, b) === 'surah' ? 'endSurah' : 'endRuku'))); l.htmlFor = c.id; r.append(c, l, btn(t('open'), () => read(a))); s.append(r); }); out.push(s); });
     out.push(btn(t('planStop'), async () => { if (await ask(t('planStopAsk'), t('planStop'))) { state.plan = null; save(); route(); } })); return out;
   }
   async function marks() {
@@ -84,7 +96,7 @@
     out.push(choice(t('riwaya'), q.r, [['warsh', t('warsh')], ['hafs', t('hafs')]], (r) => riwaya(r).then(route).catch(broken)), choice(t('lang'), lang(), [['ar', 'العربية'], ['fr', 'Français'], ['en', 'English']], (x) => { s.lang = x; }), choice(t('look'), s.theme, ['paper', 'white', 'night'].map((x) => [x, t(x)]), (x) => { s.theme = x; }), choice(t('turn'), s.turn, yn, (x) => { s.turn = x; }), choice(t('finger'), s.finger, [['auto', t('auto')], ['yes', t('yes')], ['no', t('no')]], (x) => { s.finger = x; }), choice(t('sound'), s.sound, yn, (x) => { s.sound = x; })); if (s.sound) out.push(lv, v);
     const file = el('input'); file.type = 'file'; file.accept = '.json,application/json'; file.hidden = true; file.onchange = async () => { let b; try { b = restore(await file.files[0].text()); } catch (e) { toast(t('bringBad')); return; } if (await ask(`${t('bringAsk')} ${b.saved} ${t('savedList')} · ${b.notes} ${t('notes')} · ${b.sheets} ${t('inkList')}`, t('bring'))) { try { await b.write(); location.hash = '#/'; location.reload(); } catch (e) { toast(t('inkFail')); } } };
     const r = el('div', 'row'); r.append(btn(t('make'), async () => { try { await window.QN_PDF.give(new Blob([await backup()], { type: 'application/json' }), `bleupanda-qn-${new Date().toISOString().slice(0, 10)}.json`); } catch (e) { if (!/cancel/i.test(e.message)) toast(t('pdfFail')); } }), btn(t('bring'), () => file.click()), file); out.push(el('h2', '', t('keep')), el('p', 'muted', t('keepWhy')), r);
-    const src = (k, url, label) => { const p = el('p', 'muted', t(k) + ' '), a = el('a', '', label); a.href = url; a.target = '_blank'; a.rel = 'noopener'; p.append(a); return p; }; out.push(el('h2', '', t('src')), src('srcText', 'https://qurancomplex.gov.sa/quran-developer-platform', 'qurancomplex.gov.sa'), src('srcTanzil', 'https://tanzil.net', 'tanzil.net'), src('srcPen', 'https://github.com/steveruizok/perfect-freehand', 'GitHub'), el('p', 'card flat', t('limit')));
+    const src = (k, url, label) => { const p = el('p', 'muted', t(k) + ' '), a = el('a', '', label); a.href = url; a.target = '_blank'; a.rel = 'noopener'; p.append(a); return p; }; out.push(el('h2', '', t('src')), src('srcText', 'https://qurancomplex.gov.sa/quran-developer-platform', 'qurancomplex.gov.sa'), src('srcMean', 'https://qurancomplex.gov.sa/quran-developer-platform', 'qurancomplex.gov.sa'), src('srcTanzil', 'https://tanzil.net', 'tanzil.net'), src('srcPen', 'https://github.com/steveruizok/perfect-freehand', 'GitHub'), el('p', 'card flat', t('limit')));
     if (CODE) out.push(el('p', 'muted', `${t('version')} ${CODE.versionName} (${CODE.versionCode})`)); if (native) out.push(btn(t('check'), async () => { try { news = await window.QN_UPDATE.look(CODE.versionCode); if (news) location.hash = '#/'; else toast(t('last')); } catch (e) { toast(t('checkFail')); } })); return out;
   }
   function welcome() {

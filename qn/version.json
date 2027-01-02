@@ -1,25 +1,25 @@
 {
-  "versionName": "1.0.0",
-  "versionCode": 1,
+  "versionName": "1.1.0",
+  "versionCode": 2,
   "date": "2027-01-02",
   "news": {
     "ar": [
-      "المصحف كاملاً برواية ورش أو حفص، من ملفات مجمع الملك فهد، ويعمل دون إنترنت.",
-      "متابعة القراءة من الآية نفسها، وعلامات، وبحث في السور والآيات والكلمات.",
-      "خطط قراءة، منها ختمة في ثلاثة أيام، تقف عند نهايات السور والركوعات.",
-      "دفتر للكتابة بالقلم على الصفحة أو بجانبها، مع تصديره PDF."
+      "معنى كل آية من «التفسير الميسر» لمجمع الملك فهد: اضغط مطولاً على آية، أو اضغط زر المعنى لآيات الصفحة كلها. يعمل دون إنترنت.",
+      "الورقة تتبع إصبعك وأنت تقلبها، وتنثني كورق حقيقي، ويمكنك إرجاعها قبل أن تكمل.",
+      "مع رواية ورش يظهر المعنى المقابل وإن اختلف رقم الآية، مع تنبيه إلى أن التفسير على رواية حفص.",
+      "قسّم ورد كل يوم إلى العدد الذي تريده من الجلسات، ومنها خمس جلسات مع الصلوات. كل جلسة تقف عند نهاية سورة أو ركوع حتى لا ينقطع المعنى."
     ],
     "fr": [
-      "Le Mushaf complet, riwaya Warsh ou Hafs, à partir des fichiers du Complexe du Roi Fahd, sans internet.",
-      "Reprise à l’ayah exacte, marque-pages, recherche par sourate, ayah ou mots.",
-      "Plans de lecture, dont une lecture complète en trois jours, qui s’arrêtent en fin de sourate ou de ruku.",
-      "Un carnet pour écrire au stylet sur la page ou à côté, avec export PDF."
+      "Le sens de chaque ayah, tiré d’« Al-Tafsir al-Muyassar » du Complexe du Roi Fahd (en arabe) : appui long sur une ayah, ou le bouton Sens pour toute la page. Sans internet.",
+      "La feuille suit ton doigt quand tu la tournes, se plie comme du vrai papier, et tu peux la reposer avant la fin.",
+      "En Warsh, le sens correspondant s’affiche même si le numéro de l’ayah diffère, avec un rappel : ce tafsir suit Hafs.",
+      "Partage la lecture de chaque jour en autant de séances que tu veux, dont cinq avec les prières. Chacune s’arrête à la fin d’une sourate ou d’un ruku, pour ne pas couper le sens."
     ],
     "en": [
-      "The complete Mushaf, Warsh or Hafs riwaya, from the files of the King Fahd Complex, without internet.",
-      "Resume at the exact ayah, bookmarks, search by surah, ayah or words.",
-      "Reading plans, including a complete reading in three days, that stop at the end of a surah or ruku.",
-      "A notebook to write with a stylus on the page or beside it, with PDF export."
+      "The meaning of every ayah, from “Al-Tafsir al-Muyassar” of the King Fahd Complex (in Arabic): press and hold an ayah, or use the Meaning button for the whole page. Without internet.",
+      "The leaf follows your finger as you turn it, folds like real paper, and you can lay it back before the end.",
+      "In Warsh, the matching meaning is shown even if the number of the ayah differs, with a reminder that this tafsir follows Hafs.",
+      "Divide the reading of each day into as many sittings as you want, including five with the prayers. Each stops at the end of a surah or a ruku, so the meaning is not cut."
     ]
   }
 }

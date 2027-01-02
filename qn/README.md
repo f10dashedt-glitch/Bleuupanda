@@ -8,6 +8,7 @@ A Mushaf to read, with reading plans and a notebook for the stylus. Static files
 - `verify.js` recomputes the SHA-256 of the whole text in both riwayat; the application does the same at every start and shows nothing if it differs.
 - `tools/android-check.js` reads the 604 pages really shown on Android and compares them too.
 - `app/shape.js` measures words containing every sign before showing anything: an old WebView or browser that draws the official font incorrectly gets a message instead of the Mushaf.
+- The meanings (`data/muyassar.json`) are "al-Tafsir al-Muyassar" 3.0 of the Complex, copied by `tools/build-tafsir.py` and checked by SHA-256 like the text. They follow Hafs; `warsh` gives the ayat of Hafs that share words with each ayah of Warsh.
 - Nobody, and no AI, types or corrects Quranic text in this folder. The fonts must stay unchanged (licence in `fonts/LICENSE.txt`).
 - Warsh has 6214 ayat and Hafs 6236: a place always carries its riwaya (`warsh:2:253`).
 
@@ -15,7 +16,7 @@ A Mushaf to read, with reading plans and a notebook for the stylus. Static files
 
 | Part of the brief | Needed first |
 |---|---|
-| Meaning, vocabulary, morphology, i'rab, rhetoric, Darija | a source we may use, and a specialist who reviews it |
+| Vocabulary, morphology, i'rab, rhetoric, Darija | a source we may use, and a specialist who reviews it |
 | Tajweed and makharij | lessons reviewed for Warsh and for Hafs, recorded examples |
 | Waqf and ibtida | a published reference; the plans only use ends of surahs and ruku |
 | Duas, children's stories, exploration map | list of references and texts, reviewed |

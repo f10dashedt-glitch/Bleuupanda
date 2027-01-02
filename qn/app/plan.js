@@ -15,8 +15,13 @@
     return out;
   }
   const pages = (q, a, b) => q.ayat[b].page - q.ayat[a].page + 1;
-  /* A plan: days, each with sittings of about 20 pages at most. */
-  const make = (q, days) => cut(q, 0, q.ayat.length - 1, days).map(([a, b]) => ({ from: a, to: b, parts: cut(q, a, b, Math.max(1, Math.round(pages(q, a, b) / 20))) }));
-  const api = { cut, make, pages, DAYS: [3, 7, 10, 30, 60] };
+  /* A plan: days, each divided into n sittings as chosen by the reader, or without a choice into sittings of about 20 pages at most.
+     A day with few sections has fewer sittings than asked: none is cut in the middle to make the number. */
+  const make = (q, days, n) => cut(q, 0, q.ayat.length - 1, days).map(([a, b]) => ({ from: a, to: b, parts: cut(q, a, b, n || Math.max(1, Math.round(pages(q, a, b) / 20))) }));
+  /* Why a sitting may stop after ayah b: the surah ends, or a section does. */
+  const why = (q, b) => (b + 1 >= q.ayat.length || q.ayat[b + 1].s !== q.ayat[b].s ? 'surah' : q.ruku.includes(b + 1) ? 'ruku' : '');
+  /* Another number of sittings: what was read stays read. A new sitting is done only when every ayah of it was. */
+  function keep(old, done, now) { const read = new Set(); old.forEach((d, i) => d.parts.forEach(([a, b], k) => { if (done.includes(`${i}:${k}`)) for (let x = a; x <= b; x += 1) read.add(x); })); const out = []; now.forEach((d, i) => d.parts.forEach(([a, b], k) => { let all = true; for (let x = a; x <= b && all; x += 1) all = read.has(x); if (all) out.push(`${i}:${k}`); })); return out; }
+  const api = { cut, make, pages, why, keep, SITTINGS: [0, 1, 2, 3, 4, 5, 7], DAYS: [3, 7, 10, 30, 60] };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.QN_PLAN = api;
 })(typeof window !== 'undefined' ? window : globalThis);

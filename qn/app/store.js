@@ -13,7 +13,7 @@
     const keep = (from, to, ok) => { if (isObj(from)) Object.entries(from).forEach(([k, v]) => { if (KEYED.test(k) && ok(v)) to[k] = v; }); };
     keep(x.marks, s.marks, (v) => Number.isInteger(v) && v >= 0 && v < 4); keep(x.notes, s.notes, (v) => typeof v === 'string' && v.trim() !== '' && v.length <= 20000);
     if (Array.isArray(x.saved)) s.saved = x.saved.filter((b) => isObj(b) && KEYED.test(b.k)).map((b) => ({ k: b.k, t: +b.t || 0 }));
-    if (isObj(x.plan) && ['warsh', 'hafs'].includes(x.plan.r) && Number.isInteger(x.plan.days) && x.plan.days >= 1 && x.plan.days <= 120 && Array.isArray(x.plan.done)) s.plan = { r: x.plan.r, days: x.plan.days, t: +x.plan.t || 0, done: x.plan.done.filter((d) => /^\d+:\d+$/.test(d)) };
+    if (isObj(x.plan) && ['warsh', 'hafs'].includes(x.plan.r) && Number.isInteger(x.plan.days) && x.plan.days >= 1 && x.plan.days <= 120 && Array.isArray(x.plan.done)) s.plan = { r: x.plan.r, days: x.plan.days, t: +x.plan.t || 0, done: x.plan.done.filter((d) => /^\d+:\d+$/.test(d)), ...(Number.isInteger(x.plan.n) && x.plan.n >= 1 && x.plan.n <= 10 ? { n: x.plan.n } : {}) };
     return s;
   }
   const inkOk = (k, a) => /^(nb:)?(warsh|hafs):\d{1,3}$/.test(k) && Array.isArray(a) && a.every((s) => isObj(s) && ['pen', 'mark', 'line'].includes(s.t) && /^#[0-9a-f]{6}$/.test(s.c) && s.w > 0 && s.w < 0.2 && Array.isArray(s.p) && s.p.length % 3 === 0 && s.p.every(Number.isFinite));
