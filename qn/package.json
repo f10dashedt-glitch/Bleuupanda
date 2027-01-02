@@ -1,0 +1,7 @@
+{
+  "name": "bleupanda-qn",
+  "private": true,
+  "description": "BleuPanda Qn for Android. The packages are installed once, in the parent folder (npm ci there).",
+  "scripts": { "test": "node verify.js", "android": "node tools/build-www.js && node ../node_modules/@capacitor/cli/bin/capacitor sync android" },
+  "dependencies": { "@capacitor/android": "^9.2.1", "@capacitor/app": "^9.0.3", "@capacitor/core": "^9.2.1", "@capacitor/filesystem": "^9.0.0", "@capacitor/share": "^9.0.3" }
+}

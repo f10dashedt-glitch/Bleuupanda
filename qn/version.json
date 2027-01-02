@@ -1,0 +1,25 @@
+{
+  "versionName": "1.0.0",
+  "versionCode": 1,
+  "date": "2027-01-02",
+  "news": {
+    "ar": [
+      "المصحف كاملاً برواية ورش أو حفص، من ملفات مجمع الملك فهد، ويعمل دون إنترنت.",
+      "متابعة القراءة من الآية نفسها، وعلامات، وبحث في السور والآيات والكلمات.",
+      "خطط قراءة، منها ختمة في ثلاثة أيام، تقف عند نهايات السور والركوعات.",
+      "دفتر للكتابة بالقلم على الصفحة أو بجانبها، مع تصديره PDF."
+    ],
+    "fr": [
+      "Le Mushaf complet, riwaya Warsh ou Hafs, à partir des fichiers du Complexe du Roi Fahd, sans internet.",
+      "Reprise à l’ayah exacte, marque-pages, recherche par sourate, ayah ou mots.",
+      "Plans de lecture, dont une lecture complète en trois jours, qui s’arrêtent en fin de sourate ou de ruku.",
+      "Un carnet pour écrire au stylet sur la page ou à côté, avec export PDF."
+    ],
+    "en": [
+      "The complete Mushaf, Warsh or Hafs riwaya, from the files of the King Fahd Complex, without internet.",
+      "Resume at the exact ayah, bookmarks, search by surah, ayah or words.",
+      "Reading plans, including a complete reading in three days, that stop at the end of a surah or ruku.",
+      "A notebook to write with a stylus on the page or beside it, with PDF export."
+    ]
+  }
+}

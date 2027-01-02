@@ -1,0 +1,7 @@
+{
+  "appId": "com.bleuupanda.qn",
+  "appName": "BleuPanda Qn",
+  "webDir": "www",
+  "backgroundColor": "#f8f4ea",
+  "plugins": { "SystemBars": { "style": "LIGHT" } }
+}

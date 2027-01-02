@@ -1,0 +1,133 @@
+# Builds BleuPanda Qn for Android (folder qn/). Same steps and same signing key as BleuPanda (android.yml).
+# An APK is published only if qn/version.json has a higher number than qn/latest.json.
+name: BleuPanda Qn APK
+on:
+  push:
+    branches: [main]
+    paths: ['qn/**', '!qn/latest.json', '!qn/**.md', '.github/workflows/qn.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qn
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs: { release: '${{ steps.version.outputs.release }}', name: '${{ steps.version.outputs.name }}', code: '${{ steps.version.outputs.code }}', url: '${{ steps.version.outputs.url }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - name: Check the text of the Quran and the rules
+        run: node qn/verify.js
+      - id: version
+        run: node qn/tools/release.js needed | tee -a "$GITHUB_OUTPUT"
+      - run: npm ci
+      - run: npm run android
+        working-directory: qn
+      - uses: actions/cache/restore@v6
+        with: { path: ~/.android/debug.keystore, key: debug-key-v1 }
+      - name: Prepare the signing key
+        env:
+          KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 || secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          mkdir -p ~/.android
+          if [ -n "$KEY" ]; then echo "$KEY" | base64 -d > ~/.android/debug.keystore; else echo "::warning::The signing key is only in the Actions cache. Save it: see app/README.md, Signing key."; fi
+          if [ ! -s ~/.android/debug.keystore ]; then echo "::error::The signing key is lost. Nothing is built with another key."; exit 1; fi
+      - name: Build the APKs
+        working-directory: qn/android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD || 'android' }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || 'androiddebugkey' }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD || secrets.ANDROID_KEYSTORE_PASSWORD || 'android' }}
+        run: |
+          set -o pipefail; chmod +x gradlew
+          export ANDROID_KEYSTORE="$HOME/.android/debug.keystore"
+          ./gradlew assembleRelease assembleDebug --no-daemon 2>&1 | tee build.log || { echo "::error::$(grep -A12 'What went wrong' build.log | tr '\n' ' ' | cut -c1-1500)"; exit 1; }
+          cp app/build/outputs/apk/release/app-release.apk ../../BleuPanda-Qn.apk && cp app/build/outputs/apk/debug/app-debug.apk ../../BleuPanda-Qn-debug.apk && ls -l ../../*.apk
+      - name: Check the version and the key
+        run: |
+          TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          cert() { "$TOOLS/apksigner" verify --print-certs "$1" | grep -o 'certificate SHA-256 digest: .*' | sort -u; }
+          "$TOOLS/aapt2" dump badging BleuPanda-Qn.apk | head -1 | tee badging.txt
+          grep -q "name='com.bleuupanda.qn' versionCode='${{ steps.version.outputs.code }}' versionName='${{ steps.version.outputs.name }}'" badging.txt || { echo "::error::Wrong version: $(cat badging.txt)"; exit 1; }
+          curl -fsSL --retry 3 -o old.apk https://github.com/${{ github.repository }}/releases/latest/download/BleuPanda.apk
+          [ -n "$(cert BleuPanda-Qn.apk)" ] && [ "$(cert old.apk)" = "$(cert BleuPanda-Qn.apk)" ] || { echo "::error::The APK does not have the key of BleuPanda"; exit 1; }
+      - uses: actions/upload-artifact@v7
+        with: { name: qn-apk, path: "BleuPanda-Qn*.apk", if-no-files-found: error }
+  tablet:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: android-14, api: 34, gpu: '-gpu guest' }
+          - { name: android-12, api: 31, gpu: '-gpu swiftshader_indirect' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v8
+        with: { name: qn-apk }
+      - name: Allow the fast emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Use the application without internet
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: default
+          arch: x86_64
+          profile: Nexus 7
+          ram-size: 3072M
+          cores: 3
+          disable-animations: true
+          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim ${{ matrix.gpu }}
+          script: node qn/tools/android-check.js BleuPanda-Qn-debug.apk BleuPanda-Qn.apk
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: 'qn-screens-${{ matrix.name }}', path: shots/ }
+  publish:
+    needs: [build, tablet]
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: write, pages: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NAME: ${{ needs.build.outputs.name }}
+      CODE: ${{ needs.build.outputs.code }}
+      URL: ${{ needs.build.outputs.url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: qn-apk, path: apk }
+      - name: Publish the APK
+        run: |
+          cp apk/BleuPanda-Qn.apk "BleuPanda-Qn-$NAME.apk"
+          node -e "const v=require('./qn/version.json');process.stdout.write(v.news.fr.map(s=>'- '+s).join('\n')+'\n\nAndroid 8+. Version '+v.versionName+' ('+v.versionCode+').\n')" > notes.md
+          # Never "latest": that address belongs to BleuPanda.
+          gh release view "qn-v$NAME" >/dev/null 2>&1 || gh release create "qn-v$NAME" --target "$GITHUB_SHA" --latest=false --title "BleuPanda Qn $NAME" --notes-file notes.md
+          gh release upload "qn-v$NAME" "BleuPanda-Qn-$NAME.apk" --clobber
+      - name: Download it again from its public address
+        run: |
+          for i in 1 2 3 4 5 6; do curl -fsSL -o public.apk "$URL" && cmp public.apk apk/BleuPanda-Qn.apk && exit 0; sleep 10; done
+          echo "::error::The published APK cannot be downloaded: the version is not announced"; exit 1
+      - name: Announce the version (qn/latest.json)
+        run: |
+          git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          node qn/tools/release.js write && git add qn/latest.json && git commit -m "Announce BleuPanda Qn $NAME ($CODE) for Android"
+          for i in 1 2 3; do git push origin HEAD:main && break; git pull --rebase origin main; [ $i = 3 ] && exit 1; done
+          gh api -X POST "repos/$GH_REPO/pages/builds" || echo "::warning::GitHub Pages was not asked to build again"
+      - name: Wait until the site announces it
+        run: |
+          for i in $(seq 1 36); do curl -fsS "https://f10dashedt-glitch.github.io/Bleuupanda/qn/latest.json?t=$i" | grep -q "\"versionCode\": $CODE," && exit 0; sleep 10; done
+          echo "::error::The APK is published, but the site does not announce it yet"; exit 1

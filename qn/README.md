@@ -1,0 +1,25 @@
+# BleuPanda Qn
+
+A Mushaf to read, with reading plans and a notebook for the stylus. Static files (`app/`), packaged for Android by Capacitor (`android/`, `com.bleuupanda.qn`), and its page on the website (`index.html`).
+
+## The text: rules that are never relaxed
+
+- The text, the fonts and the page lines come from the King Fahd Complex (version 3.0). `tools/build-quran.py` copies them and stops if the file is not the published one, or if one character differs between its document and its data. Hafs is also compared with Tanzil.
+- `verify.js` recomputes the SHA-256 of the whole text in both riwayat; the application does the same at every start and shows nothing if it differs.
+- `tools/android-check.js` reads the 604 pages really shown on Android and compares them too.
+- Nobody, and no AI, types or corrects Quranic text in this folder. The fonts must stay unchanged (licence in `fonts/LICENSE.txt`).
+- Warsh has 6214 ayat and Hafs 6236: a place always carries its riwaya (`warsh:2:253`).
+
+## Not done, and what each needs
+
+| Part of the brief | Needed first |
+|---|---|
+| Meaning, vocabulary, morphology, i'rab, rhetoric, Darija | a source we may use, and a specialist who reviews it |
+| Tajweed and makharij | lessons reviewed for Warsh and for Hafs, recorded examples |
+| Waqf and ibtida | a published reference; the plans only use ends of surahs and ruku |
+| Duas, children's stories, exploration map | list of references and texts, reviewed |
+| Recitation audio, microphone, cloud synchronization | rights of a recitation; a Firebase project |
+
+## Publish a version
+
+Raise `versionName`, `versionCode`, `date` and the news in `version.json`, run `node qn/verify.js`, push. GitHub builds, tests on Android 12 and 14, publishes `qn-v…` and writes `latest.json`. When a published file changes, raise its `?v=`; raise `NAME` in `sw.js` when the list of files changes.

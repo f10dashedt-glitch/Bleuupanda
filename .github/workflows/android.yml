@@ -6,7 +6,7 @@ name: Android APK
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md']
+    paths-ignore: ['**.md', 'qn/**', '.github/workflows/qn.yml']
   workflow_dispatch:
 permissions:
   contents: read
