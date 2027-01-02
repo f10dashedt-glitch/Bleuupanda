@@ -6,7 +6,7 @@
   const KEYED = /^(warsh|hafs):\d{1,3}:\d{1,3}$/;
   /* Anything read from a file or an older version is checked; what is not understood is left out, never invented. */
   function clean(x) {
-    const s = structuredClone(EMPTY); if (!isObj(x)) return s;
+    const s = JSON.parse(JSON.stringify(EMPTY)); if (!isObj(x)) return s;
     if (isObj(x.set)) { const a = x.set; if (['ar', 'fr', 'en'].includes(a.lang)) s.set.lang = a.lang; if (['paper', 'white', 'night'].includes(a.theme)) s.set.theme = a.theme; ['turn', 'sound'].forEach((k) => { if (typeof a[k] === 'boolean') s.set[k] = a[k]; }); if (a.volume >= 0 && a.volume <= 1) s.set.volume = +a.volume; if (['auto', 'yes', 'no'].includes(a.finger)) s.set.finger = a.finger; }
     if (['warsh', 'hafs'].includes(x.r)) s.r = x.r;
     if (isObj(x.last)) ['warsh', 'hafs'].forEach((r) => { const l = x.last[r]; if (isObj(l) && Number.isInteger(l.a) && l.a >= 0 && l.a < (r === 'warsh' ? 6214 : 6236)) s.last[r] = { a: l.a, t: +l.t || 0, put: !!l.put }; });
