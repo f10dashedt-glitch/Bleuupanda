@@ -22,6 +22,7 @@ for (const r of ['warsh', 'hafs']) {
   ['يا أيها الناس', 'الصلاة', 'السماوات', 'التوراة', 'يا بني إسرائيل', 'موسى', 'الرحمن', 'يوم القيامة', 'الجنة'].forEach((s) => ok(X.search(q, s).n > 5, `${r}: search ${s}`)); ok(X.search(q, 'ا').n === 0 && X.search(q, 'zzz').n === 0, 'empty search');
   q.surahs.forEach((s, i) => { ok(X.place(q, s.ar) === s.start, `${r}: place ${s.ar}`); ok(X.place(q, `${i + 1}:${s.n}`) === s.start + s.n - 1, `${r}: place ${i + 1}:${s.n}`); }); ok(X.place(q, '2:999') === null && X.place(q, '115:1') === null, 'place outside');
 }
+const H = require('./app/shape.js'); for (const r of ['warsh', 'hafs']) { const signs = (s) => [...s].filter((c) => /\p{M}/u.test(c) || c >= '\u0870' || '\u06dd\u06de\u0671\u06e5\u06e6'.includes(c)), all = new Set(Q[r].ayat.flatMap((a) => a.w.flatMap(signs))); H.WORDS[r].forEach(([a, w]) => signs(Q[r].ayat[a].w[w]).forEach((c) => all.delete(c))); ok(!all.size, `${r}: signs never measured: ${[...all].map((c) => c.codePointAt(0).toString(16))}`); }
 /* the same place in the other riwaya: same surah, and almost the same words */
 Q.warsh.ayat.forEach((a, i) => { const h = X.move(Q.warsh, Q.hafs, i); ok(Q.hafs.ayat[h].s === a.s, `move ${i}`); const b = X.move(Q.hafs, Q.warsh, h); ok(Q.warsh.ayat[b].s === a.s && Math.abs(b - i) <= 3, `move back ${i} ${b}`); });
 ok(X.move(Q.hafs, Q.warsh, Q.hafs.at(1, 255)) === Q.warsh.at(1, 253), 'Ayat al-Kursi in Warsh');

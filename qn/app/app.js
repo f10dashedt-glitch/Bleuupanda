@@ -76,7 +76,9 @@
     const pages = [...new Set([...P.map((p) => p - 1), ...N.map((a) => q.ayat[a].page)])].sort((a, b) => a - b); if (pages.length) out.push(btn(t('pdf'), () => pdf(pages), 'btn-main')); return out;
   }
   function choice(label, now, list, f) { const s = el('fieldset', 'opt'); s.append(el('legend', '', label)); const r = el('div', 'row'); list.forEach(([v, x]) => { const b = btn(x, () => { f(v); save(); route(); }, 'tab'); b.setAttribute('aria-pressed', now === v); r.append(b); }); s.append(r); return s; }
-  async function riwaya(r) { const old = q, l = old && state.last[old.r]; q = await X.load(r, '../data/'); state.r = r; if (old && l && old.r !== r) state.last[r] = { a: X.move(old, q, l.a), t: Date.now(), put: l.put }; save(); document.fonts.load(`40px "QN-${r}"`); }
+  /* The text and its official font together, and only if this device draws them correctly. */
+  async function mushaf(r) { const x = await X.load(r, '../data/'); await document.fonts.load(`100px "QN-${r}"`); if (!window.QN_SHAPE.right(x)) throw new Error('old browser'); return x; }
+  async function riwaya(r) { const old = q, l = old && state.last[old.r]; q = await mushaf(r); state.r = r; if (old && l && old.r !== r) state.last[r] = { a: X.move(old, q, l.a), t: Date.now(), put: l.put }; save(); }
   function set() {
     const s = state.set, yn = [[true, t('yes')], [false, t('no')]], out = [el('h1', '', t('set'))], v = el('input'); v.type = 'range'; v.min = 0.05; v.max = 1; v.step = 0.05; v.value = s.volume; v.id = 'vol'; v.onchange = () => { s.volume = +v.value; save(); }; const lv = el('label', '', t('volume')); lv.htmlFor = 'vol';
     out.push(choice(t('riwaya'), q.r, [['warsh', t('warsh')], ['hafs', t('hafs')]], (r) => riwaya(r).then(route).catch(broken)), choice(t('lang'), lang(), [['ar', 'العربية'], ['fr', 'Français'], ['en', 'English']], (x) => { s.lang = x; }), choice(t('look'), s.theme, ['paper', 'white', 'night'].map((x) => [x, t(x)]), (x) => { s.theme = x; }), choice(t('turn'), s.turn, yn, (x) => { s.turn = x; }), choice(t('finger'), s.finger, [['auto', t('auto')], ['yes', t('yes')], ['no', t('no')]], (x) => { s.finger = x; }), choice(t('sound'), s.sound, yn, (x) => { s.sound = x; })); if (s.sound) out.push(lv, v);
@@ -90,10 +92,12 @@
     ['warsh', 'hafs'].forEach((r) => { const c = el('button', 'pick'); c.type = 'button'; c.append(el('b', '', t(r)), el('small', '', t(r + 'Where'))); c.onclick = () => riwaya(r).then(route).catch(broken); b.append(c); });
     const l = el('div', 'row'); [['ar', 'العربية'], ['fr', 'Français'], ['en', 'English']].forEach(([k, x]) => { const c = btn(x, () => { state.set.lang = k; save(); route(); }, 'tab'); c.setAttribute('aria-pressed', lang() === k); l.append(c); }); b.append(l); app.replaceChildren(b);
   }
-  function broken(e) { app.replaceChildren(el('p', 'card broken', t('bad'))); console.error(e); }
+  function broken(e) { app.replaceChildren(el('p', 'card broken', t(e.message !== 'old browser' ? 'bad' : native ? 'oldApp' : 'oldWeb'))); console.error(e); }
   let turn = 0;
   async function route() {
-    const me = ++turn, d = document.documentElement; d.lang = lang(); d.dir = lang() === 'ar' ? 'rtl' : 'ltr'; d.dataset.theme = state.set.theme; if (native) try { C.Plugins.SystemBars.setStyle({ style: state.set.theme === 'night' ? 'DARK' : 'LIGHT' }); } catch (e) { /* only the colour of the clock */ } document.querySelectorAll('dialog').forEach((x) => x.close()); if (reader) { reader.close(); reader = null; } document.body.classList.remove('reading');
+  /* Recent Android draws the page under the clock; older Android keeps a band there, always light (styles.xml). */
+  const under = () => { const e = el('i'); e.style.cssText = 'position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top)'; document.body.append(e); const h = parseFloat(getComputedStyle(e).paddingTop); e.remove(); return h > 0; };
+    const me = ++turn, d = document.documentElement; d.lang = lang(); d.dir = lang() === 'ar' ? 'rtl' : 'ltr'; d.dataset.theme = state.set.theme; if (native) try { C.Plugins.SystemBars.setStyle({ style: state.set.theme === 'night' && under() ? 'DARK' : 'LIGHT' }); } catch (e) { /* only the colour of the clock */ } document.querySelectorAll('dialog').forEach((x) => x.close()); if (reader) { reader.close(); reader = null; } document.body.classList.remove('reading');
     if (!state.r) { welcome(); return; } const h = location.hash; if (h.startsWith('#/read')) { openReader(h.endsWith('study')); return; }
     const at = { '#/plan': plan, '#/marks': marks, '#/set': set }[h] || home, kids = await at(); if (me !== turn) return;
     const nav = el('nav', 'nav'); [['#/', 'mushaf', 'book'], ['#/plan', 'plan', 'check'], ['#/marks', 'marks', 'note'], ['#/set', 'set', 'size']].forEach(([u, k, ic]) => { const a = el('a'); a.href = u; a.innerHTML = icon(ic); a.append(el('span', '', t(k))); if (({ '#/plan': 1, '#/marks': 1, '#/set': 1 }[h] ? h : '#/') === u) a.setAttribute('aria-current', 'page'); nav.append(a); });
@@ -101,7 +105,7 @@
   }
   addEventListener('hashchange', route);
   (async () => {
-    app.append(el('p', 'wait', t('wait'))); if (state.r) { try { q = await X.load(state.r, '../data/'); await document.fonts.load(`40px "QN-${q.r}"`); } catch (e) { broken(e); return; } } await route();
+    app.append(el('p', 'wait', t('wait'))); if (state.r) { try { q = await mushaf(state.r); } catch (e) { broken(e); return; } } await route();
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     if (native) { C.Plugins.App.addListener('backButton', () => { const d = document.querySelector('dialog[open]'); if (d) d.close(); else if (location.hash && location.hash !== '#/') location.hash = '#/'; else C.Plugins.App.exitApp(); }); window.QN_UPDATE.look(CODE.versionCode).then((n) => { news = n; if (n && !reader && state.r && /^(#\/)?$/.test(location.hash)) route(); }).catch(() => {}); } else if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => {});
   })();

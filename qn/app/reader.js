@@ -58,7 +58,7 @@
       const kids = [button('back', t('back'), o.leave, 'flip'), name]; if (here) { const b = el('button', 'btn btn-gold', t('finish')); b.type = 'button'; b.onclick = () => { o.finish(); draw(); }; kids.push(b); }
       if (document.documentElement.requestFullscreen && !o.native) kids.push(button('full', t('full'), () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}))); kids.push(button(mode === 'study' ? 'book' : 'pen', t(mode === 'study' ? 'read' : 'study'), () => setMode(mode === 'study' ? 'read' : 'study'), 'ib-main')); top.replaceChildren(...kids);
     }
-    function setMode(m) { mode = m; face = 'page'; bars = true; show(); if (m === 'study' && tool === 'hand') tool = 'pen'; draw(); }
+    function setMode(m) { mode = m; face = 'page'; bars = true; show(); rest(); if (m === 'study' && tool === 'hand') tool = 'pen'; draw(); }
     function buttons() {
       if (mode !== 'study') { const s = el('input', 'rd-slide'); s.type = 'range'; s.min = 1; s.max = 604; s.value = p + 1; s.dir = 'rtl'; s.setAttribute('aria-label', t('goPage')); const n = el('output', '', AR(p + 1)); s.oninput = () => { n.textContent = AR(s.value) + ' · ' + o.name(q.ayat[q.pages[s.value - 1].to].s); }; s.onchange = () => go(s.value - 1); tools.replaceChildren(button('back', t('next'), fore), s, n, button('back', t('prev'), aft, 'turned')); return; }
       const pick = (k) => { const b = button(k, t(k), () => { tool = k; sheets.forEach((s) => s.on(k !== 'hand')); buttons(); }, 'tool'); b.setAttribute('aria-pressed', tool === k); return b; };
@@ -68,6 +68,8 @@
       if (!beside) kids.push(button(face === 'page' ? 'note' : 'book', t(face === 'page' ? 'book' : 'text'), () => { face = face === 'page' ? 'book' : 'page'; draw(); })); const out = button('pdf', t('pdf'), () => o.pdf([p]), 'ib-pdf'); if (beside) kids.push(out); else kids.splice(5, 0, out); tools.replaceChildren(...kids);
     }
     const show = () => host.classList.toggle('rd-quiet', !bars && mode === 'read');
+    /* The tools cover the first and the last line: after three seconds the page is whole again, unless they are being used. */
+    let calm = 0; const rest = () => { clearTimeout(calm); calm = setTimeout(() => { if (dead) return; if (document.querySelector('dialog[open]')) { rest(); return; } bars = false; show(); }, 3000); }; ['pointerdown', 'input', 'focusin'].forEach((n) => host.querySelectorAll('.rd-bar').forEach((b) => b.addEventListener(n, () => { if (bars) rest(); })));
 
     /* Fingers and mouse: swipe to turn, tap for the tools, long press for an ayah. */
     let d = null, hold = 0, penAt = -1e9; ['pointerdown', 'pointermove', 'pointerup'].forEach((n) => stage.addEventListener(n, (e) => { if (e.pointerType === 'pen') penAt = performance.now(); }, true));
@@ -78,13 +80,13 @@
     stage.addEventListener('pointerup', (e) => {
       clearTimeout(hold); if (!d || e.pointerId !== d.id) return; if (palm(e)) { d = null; return; } const x = e.clientX - d.x, y = e.clientY - d.y; d = null;
       if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.4) { if (x > 0) fore(); else aft(); return; } if (Math.hypot(x, y) > 12) return;
-      if (mode === 'study') { if (tool === 'hand') { const a = word(e.clientX, e.clientY); if (a >= 0) o.ayah(a); } return; } bars = !bars; show();
+      if (mode === 'study') { if (tool === 'hand') { const a = word(e.clientX, e.clientY); if (a >= 0) o.ayah(a); } return; } clearTimeout(calm); bars = !bars; show();
     });
     stage.addEventListener('pointercancel', () => { d = null; clearTimeout(hold); }); stage.addEventListener('contextmenu', (e) => { e.preventDefault(); });
     const keys = (e) => { if (document.querySelector('dialog[open]') || /INPUT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowLeft' || e.key === 'PageDown') fore(); else if (e.key === 'ArrowRight' || e.key === 'PageUp') aft(); else if (mode === 'study' && (e.ctrlKey || e.metaKey) && e.key === 'z' && last) { last.undo(); buttons(); } };
     addEventListener('keydown', keys); let was = ''; const watch = new ResizeObserver(() => { const now = host.clientWidth + ',' + host.clientHeight; if (now !== was && host.clientWidth) { was = now; if (!busy) draw(); } }); watch.observe(host);
     let lock = null; const awake = () => { if (navigator.wakeLock && document.visibilityState === 'visible') navigator.wakeLock.request('screen').then((l) => { if (dead) l.release(); else lock = l; }).catch(() => {}); }; awake(); document.addEventListener('visibilitychange', awake);
-    was = host.clientWidth + ',' + host.clientHeight; show(); draw(); return { close() { dead = true; turn += 1; watch.disconnect(); removeEventListener('keydown', keys); document.removeEventListener('visibilitychange', awake); if (lock) lock.release().catch(() => {}); o.sound.up(); }, go, page: () => p, mode: () => mode, setMode, refresh: draw, now: () => ({ p, two, beside, W, mode, face, tool, busy, strokes: sheets.map((s) => s.strokes().length) }) };
+    was = host.clientWidth + ',' + host.clientHeight; show(); rest(); draw(); return { close() { dead = true; clearTimeout(calm); turn += 1; watch.disconnect(); removeEventListener('keydown', keys); document.removeEventListener('visibilitychange', awake); if (lock) lock.release().catch(() => {}); o.sound.up(); }, go, page: () => p, mode: () => mode, setMode, refresh: draw, now: () => ({ p, two, beside, W, mode, face, tool, busy, strokes: sheets.map((s) => s.strokes().length) }) };
   }
   root.QN_READER = { open, button, icon };
 })(window);

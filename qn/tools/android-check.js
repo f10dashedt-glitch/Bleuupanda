@@ -1,8 +1,9 @@
 /* Uses the real application on an emulator, without internet: node qn/tools/android-check.js BleuPanda-Qn-debug.apk BleuPanda-Qn.apk
    Reads both riwayat on the screen and compares every letter with the official text, writes with a stylus, turns the tablet, closes the
-   application, checks that nothing is lost, then installs the public APK over it. Only a debug APK can be driven this way. */
+   application, checks that nothing is lost, then installs the public APK over it. Only a debug APK can be driven this way.
+   With "old" as third word, the device has a web component that draws the fonts incorrectly: the Mushaf must then be refused. */
 'use strict';
-const { execFileSync } = require('child_process'), fs = require('fs'), [, , APK, PUBLIC] = process.argv, V = require('../version.json'), ID = 'com.bleuupanda.qn', T0 = Date.now();
+const { execFileSync } = require('child_process'), fs = require('fs'), [, , APK, PUBLIC, OLD] = process.argv, V = require('../version.json'), ID = 'com.bleuupanda.qn', T0 = Date.now();
 const TEXT = { warsh: '1f8d441c055b9e8fe3db8953b8f60b27bfef851651a932accdd2aa3e9fc4ae05', hafs: '5a583b872a8dcded10bad6eea6554dba01513a90289778dc79a7b454a34d6a32' };
 const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 5e7, timeout: 90000 }), sleep = (ms) => new Promise((r) => setTimeout(r, ms)), bad = [], trouble = []; let n = 0, ws, num = 0; const wait = new Map();
 const ok = (c, m) => { n += 1; if (!c) bad.push(m); console.log(`${Math.round((Date.now() - T0) / 1000)} s ${c ? 'ok    ' : 'FAILED'} ${m}`); };
@@ -14,7 +15,7 @@ async function connect() {
   const socket = await until(() => { const pid = adb('shell', 'pidof ' + ID).trim(), name = 'webview_devtools_remote_' + pid; return pid && adb('shell', 'cat', '/proc/net/unix').includes('@' + name) && name; }, 'the application starts', 90); adb('forward', 'tcp:9334', 'localabstract:' + socket);
   const page = await until(async () => (await (await fetch('http://127.0.0.1:9334/json', { signal: AbortSignal.timeout(5000) })).json()).find((x) => x.type === 'page'), 'the page');
   ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise((yes, no) => { ws.onopen = yes; ws.onerror = no; }); ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && wait.has(m.id)) { const f = wait.get(m.id); wait.delete(m.id); f(m.result || {}); } else if (m.method === 'Runtime.exceptionThrown') trouble.push(JSON.stringify(m.params.exceptionDetails).slice(0, 300)); };
-  await send('Runtime.enable', {}); await until(() => ev('!!window.QN'), 'the scripts');
+  await send('Runtime.enable', {}); await until(() => ev('!!window.QN'), 'the scripts'); await until(() => ev('!!QN.q()||!QN.state.r'), 'the text of the Quran');
 }
 const start = () => adb('shell', 'am', 'start', '-W', '-n', `${ID}/.MainActivity`), turn = (r) => { try { adb('shell', 'wm', 'user-rotation', 'lock', String(r)); } catch (e) { /* older Android */ } adb('shell', 'settings', 'put', 'system', 'user_rotation', String(r)); };
 const restart = async () => { await sleep(1500); adb('shell', 'am', 'force-stop', ID); await sleep(1000); start(); await connect(); };
@@ -23,6 +24,8 @@ const shown = (r) => ev(`(async()=>{const q=await QN_TEXT.load('${r}','../data/'
   fs.mkdirSync('shots', { recursive: true }); adb('install', '-r', APK); adb('shell', 'svc', 'power', 'stayon', 'true'); adb('shell', 'input', 'keyevent', 'KEYCODE_WAKEUP'); adb('shell', 'wm', 'dismiss-keyguard'); adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1');
   adb('shell', 'wm', 'density', '213'); adb('shell', 'settings', 'put', 'system', 'accelerometer_rotation', '0'); turn(0); adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable'); await sleep(6000); start(); await connect();
   await until(() => ev("document.querySelectorAll('.pick').length===2"), 'the choice of the riwaya'); shot('1-welcome'); ok(await ev(`QN_VERSION.versionCode===${V.versionCode}`), 'the version inside the application');
+  console.log(await ev('navigator.userAgent'));
+  if (OLD) { for (const i of [0, 1]) { await ev(`document.querySelectorAll('.pick')[${i}].click()`); await until(() => ev("!!document.querySelector('.broken')"), 'the message'); ok(await ev("document.querySelector('.broken').textContent===QN_WORDS.oldApp[['ar','fr','en'].indexOf(document.documentElement.lang)]&&!document.querySelector('.ln,.item')&&!QN.state.r"), 'the Mushaf is refused, with the reason'); await sleep(500); shot('2-refused'); if (!i) { await restart(); await until(() => ev("document.querySelectorAll('.pick').length===2"), 'the choice again'); } } console.log(bad.length ? `::error::${bad.join(' | ')}` : `BleuPanda Qn refuses to draw the Mushaf badly (${n} checks)`); process.exit(bad.length ? 1 : 0); }
   await ev("document.querySelector('.pick').click()"); await until(() => ev("document.querySelectorAll('.item').length===114"), 'the 114 surahs'); shot('2-home'); ok(await ev("QN.q().r==='warsh'"), 'Warsh without internet');
   for (const r of ['warsh', 'hafs']) { const x = await shown(r); ok(x[0] === TEXT[r], `${r}: the 604 pages shown have exactly the official text`); ok(x[1] === 0 && x[2], `${r}: official font, no line outside the page (${x[1]})`); }
   await ev("QN.state.last.warsh={a:QN.q().at(1,253),t:1,put:true};QN_STORE.save();localStorage.setItem('bleupandaqn.hint','1');location.hash='#/read'"); await until(() => ev("!!document.querySelector('.pg .ln-t')"), 'the Mushaf'); await sleep(1500); shot('3-page'); const p0 = await ev('QN.now().p');

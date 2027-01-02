@@ -7,6 +7,7 @@ A Mushaf to read, with reading plans and a notebook for the stylus. Static files
 - The text, the fonts and the page lines come from the King Fahd Complex (version 3.0). `tools/build-quran.py` copies them and stops if the file is not the published one, or if one character differs between its document and its data. Hafs is also compared with Tanzil.
 - `verify.js` recomputes the SHA-256 of the whole text in both riwayat; the application does the same at every start and shows nothing if it differs.
 - `tools/android-check.js` reads the 604 pages really shown on Android and compares them too.
+- `app/shape.js` measures words containing every sign before showing anything: an old WebView or browser that draws the official font incorrectly gets a message instead of the Mushaf.
 - Nobody, and no AI, types or corrects Quranic text in this folder. The fonts must stay unchanged (licence in `fonts/LICENSE.txt`).
 - Warsh has 6214 ayat and Hafs 6236: a place always carries its riwaya (`warsh:2:253`).
 
@@ -22,4 +23,4 @@ A Mushaf to read, with reading plans and a notebook for the stylus. Static files
 
 ## Publish a version
 
-Raise `versionName`, `versionCode`, `date` and the news in `version.json`, run `node qn/verify.js`, push. GitHub builds, tests on Android 12 and 14, publishes `qn-v…` and writes `latest.json`. When a published file changes, raise its `?v=`; raise `NAME` in `sw.js` when the list of files changes.
+Raise `versionName`, `versionCode`, `date` and the news in `version.json`, run `node qn/verify.js`, push. GitHub builds, tests on Android 14 and 15 (and the refusal on the old WebView of Android 12), publishes `qn-v…` and writes `latest.json`. When a published file changes, raise its `?v=`; raise `NAME` in `sw.js` when the list of files changes.
